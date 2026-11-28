@@ -669,7 +669,11 @@ def main():
     ap.add_argument("--symbols-file", default="", help="hand run over older listings (runbook §232b): a JSON list of "
                     "{sym, name, listed, docs: [[kind, url], ...], hold: [[basis, period key, pl|bs|cf|all], ...]}. Display files only: no quarter goes to the fill ledger, "
                     "and the retry ledger is kept beside that file, not in the repo")
+    ap.add_argument("--no-hand-reads", action="store_true", help="hand run only: leave scripts/ipo_fin_reads.json out (to measure the reader alone)")
+    ap.add_argument("--out-dir", default="", help="hand run only: write the files here instead of docs/ipo_fin (a read-only comparison)")
     a = ap.parse_args()
+    if (a.no_hand_reads or a.out_dir) and not a.symbols_file: ap.error("--no-hand-reads and --out-dir belong to a --symbols-file run")
+    out_dir = a.out_dir or OUT
     t0 = time.time()
     today = datetime.date.today().isoformat()
     os.makedirs(OUT, exist_ok=True)
@@ -688,6 +692,8 @@ def main():
         only = only or {h["sym"] for h in hand}
         holds = {h["sym"]: h.get("hold") or [] for h in hand}
         R.KINDS.update(pl=(R.PL, strict_pl), bs=(R.BS, strict_bs), cf=(R.CF, strict_cf))
+        import ipo_reader_strict as STRICT
+        os.makedirs(out_dir, exist_ok=True)
     todo = []
     # bond issues on the same list (10MWL29: issue price 1,00,000) are not shares and have no statement page of their own
     listed = [r for r in listed if not (r[0][0].isdigit() and (r[4] or 0) >= 1000)]
@@ -717,7 +723,7 @@ def main():
         try:
             cands = given.get(sym) or []
             kind, page = cands[0] if cands else find_doc(name)
-            prior = load(os.path.join(OUT, sym + ".json"), {})
+            prior = load(os.path.join(out_dir, sym + ".json"), {})
             if page and not a.reread and (prior.get("src") or {}).get("page") == page:      # same document: keep its read, only results can be new
                 src = prior["src"]
                 fin = {b: {k: v for k, v in (prior.get(b) or {}).items() if v.get("_src") != "results"} for b in ("con", "std")}
@@ -730,9 +736,12 @@ def main():
                             kind, page = k2, u2
                             break
                 if path:
-                    fin, held, used = read_prospectus(path)
+                    if hand is None: fin, held, used = read_prospectus(path)
+                    else:
+                        # the walked reader (ipo_reader_strict): profit rows proven line by line, stubs, firm columns and unproven units held
+                        fin, held, used, st["flags"] = STRICT.read_prospectus(path)
+                        strict_clean(fin)
                     src = {"kind": kind, "page": page, "url": url or page, "pages": used}
-                    if hand is not None: strict_clean(fin)
                     for b in fin.values():
                         for rec in b.values(): rec["_src"] = kind
             st["doc"] = page
@@ -769,7 +778,20 @@ def main():
             if rec is None: continue
             for f in {"pl": PL_F, "bs": BS_F, "cf": CF_F, "all": PL_F + BS_F + CF_F}[group]: rec.pop(f, None)
             if not any(rec.get(f) is not None for f in ("rev", "assets", "cfo")): fin[basis].pop(key)
-        apply_reads(sym, fin)
+        if not a.no_hand_reads: apply_reads(sym, fin)
+        if hand is not None:
+            # fill-only: a figure the file already shows is never changed here; a different reading is listed, not written
+            old = load(os.path.join(out_dir, sym + ".json"), {})
+            differs = []
+            for b in ("con", "std"):
+                for key, rec in (old.get(b) or {}).items():
+                    new = fin[b].setdefault(key, {})
+                    for f, v in rec.items():
+                        if f in new and new[f] != v and not f.startswith("_"): differs.append([b, key, f, v, new[f], new.get("_p")])
+                        if f in new or not f.startswith("_"): new[f] = v
+                        else: new.setdefault(f, v)
+            st["differs"] = differs
+            if old.get("src") and src is None: src = old["src"]
         n_ann = sum(1 for b in fin.values() for k in b if k.endswith("|12") and (hand is None or b[k].get("rev") is not None))
         if not any(fin.values()):
             st.update(status="pending", why="no document on NSE or SEBI" if not page else "no statement read", held=len(held))
@@ -777,7 +799,7 @@ def main():
             print("%s: pending (%s)" % (sym, st["why"]), flush=True); continue
         drop_impossible_years(fin)
         payload = {"sym": sym, "name": name, "listed": r[3], "src": src, "results": rsrc, "con": fin["con"], "std": fin["std"], "on": today}
-        json.dump(payload, open(os.path.join(OUT, sym + ".json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+        json.dump(payload, open(os.path.join(out_dir, sym + ".json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
         # a hand run writes no quarter: the listing-date floor of these fills reads docs/ipos.json, which older listings are not on
         nq = to_fill_cells(sym, fin, fills, (src or {}).get("url") or "results", today) if hand is None else 0
         st.update(status="done" if n_ann else "partial", periods=sum(len(b) for b in fin.values()), annual=n_ann, held=len(held), fills=nq, why=None)

@@ -1,0 +1,558 @@
+# -*- coding: utf-8 -*-
+"""Strict statement reader for HAND runs over older SME prospectuses (runbook §232b).
+
+Used only by fetch_new_listing_financials.py --symbols-file; the daily job never imports it.
+Why a second reader: on 20 trial prospectuses the daily gates passed five wrong figures (a joint-venture share printed
+after "profit for the year", a previous-year tax after the first profit row, a 9-month stub dated as a year, a firm's
+"combined" column, a wrapped profit-before-tax label). Here every profit figure is WALKED from total income:
+
+    total income - total expenses = first profit row; every later profit row = the one before it +/- the printed lines
+    between them (one set of signs for all columns); profit before tax = the profit row standing when the first tax
+    line appears; net profit = the LAST profit row before earnings per share / other comprehensive income.
+
+Further gates: a cash-flow statement's first row (profit before tax) must equal the P&L's; a column whose header says
+"from" (or carries two dates) is a stub unless it spans a full year; a column that starts before the company's
+incorporation (CIN year / certificate date) or sits on a "combined" page is held; a balance sheet is stored only when
+its two grand totals are equal; a page with no unit line gets a unit only when the document proves it, never a guess.
+Each page is read twice (word positions, then the plain text stream); where both read a column they must agree.
+"""
+import collections, datetime, itertools, re
+
+import fitz
+
+import ipo_statement_reader as R
+
+PROFIT = re.compile(r"^(net\s+|restated\s+|total\s+|adjusted\s+)*(profit|loss|\(loss\)|surplus|earnings? before|pb[ditas]+\b|pat\b|ebit)", re.I)
+NOT_PROFIT = re.compile(r"share (of|in)|attributable|minority|owners|non[- ]controlling|discontinu|on (sale|disposal)|per share", re.I)
+TOTALISH = re.compile(r"^(\W*\w{0,4}\W+)?(total|sub-?total|net current tax|net tax)\b", re.I)
+EXP_ROW = re.compile(r"^total (expenses?|expenditure)\b", re.I)
+END_ROW = re.compile(r"earnings? per|\beps\b|^basic\b|^diluted\b|other comprehensive|^paid[- ]up|^notes? ", re.I)
+TAX_LINE = re.compile(r"\btax|\bmat\b", re.I)
+GRAND = re.compile(r"^(grand\s+)?total(\s*[\(\[].*[\)\]])?\s*:?$|^total (equity and liabilities|liabilities and equity|equity & liabilities|assets|liabilities)\b", re.I)
+COMBINED = re.compile(r"\bcombined\b|pro[- ]?forma|erstwhile|partnership firm|proprietor", re.I)
+CIN = re.compile(r"\b[UL]\d{5}[A-Z]{2}((?:19|20)\d{2})[A-Z]{3}\d{6}\b")
+FROM = re.compile(r"\bfrom\s+(the\s+)?(date\b|incorporation|\d|1st|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d)", re.I)
+CFPBT = re.compile(r"(profit|loss|surplus).*before.*(tax|extra)|before tax", re.I)
+
+
+def clean(lab):
+    lab = re.sub(r"^[\W_]+", "", lab.lower().strip())
+    return re.sub(r"^((\(?[ivxl]{1,5}\)|[ivxl]{1,5}\.|[ivxl]{2,5}\b|[ivxl]{1,5}\s*-|\(?[a-z0-9]\)|[a-z0-9]\.|[a-z]\b(?=\s+(profit|loss|total|net))|i\b)\s*)+", "", lab) or lab
+
+
+def is_profit(lab):
+    return bool(PROFIT.search(lab)) and not NOT_PROFIT.search(lab)
+
+
+def signed_close(delta, lines, tol):
+    """One set of signs for the printed lines must explain the step in EVERY column. delta: [per column], lines: [[per column]]."""
+    lines = [l for l in lines if any(abs(x) > 0 for x in l)]
+    if not lines: return all(abs(d) <= tol for d in delta)
+    if len(lines) > 9: return False
+    for signs in itertools.product((1, -1), repeat=len(lines)):
+        if all(abs(sum(s * l[c] for s, l in zip(signs, lines)) - delta[c]) <= tol for c in range(len(delta))): return True
+    return False
+
+
+# ---------- two ways to turn a page into rows -------------------------------------------------------------------
+def grid_table(page):
+    """Word positions (the daily reader's table). -> (heads, rows) or (None, None)."""
+    cols, rows = R.table(page)
+    if not cols or not rows: return None, None
+    heads = R.col_headers(page, cols, rows)
+    out = []
+    for h in heads:
+        if not h: out.append(None); continue
+        t = h["txt"].lower()
+        out.append({"d": h["d"], "m": h["m"], "txt": h["txt"], "basis": h.get("basis"), "from": bool(FROM.search(t)), "two": len(R.dates_in(h["txt"])) >= 2})
+    n = len(cols)
+    return out, fix_wraps([{"text": r["text"], "vals": [r["vals"].get(i) for i in range(n)]} for r in rows])
+
+
+def _nums(line):
+    parts = line.split()
+    return [R.to_num(p) for p in parts] if parts and all(R.is_num(p) for p in parts) else None
+
+
+JOINER = re.compile(r"(\band|&|\bbefore|\bafter|\bof|\bfor|\bthe|\bon|\bin|\bto|\bfrom|,|/)\s*$", re.I)
+NOTE_REF = re.compile(r"[IVXL]{1,6}([.\-]\d{1,2})?|\d{1,2}\.\d{1,2}\.\d{1,2}|[A-Z]{1,2}[.\-]?\d{1,2}(\.\d{1,2})?|\d{1,2}[A-Z]|\(?[a-z]\)|(annexure|annx|note)\b.{0,12}", re.I)
+TAIL = re.compile(r"^(and\s+)?(tax|taxation|taxes|extra-?ordinary items?|items?)\b.{0,30}$", re.I)
+
+
+def label_of(lines):
+    """The item a run of label lines names: its last line, joined with the lines before it only while they read on."""
+    lines = list(lines)
+    while len(lines) > 1 and NOTE_REF.fullmatch(lines[-1].strip()): lines.pop()
+    if not lines: return "", []
+    out = [lines.pop()]
+    while lines and len(out) < 3:
+        prev, cur = lines[-1], out[0]
+        if prev.rstrip().endswith(":"): break
+        if JOINER.search(prev) or (re.match(r"[a-z]", cur) and not re.match(r"[a-z]{1,3}[.)]", cur)): out.insert(0, lines.pop())
+        else: break
+    return " ".join(out), lines
+
+
+def fragment(lab):
+    """The tail of a wrapped label ('operations', 'year', 'a-b)'), not a line of its own."""
+    return len(lab.split()) <= 3 and not PROFIT.search(lab) and not TAX_LINE.search(lab) and not TOTALISH.search(lab) \
+        and not re.search(r"exceptional|extra-?ordinary|prior period|minority|interest|associate|venture|income|expense|depreciation|basic|diluted", lab)
+
+
+def fix_wraps(rows):
+    """A profit label that wraps onto the line carrying the figures ('Profit before exceptional items and' / 'tax  72.25')."""
+    out = []
+    for r in rows:
+        prev = out[-1] if out else None
+        if prev is not None and prev["vals"] is not None and all(v is None for v in prev["vals"]) and r["vals"] is not None and any(v is not None for v in r["vals"]) \
+                and is_profit(clean(prev["text"])) and (JOINER.search(prev["text"]) or TAIL.match(clean(r["text"])) or fragment(clean(r["text"]))):
+            out[-1] = {"text": prev["text"] + " " + r["text"], "vals": r["vals"]}
+        else: out.append(r)
+    return out
+
+
+def stream_table(txt):
+    """The page's plain text stream: label lines followed by one number per column. -> (heads, rows) or (None, None)."""
+    lines = [l.strip() for l in txt.split("\n") if l.strip()]
+    rows, lab, vals, raw = [], [], [], []
+    for l in lines:
+        v = _nums(l)
+        if v is None:
+            if vals: rows.append([lab, vals, raw]); lab, vals, raw = [], [], []
+            lab.append(l)
+        else: vals += v; raw += l.split()
+    if vals: rows.append([lab, vals, raw])
+    counts = collections.Counter(len(v) for _, v, _ in rows if len(v) >= 2)
+    if not counts: return None, None
+    n = counts.most_common(1)[0][0]
+    if sum(1 for _, v, _ in rows if len(v) in (n, n + 1)) < 6: return None, None
+    out, head = [], None
+    for lb, v, rw in rows:
+        years = all(re.fullmatch(r"(19|20)\d{2}", x) for x in rw)
+        if head is None and (years or len(v) < n):                               # still in the header: bare years, a note number
+            continue
+        label, before = label_of(lb)
+        if head is None:
+            k = rows.index([lb, v, rw])
+            head = "\n".join("\n".join(l2) + "\n" + "\n".join(r2) for l2, _, r2 in rows[:k]) + "\n" + "\n".join(before)
+        if len(v) == n + 1 and (re.fullmatch(r"\d{1,2}(\.\d)?[A-Za-z]?", rw[0]) or re.search(r"\b(note|annexure|annx)\b", label, re.I)): v = v[1:]   # a note number before the figures
+        if len(v) != n:
+            if v and all(x == 0 for x in v): v = [0.0] * n                       # a single dash for a nil line
+            elif len(v) == 1 and re.fullmatch(r"\d{1,3}", rw[0]): continue       # a page or note number standing alone
+            else: v = None                                                       # cannot be placed in columns
+        out.append({"text": label, "vals": v})
+    if head is None: return None, None
+    return stream_heads(head, n), out
+
+
+MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+_M = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+_Y = r"((?:19|20)\d{2})"
+H_FULL = [re.compile(r"(?<!\d)(\d{1,2})[-./](\d{1,2})[-./]" + _Y + r"(?!\d)"),
+          re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[\s,]*(?:of\s+)?" + _M + r"[ \t,']*" + _Y, re.I),
+          re.compile(_M + r"[ \t]*(\d{1,2})(?:st|nd|rd|th)?[ \t,]*" + _Y, re.I)]
+H_PART = [re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[ \t,]*(?:of[ \t]+)?" + _M, re.I), re.compile(_M + r"[ \t]*(\d{1,2})(?:st|nd|rd|th)?(?!\d)", re.I)]
+H_YEAR = re.compile(r"(?<![\d,./-])" + _Y + r"(?![\d,./-])")
+
+
+def _md(day, mon):
+    day, mon = int(day), (MON[mon[:3].lower()] if not str(mon).isdigit() else int(mon))
+    return mon * 100 + day if 1 <= mon <= 12 and 1 <= day <= 31 else None
+
+
+def stream_heads(head, n):
+    """Dates in reading order, one per column. 'June 30, / March 31, / 2019 2019 2018 2017' gives the first year to the
+    first phrase and the rest to the last. A column is a year when it ends on the year-end the columns share and the
+    header says year (or the column beside it ends a year apart); a part period's length is left to the other reader."""
+    work, ev = head, []
+    def mask(m): return work[:m.start()] + " " * (m.end() - m.start()) + work[m.end():]
+    for k, rx in enumerate(H_FULL):
+        for m in list(rx.finditer(work)):
+            g = m.groups()
+            md = _md(g[0], g[1]) if k < 2 else _md(g[1], g[0])
+            if md: ev.append((m.start(), "F", int(g[2]) * 10000 + md)); work = mask(m)
+    for k, rx in enumerate(H_PART):
+        for m in list(rx.finditer(work)):
+            g = m.groups()
+            md = _md(g[0], g[1]) if k == 0 else _md(g[1], g[0])
+            if md and md % 100 >= 28: ev.append((m.start(), "P", md)); work = mask(m)
+    for m in H_YEAR.finditer(work): ev.append((m.start(), "Y", int(m.group(1))))
+    ev.sort()
+    P = [e for e in ev if e[1] == "P"]; Y = [e for e in ev if e[1] == "Y"]; F = [e for e in ev if e[1] == "F"]
+    cols = [(pos, d) for pos, _, d in F]
+    if Y:
+        if P and len(P) > 1 and P[-1][0] < Y[0][0]:                              # all the phrases, then all the years
+            if len(Y) < len(P): return None
+            for j, (pos, _, y) in enumerate(Y): cols.append((pos, y * 10000 + P[min(j, len(P) - 1)][2]))
+        elif P:
+            for pos, _, y in Y:
+                before = [q for q in P if q[0] < pos]
+                if not before: return None
+                cols.append((pos, y * 10000 + before[-1][2]))
+        else:
+            mds = {d % 10000 for _, d in cols}
+            if len(mds) != 1: return None
+            for pos, _, y in Y: cols.append((pos, y * 10000 + mds.pop() if False else y * 10000 + next(iter(mds))))
+    seq = [d for _, d in sorted(cols)]
+    if len(seq) != n or len(set(seq)) != n: return None
+    low = head.lower()
+    year_word = bool(re.search(r"year|fiscal|\bfy\b", low))
+    mds = collections.Counter(d % 10000 for d in seq)
+    fy = next((m for m, c in mds.most_common() if m in (331, 1231) and (c >= 2 or n == 1)), None)
+    out = []
+    for d in seq:
+        beside = (d - 10000) in seq or (d + 10000) in seq
+        out.append({"d": d, "m": 12 if d % 10000 == fy and (beside or (year_word and n == 1)) else None, "txt": head[-200:], "basis": None, "from": bool(FROM.search(low)), "two": False})
+    return out
+
+
+def reconcile(g, t):
+    """The two readers' column headers, column by column: a date they give differently is no date; a length one of them
+    could not read is taken from the other."""
+    if not g or not t or len(g) != len(t): return
+    for c in range(len(g)):
+        a, b = g[c], t[c]
+        if a and a["d"] and b and b["d"] and a["d"] != b["d"]: a["d"] = b["d"] = None; continue
+        if a and a["d"] and b and b["d"]:
+            if a["m"] is None: a["m"] = b["m"]
+            elif b["m"] is None: b["m"] = a["m"]
+            elif a["m"] != b["m"]: a["d"] = b["d"] = None
+        elif b and b["d"] and (a is None or not a["d"]): g[c] = dict(b)
+        elif a and a["d"] and (b is None or not b["d"]): t[c] = dict(a)
+
+
+# ---------- statements ------------------------------------------------------------------------------------------
+def col(rows, i, c):
+    v = rows[i]["vals"]
+    return None if v is None else v[c]
+
+
+def walk_pl(rows, ncol, tol):
+    """-> {col: {field: raw}} for the columns whose whole chain closes, {col: why} for the rest."""
+    labs = [clean(r["text"]) for r in rows]
+    dict_rows = [{"text": r["text"], "vals": {c: v for c, v in enumerate(r["vals"]) if v is not None} if r["vals"] else {}} for r in rows]
+    idx = {}
+    got = R.pick(dict_rows, R.PL, idx=idx)
+    ix = next((i for i, l in enumerate(labs) if EXP_ROW.search(l) and rows[i]["vals"]), None)
+    ok, held = {}, {}
+    if "rev" not in idx or "ti" not in idx or ix is None or not idx["rev"] < idx["ti"] < ix:
+        return {}, {c: "no revenue, total income or total expenses row in order" for c in range(ncol)}
+    end = next((i for i in range(ix + 1, len(rows)) if END_ROW.search(labs[i])), len(rows))
+    for c in range(ncol):
+        rev, ti, exp = got["rev"].get(c), got["ti"].get(c), col(rows, ix, c)
+        net = next((i for i in range(idx["rev"] + 1, idx["ti"]) if re.search(r"revenue from operations?\s*\(net\)|^net (revenue|sales)", labs[i]) and col(rows, i, c) is not None), None)
+        if net is not None: rev = col(rows, net, c)
+        if None in (rev, ti, exp): held[c] = "revenue, total income or total expenses blank"; continue
+        mid = [col(rows, i, c) or 0.0 for i in range((net or idx["rev"]) + 1, idx["ti"]) if not TOTALISH.search(labs[i])]
+        oi = got.get("oi", {}).get(c)
+        if not (abs(rev + sum(mid) - ti) <= tol or (oi is not None and abs(rev + oi - ti) <= tol)): held[c] = "revenue + other lines != total income"; continue
+        cur, pend, pbt, pat, seen_tax, nprof, why = ti - exp, [], None, None, False, 0, None
+        for i in range(ix + 1, end):
+            v = col(rows, i, c)
+            if rows[i]["vals"] is None:
+                if not all(True for _ in ()): pass
+                why = "a line between total expenses and net profit could not be placed in columns"; break
+            if v is None: continue
+            lab = labs[i]
+            prof = is_profit(lab)
+            if not prof and not pend and abs(v) > tol and abs(v - cur) <= tol and not TAX_LINE.search(lab): prof = True      # a subtotal whose label wrapped away
+            if not prof and (not lab or not re.search(r"[a-z]{3}", lab)) and pend and signed_close([v - cur], [[p] for p, tot in pend if not tot], tol): prof = True   # unlabelled profit row
+            if prof:
+                steps = [p for p, tot in pend if not tot]
+                tots = [p for p, tot in pend if tot]
+                subs = [j for j in range(1, len(steps)) if abs(steps[j]) > tol and signed_close([steps[j]], [[p] for p in steps[:j]], tol)]      # a sum of the lines above it, its label wrapped away
+                if not (signed_close([v - cur], [[p] for p in steps], tol) or any(abs(abs(v - cur) - abs(t)) <= tol for t in tots)
+                        or any(signed_close([v - cur], [[p] for p in steps[:j] + steps[j + 1:]], tol) for j in subs)):
+                    why = "profit row %r does not follow from the lines above it" % lab[:40]; break
+                if seen_tax and pbt is None: pass
+                cur, pend, nprof = v, [], nprof + 1
+                if seen_tax: pat = v
+                continue
+            if TOTALISH.search(lab): pend.append((v, True)); continue
+            if TAX_LINE.search(lab) and not seen_tax:
+                seen_tax = True
+                if pend and any(abs(p) > tol for p, tot in pend if not tot): why = "lines stand between the last profit row and the first tax line"; break
+                pbt = cur
+            pend.append((v, False))
+        if why is None and (pbt is None or pat is None): why = "no tax line or no profit row after tax"
+        if why is None and nprof == 0: why = "no profit row"
+        if why is None and any(abs(p) > tol for p, tot in pend if not tot) : why = "lines after the last profit row"
+        if why: held[c] = why; continue
+        rec = {"rev": rev, "ti": ti, "exp": exp, "pbt": pbt, "pat": pat}
+        if oi is not None and abs(rev + oi - ti) <= tol: rec["oi"] = oi
+        for f in ("tax", "ctax", "dtax"):
+            if got.get(f, {}).get(c) is not None: rec[f] = got[f][c]
+        gap = pbt - pat
+        if "tax" in rec and abs(rec["tax"] - gap) > tol: rec.pop("tax")
+        ln = [f for f in ("ctax", "dtax") if f in rec]
+        if ln and abs(sum(rec[f] for f in ln) - gap) > tol:
+            for f in ln: rec.pop(f)
+        idx2 = dict(idx); idx2["exp"] = ix
+        if R.expense_lines_ok(dict_rows, idx2, c, tol):
+            for f in R.DETAIL:
+                if got.get(f, {}).get(c) is not None and abs(got[f][c]) <= abs(exp): rec[f] = got[f][c]
+        for f in ("eps_b", "eps_d"):
+            if got.get(f, {}).get(c) is not None: rec["_" + f] = got[f][c]
+        ok[c] = rec
+    return ok, held
+
+
+def walk_cf(rows, ncol, tol):
+    labs = [clean(r["text"]) for r in rows]
+    dict_rows = [{"text": r["text"], "vals": {c: v for c, v in enumerate(r["vals"]) if v is not None} if r["vals"] else {}} for r in rows]
+    idx = {}
+    got = R.pick(dict_rows, R.CF, idx=idx)
+    ok, held = {}, {}
+    first = next((i for i, l in enumerate(labs[:idx.get("cfo", 0) or 12]) if CFPBT.search(l) and rows[i]["vals"]), None)
+    for c in range(ncol):
+        v = {f: got.get(f, {}).get(c) for f in ("cfo", "cfi", "cff", "netc")}
+        if None in v.values(): held[c] = "a cash-flow total is not printed"; continue
+        if abs(v["cfo"] + v["cfi"] + v["cff"] - v["netc"]) > tol * 2: held[c] = "cfo + cfi + cff != net change"; continue
+        rec = dict(v)
+        if got.get("capex", {}).get(c) is not None: rec["capex"] = got["capex"][c]
+        if first is not None and col(rows, first, c) is not None: rec["_cfpbt"] = col(rows, first, c)
+        ok[c] = rec
+    return ok, held
+
+
+def walk_bs(rows, ncol, tol):
+    """Both layouts: 'Total assets' / 'Total equity and liabilities', or the Indian GAAP sheet with a bare 'Total' twice."""
+    labs = [clean(r["text"]) for r in rows]
+    dict_rows = [{"text": r["text"], "vals": {c: v for c, v in enumerate(r["vals"]) if v is not None} if r["vals"] else {}} for r in rows]
+    got = R.pick(dict_rows, R.BS)
+    grand = [i for i, l in enumerate(labs) if GRAND.search(l) and rows[i]["vals"]]
+    ok, held = {}, {}
+    for c in range(ncol):
+        vals = [(i, col(rows, i, c)) for i in grand if col(rows, i, c)]
+        if len(vals) < 2: held[c] = "two grand totals not printed"; continue
+        last = vals[-1][1]
+        if not any(abs(v - last) <= tol for _, v in vals[:-1]): held[c] = "the two sides do not balance"; continue
+        rec = {"assets": last, "tel": last}
+        for f in ("sc", "oeq", "nci", "ppe", "cwip", "gw", "invnt", "rec", "cash", "borr_x"):
+            x = got.get(f, {}).get(c)
+            if x is not None and abs(x) <= abs(last) + tol: rec[f.replace("_x", "")] = x
+        ok[c] = rec
+    return ok, held
+
+
+WALK = {"pl": walk_pl, "cf": walk_cf, "bs": walk_bs}
+
+
+def kind_of(txt):
+    k = R.kind_of(txt)
+    if k: return k
+    t = txt.lower()
+    if re.search(r"equity and liabilities|liabilities and equity|sources of funds", t) and re.search(r"share\s+capital", t) and re.search(r"current assets|fixed assets|property,? plant", t): return "bs"
+    if re.search(r"(revenue|income) from operation", t) and re.search(r"total (expenses|expenditure)", t) and re.search(r"before\s+tax|before\s+taxation", t) and not re.search(r"investing\s+activities", t): return "pl"
+    return None
+
+
+def incorporation(texts):
+    """(CIN year, certificate date or None) of the issuer: the CIN printed most often in the first pages."""
+    cins = collections.Counter(m.group(0) for t in texts[:12] for m in CIN.finditer(t))
+    if not cins: return None, None
+    cin = cins.most_common(1)[0][0]
+    year = int(CIN.search(cin).group(1))
+    dates = []
+    for t in texts[:40]:
+        for m in re.finditer(r"certificate of incorporation[^.]{0,160}?dated\s+([^.;]{6,40})", t.replace("\n", " "), re.I):
+            for _, d in R.dates_in(m.group(1)):
+                if d // 10000 == year: dates.append(d)
+    return year, (min(dates) if dates else None)
+
+
+def period_start(d, m):
+    y, mo = d // 10000, d // 100 % 100
+    mo2 = mo - m + 1
+    while mo2 <= 0: mo2 += 12; y -= 1
+    return y * 10000 + mo2 * 100 + 1
+
+
+def column_gate(h, kind, inc_year, inc_date, page_combined):
+    """-> (key, None) or (None, why)."""
+    if not h or not h["d"]: return None, "no date over the column"
+    m = 0 if kind == "bs" else h["m"]
+    if m is None: return None, "period length not printed"
+    if kind != "bs" and h["from"]: return None, "header says 'from': a stub or a part period"
+    if kind != "bs" and h.get("two") and m != 12: return None, "two dates over the column"
+    if not R.period_fits(h["d"], m): return None, "not a month-end period"
+    if page_combined: return None, "page says combined / pro forma / firm"
+    if inc_year:
+        if kind == "bs":
+            if h["d"] < (inc_date or (inc_year * 10000 + 1231)): return None, "balance sheet dated before incorporation (%s)" % (inc_date or inc_year)
+        else:
+            st = period_start(h["d"], m)
+            if st < (inc_date or ((inc_year + 1) * 10000 + 101)): return None, "period starts before incorporation (%s)" % (inc_date or inc_year)
+    return "%d|%d" % (h["d"], m), None
+
+
+def read_page(page, txt, kind, inc_year, inc_date):
+    """-> {key: raw rec}, [(key or col, why)], flags. Both readers; a column both read must agree."""
+    toks = re.findall(r"(?<![\w.,/-])\(?\d[\d,]*(?:\.\d+)?\)?(?![\w.,/%-])", txt)
+    dec = sum(1 for w in toks if re.search(r"\.\d\d\)?$", w))
+    whole = sum(1 for w in toks if "." not in w and len(re.sub(r"\D", "", w)) >= 5)
+    tol = 0.06 if dec >= whole else 2.5                                          # two-decimal figures, else whole rupees
+    combined = bool(COMBINED.search(re.sub(r"\s+", " ", txt[:900])))
+    res, helds = [], []
+    built = (("grid", grid_table(page)), ("stream", stream_table(txt)))
+    reconcile(built[0][1][0], built[1][1][0])
+    for name, (heads, rows) in built:
+        if not heads or not rows: continue
+        n = len(heads)
+        rows = [r for r in rows if r["vals"] is None or len(r["vals"]) == n]
+        ok, held = WALK[kind](rows, n, tol)
+        out = {}
+        dup = collections.Counter((h["d"], h["m"]) for h in heads if h and h["d"])
+        for c, rec in ok.items():
+            key, why = column_gate(heads[c], kind, inc_year, inc_date, combined)
+            if key and dup[(heads[c]["d"], heads[c]["m"])] > 1: key, why = None, "two columns carry the same date"
+            if key:
+                if heads[c].get("basis"): rec["_b"] = heads[c]["basis"]
+                out[key] = rec
+            else: helds.append((name, "col %d %s" % (c, (heads[c] or {}).get("d")), why))
+        for c, why in held.items(): helds.append((name, "col %d %s" % (c, (heads[c] or {}).get("d")), why))
+        res.append((name, out))
+    final = {}
+    keys = {k for _, o in res for k in o}
+    if kind != "bs":
+        by_date = collections.defaultdict(set)
+        for k in keys: by_date[k.split("|")[0]].add(k)
+        for d, ks in by_date.items():
+            if len(ks) > 1:
+                for k in ks: helds.append(("both", k, "the two readers give the column different lengths")); keys.discard(k)
+    for k in keys:
+        recs = [o[k] for _, o in res if k in o]
+        main = {"pl": ("rev", "pbt", "pat"), "cf": ("cfo", "netc"), "bs": ("assets",)}[kind]
+        if len(recs) == 2 and any(abs(recs[0][f] - recs[1][f]) > tol for f in main):
+            helds.append(("both", k, "the two readers disagree")); continue
+        rec = recs[0]
+        if len(recs) == 2:
+            for f in list(rec):
+                if f in recs[1] and isinstance(rec[f], float) and abs(rec[f] - recs[1][f]) > tol: rec.pop(f)       # a detail line they place differently
+            rec["_two"] = 1
+        final[k] = rec
+    return final, helds, tol
+
+
+def fmt_variants(v):
+    s = "%.2f" % v
+    whole, dec = s.split(".")
+    west = "{:,}".format(int(whole))
+    ind = whole if len(whole) <= 3 else re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", whole[:-3]) + "," + whole[-3:]
+    return {whole + "." + dec, west + "." + dec, ind + "." + dec}
+
+
+def printed(v, texts, skip, unit):
+    """Is this figure (two decimals) printed on a page that states `unit`?"""
+    forms = fmt_variants(v)
+    return any(j != skip and R.unit_of(t) == unit and any(re.search(r"(?<![\d,.])" + re.escape(f) + r"(?![\d,])", t) for f in forms) for j, t in enumerate(texts))
+
+
+def prove_unit(pg, pages, texts):
+    """A page with no unit line. Its unit is proven only by the document itself:
+    - whole numbers: rupees, when the same figures divided by a lakh (or a crore) are printed on a page that says lakhs (crores);
+    - decimals: the same figures printed on another page that states its unit, every such page agreeing;
+    - a cash flow whose first row equals the profit before tax of a P&L page takes that page's unit.
+    Nothing proven -> None (the page is held)."""
+    f = {"pl": "rev", "cf": "_cfpbt", "bs": "assets"}[pg["kind"]]
+    mine = {k: r[f] for k, r in pg["raw"].items() if r.get(f)}
+    if not mine: return None
+    for other in pages:
+        if other is pg or not other["unit"]: continue
+        of = "pbt" if (pg["kind"] == "cf" and other["kind"] == "pl") else f if other["kind"] == pg["kind"] else None
+        if not of: continue
+        shared = [k for k in mine if other["raw"].get(k, {}).get(of) is not None]
+        if len(shared) >= min(2, len(mine)) and all(abs(mine[k] - other["raw"][k][of]) <= pg["tol"] for k in shared): return other["unit"]
+    need = min(2, len(mine))
+    if pg["kind"] == "cf": return None
+    if pg["tol"] > 1:
+        if min(abs(v) for v in mine.values()) < 1e5: return None
+        if sum(1 for v in mine.values() if printed(v / 1e5, texts, pg["i"], 0.01)) >= need: return 1e-7
+        if sum(1 for v in mine.values() if abs(v) >= 1e9 and printed(v / 1e7, texts, pg["i"], 1.0)) >= need: return 1e-7
+        return None
+    units = collections.Counter()
+    for v in mine.values():
+        if abs(v) < 100: continue                                              # a small figure can repeat by chance
+        hit = {R.unit_of(t) for j, t in enumerate(texts) if j != pg["i"] and R.unit_of(t) and any(re.search(r"(?<![\d,.])" + re.escape(x) + r"(?![\d,])", t) for x in fmt_variants(v))}
+        if len(hit) > 1: return None                                           # the same figure under two units
+        if hit: units[hit.pop()] += 1
+    return next(iter(units)) if len(units) == 1 and sum(units.values()) >= need else None
+
+
+SCALE_SKIP = ("_eps_b", "_eps_d", "_b", "_two")
+
+
+def read_prospectus(path):
+    """Same return shape as the daily reader's read_prospectus, plus flags: (res, held, used, flags)."""
+    import fetch_new_listing_financials as F
+    doc = fitz.open(path)
+    texts = [doc[i].get_text() for i in range(len(doc))]
+    alltext = re.sub(r"[ \t]+", " ", "\n".join(texts))
+    inc_year, inc_date = incorporation(texts)
+    whole_con = sum(len(re.findall(r"restated\s+consolidated|consolidated\s+restated", t, re.I)) for t in texts)
+    whole_std = sum(len(re.findall(r"restated\s+standalone|standalone\s+restated", t, re.I)) for t in texts)
+    flags = {"cin_year": inc_year, "inc_date": inc_date, "combined_pages": [], "pages": len(doc),
+             "text_pages": sum(1 for t in texts if len(t) > 200)}
+    pages, held = [], []
+    for i, txt in enumerate(texts):
+        kind = kind_of(txt)
+        if not kind: continue
+        raw, helds, tol = read_page(doc[i], txt, kind, inc_year, inc_date)
+        head = re.sub(r"\s+", " ", txt[:900])
+        if COMBINED.search(head): flags["combined_pages"].append(i + 1)
+        prev = re.sub(r"\s+", " ", texts[i - 1][-500:]) if i else ""
+        if re.search(r"standalone", head, re.I) and not re.search(r"consolidated", head, re.I): basis = "std"
+        elif re.search(r"consolidated", head, re.I) and not re.search(r"standalone", head, re.I): basis = "con"
+        elif re.search(r"consolidated", prev, re.I) and not re.search(r"standalone", prev, re.I): basis = "con"
+        else: basis = "con" if whole_con > max(5, whole_std) else "std"
+        for name, where, why in helds: held.append({"p": i + 1, "kind": kind, "basis": basis, "period": where, "why": [why], "by": name})
+        need = 1 if kind == "bs" else 2
+        if len(raw) < need and not (raw and inc_year and any("incorporation" in w for _, _, w in helds)): continue
+        rank = 0 if re.search(r"summary", head[:400], re.I) or i < len(doc) * 0.25 else 1
+        pages.append({"i": i, "kind": kind, "basis": basis, "raw": raw, "unit": R.unit_of(txt), "tol": tol, "rank": rank})
+    for pg in sorted(pages, key=lambda q: q["kind"] == "cf"):                     # P&L and balance sheet first: a cash flow can lean on them
+        if not pg["unit"]:
+            pg["unit"] = prove_unit(pg, pages, texts)
+            if not pg["unit"]:
+                held.append({"p": pg["i"] + 1, "kind": pg["kind"], "basis": pg["basis"], "period": "*", "why": ["no unit line and no proof of the unit in the document"]})
+    scaled = []
+    for pg in pages:
+        if not pg["unit"]: continue
+        u = pg["unit"]
+        ok = {}
+        for k, rec in pg["raw"].items():
+            ok[k] = {f: (v if f in SCALE_SKIP else round(v * u, 2)) for f, v in rec.items()}
+            for f in ("_eps_b", "_eps_d"):
+                if f in ok[k]: ok[k][f[1:]] = ok[k].pop(f)
+        marks = {r.get("_b") for r in ok.values()} - {None}
+        for b in (marks if len(marks) > 1 else [pg["basis"]]):
+            part = {k: {f: x for f, x in r.items() if f != "_b"} for k, r in ok.items() if len(marks) < 2 or r.get("_b") == b}
+            scaled.append({"i": pg["i"], "kind": pg["kind"], "basis": b, "ok": part, "rank": pg["rank"]})
+    res, used = {"con": {}, "std": {}}, []
+    for pg in F.same_entity_pages(scaled, held):
+        for key, rec in pg["ok"].items():
+            slot = res[pg["basis"]].setdefault(key, {})
+            if slot and slot.get("_rank", -1) > pg["rank"]: continue
+            if any(f in slot for f in rec if f[0] != "_") and slot.get("_rank") == pg["rank"]:
+                # the same statement printed again: it must repeat the stored figures, else the column is not safe
+                if any(f in slot and isinstance(v, float) and f in ("rev", "pbt", "pat", "assets", "cfo") and abs(slot[f] - v) > max(0.02, abs(v) * 0.002) for f, v in rec.items()): slot["_clash"] = pg["i"] + 1
+                continue
+            slot.update(rec); slot["_rank"] = pg["rank"]; slot["_p"] = pg["i"] + 1
+            slot.setdefault("_pp", {})[pg["kind"]] = pg["i"] + 1
+        used.append(pg["i"] + 1)
+    # cross-checks on the merged columns
+    for b, per in res.items():
+        for key in list(per):
+            rec = per[key]
+            rec.pop("_rank", None)
+            if rec.pop("_clash", None):
+                held.append({"p": rec.get("_p"), "kind": "*", "basis": b, "period": key, "why": ["printed twice with different figures"]}); per.pop(key); continue
+            cfp = rec.pop("_cfpbt", None)
+            if rec.get("pbt") is not None and cfp is not None:
+                cands = [rec["pbt"], rec["pbt"] + (rec.get("assoc") or 0)]
+                if not any(abs(cfp - x) <= max(0.02, abs(x) * 0.002) for x in cands):
+                    # the cash flow may start from profit before exceptional / after the associate share: the walk's other rows are not kept, so hold
+                    held.append({"p": rec.get("_p"), "kind": "pl", "basis": b, "period": key, "why": ["cash-flow profit before tax %s != P&L %s" % (cfp, rec["pbt"])]})
+                    per.pop(key); continue
+                rec["_x"] = 1                                                   # P&L profit before tax confirmed by the cash flow
+    return res, held, sorted(set(used)), flags
