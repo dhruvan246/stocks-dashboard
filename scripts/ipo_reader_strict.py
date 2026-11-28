@@ -125,10 +125,14 @@ def stream_table(txt):
     counts = collections.Counter(len(v) for _, v, _ in rows if len(v) >= 2)
     if not counts: return None, None
     n = counts.most_common(1)[0][0]
+    full = [rw for _, v, rw in rows if len(v) == n]
+    if n >= 3 and sum(1 for rw in full if re.fullmatch(r"\d{1,2}[A-Za-z]?", rw[0])) >= 0.7 * len(full):      # most lines carry a note number first
+        n -= 1
     if sum(1 for _, v, _ in rows if len(v) in (n, n + 1)) < 6: return None, None
     out, head = [], None
     for lb, v, rw in rows:
-        years = all(re.fullmatch(r"(19|20)\d{2}", x) for x in rw)
+        yrs = sum(1 for x in rw if re.fullmatch(r"(19|20)\d{2}", x))
+        years = yrs >= min(2, n) and all(re.fullmatch(r"(19|20)\d{2}|\d{1,2}", x) for x in rw)      # the header's bare years (a note number may trail them)
         if head is None and (years or len(v) < n):                               # still in the header: bare years, a note number
             continue
         label, before = label_of(lb)
@@ -151,7 +155,7 @@ _Y = r"((?:19|20)\d{2})"
 H_FULL = [re.compile(r"(?<!\d)(\d{1,2})[-./](\d{1,2})[-./]" + _Y + r"(?!\d)"),
           re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[\s,]*(?:of\s+)?" + _M + r"[ \t,']*" + _Y, re.I),
           re.compile(_M + r"[ \t]*(\d{1,2})(?:st|nd|rd|th)?[ \t,]*" + _Y, re.I)]
-H_PART = [re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[ \t,]*(?:of[ \t]+)?" + _M, re.I), re.compile(_M + r"[ \t]*(\d{1,2})(?:st|nd|rd|th)?(?!\d)", re.I)]
+H_PART = [re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[\s,]*(?:of\s+)?" + _M, re.I), re.compile(_M + r"[ \t]*(\d{1,2})(?:st|nd|rd|th)?(?!\d)", re.I)]
 H_YEAR = re.compile(r"(?<![\d,./-])" + _Y + r"(?![\d,./-])")
 
 
@@ -195,6 +199,7 @@ def stream_heads(head, n):
             for pos, _, y in Y: cols.append((pos, y * 10000 + mds.pop() if False else y * 10000 + next(iter(mds))))
     seq = [d for _, d in sorted(cols)]
     if len(seq) != n or len(set(seq)) != n: return None
+    if seq != sorted(seq) and seq != sorted(seq, reverse=True): return None      # columns run newest to oldest or the reverse; anything else is a misreading
     low = head.lower()
     year_word = bool(re.search(r"year|fiscal|\bfy\b", low))
     mds = collections.Counter(d % 10000 for d in seq)
@@ -209,15 +214,17 @@ def stream_heads(head, n):
 def reconcile(g, t):
     """The two readers' column headers, column by column: a date they give differently is no date; a length one of them
     could not read is taken from the other."""
-    if not g or not t or len(g) != len(t): return
-    for c in range(len(g)):
-        a, b = g[c], t[c]
+    if not g or not t: return
+    off = 1 if len(g) == len(t) + 1 and not (g[0] and g[0]["d"]) else 0          # the grid's first column is the note numbers
+    if len(g) != len(t) + off: return
+    for c in range(len(t)):
+        a, b = g[c + off], t[c]
         if a and a["d"] and b and b["d"] and a["d"] != b["d"]: a["d"] = b["d"] = None; continue
         if a and a["d"] and b and b["d"]:
             if a["m"] is None: a["m"] = b["m"]
             elif b["m"] is None: b["m"] = a["m"]
             elif a["m"] != b["m"]: a["d"] = b["d"] = None
-        elif b and b["d"] and (a is None or not a["d"]): g[c] = dict(b)
+        elif b and b["d"] and (a is None or not a["d"]): g[c + off] = dict(b)
         elif a and a["d"] and (b is None or not b["d"]): t[c] = dict(a)
 
 
@@ -395,7 +402,9 @@ def read_page(page, txt, kind, inc_year, inc_date):
     combined = bool(COMBINED.search(re.sub(r"\s+", " ", txt[:900])))
     res, helds = [], []
     built = (("grid", grid_table(page)), ("stream", stream_table(txt)))
-    reconcile(built[0][1][0], built[1][1][0])
+    g0, t0 = built[0][1][0], built[1][1][0]
+    dated = "both" if g0 and t0 and len(g0) - len(t0) in (0, 1) else "grid" if g0 else "stream"      # whose column dates: both readers agreed, or one alone
+    reconcile(g0, t0)
     for name, (heads, rows) in built:
         if not heads or not rows: continue
         n = len(heads)
@@ -426,6 +435,7 @@ def read_page(page, txt, kind, inc_year, inc_date):
         if len(recs) == 2 and any(abs(recs[0][f] - recs[1][f]) > tol for f in main):
             helds.append(("both", k, "the two readers disagree")); continue
         rec = recs[0]
+        rec["_by"] = (next(nm for nm, o in res if k in o) if len(recs) == 1 else "both") + "/dates " + dated
         if len(recs) == 2:
             for f in list(rec):
                 if f in recs[1] and isinstance(rec[f], float) and abs(rec[f] - recs[1][f]) > tol: rec.pop(f)       # a detail line they place differently
@@ -479,7 +489,7 @@ def prove_unit(pg, pages, texts):
     return next(iter(units)) if len(units) == 1 and sum(units.values()) >= need else None
 
 
-SCALE_SKIP = ("_eps_b", "_eps_d", "_b", "_two")
+SCALE_SKIP = ("_eps_b", "_eps_d", "_b", "_two", "_by")
 
 
 def read_prospectus(path):
@@ -492,7 +502,8 @@ def read_prospectus(path):
     whole_con = sum(len(re.findall(r"restated\s+consolidated|consolidated\s+restated", t, re.I)) for t in texts)
     whole_std = sum(len(re.findall(r"restated\s+standalone|standalone\s+restated", t, re.I)) for t in texts)
     flags = {"cin_year": inc_year, "inc_date": inc_date, "combined_pages": [], "pages": len(doc),
-             "text_pages": sum(1 for t in texts if len(t) > 200)}
+             "text_pages": sum(1 for t in texts if len(t) > 200),
+             "isins": [x for x, _ in collections.Counter(m for t in texts for m in re.findall(r"\bINE[0-9A-Z]{9}\b", t)).most_common(4)]}
     pages, held = [], []
     for i, txt in enumerate(texts):
         kind = kind_of(txt)
@@ -501,18 +512,20 @@ def read_prospectus(path):
         head = re.sub(r"\s+", " ", txt[:900])
         if COMBINED.search(head): flags["combined_pages"].append(i + 1)
         prev = re.sub(r"\s+", " ", texts[i - 1][-500:]) if i else ""
+        bsrc = "page"
         if re.search(r"standalone", head, re.I) and not re.search(r"consolidated", head, re.I): basis = "std"
         elif re.search(r"consolidated", head, re.I) and not re.search(r"standalone", head, re.I): basis = "con"
         elif re.search(r"consolidated", prev, re.I) and not re.search(r"standalone", prev, re.I): basis = "con"
-        else: basis = "con" if whole_con > max(5, whole_std) else "std"
+        else: basis, bsrc = ("con" if whole_con > max(5, whole_std) else "std"), "count %d/%d" % (whole_con, whole_std)
         for name, where, why in helds: held.append({"p": i + 1, "kind": kind, "basis": basis, "period": where, "why": [why], "by": name})
         need = 1 if kind == "bs" else 2
         if len(raw) < need and not (raw and inc_year and any("incorporation" in w for _, _, w in helds)): continue
         rank = 0 if re.search(r"summary", head[:400], re.I) or i < len(doc) * 0.25 else 1
-        pages.append({"i": i, "kind": kind, "basis": basis, "raw": raw, "unit": R.unit_of(txt), "tol": tol, "rank": rank})
+        pages.append({"i": i, "kind": kind, "basis": basis, "raw": raw, "unit": R.unit_of(txt), "tol": tol, "rank": rank, "bsrc": bsrc, "proven": False})
     for pg in sorted(pages, key=lambda q: q["kind"] == "cf"):                     # P&L and balance sheet first: a cash flow can lean on them
         if not pg["unit"]:
             pg["unit"] = prove_unit(pg, pages, texts)
+            pg["proven"] = bool(pg["unit"])
             if not pg["unit"]:
                 held.append({"p": pg["i"] + 1, "kind": pg["kind"], "basis": pg["basis"], "period": "*", "why": ["no unit line and no proof of the unit in the document"]})
     scaled = []
@@ -527,6 +540,7 @@ def read_prospectus(path):
         marks = {r.get("_b") for r in ok.values()} - {None}
         for b in (marks if len(marks) > 1 else [pg["basis"]]):
             part = {k: {f: x for f, x in r.items() if f != "_b"} for k, r in ok.items() if len(marks) < 2 or r.get("_b") == b}
+            for r in part.values(): r["_m"] = {"by": r.pop("_by", None), "unit": "proven" if pg["proven"] else "printed", "basis": pg["bsrc"] if len(marks) < 2 else "column"}
             scaled.append({"i": pg["i"], "kind": pg["kind"], "basis": b, "ok": part, "rank": pg["rank"]})
     res, used = {"con": {}, "std": {}}, []
     for pg in F.same_entity_pages(scaled, held):
@@ -537,8 +551,10 @@ def read_prospectus(path):
                 # the same statement printed again: it must repeat the stored figures, else the column is not safe
                 if any(f in slot and isinstance(v, float) and f in ("rev", "pbt", "pat", "assets", "cfo") and abs(slot[f] - v) > max(0.02, abs(v) * 0.002) for f, v in rec.items()): slot["_clash"] = pg["i"] + 1
                 continue
+            meta = rec.pop("_m", {})
             slot.update(rec); slot["_rank"] = pg["rank"]; slot["_p"] = pg["i"] + 1
             slot.setdefault("_pp", {})[pg["kind"]] = pg["i"] + 1
+            slot.setdefault("_meta", {})[pg["kind"]] = meta
         used.append(pg["i"] + 1)
     # cross-checks on the merged columns
     for b, per in res.items():
@@ -555,4 +571,11 @@ def read_prospectus(path):
                     held.append({"p": rec.get("_p"), "kind": "pl", "basis": b, "period": key, "why": ["cash-flow profit before tax %s != P&L %s" % (cfp, rec["pbt"])]})
                     per.pop(key); continue
                 rec["_x"] = 1                                                   # P&L profit before tax confirmed by the cash flow
+    # how each stored column was proven goes to the run's state file, not into the published record
+    cols = {}
+    for b, per in res.items():
+        for key, rec in per.items():
+            rec.pop("_two", None); rec.pop("_m", None); rec.pop("_by", None)
+            cols.setdefault(b, {})[key] = {"pages": rec.pop("_pp", {}), "how": rec.pop("_meta", {}), "cf_pbt": bool(rec.pop("_x", 0))}
+    flags["cols"] = cols
     return res, held, sorted(set(used)), flags

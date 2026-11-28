@@ -791,7 +791,7 @@ def main():
                         if f in new or not f.startswith("_"): new[f] = v
                         else: new.setdefault(f, v)
             st["differs"] = differs
-            if old.get("src") and src is None: src = old["src"]
+            if old.get("src"): src = old["src"]                                   # the file's source line stays as it was
         n_ann = sum(1 for b in fin.values() for k in b if k.endswith("|12") and (hand is None or b[k].get("rev") is not None))
         if not any(fin.values()):
             st.update(status="pending", why="no document on NSE or SEBI" if not page else "no statement read", held=len(held))
