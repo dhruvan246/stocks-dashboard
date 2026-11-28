@@ -35,6 +35,7 @@ CIN = re.compile(r"\b[UL]\d{5}[A-Z]{2}((?:19|20)\d{2})[A-Z]{3}\d{6}\b")
 FROM = re.compile(r"\bfrom\s+(the\s+)?(date\b|incorporation|\d|1st|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d)", re.I)
 FY_RANGE = re.compile(r"(?<![\d,.])(20\d\d)\s*[-–/]\s*(\d\d)(?![\d,.])")
 YEAR_ENDS = set()          # 31 March year-ends the document itself prints in full ("31st March 2023"); set per document by read_prospectus
+TITLE_BASIS = re.compile(r"\b(consolidated|standalone)\s+(?:restated\s+)?(?:summary\s+)?(?:statements?|balance|profit|cash|financial|assets)", re.I)
 CFPBT = re.compile(r"(profit|loss|surplus).*before.*(tax|extra)|before tax", re.I)
 
 
@@ -501,6 +502,12 @@ def prove_unit(pg, pages, texts):
 SCALE_SKIP = ("_eps_b", "_eps_d", "_b", "_two", "_by")
 
 
+def top_lines(page, n=14):
+    rows = {}
+    for w in page.get_text("words"): rows.setdefault(round((w[1] + w[3]) / 2 / 3), []).append(w)
+    return " ".join(" ".join(x[4] for x in sorted(r, key=lambda x: x[0])) for _, r in sorted(rows.items())[:n])
+
+
 def set_year_ends(texts):
     YEAR_ENDS.clear()
     for t in texts:
@@ -530,9 +537,12 @@ def read_prospectus(path):
         if COMBINED.search(head): flags["combined_pages"].append(i + 1)
         prev = re.sub(r"\s+", " ", texts[i - 1][-500:]) if i else ""
         bsrc = "page"
-        if re.search(r"standalone", head, re.I) and not re.search(r"consolidated", head, re.I): basis = "std"
+        top = {m.lower() for m in TITLE_BASIS.findall(top_lines(doc[i]))}          # the title as it sits on the page (the text stream can carry it last)
+        if len(top) == 1: basis = "con" if "consolidated" in top else "std"
+        elif re.search(r"standalone", head, re.I) and not re.search(r"consolidated", head, re.I): basis = "std"
         elif re.search(r"consolidated", head, re.I) and not re.search(r"standalone", head, re.I): basis = "con"
         elif re.search(r"consolidated", prev, re.I) and not re.search(r"standalone", prev, re.I): basis = "con"
+        elif len({m.lower() for m in TITLE_BASIS.findall(head[:700])}) == 1: basis = "con" if TITLE_BASIS.search(head[:700]).group(1).lower() == "consolidated" else "std"   # the statement's own title
         else: basis, bsrc = ("con" if whole_con > max(5, whole_std) else "std"), "count %d/%d" % (whole_con, whole_std)
         for name, where, why in helds: held.append({"p": i + 1, "kind": kind, "basis": basis, "period": where, "why": [why], "by": name})
         need = 1 if kind == "bs" else 2
@@ -558,7 +568,27 @@ def read_prospectus(path):
         for b in (marks if len(marks) > 1 else [pg["basis"]]):
             part = {k: {f: x for f, x in r.items() if f != "_b"} for k, r in ok.items() if len(marks) < 2 or r.get("_b") == b}
             for r in part.values(): r["_m"] = {"by": r.pop("_by", None), "unit": "proven" if pg["proven"] else "printed", "basis": pg["bsrc"] if len(marks) < 2 else "column"}
-            scaled.append({"i": pg["i"], "kind": pg["kind"], "basis": b, "ok": part, "rank": pg["rank"]})
+            scaled.append({"i": pg["i"], "kind": pg["kind"], "basis": b, "ok": part, "rank": pg["rank"], "stated": pg["bsrc"] == "page" or len(marks) > 1})
+    # a page that does not say standalone or consolidated: where the document has pages that do, it takes the basis of the
+    # stated page whose figures it repeats; with nothing to compare it is held when the document states both bases
+    MAIN = {"pl": "rev", "bs": "assets", "cf": "cfo"}
+    stated = [e for e in scaled if e["stated"]]
+    if stated:
+        keep = []
+        for e in scaled:
+            if e["stated"]: keep.append(e); continue
+            f = MAIN[e["kind"]]; fits = []
+            for b in ("con", "std"):
+                pairs = [(r[f], o["ok"][k][f]) for o in stated if o["basis"] == b and o["kind"] == e["kind"] for k, r in e["ok"].items() if k in o["ok"] and f in r and f in o["ok"][k]]
+                if pairs and all(abs(x - y) <= max(0.02, abs(y) * 0.002) for x, y in pairs): fits.append(b)
+            both = len({o["basis"] for o in stated}) == 2
+            if len(fits) == 1: e["basis"] = fits[0]; how = "repeats the %s page" % fits[0]
+            elif not fits and not both and not any(o["kind"] == e["kind"] for o in stated): e["basis"] = stated[0]["basis"]; how = "the document's only stated basis"
+            else:
+                held.append({"p": e["i"] + 1, "kind": e["kind"], "basis": "?", "period": "*", "why": ["page does not say standalone or consolidated and repeats no page that does"]}); continue
+            for r in e["ok"].values(): r["_m"]["basis"] = how
+            keep.append(e)
+        scaled = keep
     res, used = {"con": {}, "std": {}}, []
     for pg in F.same_entity_pages(scaled, held):
         for key, rec in pg["ok"].items():
