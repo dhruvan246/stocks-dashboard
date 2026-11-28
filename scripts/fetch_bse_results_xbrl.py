@@ -69,6 +69,8 @@ RE_END4 = re.compile(r'<xbrli:context id="FourD">.*?<xbrli:endDate>([\d-]+)<', r
 RE_START1 = re.compile(r'<xbrli:context id="OneD">.*?<xbrli:startDate>([\d-]+)<', re.S)
 RE_START4 = re.compile(r'<xbrli:context id="FourD">.*?<xbrli:startDate>([\d-]+)<', re.S)
 SME_GROUPS = ("M", "MT", "MS")                               # BSE SME board groups (docs/bse_universe.json col 4)
+QPROOF_HOWS = ("h1-q1", "q1q2q3q4")                          # §213d proven QUARTERS (q2_from_h1 / q4_mislabel_proof)
+QPROOFS = os.path.join(HERE, "bse_quarter_proofs.json")      # their proof notes when the quarter lands on an NSE page
 
 
 class Refused(RuntimeError):
@@ -431,6 +433,116 @@ def three_piece_proof(s, q3s, ms):
     return None
 
 
+def closes_n(parts, total):
+    """sum(parts) == total under closes()'s own allowance (1.5 x the coarsest rounding unit of all the figures) — the
+    same unwidened tolerance as closes / closes3, for the four-quarter year (runbook §213d)."""
+    if total is None or not parts or any(p is None for p in parts):
+        return False
+    return abs(sum(parts) - total) <= 1.5 * max([_unit(p) for p in parts] + [_unit(total), 1])
+
+
+def sme_read_q1(xml, code):
+    """An April-June QUARTER file of the scrip: {qe, basis, one} when the file's OWN OneD context runs 1-Apr → 30-Jun,
+    else None. The June quarter of a year whose later filings are tested by q2_from_h1 / q4_mislabel_proof (§213d)."""
+    sc = RE_SCRIP.search(xml)
+    if not sc or sc.group(1).strip() != str(code):
+        return None
+    d = ctx_dates(xml, "OneD")
+    if not d or not d[1].endswith("-06-30") or d[0] != d[1][:4] + "-04-01":
+        return None
+    nat = RE_NAT.search(xml)
+    basis = "C" if nat and nat.group(1).strip().lower().startswith("consol") else "S"
+    return {"qe": int(d[1].replace("-", "")), "basis": basis, "one": sme_column(xml, "OneD", basis)}
+
+
+def _q_ok(f, cid="OneD"):
+    """A quarter column usable as a closure piece: revenue non-zero, profit printed, owners' share printed when
+    consolidated."""
+    c = f.get("one") if cid == "OneD" else f.get("four")
+    return bool(c and c["rev"] and c["pat"] is not None
+                and (f["basis"] != "C" or owners_printed(f["xml"], cid)))
+
+
+def q2_from_h1(s, c, q, m, q1s):
+    """Q2 = H1 - Q1 (user, 2026-11-28, VOEPL FY26): a migration year whose three-piece proof (three_piece_proof → s's
+    column c, Dec filing q, Mar filing m) holds, AND whose June quarter is on file as its own filing (OneD 1-Apr → 30-Jun,
+    same basis). The Apr-Sep half then overlaps that June quarter by three months, so the Sep row is stored as the
+    Jul-Sep QUARTER H1 - Q1, revenue and profit. Q1 + Q2 + Q3 + Q4 == FY is then the same closure the three-piece proof
+    measured (Q1 + Q2 = H1). → (june filing, q2 rev, q2 pat) of the earliest June filing with 0 < Q1 < H1, or None."""
+    y = s["qe"] // 10000
+    h = s[c]
+    for j in q1s:
+        if j["qe"] != y * 10000 + 630 or j["basis"] != s["basis"] or not j.get("xml") or not _q_ok(j):
+            continue
+        if not (0 < j["one"]["rev"] < h["rev"]):
+            continue
+        return j, h["rev"] - j["one"]["rev"], h["pat"] - j["one"]["pat"]
+    return None
+
+
+def proof_q2(s, c, q, m, j, q2r, q2p):
+    """The "pf" of a q2_from_h1 quarter, ₹ crore to 4 dp: q = [q1, q2, q3, q4] with q1 + q2 + q3 + q4 == fy, h1 = q1 + q2,
+    "pat" the same on profit [q1, q2, q3, q4, fy], "f" the Jun, Sep, Dec and Mar filings, "ctx" each column's own dates."""
+    c4 = lambda v: None if v is None else round(v / 1e7, 4)
+    hcid = "FourD" if c == "four" else "OneD"
+    return {"how": "h1-q1", "h1": c4(s[c]["rev"]), "q": [c4(j["one"]["rev"]), c4(q2r), c4(q["one"]["rev"]), c4(m["one"]["rev"])],
+            "fy": c4(m["four"]["rev"]), "h1pat": c4(s[c]["pat"]),
+            "pat": [c4(j["one"]["pat"]), c4(q2p), c4(q["one"]["pat"]), c4(m["one"]["pat"]), c4(m["four"]["pat"])],
+            "f": [j["fname"], s["fname"], q["fname"], m["fname"]],
+            "ctx": {"q1": list(ctx_dates(j["xml"], "OneD")), "h1": list(ctx_dates(s["xml"], hcid)),
+                    "q3": list(ctx_dates(q["xml"], "OneD")), "q4": list(ctx_dates(m["xml"], "OneD")),
+                    "fy": list(ctx_dates(m["xml"], "FourD"))},
+            "note": "Jul-Sep quarter = the Sep filing's Apr-Sep column minus the Jun filing's quarter (the Jun quarter is on "
+                    "file, so no 6-month row); the year closes Q1 + Q2 + Q3 + Q4 = FY"}
+
+
+def q4_mislabel_proof(m, seps, q3s, q1s):
+    """MISLABELLED JAN-MAR QUARTER (user, 2026-11-28, MCCHRLS-B FY25): a company that filed the year QUARTERLY — a June
+    file whose OneD runs 1-Apr → 30-Jun, a Sep file whose OneD runs 1-Jul → 30-Sep, a Dec file whose OneD runs 1-Oct →
+    31-Dec — and a Mar file whose OneD context the filer labelled 1-Oct → 31-Mar (six months) although its figures are the
+    Jan-Mar quarter. The Mar OneD is accepted as the Jan-Mar quarter ONLY when Q1 + Q2 + Q3 + OneD == FourD (1-Apr →
+    31-Mar) closes on revenue AND on profit, same basis, to closes_n's (unwidened) allowance; every piece non-zero
+    revenue, profit printed, owners' share printed when consolidated. (A true Oct-Mar OneD would close Q1 + Q2 + OneD ==
+    FY instead and miss this sum by the non-zero Q3.) → (june, sep, dec) filings of the earliest that close, or None."""
+    y = m["qe"] // 10000
+    if m["qe"] % 10000 != 331 or not m.get("xml") or not m["one"] or not m["four"]:
+        return None
+    if ctx_dates(m["xml"], "OneD") != ("%d-10-01" % (y - 1), "%d-03-31" % y) or \
+            ctx_dates(m["xml"], "FourD") != ("%d-04-01" % (y - 1), "%d-03-31" % y):
+        return None
+    if not (_q_ok(m, "OneD") and _q_ok(m, "FourD")):
+        return None
+    for s in seps:
+        if s["qe"] != (y - 1) * 10000 + 930 or s["basis"] != m["basis"] or not s.get("xml") or \
+                ctx_dates(s["xml"], "OneD") != ("%d-07-01" % (y - 1), "%d-09-30" % (y - 1)) or not _q_ok(s):
+            continue
+        for q in q3s:
+            if q["qe"] != (y - 1) * 10000 + 1231 or q["basis"] != m["basis"] or not q.get("xml") or not _q_ok(q):
+                continue
+            for j in q1s:
+                if j["qe"] != (y - 1) * 10000 + 630 or j["basis"] != m["basis"] or not j.get("xml") or not _q_ok(j):
+                    continue
+                pcs = [j["one"], s["one"], q["one"], m["one"]]
+                if closes_n([p["rev"] for p in pcs], m["four"]["rev"]) and \
+                        closes_n([p["pat"] for p in pcs], m["four"]["pat"]):
+                    return j, s, q
+    return None
+
+
+def proof_q4(m, j, s, q):
+    """The "pf" of a q4_mislabel_proof quarter, ₹ crore to 4 dp: q = [q1, q2, q3, q4] with sum == fy, "pat" [q1 … q4, fy],
+    "f" the Jun, Sep, Dec and Mar filings, "ctx" each column's own (as-filed) dates — q4's is the wrong Oct-Mar label."""
+    c4 = lambda v: None if v is None else round(v / 1e7, 4)
+    pcs = [j, s, q, m]
+    ctx = {k: list(ctx_dates(f["xml"], "OneD")) for k, f in zip(("q1", "q2", "q3", "q4"), pcs)}
+    ctx["fy"] = list(ctx_dates(m["xml"], "FourD"))
+    return {"how": "q1q2q3q4", "q": [c4(f["one"]["rev"]) for f in pcs], "fy": c4(m["four"]["rev"]),
+            "pat": [c4(f["one"]["pat"]) for f in pcs] + [c4(m["four"]["pat"])],
+            "f": [f["fname"] for f in pcs], "ctx": ctx,
+            "note": "the filer's OneD context label (Oct-Mar, six months) is wrong: the column is the Jan-Mar quarter, "
+                    "proven by Q1 + Q2 + Q3 + Q4 = FY on revenue and profit"}
+
+
 def proof3(s, c, q, m):
     """The "pf" of a three-piece year (three_piece_proof), ₹ crore to 4 dp: h1 + q3 + q4 == fy on revenue, "pat" the same
     identity on profit [h1, q3, q4, fy], "f" the Sep, Dec and Mar filings, "ctx" each column's own context dates."""
@@ -534,7 +646,7 @@ def prov_h1(s):
     return "four" if (m and m.group(1) == apr) else False
 
 
-def sme_decide(files, stored=None, q3=None):
+def sme_decide(files, stored=None, q3=None, q1=None):
     """Every Sep / Mar row one SME scrip's results files decide (runbook §194). files: sme_read() dicts + fname / ann;
     stored: stored_rows() of the scrip (the June quarter that proves a quarterly year); q3: sme_read_q3() dicts
     (+ fname / ann / xml) — the Oct-Dec quarter files, used ONLY by the three-piece migration-year branch (§213d), which
@@ -545,13 +657,18 @@ def sme_decide(files, stored=None, q3=None):
                     before, no h
           'hold'    nothing proves the period (reason in why) → never stored
     one_is_row: the filing's OneD holds exactly this row's figures, so the P&L detail parse_file reads from OneD is this
-    row's. One decision per (qe, basis): the earliest filing that decides it (the original, not a re-filing)."""
+    row's. One decision per (qe, basis): the earliest filing that decides it (the original, not a re-filing).
+    q1: sme_read_q1() dicts (+ fname / ann / xml) — the Apr-Jun quarter files, used ONLY by the two §213d quarter
+    branches q2_from_h1 (a migration year whose June quarter is on file: Sep row = Jul-Sep quarter H1 - Q1, derived=1)
+    and q4_mislabel_proof (a quarterly year whose Mar OneD is labelled Oct-Mar: Mar row = that OneD as the Jan-Mar
+    quarter). Without q1 neither branch can fire: every decision is the pre-branch one."""
     stored = stored or {}
     cr = lambda v: None if v is None else round(v / 1e7, 2)
     order = sorted(files, key=lambda f: (f.get("ann") or 99999999, f.get("fname") or ""))
     seps = [f for f in order if f["qe"] % 10000 == 930]
     mars = [f for f in order if f["qe"] % 10000 == 331]
     q3s = sorted(q3 or [], key=lambda f: (f.get("ann") or 99999999, f.get("fname") or ""))
+    q1s = sorted(q1 or [], key=lambda f: (f.get("ann") or 99999999, f.get("fname") or ""))
     rows = []
     three = {}                                               # id(Mar filing) → (s, c, q, m) of a three-piece year
     for s in seps:
@@ -571,8 +688,21 @@ def sme_decide(files, stored=None, q3=None):
                 # THREE-PIECE MIGRATION YEAR (§213d): H1 (Apr-Sep, SME half-year) + Q3 + Q4 (main-board quarters) == FY.
                 # Reached only after the two-filing proofs above failed; the half is stored as the 6-month row it is.
                 c, q, m = three_piece_proof(s, q3s, ms)
-                d.update(how="half", rev=s[c]["rev"], pat=s[c]["pat"], pf=proof3(s, c, q, m),
-                         one_is_row=bool(s["one"]) and not (differs(s["one"]["rev"], s[c]["rev"]) or differs(s["one"]["pat"], s[c]["pat"])))
+                j2 = q2_from_h1(s, c, q, m, q1s) if q1s else None
+                jun = any(j["qe"] == s["qe"] - 300 and j["basis"] == s["basis"] for j in q1s)
+                if j2:
+                    # Q2 = H1 - Q1 (§213d, user 2026-11-28): the June quarter is on file, so the Sep row is the Jul-Sep
+                    # QUARTER (no 6-month row beside it); its figures are derived, so no P&L detail from the file's OneD
+                    j, q2r, q2p = j2
+                    d.update(how="quarter", derived=1, rev=q2r, pat=q2p, pf=proof_q2(s, c, q, m, j, q2r, q2p),
+                             one_is_row=False)
+                elif jun:
+                    # a June quarter filing of this basis is on hand but unusable as Q1 (zero revenue, no owners' line,
+                    # Q1 >= H1): neither a 6-month row overlapping it nor a derived quarter is proven
+                    d.update(how="hold", why="H1 + Q3 + Q4 = FY closes but the June quarter filing does not give Q2 = H1 - Q1 (§213d)")
+                else:
+                    d.update(how="half", rev=s[c]["rev"], pat=s[c]["pat"], pf=proof3(s, c, q, m),
+                             one_is_row=bool(s["one"]) and not (differs(s["one"]["rev"], s[c]["rev"]) or differs(s["one"]["pat"], s[c]["pat"])))
                 if id(m) not in three:
                     three[id(m)] = (s, c, q, m)
                     rows.append({"qe": q["qe"], "basis": q["basis"], "src": q, "how": "quarter", "rev": q["one"]["rev"],
@@ -620,6 +750,11 @@ def sme_decide(files, stored=None, q3=None):
                 p1, pfy = s[c]["pat"], m["four"]["pat"]
                 d.update(how="half", rev=fy - h1, pat=None if p1 is None or pfy is None else pfy - p1, one_is_row=False)
             d["pf"] = proof(s, c, m, how)
+        elif q1s and q3s and q4_mislabel_proof(m, seps, q3s, q1s):
+            # MISLABELLED JAN-MAR QUARTER (§213d, user 2026-11-28): a quarterly year whose Mar OneD the filer labelled
+            # Oct-Mar; Q1 + Q2 + Q3 + OneD == FY on revenue and profit proves the OneD is the Jan-Mar quarter
+            j, s, q = q4_mislabel_proof(m, seps, q3s, q1s)
+            d.update(how="quarter", rev=m["one"]["rev"], pat=m["one"]["pat"], pf=proof_q4(m, j, s, q), one_is_row=True)
         else:
             d.update(how="hold", why="no Sep %d filing to close H1 + H2 = FY" % (y - 1) if not ss else
                      "no Sep %d filing closes H1 + H2 = FY" % (y - 1))
@@ -982,6 +1117,18 @@ def sme_q3_files(code, dl):
     return files
 
 
+def sme_q1_files(code, dl):
+    """sme_read_q1() every downloaded Apr-Jun quarter file of one scrip (+ fname, path, xml, ann) — §213d quarter branches."""
+    files = []
+    for p, fname, fdt in dl:
+        xml = open(p, encoding="utf-8", errors="replace").read()
+        f = sme_read_q1(xml, code)
+        if f:
+            f.update(p=p, fname=fname, xml=xml, ann=ann_from_name(fname, f["qe"], fdt))
+            files.append(f)
+    return files
+
+
 def handle_sme(code, miss, dl, code2tk, xbrl_symbol, stored=None):
     """SME scrip (runbook §194): the Sep and Mar filings of each year are decided TOGETHER (sme_decide), so dl carries
     the partner filing of every missing quarter; stored = stored_rows() of the scrip. → (fill records for missing
@@ -995,7 +1142,7 @@ def handle_sme(code, miss, dl, code2tk, xbrl_symbol, stored=None):
                                  .get("px", {}).get(str(code)))
         except (OSError, ValueError):
             stored = {}
-    for d in sme_decide(sme_files(code, dl), stored, sme_q3_files(code, dl)):
+    for d in sme_decide(sme_files(code, dl), stored, sme_q3_files(code, dl), sme_q1_files(code, dl)):
         qe, basis, src = d["qe"], d["basis"], d["src"]
         if want is not None and qe not in want:
             continue
@@ -1008,7 +1155,7 @@ def handle_sme(code, miss, dl, code2tk, xbrl_symbol, stored=None):
         # (fill-only) and build_row_periods marks it 6 months from that proof ("bse-pf", ISIN-joined). The NSE stores are
         # never given a half (they carry no row length); before this change the half was held.
         kind = "bse" if (d["how"] == "half" or not tgt) else "nse"
-        if d["how"] == "quarter":
+        if d["how"] == "quarter" and not d.get("derived"):
             vals = parse_values(src["xml"], basis, src.get("fname"))   # the OneD quarter, exactly as a main-board filing
         else:
             vals = {"pat_s": None, "pat_c": None, "rev_s": None, "rev_c": None, "op_s": None, "op_c": None,
@@ -1051,6 +1198,8 @@ def apply(fills_path):
     bfd = json.load(open(P["bf"], encoding="utf-8")); px = bfd.setdefault("px", {})
     sf = json.load(open(P["sf"])); rv = json.load(open(P["rv"])); rl = json.load(open(P["rl"]))
     xl = json.loads(gzip.decompress(open(P["x"], "rb").read()))
+    qp = json.load(open(QPROOFS, encoding="utf-8")) if os.path.exists(QPROOFS) else {}
+    qp_before = json.dumps(qp, sort_keys=True)
     tape_keys = set()
     try:
         b = gzip.decompress(open(os.path.join(DOCS, "sf_stock_data.bin"), "rb").read())
@@ -1085,6 +1234,8 @@ def apply(fills_path):
                         rec["h"] = 1
                         if f.get("pf"): rec["pf"] = f["pf"]        # the arithmetic that proved it (§194)
                         if f.get("prov"): rec["prov"] = 1          # Apr-Sep YTD, not yet closed by the Mar filing
+                    elif (f.get("pf") or {}).get("how") in QPROOF_HOWS:
+                        rec["pf"] = f["pf"]                        # a §213d proven quarter carries its proof note
                     cur[str(qe)] = rec; C["bse q"] += 1
             elif (old is not None and rev is not None and old.get("rev") is None and old.get("basis", basis) == basis
                   and (old.get("pat") is None or (pat is not None and abs(old["pat"] - pat) <= 0.015))):
@@ -1104,6 +1255,13 @@ def apply(fills_path):
             rows = sf.setdefault(sym, [])
             row = next((r for r in rows if r[0] == qe), None)
             s_, c_ = f["pat_s"], f["pat_c"]
+            if (f.get("pf") or {}).get("how") in QPROOF_HOWS:
+                # §213d proven quarter on an NSE page: the stores carry no proof, so the note goes to its ledger — only
+                # for a slot this fill actually writes (an occupied slot keeps its value and gets no note)
+                slot_free = (row is None or row[3 if basis == "C" else 1] is None)
+                if slot_free:
+                    qp.setdefault(sym, {}).setdefault(str(qe), {})[basis] = f["pf"]; C["quarter proofs noted"] = \
+                        C.get("quarter proofs noted", 0) + 1
             if row is None and (s_ is not None or c_ is not None):
                 rows.append([qe, s_, ann if s_ is not None else None, c_, ann if c_ is not None else None])
                 rows.sort(key=lambda r: r[0]); C["nse pat"] += 1
@@ -1147,6 +1305,8 @@ def apply(fills_path):
     json.dump(rv, open(P["rv"], "w"), separators=(",", ":"))
     json.dump(rl, open(P["rl"], "w"), separators=(",", ":"))
     open(P["x"], "wb").write(gzip.compress(json.dumps(xl, separators=(",", ":")).encode(), 9))
+    if json.dumps(qp, sort_keys=True) != qp_before:            # written only when a note was added (no churn otherwise)
+        json.dump(qp, open(QPROOFS, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     print("apply:", C)
 
 

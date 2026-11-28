@@ -27250,6 +27250,38 @@ September row was HELD (class "C migration year" of `~/stocks-cache/allfill/bseB
   (₹1,500) and the row stays held under the unwidened tolerance; four independently rounded figures would need 2 units.
   (3) VEEFIN's page is keyed as an NSE company with no ISIN on record, so `bse_blocked_under` keeps scrip 543931's h=1
   cells (Sep-23 … Mar-25) off it: the page shows no result row for those four halves.
+- **Two quarter branches (user, 2026-11-28: approved; agent bseD).** Both live in `sme_decide`, fire ONLY when the new
+  `q1` argument (`sme_read_q1`: a file whose OWN OneD runs 1-Apr → 30-Jun) carries the year's June quarter, and store a
+  plain 3-month quarter (no `h`) with a proof note `pf`. Without `q1` every decision is the pre-branch one.
+  (a) `q2_from_h1` — **VOEPL rule.** A migration year whose three-piece proof holds AND whose June quarter is on file
+  (same basis, revenue > 0, profit printed, owners' line when consolidated, 0 < Q1 < H1): the Sep row is the Jul-Sep
+  QUARTER = H1 (the Sep file's own Apr-Sep column) − Q1 (the Jun file), revenue and profit (`derived=1`, no P&L detail
+  from OneD, op / EBIT left empty). The year still closes: Q1 + Q2 + Q3 + Q4 = H1 + Q3 + Q4 = FY under `closes3`.
+  `pf {how: "h1-q1", h1, q [q1, q2, q3, q4], fy, h1pat, pat [q1, q2, q3, q4, fy], f [Jun, Sep, Dec, Mar], ctx, note}`.
+  A June filing on the basis that cannot give Q2 (zero revenue, no owners' line, Q1 ≥ H1) HOLDS the Sep row — never a
+  6-month row overlapping a June quarter.
+  (b) `q4_mislabel_proof` — **MCCHRLS-B rule.** A year filed quarterly (Jun OneD 1-Apr → 30-Jun, Sep OneD 1-Jul → 30-Sep,
+  Dec OneD 1-Oct → 31-Dec, each the file's own context) whose Mar file labels its OneD 1-Oct → 31-Mar (six months) and
+  FourD 1-Apr → 31-Mar: the Mar OneD is the Jan-Mar quarter ONLY when Q1 + Q2 + Q3 + OneD = FourD on revenue AND profit
+  (`closes_n`: the same 1.5 × coarsest-unit allowance, not widened for five figures), every revenue non-zero, owners'
+  line when consolidated. A true Oct-Mar OneD closes Q1 + Q2 + OneD = FY and misses this sum by the non-zero Q3.
+  `pf {how: "q1q2q3q4", q [q1..q4], fy, pat [q1..q4, fy], f [Jun, Sep, Dec, Mar], ctx (as filed — q4's label is the
+  wrong one), note}`. Reached only where the older branches hold (no pair proof, no proven quarterly Sep).
+  **Where the note lives:** a BSE-page quarter (kind "bse") keeps `pf` on its `docs/bse_fundamentals.json` cell (apply()
+  now keeps `pf` on a quarter cell when `pf.how` is one of `QPROOF_HOWS`); a quarter that lands on an NSE page (kind
+  "nse": sf_fundamentals / sf_revop / revop_fundamentals carry no proof) gets its note in
+  `scripts/bse_quarter_proofs.json` {sym: {qe: {basis: pf}}}, written only for a slot the fill actually writes
+  (`bse-results-xbrl.yml` adds the file). The nightly fetch never downloads June files, so it never reaches either
+  branch; a stored fill is never re-decided (fill-only stores; `heal_sme` passes no `q1`).
+  **Verified (2026-11-29).** `test_sme_three_piece.py` 55 checks (+23: Q2 derived figures / pf / ctx, no June → half as
+  before, June ctx not Apr-Jun not read, year must close, Q1 ≥ H1 → hold, con owners' line, other-basis June ignored;
+  Q4 closure, ±1 vs ±2 units on revenue and 3 units on profit, closes_n allowance, true Jan-Mar OneD not this branch, a
+  real Oct-Mar half never a quarter, con owners' line, handle_sme end to end). Old (origin 7a0b0f51b0) vs new
+  `sme_decide` on the SME cache `~/stocks-cache/bse_sme_xbrl` (403 files, 82 scrips): 328 decisions, 0 changed. On the
+  other session's main-board audit cache (`~/stocks-cache/all-stock-audit/bse_xbrl`, 16,802 files, 1,303 scrips, none
+  an SME scrip — the nightly never sends them through `sme_decide`) the June files change 729 decisions in 223 scrips:
+  704 quarterly years the old three-piece branch would call an Apr-Sep half (h1q3q4) become the Jul-Sep quarter H1 − Q1,
+  24 become holds (June file unusable), 1 Mar quarter (512149 FY25) gains the q1q2q3q4 note; nothing of these is stored.
 
 ## §210c — ORIGINAL FILING WINS for the PDF halves: 306 cells retracted, 170 re-stored (2026-09-28)
 **Found by the §213 session:** four §210a rows disagreed with an NSE XBRL original — EMKAYTOOLS Sep-24 0.82 vs 54.76 (the

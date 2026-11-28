@@ -164,4 +164,87 @@ check("old proofs untouched", R.pf_ok(20200930, {"rev": 5.0, "pf": {"how": "pair
       and not R.pf3_ok(20200930, {"rev": 5.0, "pf": {"how": "pair", "h1": 5.0, "h2": 7.0, "fy": 12.0}}))
 # 14. the year's Dec quarter-end
 check("year_dec", F.year_dec(20200930) == 20201231 and F.year_dec(20210331) == 20201231 and F.year_dec(20201231) is None)
+# 15. Q2 = H1 - Q1 (q2_from_h1): the June quarter is on file → the Sep row is the derived Jul-Sep quarter, not a half
+Q1C = ("2020-04-01", "2020-06-30"); Q2C = ("2020-07-01", "2020-09-30")
+
+
+def jun(basis="S", q1=(1_000_000, 25_000), ctx=Q1C, own=True, ann=20200814, name="jun.xml"):
+    o = (q1[1] * K,) if (basis == "C" and own) else ()
+    x = xml(basis, {"OneD": ctx + (q1[0] * K, q1[1] * K) + o})
+    f = F.sme_read_q1(x, CODE)
+    if f:
+        f.update(fname=name, xml=x, ann=ann)
+    return f
+
+
+def decide4(s, d, m, j):
+    return {(r["qe"], r["basis"]): r for r in F.sme_decide([s, m], None, [d] if d else None, [j] if j else None)}
+
+
+s, d, m = year()
+r = decide4(s, d, m, jun())
+g = r[(20200930, "S")]
+check("q2 quarter", g["how"] == "quarter" and g.get("derived") == 1 and g["rev"] == (2_535_099 - 1_000_000) * K
+      and g["pat"] == (60_001 - 25_000) * K and g["one_is_row"] is False)
+check("q2 pf", g["pf"]["how"] == "h1-q1" and g["pf"]["f"] == ["jun.xml", "sep.xml", "dec.xml", "mar.xml"]
+      and abs(sum(g["pf"]["q"]) - g["pf"]["fy"]) < 1e-9 and abs(sum(g["pf"]["pat"][:4]) - g["pf"]["pat"][4]) < 1e-9
+      and g["pf"]["ctx"]["q1"] == list(Q1C) and g["pf"]["ctx"]["h1"] == list(H1))
+check("q2 Dec / Mar still quarters", r[(20201231, "S")]["how"] == "quarter" and r[(20210331, "S")]["how"] == "quarter")
+check("no June file → half as before", decide4(s, d, m, None)[(20200930, "S")]["how"] == "half")
+check("June ctx not Apr-Jun → not read", jun(ctx=("2020-05-01", "2020-06-30")) is None)
+check("q2 needs the year to close", decide4(*year(fy_off=2), jun())[(20200930, "S")]["how"] == "hold")
+check("Q1 >= H1 → hold, no half", decide4(s, d, m, jun(q1=(2_600_000, 25_000)))[(20200930, "S")]["how"] == "hold")
+sc, dc, mc = year(basis="C")
+check("q2 con with owners", decide4(sc, dc, mc, jun(basis="C"))[(20200930, "C")]["how"] == "quarter")
+check("q2 con June without owners → hold", decide4(sc, dc, mc, jun(basis="C", own=False))[(20200930, "C")]["how"] == "hold")
+check("q2 other basis June ignored", decide4(s, d, m, jun(basis="C"))[(20200930, "S")]["how"] == "half")
+# 16. MISLABELLED JAN-MAR QUARTER (q4_mislabel_proof): Jun / Sep / Dec quarters by their own contexts and a Mar file whose
+#     OneD is labelled Oct-Mar but holds the Jan-Mar quarter: Q1 + Q2 + Q3 + OneD == FourD → the Mar row is that quarter
+QV = [(1_840_123, -13_881), (3_300_457, -13_483), (2_770_219, -11_877), (1_921_063, 5_009)]
+
+
+def qyear(q4_ctx=("2020-10-01", "2021-03-31"), fy_off=0, pat_off=0, basis="S", q4=None, own=True):
+    q4 = q4 or QV[3]
+    o = (lambda p: (p[1] * K,) if (basis == "C" and own) else ())
+    fy = (sum(v[0] for v in QV[:3]) + q4[0] + fy_off, sum(v[1] for v in QV[:3]) + q4[1] + pat_off)
+    j = F.sme_read_q1(xml(basis, {"OneD": Q1C + (QV[0][0] * K, QV[0][1] * K) + o(QV[0])}), CODE)
+    j.update(fname="jun.xml", xml=xml(basis, {"OneD": Q1C + (QV[0][0] * K, QV[0][1] * K) + o(QV[0])}), ann=20200814)
+    sx = xml(basis, {"OneD": Q2C + (QV[1][0] * K, QV[1][1] * K) + o(QV[1]),
+                     "FourD": H1 + ((QV[0][0] + QV[1][0]) * K, (QV[0][1] + QV[1][1]) * K) + o((0, QV[0][1] + QV[1][1]))})
+    s = sep(basis, sx)
+    dd = dec(xml(basis, {"OneD": Q3 + (QV[2][0] * K, QV[2][1] * K) + o(QV[2])}))
+    mm = mar(basis, xml(basis, {"OneD": q4_ctx + (q4[0] * K, q4[1] * K) + o(q4), "FourD": FY + (fy[0] * K, fy[1] * K) + o(fy)}))
+    return s, dd, mm, j
+
+
+s, d, m, j = qyear()
+r = decide4(s, d, m, j)
+g = r[(20210331, "S")]
+check("q4 quarter", g["how"] == "quarter" and g["rev"] == QV[3][0] * K and g["pat"] == QV[3][1] * K and g["one_is_row"])
+check("q4 pf", g["pf"]["how"] == "q1q2q3q4" and g["pf"]["f"] == ["jun.xml", "sep.xml", "dec.xml", "mar.xml"]
+      and g["pf"]["ctx"]["q4"] == ["2020-10-01", "2021-03-31"] and abs(sum(g["pf"]["q"]) - g["pf"]["fy"]) < 1e-9
+      and "wrong" in g["pf"]["note"])
+check("q4 without June → hold as before", decide4(s, d, m, None)[(20210331, "S")]["how"] == "hold")
+check("q4 rev off 1 unit closes", decide4(*qyear(fy_off=1))[(20210331, "S")]["how"] == "quarter")
+check("q4 rev off 2 units holds", decide4(*qyear(fy_off=2))[(20210331, "S")]["how"] == "hold")
+check("q4 pat off 3 units holds", decide4(*qyear(pat_off=3))[(20210331, "S")]["how"] == "hold")
+check("closes_n allowance", F.closes_n([1000, 1000, 1000, 1000], 5500) and not F.closes_n([1000, 1000, 1000, 1000], 5501))
+check("q4 OneD truly Jan-Mar → not this branch", (decide4(*qyear(q4_ctx=Q4))[(20210331, "S")].get("pf") or {}).get("how") != "q1q2q3q4")
+# a true Oct-Mar OneD (Q3 + Q4 figures) closes Q1 + Q2 + OneD == FY, never Q1 + Q2 + Q3 + OneD
+tv = (QV[2][0] + QV[3][0], QV[2][1] + QV[3][1])
+s_, d_, m_, j_ = qyear(q4=tv, fy_off=-QV[2][0], pat_off=-QV[2][1])
+check("true Oct-Mar half not a quarter", decide4(s_, d_, m_, j_)[(20210331, "S")]["how"] != "quarter")
+check("q4 con without owners → hold", decide4(*qyear(basis="C", own=False))[(20210331, "C")]["how"] == "hold")
+check("q4 con with owners", decide4(*qyear(basis="C"))[(20210331, "C")]["how"] == "quarter")
+# 17. handle_sme end to end: the derived Q2 record carries the derived figures, pf, kind and no P&L detail source
+td2 = tempfile.mkdtemp()
+s, d, m = year(); j = jun()
+dl = []
+for f in (j, s, d, m):
+    p = os.path.join(td2, f["fname"]); open(p, "w").write(f["xml"]); dl.append((p, f["fname"], ""))
+got, held = F.handle_sme(CODE, None, dl, {CODE: None}, _NoNse, stored={})
+by = {g["qe"]: g for g in got}
+check("handle_sme q2 record", not by[20200930]["half"] and by[20200930]["rev_s"] == 153.51 and by[20200930]["pat_s"] == 3.5
+      and by[20200930]["pf"]["how"] == "h1-q1" and by[20200930]["kind"] == "bse" and by[20200930]["op_s"] is None)
+check("handle_sme q2 June row not emitted", 20200630 not in by)
 print("ok — %d checks" % n[0])
