@@ -27296,6 +27296,24 @@ may still come from any filing. **Heal:** all 306 cells retracted (rev / PAT slo
 exactly the §210a value; op / EBIT and every other slot untouched — measured 0 other-slot changes), 207 rows the fill had created
 removed, then re-applied: **170 cells (128 std + 42 con)**, 236 held pending the original filing's read. verify_fills_live 0/0/0.
 The image reads (§210d) must therefore also read the ORIGINAL September filing for H1.
+
+**§213e — smeF: filler fixes + 22 cells read from their own filings (2026-11-29, agent smeF; user 2026-11-28 "yes go ahead with all
+as recommended"; commits b6bd951f7c code, f2d0a19d27 corrections, 46e993410c SAHAJSOLAR proof, d0bd238c26 fills).**
+- **Float trap in `build_row_periods.same_row`.** `abs(a-b) <= 0.02` let 7.10/7.08 pass (0.01999…) and failed 7.11/7.09
+  (0.02000…). Now `round(abs(a-b), 6) <= 0.02`. `same_sum` keeps the old form (same trap, not changed; listed).
+  Equivalence on cached inputs: row_periods differs only at TIRUPATI 20240930 (`f` list); filler plan 4,038 keys equal, 1 changed.
+- **A signed PDF can keep a row.** A journal entry may carry `"pdf": {f, p, pat}`; `row_ok` accepts the page profit if it equals
+  either the XBRL's `pat` or the PDF's. Use it when a reviewed correction moves the page profit off what the XBRL prints
+  (TIRUPATI: XBRL netted OCI into employee cost; SAHAJSOLAR Mar-25 con: the filler picks the before-minority line 23.23, the
+  owners figure is 22.84). Without it every run retracts and refills the row.
+- **`--retract SYM|QE|std|con`** forces a refill from the newest filing (INSPIRE Mar-26: re-filed XBRL 1687534, tax 0.01 → 0.03).
+- **The revop applier can't land a 1-paise fix.** `apply_revop_cell_fix.py` TOL 0.01 counts |10.40 − 10.39| as already correct;
+  TIRUPATI Sep-24 ebit_con was written in both revop stores next to its ledger entry. Same for any 0.01 correction.
+- **A fund_cell_fix entry can be the wrong side of a scale_fix.** ADANIENSOL Jun-22 std: the signed PDF prints (16.96) ₹ crore;
+  the entry −16.96 → −0.17 is moved to `retracted` and a reverse entry restores −16.96.
+- **A BSE-only SME that later lists on NSE needs its NSE ISIN on record** (`scripts/_nse_sym_isin_2020.json`), or
+  `bse_blocked_under` refuses the fold. VEEFIN: ISIN from its own NSE letter → 4 BSE halves Sep-23..Mar-25 plus Sep-26 std shown.
+- Cell verdicts, evidence and live checks: `~/stocks-cache/allfill/smeF_outcomes.json`.
 **§213a — the fill takes back what it wrote when a row LOSES its proof (2026-09-28 ~09:45 IST).** Twenty minutes after §213 landed,
 §210c (another session) retracted its §210a PDF halves (rev / PAT only) and row_periods dropped 113 rows (9453a6ca4). 24 of §213's
 filled cells sat on those rows (ANNAPURNA / AVSL / DRSDILIP / … Sep-23, DIVINEHIRA / ELGNZ / KKJEWELS / … Mar-25, PULZ Sep-23 s + c):
