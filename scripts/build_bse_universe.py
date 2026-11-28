@@ -197,15 +197,30 @@ def extend_scrip_map(rows, path=SCRIPS):
     d = json.load(open(path, encoding="utf-8")); by_id = d.setdefault("by_id", {}); by_isin = d.setdefault("by_isin", {})
     tape_keys, _ = nse_tape_meta(); conf = bse_resolve.conflicts()
     added, skipped = 0, []
+    has_tk = {int(c) for c in by_id.values() if str(c).isdigit()}   # codes that already own a ticker
     for r in rows:
         code, tk, isin = int(r[0]), str(r[1] or "").upper(), str(r[3] or "").upper()
-        if not tk or len(isin) != 12 or not isin.startswith("IN"):
-            skipped.append((tk or code, "no ISIN")); continue
+        no_isin = len(isin) != 12 or not isin.startswith("IN")
+        if not tk:
+            skipped.append((code, "no ticker")); continue
         if tk in tape_keys or tk in conf:
             skipped.append((tk, "NSE tape key" if tk in tape_keys else "conflict ledger")); continue
+        if no_isin:
+            # BSE lists a few old scrips with ISIN "NA" (MACKINN 501874, SHNALUM 513127, CHASBRT 504671): the ticker and
+            # code are both BSE's own row, so the ticker is mapped (by_id only) and the scrip gets its page (28-Nov-2026)
+            if tk not in by_id and code not in has_tk:
+                by_id[tk] = code; has_tk.add(code); added += 1
+            else:
+                skipped.append((tk, "no ISIN"))
+            continue
         if tk not in by_id and isin not in by_isin:
-            by_id[tk] = code; by_isin[isin] = code; added += 1
+            by_id[tk] = code; by_isin[isin] = code; has_tk.add(code); added += 1
         elif tk not in by_id and int(by_isin[isin]) == code:
+            # a code that already has a ticker was RENAMED on BSE: its page, price slice and main-store rows live under
+            # the old ticker (every consumer builds code->ticker from this map, last key wins). A second ticker moved
+            # the page key for 5 codes on 28-Nov-2026 (DATAKOSA/BODHTREE ...), so it is never added here.
+            if code in has_tk:
+                skipped.append((tk, "renamed: code keeps its ticker")); continue
             by_id[tk] = code; added += 1
         elif isin not in by_isin and int(by_id[tk]) == code:
             by_isin[isin] = code; added += 1
