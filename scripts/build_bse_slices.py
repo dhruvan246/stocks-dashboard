@@ -94,7 +94,7 @@ def main():
     ca_applied = ca_held = 0; held_log = []
     univ = {str(r[0]): r for r in json.load(open(os.path.join(DOCS, "bse_universe.json")))["rows"]}
     by_id = json.load(open(os.path.join(HERE, "bse_scrips.json")))["by_id"]      # SYM -> scripcode
-    code2sym = {str(v): k for k, v in by_id.items()}
+    code2sym = BR.page_code2sym(by_id)      # conflict-ledger scrips -> their own '<T>-BSE' page
 
     # exclude names already on NSE (they have a real sf slice) — match by SYMBOL, the slice key
     sf = json.loads(gzip.decompress(open(SF_BIN, "rb").read()))

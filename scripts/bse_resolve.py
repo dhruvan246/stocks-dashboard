@@ -81,6 +81,18 @@ def bse_key(tkr):
     return t + "-BSE" if t in conflicts() else t
 
 
+def page_code2sym(by_id_map):
+    """{scripcode: the site page key of that BSE scrip} from a bse_scrips by_id map. A scrip whose ticker is ALSO another
+    (NSE) company's symbol — every pair in the conflict ledger: Kalyani Cast-Tech / KALYANI, Focus Business / FOCUS, Zeal
+    Aqua / ZEAL, GSTL, MAL, RAJPUTANA, SEL — had NO page at all: the ticker's page is the NSE company's. It gets its own
+    page under bse_key(), '<TICKER>-BSE' (user, 2026-11-28), the key the results feed already files it under."""
+    c2s = {str(v): k for k, v in (by_id_map or {}).items()}
+    for t, e in conflicts().items():
+        if e.get("bse_code"):
+            c2s[str(e["bse_code"])] = bse_key(t)
+    return c2s
+
+
 # ---- §203: ONE TICKER STRING, TWO COMPANIES -----------------------------------------------------------------------
 # The site lists an NSE company under its NSE symbol and a BSE-only company under its BSE scrip_id, and the two
 # namespaces collide: ZEAL is Zeal Global Services on NSE (SME, INE0PPS01018) and Zeal Aqua on BSE (539963,

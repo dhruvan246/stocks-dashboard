@@ -402,7 +402,8 @@ def main():
         try:
             bfin = json.load(open(BSEFUND_J, encoding="utf-8")).get("px", {})
             bsj = json.load(open(BSESCRIP_J, encoding="utf-8"))
-            code2sym = {str(v): k for k, v in bsj.get("by_id", {}).items()}
+            import bse_resolve as _BRk
+            code2sym = _BRk.page_code2sym(bsj.get("by_id", {}))   # conflict-ledger scrips -> their own '<T>-BSE' page
             code2isin = {str(v): k for k, v in bsj.get("by_isin", {}).items()}
             tape_isin = nse_tape_isin()                          # NSE symbol -> ISIN (committed tape meta)
             sys.path.insert(0, HERE)

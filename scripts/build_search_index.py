@@ -315,7 +315,8 @@ def main():
     if os.path.exists(BSE_UNIV) and os.path.exists(BSE_SCRIP) and os.path.exists(BSE_PX):
         try:
             bu = {str(r[0]): r for r in json.load(open(BSE_UNIV, encoding="utf-8"))["rows"]}
-            code2sym = {str(v): k for k, v in json.load(open(BSE_SCRIP, encoding="utf-8"))["by_id"].items()}
+            import bse_resolve as _BRk
+            code2sym = _BRk.page_code2sym(json.load(open(BSE_SCRIP, encoding="utf-8"))["by_id"])
             bpx = json.loads(gzip.decompress(open(BSE_PX, "rb").read()))["px"]
             sys.path.insert(0, HERE)
             from build_bse_slices import owner_takeovers
