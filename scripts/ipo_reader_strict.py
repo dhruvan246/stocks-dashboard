@@ -74,7 +74,11 @@ def grid_table(page):
             y1, y2 = int(fyr[-1][0]), int(fyr[-1][1])
             d = (y1 + 1) * 10000 + 331 if y2 == (y1 + 1) % 100 and (y1 + 1) * 10000 + 331 in YEAR_ENDS else None
             m = 12 if d else None
-        out.append({"d": d, "m": m, "txt": h["txt"], "basis": h.get("basis"), "from": bool(FROM.search(t)), "two": len(R.dates_in(h["txt"])) >= 2})
+        b = h.get("basis")
+        if not b:                                                                # "(Consolidate d)" / "(Standalon e)": the word wrapped inside a narrow column (TEJASCARGO p64)
+            tc = re.sub(r"\s+", "", t)
+            b = "con" if "consolidated" in tc and "standalone" not in tc else "std" if "standalone" in tc and "consolidated" not in tc else None
+        out.append({"d": d, "m": m, "txt": h["txt"], "basis": b, "from": bool(FROM.search(t)), "two": len(R.dates_in(h["txt"])) >= 2})
     n = len(cols)
     return out, fix_wraps([{"text": r["text"], "vals": [r["vals"].get(i) for i in range(n)]} for r in rows])
 
@@ -534,13 +538,14 @@ def read_prospectus(path):
         if not kind: continue
         raw, helds, tol = read_page(doc[i], txt, kind, inc_year, inc_date)
         head = re.sub(r"\s+", " ", txt[:900])
+        headc = re.sub(r"\s+", "", txt[:900])                                    # a basis word wrapped inside a column still counts as stated (TEJASCARGO p64)
         if COMBINED.search(head): flags["combined_pages"].append(i + 1)
         prev = re.sub(r"\s+", " ", texts[i - 1][-500:]) if i else ""
         bsrc = "page"
         top = {m.lower() for m in TITLE_BASIS.findall(top_lines(doc[i]))}          # the title as it sits on the page (the text stream can carry it last)
         if len(top) == 1: basis = "con" if "consolidated" in top else "std"
-        elif re.search(r"standalone", head, re.I) and not re.search(r"consolidated", head, re.I): basis = "std"
-        elif re.search(r"consolidated", head, re.I) and not re.search(r"standalone", head, re.I): basis = "con"
+        elif re.search(r"standalone", head, re.I) and not re.search(r"consolidated", headc, re.I): basis = "std"
+        elif re.search(r"consolidated", head, re.I) and not re.search(r"standalone", headc, re.I): basis = "con"
         elif re.search(r"consolidated", prev, re.I) and not re.search(r"standalone", prev, re.I): basis = "con"
         elif len({m.lower() for m in TITLE_BASIS.findall(head[:700])}) == 1: basis = "con" if TITLE_BASIS.search(head[:700]).group(1).lower() == "consolidated" else "std"   # the statement's own title
         else: basis, bsrc = ("con" if whole_con > max(5, whole_std) else "std"), "count %d/%d" % (whole_con, whole_std)
