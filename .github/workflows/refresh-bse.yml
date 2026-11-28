@@ -112,6 +112,9 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 -X utf8 /tmp/ci_land.py apply "$BASE_SHA" /tmp/land
+            # the reset above drops this run's scrip-map additions (found 28-Nov: the map had not landed since 12-Oct,
+            # so new listings got numbers but no page): re-extend it, add-only, from the universe that just landed
+            python3 -X utf8 -c "import sys,json;sys.path.insert(0,'scripts');import build_bse_universe as U;U.extend_scrip_map(json.load(open('docs/bse_universe.json'))['rows'])" || echo "(scrip map not extended)"
             # bse_fundamentals.json has OTHER writers (bse-results-xbrl.yml, history/vision merges): UNION this run's
             # cells into origin's copy instead of overwriting it (runbook §181b)
             python3 -X utf8 scripts/union_bse_fundamentals.py /tmp/bse_fundamentals.json docs/bse_fundamentals.json --base "$BASE_SHA"
