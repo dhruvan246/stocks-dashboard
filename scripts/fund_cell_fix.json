@@ -38192,6 +38192,24 @@
    "fixed": -9.07,
    "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
    "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500365 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500365_1022022133353.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "PATTECH",
+   "qe": "20240331",
+   "basis": "std",
+   "was": 101.17,
+   "fixed": 1.01,
+   "found": "smeD corrections 2026-11-28 (user-approved read of each filing; runbook \u00a7213c)",
+   "why": "OUR ERROR (\u00a70 cell-by-cell, read 2026-11-28): Pattech Fitwell Tube Components Ltd (NSE SME PATTECH; standalone only). Primary: NSE XBRL NONINDAS_107549_1142226_28052024054817.xml (ReportingQuarter 'Yearly', FY 2023-04-01..2024-03-31, unit INR, values in rupees): first column (OneD) ProfitBeforeTax 13,831,000 - TaxExpense 3,715,000 = ProfitLossForThePeriod 10,117,000 = Rs 1.0117 cr; year column (FourD) ProfitLossForThePeriod 14,418,000 = 1.4418 cr. The file defines no dates for OneD; it is the Oct-23..Mar-24 half because stored H1 Sep-23 (0.43 profit, 18.87 revenue, file NONINDAS_104761) + this column (1.0117; 18.842) = the year column (1.4418; 37.716). Second reading: results PDF Outocome_28052024_28052024160741.pdf, header '(INR In Lakh except per share data)', column 31-03-2024: Profit before tax 138.31, Profit for the period 101.17, year 144.18 (lakh). Stored 101.17 is the lakh figure kept as crore (x100). Which writer stored it is not identified: the row held profit only (no revenue), and today's build_fundamentals parse of the same XBRL returns 1.01."
+  },
+  {
+   "sym": "CMRSL",
+   "qe": "20250331",
+   "basis": "con",
+   "was": 0.34,
+   "fixed": 0.41,
+   "found": "smeD corrections 2026-11-28 (user-approved read of each filing; runbook \u00a7213c)",
+   "why": "OUR ERROR (\u00a70 cell-by-cell, read 2026-11-28): Cyber Media Research & Services Ltd (NSE SME CMRSL), consolidated, quarter Jan-Mar 2025. Stored 0.34 = Total Comprehensive Income, not profit. Primary: the quarter's own filing of 27-May-2025 \u2014 NSE XBRL INTEGRATED_FILING_INDAS_1453804_27052025100411_WEB.xml (Consolidated, OneD 2025-01-01..2025-03-31, LevelOfRounding Lakhs, rupee values): ProfitBeforeTax 6,212,000 - TaxExpense 2,159,000 = ProfitLossForPeriod 4,053,000 = 0.4053 cr; OtherComprehensiveIncomeNetOfTaxes -648,000; ComprehensiveIncomeForThePeriod 3,405,000 = 0.3405. Second reading: results PDF CMRSL_27052025133858_cmrslquickresults.pdf p2 (Rupees in Lakhs), column Quarter Ended 31-03-2025: PBT 62.12, current tax 17.02, deferred 4.57, Profit for the period 40.54, OCI (6.48), Total Comprehensive Income 34.05, Non-controlling interests '-', row 'Profit attributable to owners' 34.05. That last row equals row 10 (comprehensive income) in every column, so it is comprehensive income attributable to owners; there is no minority (only a wholly owned Singapore subsidiary, note to the results), so owners' profit = profit for the period. Year closes on profit: 0.6237 (Jun-24) + 0.5560 (Sep-24) + 0.7151 (Dec-24) + 0.4053 = 2.3001 = the file's year column 23,001,000. How it was stored: backfill_ipo_bases (ipo_base_fills.json, via text, 2026-07-23) read the 31-03-2025 comparative column of CMRSL_06052026143026_cmrslufr310326.pdf and took its 'Profit attributable to owners' row (34.05). NOTE: the company re-filed these results on 30-Jun-2025 (half-year format; tax on OCI 1.63 moved out of the tax line: H2 113.67, year 231.65) and the Mar-26 PDF comparative prints 42.17 for this quarter; the cell follows the quarter's own first filing (40.53/40.54 lakh -> 0.41)."
   }
  ],
  "retracted": [

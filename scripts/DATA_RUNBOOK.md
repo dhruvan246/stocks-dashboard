@@ -27178,6 +27178,31 @@ beyond these keys (21 marks dropped, 29 changed, NIRMITEE +8) — not shipped, n
 institutions block, 3 parser-refused: MILTON, SHUBHLAXMI, OSWALSEEDS; SSINFRA ambiguous). **Nothing stored**: a Sep-2019
 quarter is pre-2020 data for non-Nifty-500 stocks (standing rule). The gap lister should stop counting 2019-09-30.
 
+**§213c — three candidate corrections read cell by cell and fixed (smeD, 2026-11-28, user: "yes" to read each filing and fix).**
+Ledgers: `fund_cell_fix.json` (PATTECH, CMRSL), `revop_cell_fix.json` (PATTECH pat, CMRSL pat, SIMCA op), `scale_fix.json` (SIMCA's first
+Mar-26 XBRL, k = 2, file-keyed). Seven store cells changed, nothing else (measured against HEAD cell by cell).
+- **PATTECH Mar-24 std profit 101.17 → 1.01.** XBRL `NONINDAS_107549_…28052024` first column: PBT 13,831,000 − tax 3,715,000 = 10,117,000
+  (₹1.0117 cr); it is the Oct–Mar half because stored H1 0.43 + 1.0117 = the year column 1.4418 (revenue 18.87 + 18.842 = 37.716). The
+  results PDF prints the same row as 101.17 under "(INR In Lakh)". The stored cell was the lakh print kept as crore. Writer not identified
+  (the row held profit only; today's `build_fundamentals` parse of the file gives 1.01).
+- **CMRSL Mar-25 con profit 0.34 → 0.41.** 0.34 is Total Comprehensive Income, not profit: own filing of 27-May-2025 (XBRL
+  `INTEGRATED_FILING_INDAS_1453804_…` and the PDF's quarter column) PBT 62.12 − tax 21.59 = profit 40.53/40.54 lakh, OCI −6.48, TCI 34.05.
+  The PDF's row "Profit attributable to owners" prints 34.05 = the TCI row in every column (no minority: one wholly owned subsidiary), and
+  `backfill_ipo_bases` (text route) took that row from the Mar-26 PDF's comparative column. Quarters close on profit: 0.6237 + 0.5560 +
+  0.7151 + 0.4053 = 2.3001 = FY. **Trap: a results table whose "attributable to owners" row sits BELOW Total Comprehensive Income is the
+  owners' share of TCI — read the "Profit for the period" row when minority is nil.** The company re-filed on 30-Jun-2025 (tax on OCI
+  1.63 moved out of the tax line; the Mar-26 comparative prints 42.17); the cell follows the quarter's own first filing.
+- **SIMCA Mar-26 std (H2) revenue 7,850.73 → 78.51, profit 904.29 → 9.04, EBIT 1,218.81 → 12.19, op 1,218.81 → 12.76.** The 29-May-2026
+  XBRL declares "Lakhs" over accounts kept in ₹'000, so every money tag is ×100; the company's 18-Jul-2026 letter says so ("XBRL with
+  correct denomination has been uploaded"), the two corrected XBRLs carry exactly 1/100, and the statement in that letter (₹ in '000)
+  closes: 487,108.19 + 785,072.81 = 1,272,181.00 revenue, 75,727.87 + 90,428.88 = 166,156.74 profit. Op by `metrics_for`'s rule
+  (PBET 126,011.84 + finance 81.98 + depreciation 5,598.70 − other income 4,134.84). SIMCA's other stored cells were each read and are
+  right: the Sep-26 balance-sheet detail (16 fields = the Sep-26 XBRL, "Millions" header, rupee values) and the three vision reads.
+- **Seen, not changed:** `scale_fix.json` and `fund_cell_fix.json` disagree on ADANIENSOL 20220630 std (−16.96 vs −0.17): whichever applier
+  runs last wins; the nightly order leaves −0.17. A scan of `ipo_base_fills.json` against cached SME XBRL (77 cells) found no second
+  TCI-for-profit case; 20 other cells differ from the file's first column and were NOT judged (ADDICTIVE, DENTALKART, ENSER, FLYSBS,
+  GANESHIN, IPSL, MAHICKRA, SAHAJSOLAR, RNFI, SECL, JFLLIFE, VGINFOTECH, SWARAJ, PELATRO — mostly quarter-vs-half column differences).
+
 ## §210c — ORIGINAL FILING WINS for the PDF halves: 306 cells retracted, 170 re-stored (2026-09-28)
 **Found by the §213 session:** four §210a rows disagreed with an NSE XBRL original — EMKAYTOOLS Sep-24 0.82 vs 54.76 (the
 Mar-25 filing's comparative restated to continuing operations after the Dec-2024 demerger), ALUWIND Sep-25 65.44 vs 64.46,

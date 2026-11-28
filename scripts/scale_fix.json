@@ -2845,6 +2845,28 @@
    },
    "was_fund": 53.9187,
    "fixed_fund": 0.54
+  },
+  {
+   "sym": "SIMCA",
+   "qe": "20260331",
+   "basis": "std",
+   "k": 2,
+   "file": "INTEGRATED_FILING_NONINDAS_1676395_29052026065445_WEB_xml",
+   "why": "x100, the filer's own XBRL (smeD corrections 2026-11-28, §0 cell-by-cell). Simca Advertising Ltd (NSE SME SIMCA, listed 15-May-2026), standalone, half Oct-25..Mar-26 (OneD 2025-10-01..2026-03-31, 'Half Yearly'). This first filing of 29-May-2026 declares LevelOfRounding Lakhs but its accounts are in Rs '000, so every money tag is 100x: RevenueFromOperations 78,507,281,000; ProfitBeforeTax 12,593,343,000; TaxExpense 3,550,456,000; ProfitLossForThePeriod 9,042,887,000. ANCHORS: (1) the company's own letter of 18-Jul-2026 to NSE (SIMCA_20072026165250_NSE_Intimation_Clarification_on_H2_Financials.pdf p1): 'figures reported in XBRL with incorrect denomination: XBRL with correct denomination has been uploaded'; (2) the corrected XBRLs INTEGRATED_FILING_NONINDAS_1696029/1696028_18072026 carry exactly 1/100: revenue 785,073,000; PBT 125,935,000; tax 35,505,000; profit 90,430,000; (3) the results statement in that PDF p23 (Rs in '000), column 31-03-26: revenue 785,072.81; PBT 125,933.43; tax 35,504.56; profit 90,428.88; and it closes: half Sep-25 487,108.19 + 785,072.81 = year 1,272,181.00; profit 75,727.87 + 90,428.88 = 166,156.74 (year column). True: revenue 78.51, profit 9.04 cr. (The scaled row's op and EBIT slots both hold 1218.81; after /100 they are corrected to op 12.76 / EBIT 12.20 by revop_cell_fix.json.) EPS not stored. Paid-up capital tag 8,800,000,000,000 is wrong in both versions and is not stored.",
+   "was_revop": {
+    "rev": 7850.73,
+    "op": 1218.81,
+    "pat": 904.29,
+    "ebit": 1218.81
+   },
+   "fixed_revop": {
+    "rev": 78.51,
+    "op": 12.19,
+    "pat": 9.04,
+    "ebit": 12.19
+   },
+   "was_fund": 904.29,
+   "fixed_fund": 9.04
   }
  ]
 }
