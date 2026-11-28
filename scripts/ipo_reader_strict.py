@@ -26,7 +26,7 @@ PROFIT = re.compile(r"^(net\s+|restated\s+|total\s+|adjusted\s+)*(profit|loss|\(
 NOT_PROFIT = re.compile(r"share (of|in)|attributable|minority|owners|non[- ]controlling|discontinu|on (sale|disposal)|per share", re.I)
 TOTALISH = re.compile(r"^(\W*\w{0,4}\W+)?(total|sub-?total|net current tax|net tax)\b", re.I)
 EXP_ROW = re.compile(r"^total (expenses?|expenditure)\b", re.I)
-END_ROW = re.compile(r"earnings? per|\beps\b|^basic\b|^diluted\b|other comprehensive|^paid[- ]up|^notes? ", re.I)
+END_ROW = re.compile(r"earnings? per|\beps\b|^basic\b|^diluted\b|other comprehensive|comprehensive income|remeasurements?\b|reclassified to profit|^paid[- ]up|^notes? ", re.I)   # OCI lines end the walk even when their heading row was dropped (APRAMEYA p153)
 TAX_LINE = re.compile(r"\btax|\bmat\b", re.I)
 NOT_TAX = re.compile(r"net of tax|share (of|in)\b|associate|joint venture|equity method", re.I)      # "share of profit of associates (net of tax)" is not a tax line
 GRAND = re.compile(r"^(grand\s+)?total(\s*[\(\[].*[\)\]])?\s*:?$|^total (equity and liabilities|liabilities and equity|equity & liabilities|assets|liabilities)\b", re.I)
@@ -35,7 +35,7 @@ CIN = re.compile(r"\b[UL]\d{5}[A-Z]{2}((?:19|20)\d{2})[A-Z]{3}\d{6}\b")
 FROM = re.compile(r"\bfrom\s+(the\s+)?(date\b|incorporation|\d|1st|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d)", re.I)
 FY_RANGE = re.compile(r"(?<![\d,.])(20\d\d)\s*[-–/]\s*(\d\d)(?![\d,.])")
 YEAR_ENDS = set()          # 31 March year-ends the document itself prints in full ("31st March 2023"); set per document by read_prospectus
-TITLE_BASIS = re.compile(r"\b(consolidated|standalone)\s+(?:restated\s+)?(?:summary\s+)?(?:statements?|balance|profit|cash|financial|assets)", re.I)
+TITLE_BASIS = re.compile(r"\b(consolidated|standalone)\s+(?:restated\s+)?(?:summary\s+)?(?:statements?|balance|profit|cash|financial|assets|basis\b)", re.I)   # "... PROFIT AND LOSS ON STANDALONE BASIS" (AESTHETIK p253)
 CFPBT = re.compile(r"(profit|loss|surplus).*before.*(tax|extra)|before tax", re.I)
 
 
@@ -512,6 +512,27 @@ def top_lines(page, n=14):
     return " ".join(" ".join(x[4] for x in sorted(r, key=lambda x: x[0])) for _, r in sorted(rows.items())[:n])
 
 
+STUB_WORDS = re.compile(r"\b(three|six|nine|3|6|9)\s*-?\s*months?(?:\s+(?:financial\s+)?period)?\s+(?:ended|ending)\b|\b(half)[\s-]*year(?:ly)?(?:\s+period)?\s+(?:ended|ending)\b|\b(quarter)(?:\s+period)?\s+(?:ended|ending)\b", re.I)
+STUB_PAREN = re.compile(r"(?:ended|ending)\b[^()]{4,26}\(\s*(three|six|nine|3|6|9)\s*months?\s*\)?", re.I)
+STUB_N = {"three": 3, "3": 3, "six": 6, "6": 6, "nine": 9, "9": 9, "half": 6, "quarter": 3}
+
+
+def stub_lengths(texts):
+    """{yyyymmdd: Counter(months)} from the document's own words: 'three months period ended June 30, 2024', 'half year ended ...'."""
+    out = {}
+    for t in texts:
+        t = re.sub(r"\s+", " ", t)
+        for mt in STUB_WORDS.finditer(t):
+            n = STUB_N[(mt.group(1) or mt.group(2) or mt.group(3)).lower()]
+            ds = R.dates_in(re.sub(r"^\s*(on|the)\s+", "", t[mt.end():mt.end() + 30]))
+            if ds and ds[0][0] <= 6: out.setdefault(ds[0][1], collections.Counter())[n] += 1
+        for mt in STUB_PAREN.finditer(t):   # "For the period ended 30 June, 2024 (3 Months)" (PRANIK p73/p235)
+            n = STUB_N[mt.group(1).lower()]
+            ds = R.dates_in(t[mt.start():mt.end()])
+            if ds: out.setdefault(ds[-1][1], collections.Counter())[n] += 1
+    return out
+
+
 def set_year_ends(texts):
     YEAR_ENDS.clear()
     for t in texts:
@@ -527,7 +548,8 @@ def read_prospectus(path):
     set_year_ends(texts)
     alltext = re.sub(r"[ \t]+", " ", "\n".join(texts))
     inc_year, inc_date = incorporation(texts)
-    whole_con = sum(len(re.findall(r"restated\s+consolidated|consolidated\s+restated", t, re.I)) for t in texts)
+    stub_len = stub_lengths(texts)
+    whole_con =sum(len(re.findall(r"restated\s+consolidated|consolidated\s+restated", t, re.I)) for t in texts)
     whole_std = sum(len(re.findall(r"restated\s+standalone|standalone\s+restated", t, re.I)) for t in texts)
     flags = {"cin_year": inc_year, "inc_date": inc_date, "combined_pages": [], "pages": len(doc),
              "text_pages": sum(1 for t in texts if len(t) > 200),
@@ -615,6 +637,11 @@ def read_prospectus(path):
             rec.pop("_rank", None)
             if rec.pop("_clash", None):
                 held.append({"p": rec.get("_p"), "kind": "*", "basis": b, "period": key, "why": ["printed twice with different figures"]}); per.pop(key); continue
+            m = int(key.split("|")[1])
+            said = stub_len.get(int(key[:8]))
+            if m in (3, 6, 9) and said and said[m] <= max([v for n, v in said.items() if n != m] or [0]):
+                # the document's own words give this period another length at least as often (SATECH: MD&A "half year ended June 30, 2024", statements "three months")
+                held.append({"p": rec.get("_p"), "kind": "*", "basis": b, "period": key, "why": ["the document calls the period ending %s %s months" % (key[:8], dict(said))]}); per.pop(key); continue
             cfp = rec.pop("_cfpbt", None)
             if rec.get("pbt") is not None and cfp is not None:
                 cands = [rec["pbt"], rec["pbt"] + (rec.get("assoc") or 0)]
