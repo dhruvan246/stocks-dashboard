@@ -33,6 +33,8 @@ GRAND = re.compile(r"^(grand\s+)?total(\s*[\(\[].*[\)\]])?\s*:?$|^total (equity 
 COMBINED = re.compile(r"\bcombined\b|pro[- ]?forma|erstwhile|partnership firm|proprietor", re.I)
 CIN = re.compile(r"\b[UL]\d{5}[A-Z]{2}((?:19|20)\d{2})[A-Z]{3}\d{6}\b")
 FROM = re.compile(r"\bfrom\s+(the\s+)?(date\b|incorporation|\d|1st|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d)", re.I)
+MONTH_WORD = re.compile(r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b", re.I)
+MONTHS = {k: i + 1 for i, k in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 FY_RANGE = re.compile(r"(?<![\d,.])(20\d\d)\s*[-–/]\s*(\d\d)(?![\d,.])")
 YEAR_ENDS = set()          # 31 March year-ends the document itself prints in full ("31st March 2023"); set per document by read_prospectus
 TITLE_BASIS = re.compile(r"\b(consolidated|standalone)\s+(?:restated\s+)?(?:summary\s+)?(?:statements?|balance|profit|cash|financial|assets|basis\b)", re.I)   # "... PROFIT AND LOSS ON STANDALONE BASIS" (AESTHETIK p253)
@@ -74,6 +76,11 @@ def grid_table(page):
             y1, y2 = int(fyr[-1][0]), int(fyr[-1][1])
             d = (y1 + 1) * 10000 + 331 if y2 == (y1 + 1) % 100 and (y1 + 1) * 10000 + 331 in YEAR_ENDS else None
             m = 12 if d else None
+        if d and not R.dates_in(h["txt"]):
+            # "As at January, 2024" over a bare year: the daily rule would date it 31 March 2024 (FALCONTECH p174); a printed
+            # month that is not the date's month leaves the column undated (held)
+            mons = {MONTHS[w[:3].lower()] for w in MONTH_WORD.findall(h["txt"])}
+            if mons and (d // 100 % 100) not in mons: d, m = None, None
         b = h.get("basis")
         if not b:                                                                # "(Consolidate d)" / "(Standalon e)": the word wrapped inside a narrow column (TEJASCARGO p64)
             tc = re.sub(r"\s+", "", t)
@@ -81,6 +88,73 @@ def grid_table(page):
         out.append({"d": d, "m": m, "txt": h["txt"], "basis": b, "from": bool(FROM.search(t)), "two": len(R.dates_in(h["txt"])) >= 2})
     n = len(cols)
     return out, fix_wraps([{"text": r["text"], "vals": [r["vals"].get(i) for i in range(n)]} for r in rows])
+
+
+_MN = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+SLOT = re.compile(r"(?P<dt>\d{1,2}(?:st|nd|rd|th)?[\s,.-]*(?:of\s+)?" + _MN + r"[\s,.-]*(?P<y1>(?:19|20)\d{2}))"
+                  r"|(?P<dt2>" + _MN + r"\s*(?:\d{1,2}(?:st|nd|rd|th)?)?,?\s*(?P<y2>(?:19|20)\d{2}))"
+                  r"|(?P<dt3>\d{1,2}[./-]\d{1,2}[./-](?P<y3>(?:19|20)\d{2}))"
+                  r"|(?P<dt4>\d{1,2}[-\s]" + _MN + r"[-\s](?P<y4>\d{2}))(?!\d)"
+                  r"|\bFY\s?'?(?P<fy>(?:20)?\d{2})(?![\d,./-])"
+                  r"|(?<![\d,./-])(?P<y5>(?:19|20)\d{2})(?![\d,./-])"
+                  r"|(?P<per>\bperiod\b)", re.I)
+ANCHOR = {"cf": re.compile(r"operating\s+activit", re.I), "pl": re.compile(r"revenue|income from operation|sales", re.I)}
+
+
+def header_slots(line):
+    """The column slots a header line prints, in order: a year, or None for a bare 'period' with no date of its own;
+    None for the whole line when it carries any other figure (then it is no plain header)."""
+    slots, rest, last = [], line, None
+    for m in SLOT.finditer(line):
+        g = m.groupdict()
+        y = next((g[k] for k in ("y1", "y2", "y3", "y5") if g[k]), None)
+        if g["y4"]: y = "20" + g["y4"]
+        if g["fy"]: y = g["fy"] if len(g["fy"]) == 4 else "20" + g["fy"]
+        if y is None:
+            slots.append(None); last = "per"
+        else:
+            if last == "per" and (g["dt"] or g["dt2"] or g["dt3"] or g["dt4"]): slots.pop()        # "period ended June 30, 2024" is one slot
+            slots.append(int(y)); last = "y"
+        rest = rest.replace(m.group(0), " ", 1)
+    if re.search(r"\d", rest): return None
+    return slots
+
+
+def align_years(page, heads, rows, kind):
+    """The header line printed right above the figures outranks dates a column picked up from prose higher on the page:
+    a column whose year is not the one printed in its own slot of that line loses its date (MASTER p30: "CARO, 2020
+    report" dated the FY2023 column 2020; TRANSTEEL p42; ZEAL p34: an undated 'Period ended' column dated March 2023)."""
+    if not heads or not rows: return
+    n = len(heads)
+    rx = ANCHOR.get(kind)
+    row = next((r for r in rows if r["vals"] and sum(v is not None for v in r["vals"]) >= max(1, n - 1) and (rx is None or rx.search(r["text"]))), None)
+    if row is None: return
+    key = " ".join(re.findall(r"[a-z]+", row["text"].lower())[:3])
+    if not key: return
+    lines = {}
+    for w in page.get_text("words"): lines.setdefault(round((w[1] + w[3]) / 2 / 3), []).append(w)
+    texts = [" ".join(x[4] for x in sorted(lines[k], key=lambda x: x[0])) for k in sorted(lines)]
+    at = next((i for i, t in enumerate(texts) if " ".join(re.findall(r"[a-z]+", t.lower())[:3]) == key), None)
+    if at is None: return
+    block, pieces = [], 0
+    for t in reversed(texts[max(0, at - 6):at]):
+        if re.search(r"\d[\d,]*\.\d", t) or len(t.split()) > 12: return          # a figure row or prose: no header line here
+        block.append(t)
+        sl = header_slots(t)
+        if sl and len(sl) == 1: pieces += 1
+        if not sl or len(sl) < 2: continue                                         # a wrapped piece of a header ("January 31,", "2023")
+        if pieces and pieces != sl.count(None): return                             # a wrapped year that is no 'Period' slot's (VIJAYPD p66: "2023" under the third column)
+        if not (len(sl) == n or (len(sl) == n - 1 and not (heads[0] and heads[0]["d"]))): return   # a part of a header split over lines (SHKSIL p173 "2025 2024")
+        off = n - len(sl)
+        months = {MONTHS[w[:3].lower()] for w in MONTH_WORD.findall(" ".join(block))}
+        for c in range(off, n):
+            h = heads[c]
+            if not (h and h["d"]): continue
+            if sl[c - off] is None:
+                # a "Period ended" slot whose date wraps below it: the column's month must be one the header prints
+                if months and h["d"] // 100 % 100 not in months: h["d"], h["m"] = None, None
+            elif h["d"] // 10000 != sl[c - off]: h["d"], h["m"] = None, None
+        return
 
 
 def _nums(line):
@@ -264,6 +338,7 @@ def walk_pl(rows, ncol, tol):
         net = next((i for i in range(idx["rev"] + 1, idx["ti"]) if re.search(r"revenue from operations?\s*\(net\)|^net (revenue|sales)", labs[i]) and col(rows, i, c) is not None), None)
         if net is not None: rev = col(rows, net, c)
         if None in (rev, ti, exp): held[c] = "revenue, total income or total expenses blank"; continue
+        if abs(ti - 100.0) <= 0.005 and abs(rev) <= 100.0: held[c] = "a share-of-total column: total income prints as 100.00"; continue   # MAL p244: "Rs in Lakhs (%)" pairs
         mid = [col(rows, i, c) or 0.0 for i in range((net or idx["rev"]) + 1, idx["ti"]) if not TOTALISH.search(labs[i])]
         oi = got.get("oi", {}).get(c)
         if not (abs(rev + sum(mid) - ti) <= tol or (oi is not None and abs(rev + oi - ti) <= tol)): held[c] = "revenue + other lines != total income"; continue
@@ -419,6 +494,7 @@ def read_page(page, txt, kind, inc_year, inc_date):
     g0, t0 = built[0][1][0], built[1][1][0]
     dated = "both" if g0 and t0 and len(g0) - len(t0) in (0, 1) else "grid" if g0 else "stream"      # whose column dates: both readers agreed, or one alone
     reconcile(g0, t0)
+    for heads, rows in (built[0][1], built[1][1]): align_years(page, heads, rows, kind)
     for name, (heads, rows) in built:
         if not heads or not rows: continue
         n = len(heads)
@@ -455,6 +531,12 @@ def read_page(page, txt, kind, inc_year, inc_date):
                 if f in recs[1] and isinstance(rec[f], float) and abs(rec[f] - recs[1][f]) > tol: rec.pop(f)       # a detail line they place differently
             rec["_two"] = 1
         final[k] = rec
+    # columns marked both ways on this page ("Consolidated | Standalone" over the dates): an unmarked column has no basis of its
+    # own, even when the marked columns failed their checks (SJLOGISTIC p49: FY22 standalone was taken as consolidated)
+    hb = {h.get("basis") for _, (heads, _r) in built if heads for h in heads if h} - {None}
+    if len(hb) > 1:
+        for k in [k for k, r in final.items() if not r.get("_b")]:
+            helds.append(("both", k, "the page marks its columns standalone and consolidated; this column has no mark")); final.pop(k)
     return final, helds, tol
 
 
@@ -514,7 +596,22 @@ def top_lines(page, n=14):
 
 STUB_WORDS = re.compile(r"\b(three|six|nine|3|6|9)\s*-?\s*months?(?:\s+(?:financial\s+)?period)?\s+(?:ended|ending)\b|\b(half)[\s-]*year(?:ly)?(?:\s+period)?\s+(?:ended|ending)\b|\b(quarter)(?:\s+period)?\s+(?:ended|ending)\b", re.I)
 STUB_PAREN = re.compile(r"(?:ended|ending)\b[^()]{4,26}\(\s*(three|six|nine|3|6|9)\s*months?\s*\)?", re.I)
+STUB_FROM = re.compile(r"period\s+from\s+(.{6,22}?)\s+(?:to|till|upto|up to)\s+(.{6,22}?\d{4})", re.I)
 STUB_N = {"three": 3, "3": 3, "six": 6, "6": 6, "nine": 9, "9": 9, "half": 6, "quarter": 3}
+
+
+# only "restated standalone" / "standalone restated": a bare "consolidated financial statements" is auditor boilerplate
+# ("nor should this report be construed as an opinion on any of the Consolidated financial statements", SNEHAA p291)
+SECT_STD = re.compile(r"restated\s+standalone|standalone\s+restated", re.I)
+SECT_CON = re.compile(r"restated\s+consolidated|consolidated\s+restated", re.I)
+
+
+def section_basis(texts, i, back=8):
+    """Basis named by the nearest earlier page (up to `back` pages) that names one: 'std', 'con', or None (none, or both)."""
+    for j in range(i - 1, max(-1, i - 1 - back), -1):
+        s, c = bool(SECT_STD.search(texts[j])), bool(SECT_CON.search(texts[j]))
+        if s or c: return None if s and c else "std" if s else "con"
+    return None
 
 
 def stub_lengths(texts):
@@ -530,6 +627,11 @@ def stub_lengths(texts):
             n = STUB_N[mt.group(1).lower()]
             ds = R.dates_in(t[mt.start():mt.end()])
             if ds: out.setdefault(ds[-1][1], collections.Counter())[n] += 1
+        for mt in STUB_FROM.finditer(t):    # "for the period from April 01, 2023 to December 31, 2023" (QUESTLAB p101/p262)
+            a, z = R.dates_in(mt.group(1)), R.dates_in(mt.group(2))
+            if len(a) == 1 and len(z) == 1 and a[0][1] % 100 == 1:
+                n = (z[0][1] // 10000 - a[0][1] // 10000) * 12 + (z[0][1] // 100 % 100 - a[0][1] // 100 % 100) + 1
+                if n in (3, 6, 9): out.setdefault(z[0][1], collections.Counter())[n] += 1
     return out
 
 
@@ -596,6 +698,32 @@ def read_prospectus(path):
             part = {k: {f: x for f, x in r.items() if f != "_b"} for k, r in ok.items() if len(marks) < 2 or r.get("_b") == b}
             for r in part.values(): r["_m"] = {"by": r.pop("_by", None), "unit": "proven" if pg["proven"] else "printed", "basis": pg["bsrc"] if len(marks) < 2 else "column"}
             scaled.append({"i": pg["i"], "kind": pg["kind"], "basis": b, "ok": part, "rank": pg["rank"], "stated": pg["bsrc"] == "page" or len(marks) > 1})
+    # the same figures printed under different dates on two pages: one header is misprinted, so neither date is safe
+    # (SAROJA p34 prints "2023 2021 2020" over the FY2023/FY2022/FY2021 balance sheet that p145 dates 2023/2022/2021)
+    SAME = {"bs": ("assets", "oeq"), "pl": ("rev", "pat"), "cf": ("cfo", "cfi")}
+    # where more pages give the figures one date than any other, only the odd page is held (AVANA p262, an MD&A table
+    # dating the FY2023 column 2025, against p72 and p226)
+    clash = set()
+    for e in scaled:
+        fs = SAME[e["kind"]]
+        for k, r in e["ok"].items():
+            if fs[0] not in r or abs(r[fs[0]]) < 0.05: continue
+            dates = collections.Counter()
+            for o in scaled:
+                if o["kind"] != e["kind"]: continue
+                for ko, ro in o["ok"].items():
+                    if fs[0] in ro and all(abs(r[f] - ro[f]) <= 0.01 for f in fs if f in r and f in ro): dates[ko] += 1
+            if len(dates) < 2: continue
+            top = dates.most_common()
+            if top[0][1] > top[1][1] and k == top[0][0]: continue
+            other = [x for x, _ in top if x != k][0]
+            j = next(o["i"] for o in scaled if o["kind"] == e["kind"] and other in o["ok"] and fs[0] in o["ok"][other] and abs(o["ok"][other][fs[0]] - r[fs[0]]) <= 0.01)
+            clash.add((e["i"], k, other, j))
+    for i_, k_, other, j_ in sorted(clash):
+        for e in scaled:
+            if e["i"] == i_ and k_ in e["ok"]:
+                e["ok"].pop(k_)
+                held.append({"p": i_ + 1, "kind": e["kind"], "basis": e["basis"], "period": k_, "why": ["the same figures are dated %s on p%d" % (other, j_ + 1)]})
     # a page that does not say standalone or consolidated: where the document has pages that do, it takes the basis of the
     # stated page whose figures it repeats; with nothing to compare it is held when the document states both bases
     MAIN = {"pl": "rev", "bs": "assets", "cf": "cfo"}
@@ -610,9 +738,17 @@ def read_prospectus(path):
                 if pairs and all(abs(x - y) <= max(0.02, abs(y) * 0.002) for x, y in pairs): fits.append(b)
             both = len({o["basis"] for o in stated}) == 2
             if len(fits) == 1: e["basis"] = fits[0]; how = "repeats the %s page" % fits[0]
-            elif not fits and not both and not any(o["kind"] == e["kind"] for o in stated): e["basis"] = stated[0]["basis"]; how = "the document's only stated basis"
+            elif not fits and not both and not any(o["kind"] == e["kind"] for o in stated) and \
+                    not re.search("standalone" if stated[0]["basis"] == "con" else "consolidated", texts[e["i"]], re.I):
+                # ESCONET p50: the heading names no basis, but the page's own note says "Restated Standalone" -> never the other basis
+                e["basis"] = stated[0]["basis"]; how = "the document's only stated basis"
             else:
                 held.append({"p": e["i"] + 1, "kind": e["kind"], "basis": "?", "period": "*", "why": ["page does not say standalone or consolidated and repeats no page that does"]}); continue
+            sect = section_basis(texts, e["i"])
+            if sect and sect != e["basis"]:
+                # the section this page sits in names the other basis (TECHLABS p137/p138 follow the auditor's report on the
+                # "restated Standalone statement of profit and loss", p132-134, but were taken as consolidated)
+                held.append({"p": e["i"] + 1, "kind": e["kind"], "basis": e["basis"], "period": "*", "why": ["%s, but the section it sits in is %s" % (how, sect)]}); continue
             for r in e["ok"].values(): r["_m"]["basis"] = how
             keep.append(e)
         scaled = keep
@@ -639,6 +775,12 @@ def read_prospectus(path):
                 held.append({"p": rec.get("_p"), "kind": "*", "basis": b, "period": key, "why": ["printed twice with different figures"]}); per.pop(key); continue
             m = int(key.split("|")[1])
             said = stub_len.get(int(key[:8]))
+            if m == 12 and said:
+                ye = collections.Counter(k[4:8] for bb in res.values() for k in bb if k.endswith("|12") and k != key)
+                if ye and key[4:8] != ye.most_common(1)[0][0]:
+                    # a "year" column ending on a date the document calls a stub, off the document's year-end (RBS p197, SYLVANPLY p245,
+                    # VISAMAN p208 "year ended December 31, 2023", WINSOL p218): the 9-month figures, not a year
+                    held.append({"p": rec.get("_p"), "kind": "*", "basis": b, "period": key, "why": ["12-month column ending %s, a date the document calls a %s-month period" % (key[:8], dict(said))]}); per.pop(key); continue
             if m in (3, 6, 9) and said and said[m] <= max([v for n, v in said.items() if n != m] or [0]):
                 # the document's own words give this period another length at least as often (SATECH: MD&A "half year ended June 30, 2024", statements "three months")
                 held.append({"p": rec.get("_p"), "kind": "*", "basis": b, "period": key, "why": ["the document calls the period ending %s %s months" % (key[:8], dict(said))]}); per.pop(key); continue
