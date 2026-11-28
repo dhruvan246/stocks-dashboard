@@ -37049,6 +37049,1149 @@
    "fixed": 47.05,
    "found": "Sep-26 results check 2026-11-28 (\u00a7239 family: filer XBRL profit tag is not the printed profit, and carries no owners split)",
    "why": "OUR ERROR. Own results PDF CLEANMAX_03112026213525_Outcome031126.pdf (NSE, filed 2026-11-03 21:39) p24, Statement of the unaudited Consolidated Financial Results, Rs million, column 'Quarter Ended 30th September, 2026' (page image read 2026-11-28): X Profit after tax 649.49 (= VIII profit before tax 1,199.79 - IX tax 550.30); XIII 'Profit/(loss) for the period/year attributable to: Owners of the Company' 470.46, Non-controlling interests 179.03 (470.46 + 179.03 = 649.49). Owners' profit 470.46 mn = 47.05 cr (store basis = owners). Stored 65.82 is not on the page: it is the filer's NSE XBRL INTEGRATED_FILING_INDAS_1752370_04112026120356_WEB.xml (consolidated, broadcast 2026-11-04 00:02), tag ProfitLossForPeriod 658,170,000 = 649.49 + 8.68 (VII share of net profit of joint ventures, already inside profit before tax, counted a second time); that file has no owners / non-controlling tags. Second check, same page: the 30th June 2026 column's owners line 485.17 = stored Jun-26 con 48.52."
+  },
+  {
+   "sym": "ALPHALOGIC",
+   "qe": "20260331",
+   "basis": "con",
+   "was": 1.66,
+   "fixed": 1.02,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Alphalogic Techsys Limited (BSE 542770, ISIN INE08E401029 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_542770_225202620643.xml, consolidated 3-month column (OneD, 2026-01-01 to 2026-03-31) ending 20260331: profit before tax 2.2931, tax expense 0.6318 -> profit for the period 1.6613, of which owners of the parent 1.0176 and non-controlling interests 0.6437 (they add up); the consolidated cell follows the owners' line (the file's own arithmetic closes). Second check: the same file's revenue from operations 12.7590 equals our stored revenue 12.76, which pins the company, the quarter and the unit. Stored profit 1.66 is not that line. What the stored figure was: TCI.",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ATVOENT",
+   "qe": "20200630",
+   "basis": "std",
+   "was": -193701.0,
+   "fixed": -0.02,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Vandana Knitwear Limited (BSE 532090, ISIN INE219M01021 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_532090_78202018367.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax -0.0194, tax expense 0.0000 -> profit for the period -0.0194 (the file's own arithmetic closes). Second check: the stored figure -193701.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -193701.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ATVOENT",
+   "qe": "20200630",
+   "basis": "con",
+   "was": -193701.0,
+   "fixed": -0.02,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 532090 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_532090_78202018367.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "AXENTRA",
+   "qe": "20260930",
+   "basis": "con",
+   "was": 0.74,
+   "fixed": 1.93,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Axentra Corp Limited (Formerly known as Dugar Housing Developments Limited) (BSE 511634, ISIN INE919M01026 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_511634_5112026194734.xml, consolidated 3-month column (OneD, 2026-07-01 to 2026-09-30) ending 20260930: profit before tax 4.2267, tax expense 1.5542 -> profit for the period 2.6725, of which owners of the parent 1.9287 and non-controlling interests 0.7439 (they add up); the consolidated cell follows the owners' line (the file's own arithmetic closes). Second check: the same file's revenue from operations 52.5501 equals our stored revenue 52.55, which pins the company, the quarter and the unit. Stored profit 0.74 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "BRIGHTBR",
+   "qe": "20250331",
+   "basis": "std",
+   "was": 3.3,
+   "fixed": 1.54,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): BRIGHT BROTHERS LIMITED (BSE 526731, ISIN INE630D01010 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_526731_1062025205946.xml, standalone 3-month column (OneD, 2025-01-01 to 2025-03-31) ending 20250331: profit before tax 2.0158, tax expense 0.4714 -> profit for the period 1.5444 (the file's own arithmetic closes). Second check: the same file's revenue from operations 79.9740 equals our stored revenue 79.97, which pins the company, the quarter and the unit. Stored profit 3.3 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "BRIGHTBR",
+   "qe": "20250331",
+   "basis": "con",
+   "was": 3.3,
+   "fixed": 1.84,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): BRIGHT BROTHERS LIMITED (BSE 526731, ISIN INE630D01010 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_526731_1062025221025.xml, consolidated 3-month column (OneD, 2025-01-01 to 2025-03-31) ending 20250331: profit before tax 2.3100, tax expense 0.4714 -> profit for the period 1.8386 (the file's own arithmetic closes). Second check: the same file's revenue from operations 85.4902 equals our stored revenue 85.49, which pins the company, the quarter and the unit. Stored profit 3.3 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20200331",
+   "basis": "std",
+   "was": -0.03,
+   "fixed": 13.3,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_652020144212.xml, standalone 3-month column (OneD, 2020-01-01 to 2020-03-31) ending 20200331: profit before tax 17.0885, tax expense 3.7837 -> profit for the period 13.3048 (the file's own arithmetic closes). Second check: the same file's revenue from operations 105.1867 equals our stored revenue 105.19, which pins the company, the quarter and the unit. Stored profit -0.03 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20200331",
+   "basis": "con",
+   "was": -0.03,
+   "fixed": 13.3,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_652020144212.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20200630",
+   "basis": "std",
+   "was": 12.58,
+   "fixed": 4.75,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_297202010227.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax 6.1009, tax expense 1.3486 -> profit for the period 4.7523 (the file's own arithmetic closes). Second check: the same file's revenue from operations 46.2090 equals our stored revenue 46.21, which pins the company, the quarter and the unit. Stored profit 12.58 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20200630",
+   "basis": "con",
+   "was": 12.58,
+   "fixed": 4.75,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_297202010227.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20210331",
+   "basis": "std",
+   "was": 0.04,
+   "fixed": 18.12,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_552021123332.xml, standalone 3-month column (OneD, 2021-01-01 to 2021-03-31) ending 20210331: profit before tax 24.6803, tax expense 6.5566 -> profit for the period 18.1237 (the file's own arithmetic closes). Second check: the same file's revenue from operations 129.0834 equals our stored revenue 129.08, which pins the company, the quarter and the unit. Stored profit 0.04 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20210331",
+   "basis": "con",
+   "was": 0.04,
+   "fixed": 18.12,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_552021123332.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20210630",
+   "basis": "std",
+   "was": -0.03,
+   "fixed": 12.58,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_287202113859.xml, standalone 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax 16.8491, tax expense 4.2663 -> profit for the period 12.5828 (the file's own arithmetic closes). Second check: the same file's revenue from operations 114.9086 equals our stored revenue 114.91, which pins the company, the quarter and the unit. Stored profit -0.03 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20210630",
+   "basis": "con",
+   "was": -0.03,
+   "fixed": 12.58,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_287202113859.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20221231",
+   "basis": "std",
+   "was": 3699.78,
+   "fixed": 26.48,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_2222023155459.xml, standalone 3-month column (OneD, 2022-10-01 to 2022-12-31) ending 20221231: profit before tax 35.4791, tax expense 8.9953 -> profit for the period 26.4838 (the file's own arithmetic closes). Second check: the same file's revenue from operations 164.6245 equals our stored revenue 164.62, which pins the company, the quarter and the unit. Stored profit 3699.78 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20221231",
+   "basis": "con",
+   "was": 3699.78,
+   "fixed": 26.48,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_2222023155459.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20230930",
+   "basis": "std",
+   "was": 0.06,
+   "fixed": 34.83,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_811202310599.xml, standalone 3-month column (OneD, 2023-07-01 to 2023-09-30) ending 20230930: profit before tax 46.6422, tax expense 11.8168 -> profit for the period 34.8254 (the file's own arithmetic closes). Second check: the same file's revenue from operations 163.2698 equals our stored revenue 163.27, which pins the company, the quarter and the unit. Stored profit 0.06 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20230930",
+   "basis": "con",
+   "was": 0.06,
+   "fixed": 34.83,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_811202310599.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20231231",
+   "basis": "std",
+   "was": -0.01,
+   "fixed": 37.0,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_212202413235.xml, standalone 3-month column (OneD, 2023-10-01 to 2023-12-31) ending 20231231: profit before tax 49.1079, tax expense 12.1101 -> profit for the period 36.9978 (the file's own arithmetic closes). Second check: the same file's revenue from operations 173.8301 equals our stored revenue 173.83, which pins the company, the quarter and the unit. Stored profit -0.01 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20231231",
+   "basis": "con",
+   "was": -0.01,
+   "fixed": 37.0,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_212202413235.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20240331",
+   "basis": "std",
+   "was": -0.03,
+   "fixed": 36.91,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ELANTAS BECK INDIA LIMITED (BSE 500123, ISIN INE280B01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500123_852024125356.xml, standalone 3-month column (OneD, 2024-01-01 to 2024-03-31) ending 20240331: profit before tax 49.4743, tax expense 12.5661 -> profit for the period 36.9082 (the file's own arithmetic closes). Second check: the same file's revenue from operations 176.5787 equals our stored revenue 176.58, which pins the company, the quarter and the unit. Stored profit -0.03 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELANTAS",
+   "qe": "20240331",
+   "basis": "con",
+   "was": -0.03,
+   "fixed": 36.91,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500123 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500123_852024125356.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20200630",
+   "basis": "std",
+   "was": 19221.0,
+   "fixed": 0.0,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Elitecon International Limited (Formerly Kashiram Jain and Company Ltd) (BSE 539533, ISIN INE669R01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539533_1482020184040.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax 0.0026, tax expense 0.0007 -> profit for the period 0.0019 (the file's own arithmetic closes). Second check: the stored figure 19221.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit 19221.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20200630",
+   "basis": "con",
+   "was": 19221.0,
+   "fixed": 0.0,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539533 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539533_1482020184040.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20200930",
+   "basis": "std",
+   "was": -348693.0,
+   "fixed": -0.03,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Elitecon International Limited (Formerly Kashiram Jain and Company Ltd) (BSE 539533, ISIN INE669R01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539533_1011202022436.xml, standalone 3-month column (OneD, 2020-07-01 to 2020-09-30) ending 20200930: profit before tax -0.0355, tax expense -0.0007 -> profit for the period -0.0349 (the file's own arithmetic closes). Second check: the stored figure -348693.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -348693.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20200930",
+   "basis": "con",
+   "was": -348693.0,
+   "fixed": -0.03,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539533 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539533_1011202022436.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20210331",
+   "basis": "std",
+   "was": -16271.02,
+   "fixed": -0.0,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Elitecon International Limited (Formerly Kashiram Jain and Company Ltd) (BSE 539533, ISIN INE669R01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539533_3062021195154.xml, standalone 3-month column (OneD, 2021-01-01 to 2021-03-31) ending 20210331: profit before tax -0.0016, tax expense 0.0000 -> profit for the period -0.0016 (the file's own arithmetic closes). Second check: the stored figure -16271.02 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -16271.02 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20210331",
+   "basis": "con",
+   "was": -16271.02,
+   "fixed": -0.0,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539533 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539533_3062021195154.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20210630",
+   "basis": "std",
+   "was": -681358.0,
+   "fixed": -0.07,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Elitecon International Limited (Formerly Kashiram Jain and Company Ltd) (BSE 539533, ISIN INE669R01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539533_1482021185458.xml, standalone 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax -0.0681, tax expense 0.0000 -> profit for the period -0.0681 (the file's own arithmetic closes). Second check: the stored figure -681358.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -681358.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20210630",
+   "basis": "con",
+   "was": -681358.0,
+   "fixed": -0.07,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539533 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539533_1482021185458.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20230930",
+   "basis": "std",
+   "was": 125385.0,
+   "fixed": 1.25,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Elitecon International Limited (BSE 539533, ISIN INE669R01018 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539533_7112023211531.xml, standalone 3-month column (OneD, 2023-07-01 to 2023-09-30) ending 20230930: profit before tax 1.2180, tax expense -0.0358 -> profit for the period 1.2538 (the file's own arithmetic closes). Second check: the stored figure 125385.0 is this same line of this same file in its raw unit (lakhs), i.e. the file's own number without the conversion to crore. Stored profit 125385.0 is not that line. What the stored figure was: power of ten (1e5).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ELITECON",
+   "qe": "20230930",
+   "basis": "con",
+   "was": 125385.0,
+   "fixed": 1.25,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539533 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539533_7112023211531.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "HIKLASS",
+   "qe": "20210630",
+   "basis": "std",
+   "was": 0.0,
+   "fixed": 0.01,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): HIKLASS TRADING &amp; INVESTMENT LIMITED (BSE 542332, ISIN INE302R01016 in the file; Rs crore). Primary: the company's own BSE results XBRL NBFC_542332_1382021124553.xml, standalone 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax 0.0098, tax expense 0.0000 -> profit for the period 0.0098 (the file's own arithmetic closes). Second check: the same file's revenue from operations 0.0552 equals our stored revenue 0.06, which pins the company, the quarter and the unit. Stored profit 0.0 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HIKLASS",
+   "qe": "20210630",
+   "basis": "con",
+   "was": 0.0,
+   "fixed": 0.01,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 542332 shows no consolidated filing for this quarter). It follows the standalone correction read from NBFC_542332_1382021124553.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSE",
+   "qe": "20211231",
+   "basis": "std",
+   "was": 29.31,
+   "fixed": 0.08,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): KSE LIMITED (BSE 519421, ISIN INE953E01014 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_519421_1522022145059.xml, standalone 3-month column (OneD, 2021-10-01 to 2021-12-31) ending 20211231: profit before tax 0.3813, tax expense 0.3062 -> profit for the period 0.0751 (the file's own arithmetic closes). Second check: the same file's revenue from operations 419.7552 equals our stored revenue 419.76, which pins the company, the quarter and the unit. Stored profit 29.31 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSE",
+   "qe": "20211231",
+   "basis": "con",
+   "was": 29.31,
+   "fixed": 0.08,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 519421 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_519421_1522022145059.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSE",
+   "qe": "20220630",
+   "basis": "std",
+   "was": 6.16,
+   "fixed": -2.3,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): KSE LIMITED (BSE 519421, ISIN INE953E01014 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_519421_1382022184227.xml, standalone 3-month column (OneD, 2022-04-01 to 2022-06-30) ending 20220630: profit before tax -3.0734, tax expense -0.7685 -> profit for the period -2.3049 (the file's own arithmetic closes). Second check: the same file's revenue from operations 409.7500 equals our stored revenue 409.75, which pins the company, the quarter and the unit. Stored profit 6.16 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSE",
+   "qe": "20220630",
+   "basis": "con",
+   "was": 6.16,
+   "fixed": -2.3,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 519421 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_519421_1382022184227.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSE",
+   "qe": "20230630",
+   "basis": "std",
+   "was": 0.32,
+   "fixed": -1.05,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): KSE LIMITED (BSE 519421, ISIN INE953E01014 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_519421_1182023193325.xml, standalone 3-month column (OneD, 2023-04-01 to 2023-06-30) ending 20230630: profit before tax -1.5788, tax expense -0.5256 -> profit for the period -1.0532 (the file's own arithmetic closes). Second check: the same file's revenue from operations 424.3689 equals our stored revenue 424.37, which pins the company, the quarter and the unit. Stored profit 0.32 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSE",
+   "qe": "20230630",
+   "basis": "con",
+   "was": 0.32,
+   "fixed": -1.05,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 519421 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_519421_1182023193325.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20200331",
+   "basis": "std",
+   "was": -478385.0,
+   "fixed": -0.05,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SOMA PAPERS AND INDUSTRIES LTD (BSE 516038, ISIN INE737E01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_516038_306202014819.xml, standalone 3-month column (OneD, 2020-01-01 to 2020-03-31) ending 20200331: profit before tax -0.0478, tax expense 0.0000 -> profit for the period -0.0478 (the file's own arithmetic closes). Second check: the stored figure -478385.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -478385.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20200331",
+   "basis": "con",
+   "was": -478385.0,
+   "fixed": -0.05,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 516038 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_516038_306202014819.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20200630",
+   "basis": "std",
+   "was": 2027498.0,
+   "fixed": 0.2,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SOMA PAPERS &amp; INDUSTRIES LIMITED (BSE 516038, ISIN INE737E01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_516038_1482020141515.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax 0.2028, tax expense 0.0000 -> profit for the period 0.2028 (the file's own arithmetic closes). Second check: the stored figure 2027498.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit 2027498.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20200630",
+   "basis": "con",
+   "was": 2027498.0,
+   "fixed": 0.2,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 516038 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_516038_1482020141515.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20200930",
+   "basis": "std",
+   "was": 177065.0,
+   "fixed": 0.02,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SOMA PAPERS &amp; INDUSTRIES LIMITED (BSE 516038, ISIN INE737E01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_516038_10112020124144.xml, standalone 3-month column (OneD, 2020-07-01 to 2020-09-30) ending 20200930: profit before tax 0.0177, tax expense 0.0000 -> profit for the period 0.0177 (the file's own arithmetic closes). Second check: the stored figure 177065.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit 177065.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20200930",
+   "basis": "con",
+   "was": 177065.0,
+   "fixed": 0.02,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 516038 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_516038_10112020124144.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20201231",
+   "basis": "std",
+   "was": -579177.0,
+   "fixed": -0.06,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SOMA PAPERS &amp; INDUSTRIES LIMITED (BSE 516038, ISIN INE737E01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_516038_922021205239.xml, standalone 3-month column (OneD, 2020-10-01 to 2020-12-31) ending 20201231: profit before tax -0.0579, tax expense 0.0000 -> profit for the period -0.0579 (the file's own arithmetic closes). Second check: the stored figure -579177.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -579177.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20201231",
+   "basis": "con",
+   "was": -579177.0,
+   "fixed": -0.06,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 516038 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_516038_922021205239.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20210331",
+   "basis": "std",
+   "was": 3644742.0,
+   "fixed": 0.36,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SOMA PAPERS &amp; INDUSTRIES LIMITED (BSE 516038, ISIN INE737E01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_516038_186202118274.xml, standalone 3-month column (OneD, 2021-01-01 to 2021-03-31) ending 20210331: profit before tax 0.3714, tax expense 0.0069 -> profit for the period 0.3645 (the file's own arithmetic closes). Second check: the stored figure 3644742.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit 3644742.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KSSMART",
+   "qe": "20210331",
+   "basis": "con",
+   "was": 3644742.0,
+   "fixed": 0.36,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 516038 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_516038_186202118274.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20200630",
+   "basis": "std",
+   "was": 74.47,
+   "fixed": -0.1,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Lotus Chocolate Company Limited (BSE 523475, ISIN INE026D01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_523475_1092020121116.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax -0.1021, tax expense 0.0000 -> profit for the period -0.1021 (the file's own arithmetic closes). Second check: the same file's revenue from operations 5.4791 equals our stored revenue 5.48, which pins the company, the quarter and the unit. Stored profit 74.47 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20200630",
+   "basis": "con",
+   "was": 74.47,
+   "fixed": -0.1,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 523475 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_523475_1092020121116.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20201231",
+   "basis": "std",
+   "was": 1.52,
+   "fixed": 0.58,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): LOTUS CHOCOLATE COMPANY LIMITED (BSE 523475, ISIN INE026D01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_523475_1322021143634.xml, standalone 3-month column (OneD, 2020-10-01 to 2020-12-31) ending 20201231: profit before tax 0.5784, tax expense 0.0000 -> profit for the period 0.5784 (the file's own arithmetic closes). Second check: the same file's revenue from operations 11.5041 equals our stored revenue 11.5, which pins the company, the quarter and the unit. Stored profit 1.52 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20201231",
+   "basis": "con",
+   "was": 1.52,
+   "fixed": 0.58,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 523475 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_523475_1322021143634.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20210630",
+   "basis": "std",
+   "was": 0.12,
+   "fixed": 0.91,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): LOTUS CHOCOLATE COMPANY LTD (BSE 523475, ISIN INE026D01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_523475_682021164233.xml, standalone 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax 0.9107, tax expense 0.0000 -> profit for the period 0.9107 (the file's own arithmetic closes). Second check: the same file's revenue from operations 17.4310 equals our stored revenue 17.43, which pins the company, the quarter and the unit. Stored profit 0.12 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20210630",
+   "basis": "con",
+   "was": 0.12,
+   "fixed": 0.91,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 523475 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_523475_682021164233.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20211231",
+   "basis": "std",
+   "was": -0.49,
+   "fixed": 1.53,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): LOTUS CHOCOLATE COMPANY LIMITED (BSE 523475, ISIN INE026D01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_523475_211202218836.xml, standalone 3-month column (OneD, 2021-10-01 to 2021-12-31) ending 20211231: profit before tax 1.5265, tax expense 0.0000 -> profit for the period 1.5265 (the file's own arithmetic closes). Second check: the same file's revenue from operations 22.4207 equals our stored revenue 22.42, which pins the company, the quarter and the unit. Stored profit -0.49 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20211231",
+   "basis": "con",
+   "was": -0.49,
+   "fixed": 1.53,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 523475 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_523475_211202218836.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20221231",
+   "basis": "std",
+   "was": 0.12,
+   "fixed": -0.73,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Lotus Chocolate Company Limited (BSE 523475, ISIN INE026D01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_523475_3112023181047.xml, standalone 3-month column (OneD, 2022-10-01 to 2022-12-31) ending 20221231: profit before tax -0.7278, tax expense 0.0000 -> profit for the period -0.7278 (the file's own arithmetic closes). Second check: the same file's revenue from operations 13.2715 equals our stored revenue 13.27, which pins the company, the quarter and the unit. Stored profit 0.12 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20221231",
+   "basis": "con",
+   "was": 0.12,
+   "fixed": -0.73,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 523475 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_523475_3112023181047.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20230630",
+   "basis": "std",
+   "was": 0.8,
+   "fixed": -0.18,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Lotus Chocolate Company Limited (BSE 523475, ISIN INE026D01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_523475_1972023164957.xml, standalone 3-month column (OneD, 2023-04-01 to 2023-06-30) ending 20230630: profit before tax -0.4823, tax expense -0.3008 -> profit for the period -0.1814 (the file's own arithmetic closes). Second check: the same file's revenue from operations 24.7432 equals our stored revenue 24.74, which pins the company, the quarter and the unit. Stored profit 0.8 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "LOTUSCHO",
+   "qe": "20230630",
+   "basis": "con",
+   "was": -0.18,
+   "fixed": 0.2,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Lotus Chocolate Company Limited (BSE 523475, ISIN INE026D01011 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_523475_1972023165021.xml, consolidated 3-month column (OneD, 2023-04-01 to 2023-06-30) ending 20230630: profit before tax 0.0233, tax expense -0.1727 -> profit for the period 0.1961 (the file's own arithmetic closes). Second check: the same file's revenue from operations 32.3070 equals our stored revenue 32.31, which pins the company, the quarter and the unit. Stored profit -0.18 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "MANAS",
+   "qe": "20200930",
+   "basis": "std",
+   "was": -3591333.0,
+   "fixed": -0.36,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Manas Properties Limited (BSE 540402, ISIN INE800W01019 in the file; Rs crore). Primary: the company's own BSE results XBRL NonBanking_540402_18112020183327.xml, standalone half-year column (FourD, 2020-04-01 to 2020-09-30) ending 20200930: profit before tax -0.3591, tax expense 0.0000 -> profit for the period -0.3591 (the file's own arithmetic closes). Second check: the stored figure -3591333.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -3591333.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "MANAS",
+   "qe": "20200930",
+   "basis": "con",
+   "was": -3591333.0,
+   "fixed": -0.36,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 540402 shows no consolidated filing for this quarter). It follows the standalone correction read from NonBanking_540402_18112020183327.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "MANAS",
+   "qe": "20210930",
+   "basis": "std",
+   "was": -3522608.0,
+   "fixed": -0.35,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Manas Properties Limited (BSE 540402, ISIN INE800W01019 in the file; Rs crore). Primary: the company's own BSE results XBRL NonBanking_540402_13112021131620.xml, standalone 3-month column (OneD, 2021-07-01 to 2021-09-30) ending 20210930: profit before tax -0.3523, tax expense 0.0000 -> profit for the period -0.3523 (the file's own arithmetic closes). Second check: the stored figure -3522608.0 is this same line of this same file in its raw unit (rupees), i.e. the file's own number without the conversion to crore. Stored profit -3522608.0 is not that line. What the stored figure was: power of ten (1e7).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "MANAS",
+   "qe": "20210930",
+   "basis": "con",
+   "was": -3522608.0,
+   "fixed": -0.35,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 540402 shows no consolidated filing for this quarter). It follows the standalone correction read from NonBanking_540402_13112021131620.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ONEGLOBAL",
+   "qe": "20200331",
+   "basis": "std",
+   "was": 0.25,
+   "fixed": -0.22,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): OVERSEAS SYNTHETICS LIMITED (BSE 514330, ISIN INE670O01013 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_514330_3072020194633.xml, standalone 3-month column (OneD, 2020-01-01 to 2020-03-31) ending 20200331: profit before tax -0.2204, tax expense 0.0000 -> profit for the period -0.2204 (the file's own arithmetic closes). Second check: the same file's revenue from operations -0.0001 equals our stored revenue -0.0, which pins the company, the quarter and the unit. Stored profit 0.25 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ONEGLOBAL",
+   "qe": "20200331",
+   "basis": "con",
+   "was": 0.25,
+   "fixed": -0.22,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 514330 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_514330_3072020194633.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "ONEGLOBAL",
+   "qe": "20220630",
+   "basis": "std",
+   "was": 0.73,
+   "fixed": 0.12,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): ONE GLOBAL SERVICE PROVIDER LIMITED (BSE 514330, ISIN INE670O01013 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_514330_138202218498.xml, standalone 3-month column (OneD, 2022-04-01 to 2022-06-30) ending 20220630: profit before tax 0.1294, tax expense 0.0055 -> profit for the period 0.1239 (the file's own arithmetic closes). Second check: the same file's revenue from operations 2.0856 equals our stored revenue 2.09, which pins the company, the quarter and the unit. Stored profit 0.73 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "ONEGLOBAL",
+   "qe": "20220630",
+   "basis": "con",
+   "was": 0.73,
+   "fixed": 0.12,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 514330 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_514330_138202218498.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "SHRIKRISH",
+   "qe": "20200930",
+   "basis": "con",
+   "was": 0.33,
+   "fixed": 2.1,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SHRI KRISHNA DEVCON LIMITED (BSE 531080, ISIN INE997I01012 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_531080_13112020163244.xml, consolidated 3-month column (OneD, 2020-07-01 to 2020-09-30) ending 20200930: profit before tax 2.8109, tax expense 0.7063 -> profit for the period 2.1046 (the file's own arithmetic closes). Second check: the same file's revenue from operations 8.0188 equals our stored revenue 8.02, which pins the company, the quarter and the unit. Stored profit 0.33 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SHRIKRISH",
+   "qe": "20210630",
+   "basis": "con",
+   "was": 2.1,
+   "fixed": -0.5,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SHRI KRISHNA DEVCON LIMITED (BSE 531080, ISIN INE997I01012 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_531080_1382021172642.xml, consolidated 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax -0.6664, tax expense -0.1677 -> profit for the period -0.4987 (the file's own arithmetic closes). Second check: the same file's revenue from operations 0.5349 equals our stored revenue 0.53, which pins the company, the quarter and the unit. Stored profit 2.1 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SHRIKRISH",
+   "qe": "20240630",
+   "basis": "con",
+   "was": 4.3,
+   "fixed": 1.3,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Shri Krishna Devcon Limited (BSE 531080, ISIN INE997I01012 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_531080_1482024133947.xml, consolidated 3-month column (OneD, 2024-04-01 to 2024-06-30) ending 20240630: profit before tax 1.7297, tax expense 0.4337 -> profit for the period 1.2960 (the file's own arithmetic closes). Second check: the same file's revenue from operations 6.6680 equals our stored revenue 6.67, which pins the company, the quarter and the unit. Stored profit 4.3 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20200630",
+   "basis": "std",
+   "was": 0.21,
+   "fixed": -0.4,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): A K SPINTEX LIMITED (BSE 539300, ISIN INE671K01019 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539300_1482020155828.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax -0.4015, tax expense 0.0000 -> profit for the period -0.4015 (the file's own arithmetic closes). Second check: the same file's revenue from operations 3.1041 equals our stored revenue 3.1, which pins the company, the quarter and the unit. Stored profit 0.21 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20200630",
+   "basis": "con",
+   "was": 0.21,
+   "fixed": -0.4,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539300 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539300_1482020155828.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20201231",
+   "basis": "std",
+   "was": 0.04,
+   "fixed": 0.76,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): A.K. SPINTEX LIMITED (BSE 539300, ISIN INE671K01019 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539300_13220211243.xml, standalone 3-month column (OneD, 2020-10-01 to 2020-12-31) ending 20201231: profit before tax 0.8675, tax expense 0.1088 -> profit for the period 0.7587 (the file's own arithmetic closes). Second check: the same file's revenue from operations 16.9598 equals our stored revenue 16.96, which pins the company, the quarter and the unit. Stored profit 0.04 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20201231",
+   "basis": "con",
+   "was": 0.04,
+   "fixed": 0.76,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539300 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539300_13220211243.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20210630",
+   "basis": "std",
+   "was": 0.12,
+   "fixed": 0.02,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): A.K. SPINTEX LIMITED (BSE 539300, ISIN INE671K01019 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539300_1482021121147.xml, standalone 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax 0.0207, tax expense 0.0032 -> profit for the period 0.0175 (the file's own arithmetic closes). Second check: the same file's revenue from operations 8.9913 equals our stored revenue 8.99, which pins the company, the quarter and the unit. Stored profit 0.12 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20210630",
+   "basis": "con",
+   "was": 0.12,
+   "fixed": 0.02,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539300 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539300_1482021121147.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20210930",
+   "basis": "std",
+   "was": 4.33,
+   "fixed": 0.04,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): A K SPINTEX LIMITED (BSE 539300, ISIN INE671K01019 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539300_11112021154423.xml, standalone 3-month column (OneD, 2021-07-01 to 2021-09-30) ending 20210930: profit before tax 0.0505, tax expense 0.0079 -> profit for the period 0.0426 (the file's own arithmetic closes). Second check: the same file's revenue from operations 17.0508 equals our stored revenue 17.05, which pins the company, the quarter and the unit. Stored profit 4.33 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20210930",
+   "basis": "con",
+   "was": 4.33,
+   "fixed": 0.04,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539300 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539300_11112021154423.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20240930",
+   "basis": "std",
+   "was": 3.04,
+   "fixed": 1.87,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): A K SPINTEX LIMITED (BSE 539300, ISIN INE671K01019 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_539300_13112024155744.xml, standalone 3-month column (OneD, 2024-07-01 to 2024-09-30) ending 20240930: profit before tax 2.5864, tax expense 0.7180 -> profit for the period 1.8684 (the file's own arithmetic closes). Second check: the same file's revenue from operations 26.6117 equals our stored revenue 26.61, which pins the company, the quarter and the unit. Stored profit 3.04 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20240930",
+   "basis": "con",
+   "was": 3.04,
+   "fixed": 1.87,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 539300 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_539300_13112024155744.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "SUNRAKSHAK",
+   "qe": "20250630",
+   "basis": "con",
+   "was": 0.74,
+   "fixed": 6.52,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): SUNRAKSHAKK INDUSTRIES INDIA LIMITED (BSE 539300, ISIN INE671K01019 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_539300_1482025162137.xml, consolidated 3-month column (OneD, 2025-04-01 to 2025-06-30) ending 20250630: profit before tax 8.0101, tax expense 1.4901 -> profit for the period 6.5200 (the file's own arithmetic closes). Second check: an independent reading of the result document in the all-stock store (source vision) holds the same figure 6.52; no revenue on either side to pin. Stored profit 0.74 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20210630",
+   "basis": "std",
+   "was": 0.06,
+   "fixed": 1.99,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_682021153613.xml, standalone 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax 2.3261, tax expense 0.3369 -> profit for the period 1.9892 (the file's own arithmetic closes). Second check: the same file's revenue from operations 5.9761 equals our stored revenue 5.98, which pins the company, the quarter and the unit. Stored profit 0.06 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20210630",
+   "basis": "con",
+   "was": 0.06,
+   "fixed": 1.99,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_682021153738.xml, consolidated 3-month column (OneD, 2021-04-01 to 2021-06-30) ending 20210630: profit before tax 2.3260, tax expense 0.3369 -> profit for the period 1.9891 (the file's own arithmetic closes). Second check: the same file's revenue from operations 5.9761 equals our stored revenue 5.98, which pins the company, the quarter and the unit. Stored profit 0.06 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20210930",
+   "basis": "std",
+   "was": -0.05,
+   "fixed": 3.05,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_211202114516.xml, standalone 3-month column (OneD, 2021-07-01 to 2021-09-30) ending 20210930: profit before tax 3.6548, tax expense 0.6001 -> profit for the period 3.0547 (the file's own arithmetic closes). Second check: the same file's revenue from operations 7.9821 equals our stored revenue 7.98, which pins the company, the quarter and the unit. Stored profit -0.05 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20210930",
+   "basis": "con",
+   "was": -0.05,
+   "fixed": 3.05,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_2112021145229.xml, consolidated 3-month column (OneD, 2021-07-01 to 2021-09-30) ending 20210930: profit before tax 3.6546, tax expense 0.6001 -> profit for the period 3.0545 (the file's own arithmetic closes). Second check: the same file's revenue from operations 7.9821 equals our stored revenue 7.98, which pins the company, the quarter and the unit. Stored profit -0.05 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20211231",
+   "basis": "std",
+   "was": 2.97,
+   "fixed": -0.17,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_92202211526.xml, standalone 3-month column (OneD, 2021-10-01 to 2021-12-31) ending 20211231: profit before tax -0.0068, tax expense 0.1654 -> profit for the period -0.1722 (the file's own arithmetic closes). Second check: the same file's revenue from operations 9.5043 equals our stored revenue 9.5, which pins the company, the quarter and the unit. Stored profit 2.97 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20211231",
+   "basis": "con",
+   "was": 2.97,
+   "fixed": -0.17,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_922022115321.xml, consolidated 3-month column (OneD, 2021-10-01 to 2021-12-31) ending 20211231: profit before tax -0.0074, tax expense 0.1654 -> profit for the period -0.1728 (the file's own arithmetic closes). Second check: the same file's revenue from operations 9.5043 equals our stored revenue 9.5, which pins the company, the quarter and the unit. Stored profit 2.97 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20220930",
+   "basis": "std",
+   "was": 0.06,
+   "fixed": 3.31,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_21102022153338.xml, standalone 3-month column (OneD, 2022-07-01 to 2022-09-30) ending 20220930: profit before tax 4.3497, tax expense 1.0438 -> profit for the period 3.3059 (the file's own arithmetic closes). Second check: the same file's revenue from operations 6.5898 equals our stored revenue 6.59, which pins the company, the quarter and the unit. Stored profit 0.06 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20220930",
+   "basis": "con",
+   "was": 0.06,
+   "fixed": 3.31,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Taneja Aerospace and Aviation Limited (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_21102022153518.xml, consolidated 3-month column (OneD, 2022-07-01 to 2022-09-30) ending 20220930: profit before tax 4.3497, tax expense 1.0438 -> profit for the period 3.3059 (the file's own arithmetic closes). Second check: the same file's revenue from operations 6.5898 equals our stored revenue 6.59, which pins the company, the quarter and the unit. Stored profit 0.06 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20221231",
+   "basis": "std",
+   "was": -0.05,
+   "fixed": 2.97,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): TANEJA AEROSPACE AND AVIATION LIMITED (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_2512023153627.xml, standalone 3-month column (OneD, 2022-10-01 to 2022-12-31) ending 20221231: profit before tax 4.4942, tax expense 1.5286 -> profit for the period 2.9656 (the file's own arithmetic closes). Second check: the same file's revenue from operations 9.1768 equals our stored revenue 9.18, which pins the company, the quarter and the unit. Stored profit -0.05 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "TANAA",
+   "qe": "20221231",
+   "basis": "con",
+   "was": -0.05,
+   "fixed": 2.97,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): TANEJA AEROSPACE AND AVIATION LIMITED (BSE 522229, ISIN INE692C01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522229_2512023153741.xml, consolidated 3-month column (OneD, 2022-10-01 to 2022-12-31) ending 20221231: profit before tax 4.4942, tax expense 1.5286 -> profit for the period 2.9656 (the file's own arithmetic closes). Second check: the same file's revenue from operations 9.1768 equals our stored revenue 9.18, which pins the company, the quarter and the unit. Stored profit -0.05 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KOTIC",
+   "qe": "20231231",
+   "basis": "std",
+   "was": 6433.56,
+   "fixed": -4.07,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): KOTHARI INDUSTRIAL CORPORATION LIMITED (BSE 509732, ISIN INE972A01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_509732_1522024194045.xml, standalone 3-month column (OneD, 2023-10-01 to 2023-12-31) ending 20231231: profit before tax -4.0652, tax expense 0.0000 -> profit for the period -4.0652 (the file's own arithmetic closes). Second check: the same file's revenue from operations 2.1663 equals our stored revenue 2.17, which pins the company, the quarter and the unit. Stored profit 6433.56 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KOTIC",
+   "qe": "20231231",
+   "basis": "con",
+   "was": 0.11,
+   "fixed": -4.07,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): KOTHARI INDUSTRIAL CORPORATION LIMITED (BSE 509732, ISIN INE972A01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_509732_1522024195029.xml, consolidated 3-month column (OneD, 2023-10-01 to 2023-12-31) ending 20231231: profit before tax -4.0663, tax expense 0.0000 -> profit for the period -4.0663 (the file's own arithmetic closes). Second check: the same file's revenue from operations 2.1663 equals our stored revenue 2.17, which pins the company, the quarter and the unit. Stored profit 0.11 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KOTIC",
+   "qe": "20240331",
+   "basis": "std",
+   "was": 0.11,
+   "fixed": -15.52,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): KOTHARI INDUSTRIAL CORPORATION LIMITED (BSE 509732, ISIN INE972A01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_509732_3052024185736.xml, standalone 3-month column (OneD, 2024-01-01 to 2024-03-31) ending 20240331: profit before tax -15.5171, tax expense 0.0000 -> profit for the period -15.5171 (the file's own arithmetic closes). Second check: the same file's revenue from operations 3.5005 equals our stored revenue 3.5, which pins the company, the quarter and the unit. Stored profit 0.11 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "KOTIC",
+   "qe": "20240331",
+   "basis": "con",
+   "was": 0.11,
+   "fixed": -15.52,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): KOTHARI INDUSTRIAL CORPORATION LIMITED (BSE 509732, ISIN INE972A01020 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_509732_3052024185928.xml, consolidated 3-month column (OneD, 2024-01-01 to 2024-03-31) ending 20240331: profit before tax -15.5193, tax expense 0.0000 -> profit for the period -15.5193 (the file's own arithmetic closes). Second check: the same file's revenue from operations 3.5005 equals our stored revenue 3.5, which pins the company, the quarter and the unit. Stored profit 0.11 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20200331",
+   "basis": "std",
+   "was": 0.8,
+   "fixed": 5.25,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Voith Paper Fabrics India Limited (BSE 522122, ISIN INE285C01015 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522122_3172020171038.xml, standalone 3-month column (OneD, 2020-01-01 to 2020-03-31) ending 20200331: profit before tax 7.1780, tax expense 1.9230 -> profit for the period 5.2550 (the file's own arithmetic closes). Second check: the same file's revenue from operations 26.5570 equals our stored revenue 26.56, which pins the company, the quarter and the unit. Stored profit 0.8 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20200331",
+   "basis": "con",
+   "was": 0.8,
+   "fixed": 5.25,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 522122 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_522122_3172020171038.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20200630",
+   "basis": "std",
+   "was": -0.7,
+   "fixed": 4.55,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Voith Paper Fabrics India Limited (BSE 522122, ISIN INE285C01015 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_522122_1182020142845.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax 6.1260, tax expense 1.5760 -> profit for the period 4.5500 (the file's own arithmetic closes). Second check: the same file's revenue from operations 23.0940 equals our stored revenue 23.09, which pins the company, the quarter and the unit. Stored profit -0.7 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20200630",
+   "basis": "con",
+   "was": -0.7,
+   "fixed": 4.55,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 522122 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_522122_1182020142845.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20250630",
+   "basis": "std",
+   "was": 0.6,
+   "fixed": 12.58,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Voith Paper Fabrics India Limited (BSE 522122, ISIN INE285C01015 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_522122_782025144355.xml, standalone 3-month column (OneD, 2025-04-01 to 2025-06-30) ending 20250630: profit before tax 16.8170, tax expense 4.2340 -> profit for the period 12.5830 (the file's own arithmetic closes). Second check: the same file's revenue from operations 52.7750 equals our stored revenue 52.77, which pins the company, the quarter and the unit. Stored profit 0.6 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20250630",
+   "basis": "con",
+   "was": 0.6,
+   "fixed": 12.58,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 522122 shows no consolidated filing for this quarter). It follows the standalone correction read from Integrated_Finance_Ind_As_522122_782025144355.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20250930",
+   "basis": "std",
+   "was": 81.89,
+   "fixed": 11.52,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Voith Paper Fabrics India Limited (BSE 522122, ISIN INE285C01015 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_522122_13112025214718.xml, standalone 3-month column (OneD, 2025-07-01 to 2025-09-30) ending 20250930: profit before tax 15.3980, tax expense 3.8740 -> profit for the period 11.5240 (the file's own arithmetic closes). Second check: the same file's revenue from operations 53.2360 equals our stored revenue 53.24, which pins the company, the quarter and the unit. Stored profit 81.89 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "VOITHPAPR",
+   "qe": "20250930",
+   "basis": "con",
+   "was": 81.89,
+   "fixed": 11.52,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 522122 shows no consolidated filing for this quarter). It follows the standalone correction read from Integrated_Finance_Ind_As_522122_13112025214718.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "NATIONSTD",
+   "qe": "20250930",
+   "basis": "std",
+   "was": 8.5,
+   "fixed": 4.26,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): National Standard (India) Limited (BSE 504882, ISIN INE166R01015 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_504882_16102025183614.xml, standalone 3-month column (OneD, 2025-07-01 to 2025-09-30) ending 20250930: profit before tax 5.8312, tax expense 1.5746 -> profit for the period 4.2566 (the file's own arithmetic closes). Second check: the same file's revenue from operations 17.2518 equals our stored revenue 17.25, which pins the company, the quarter and the unit. Stored profit 8.5 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "NATIONSTD",
+   "qe": "20250930",
+   "basis": "con",
+   "was": 8.5,
+   "fixed": 4.26,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 504882 shows no consolidated filing for this quarter). It follows the standalone correction read from Integrated_Finance_Ind_As_504882_16102025183614.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "HINDADH",
+   "qe": "20200630",
+   "basis": "std",
+   "was": 8.75,
+   "fixed": 2.68,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): HINDUSTAN ADHESIVES LIMITED (BSE 514428, ISIN INE074C01013 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_514428_1592020165054.xml, standalone 3-month column (OneD, 2020-04-01 to 2020-06-30) ending 20200630: profit before tax 2.6800, tax expense 0.0000 -> profit for the period 2.6800 (the file's own arithmetic closes). Second check: the same file's revenue from operations 42.3600 equals our stored revenue 42.36, which pins the company, the quarter and the unit. Stored profit 8.75 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HINDADH",
+   "qe": "20200630",
+   "basis": "con",
+   "was": 8.75,
+   "fixed": 2.68,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 514428 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_514428_1592020165054.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "HINDADH",
+   "qe": "20220930",
+   "basis": "std",
+   "was": 5.09,
+   "fixed": 1.84,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): HINDUSTAN ADHESIVES LIMITED (BSE 514428, ISIN INE074C01013 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_514428_15112022112234.xml, standalone 3-month column (OneD, 2022-07-01 to 2022-09-30) ending 20220930: profit before tax 2.3800, tax expense 0.5400 -> profit for the period 1.8400 (the file's own arithmetic closes). Second check: the same file's revenue from operations 73.3100 equals our stored revenue 73.31, which pins the company, the quarter and the unit. Stored profit 5.09 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HAZOOR",
+   "qe": "20211231",
+   "basis": "std",
+   "was": 0.24,
+   "fixed": 0.15,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Hazoor Multi Projects Limited (BSE 532467, ISIN INE550F01031 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_532467_1422022191611.xml, standalone 3-month column (OneD, 2021-10-01 to 2021-12-31) ending 20211231: profit before tax 0.2645, tax expense 0.1125 -> profit for the period 0.1520 (the file's own arithmetic closes). Second check: the same file's revenue from operations 5.3288 equals our stored revenue 5.33, which pins the company, the quarter and the unit. Stored profit 0.24 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HAZOOR",
+   "qe": "20211231",
+   "basis": "con",
+   "was": 0.24,
+   "fixed": 0.15,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 532467 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_532467_1422022191611.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "HAZOOR",
+   "qe": "20221231",
+   "basis": "std",
+   "was": 0.15,
+   "fixed": 13.17,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Hazoor Multi Projects Limited (BSE 532467, ISIN INE550F01031 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_532467_3112023134924.xml, standalone 3-month column (OneD, 2022-10-01 to 2022-12-31) ending 20221231: profit before tax 17.6668, tax expense 4.4936 -> profit for the period 13.1731 (the file's own arithmetic closes). Second check: the same file's revenue from operations 189.0303 equals our stored revenue 189.03, which pins the company, the quarter and the unit. Stored profit 0.15 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HAZOOR",
+   "qe": "20221231",
+   "basis": "con",
+   "was": 0.15,
+   "fixed": 13.17,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 532467 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_532467_3112023134924.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "POEL",
+   "qe": "20251231",
+   "basis": "con",
+   "was": 851.48,
+   "fixed": 9.09,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): POCL ENTERPRISES LIMITED (BSE 539195, ISIN INE035S01028 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_539195_132202619313.xml, consolidated 3-month column (OneD, 2025-10-01 to 2025-12-31) ending 20251231: profit before tax 11.8273, tax expense 3.3155 (plus discontinued operations 0.0000 and share of associates 0.5813) -> profit for the period 9.0931 (the file's own arithmetic closes). Second check: the same file's revenue from operations 364.4162 equals our stored revenue 364.42, which pins the company, the quarter and the unit. Stored profit 851.48 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "POEL",
+   "qe": "20260331",
+   "basis": "con",
+   "was": 70.23,
+   "fixed": 12.8,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): POCL ENTERPRISES LIMITED (BSE 539195, ISIN INE035S01028 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_539195_255202619595.xml, consolidated 3-month column (OneD, 2026-01-01 to 2026-03-31) ending 20260331: profit before tax 12.9789, tax expense 3.2766 (plus discontinued operations 0.0000 and share of associates 3.0976) -> profit for the period 12.7999 (the file's own arithmetic closes). Second check: the same file's revenue from operations 332.2855 equals our stored revenue 332.29, which pins the company, the quarter and the unit. Stored profit 70.23 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HAWKINCOOK",
+   "qe": "20241231",
+   "basis": "std",
+   "was": 8.0,
+   "fixed": 21.2,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Hawkins Cookers Limited (BSE 508486, ISIN INE979B01015 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_508486_3112025101121.xml, standalone 3-month column (OneD, 2024-10-01 to 2024-12-31) ending 20241231: profit before tax 28.6350, tax expense 7.4350 -> profit for the period 21.2000 (the file's own arithmetic closes). Second check: the same file's revenue from operations 285.7040 equals our stored revenue 285.7, which pins the company, the quarter and the unit. Stored profit 8.0 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HAWKINCOOK",
+   "qe": "20241231",
+   "basis": "con",
+   "was": 8.0,
+   "fixed": 21.2,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 508486 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_508486_3112025101121.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "HAWKINCOOK",
+   "qe": "20250331",
+   "basis": "std",
+   "was": -7.0,
+   "fixed": 34.37,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): HAWKINS COOKERS LIMITED (BSE 508486, ISIN INE979B01016 in the file; Rs crore). Primary: the company's own BSE results XBRL Integrated_Finance_Ind_As_508486_136202593634.xml, standalone 3-month column (OneD, 2025-01-01 to 2025-03-31) ending 20250331: profit before tax 46.9100, tax expense 12.5400 -> profit for the period 34.3700 (the file's own arithmetic closes). Second check: the same file's revenue from operations 306.6600 equals our stored revenue 306.66, which pins the company, the quarter and the unit. Stored profit -7.0 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "HAWKINCOOK",
+   "qe": "20250331",
+   "basis": "con",
+   "was": -7.0,
+   "fixed": 34.37,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 508486 shows no consolidated filing for this quarter). It follows the standalone correction read from Integrated_Finance_Ind_As_508486_136202593634.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "WELSPLSOL",
+   "qe": "20201231",
+   "basis": "std",
+   "was": -3.81,
+   "fixed": -17.04,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Welspun Specialty Solutions Limited (Erstwhile RMG Alloy Steel Limited) (BSE 500365, ISIN INE731F01037 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500365_62202113188.xml, standalone 3-month column (OneD, 2020-10-01 to 2020-12-31) ending 20201231: profit before tax -17.0400, tax expense 0.0000 -> profit for the period -17.0400 (the file's own arithmetic closes). Second check: the same file's revenue from operations 17.8300 equals our stored revenue 17.83, which pins the company, the quarter and the unit. Stored profit -3.81 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "WELSPLSOL",
+   "qe": "20201231",
+   "basis": "con",
+   "was": -3.81,
+   "fixed": -17.04,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500365 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500365_62202113188.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "WELSPLSOL",
+   "qe": "20210930",
+   "basis": "std",
+   "was": -3317.0,
+   "fixed": -11.01,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Welspun Specialty Solutions Limited (Erstwhile RMG Alloy Steel Limited) (BSE 500365, ISIN INE731F01037 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500365_2112021184641.xml, standalone 3-month column (OneD, 2021-07-01 to 2021-09-30) ending 20210930: profit before tax -11.0126, tax expense 0.0000 -> profit for the period -11.0126 (the file's own arithmetic closes). Second check: the same file's revenue from operations 20.7127 equals our stored revenue 20.71, which pins the company, the quarter and the unit. Stored profit -3317.0 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "WELSPLSOL",
+   "qe": "20210930",
+   "basis": "con",
+   "was": -3317.0,
+   "fixed": -11.01,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500365 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500365_2112021184641.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
+  },
+  {
+   "sym": "WELSPLSOL",
+   "qe": "20211231",
+   "basis": "std",
+   "was": -1.7,
+   "fixed": -9.07,
+   "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Welspun Specialty Solutions Limited (Erstwhile RMG Alloy Steel Limited) (BSE 500365, ISIN INE731F01037 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_500365_1022022133353.xml, standalone 3-month column (OneD, 2021-10-01 to 2021-12-31) ending 20211231: profit before tax -9.0721, tax expense 0.0000 -> profit for the period -9.0721 (the file's own arithmetic closes). Second check: the same file's revenue from operations 39.7099 equals our stored revenue 39.71, which pins the company, the quarter and the unit. Stored profit -1.7 is not that line. What the stored figure was: not identified (matches no line read).",
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "WELSPLSOL",
+   "qe": "20211231",
+   "basis": "con",
+   "was": -1.7,
+   "fixed": -9.07,
+   "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)",
+   "why": "OUR ERROR (all-stock audit 2026-11-22): the consolidated slot held the same wrong figure as the standalone slot (a copy; BSE's results listing for 500365 shows no consolidated filing for this quarter). It follows the standalone correction read from Main_Ind_As_500365_1022022133353.xml (see the std entry of this cell); it is still a copy of standalone, not a consolidated reading."
   }
  ],
  "retracted": [
