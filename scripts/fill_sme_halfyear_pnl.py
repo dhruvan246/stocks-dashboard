@@ -142,6 +142,9 @@ def main():
     ap.add_argument("--plan", help="write every target with its verdict and values to this JSON")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--force-retract", action="store_true", help="allow a retraction larger than max(50, 5%% of the journal)")
+    ap.add_argument("--retract", action="append", default=[], metavar="SYM|QE|std|con",
+                    help="retract this journalled row and refill it from the latest filing that prints the page's row "
+                         "(a company re-filed the same half; runbook §213e). Repeatable.")
     a = ap.parse_args()
     if a.check:
         sys.exit(check())
@@ -199,9 +202,16 @@ def main():
         F = slice_of(sym)
         prow = (F.get("revop") or {}).get(qe) or []
         prof = ({r[0]: r for r in (F.get("fund") or [])}.get(int(qe)) or [None] * 5)[1 if b == "s" else 3]
+        # the profit matched: the filing's own, or the signed results PDF's when a reviewed correction moved the page's
+        # profit off the XBRL (v["pdf"] = {f, p, pat}: the statement read by eye; TIRUPATI, runbook §213e)
+        pats = [v["pat"]] + ([v["pdf"]["pat"]] if isinstance(v.get("pdf"), dict) and v["pdf"].get("pat") is not None else [])
         return (len(prow) > i and prow[i] is not None and abs(prow[i] - v["rev"]) <= EQ and prof is not None
-                and R.same_row(prof, v["pat"]))
-    stale = [k for k, v in journal.items() if k.count("|") == 2 and isinstance(v, dict) and not row_ok(k, v)]
+                and any(R.same_row(prof, p_) for p_ in pats))
+    for k in a.retract:
+        if k not in journal:
+            sys.exit("ABORT: --retract %s is not in the journal" % k)
+    stale = [k for k, v in journal.items() if k.count("|") == 2 and isinstance(v, dict)
+             and (k in a.retract or not row_ok(k, v))]
     n_jr = sum(1 for k in journal if k.count("|") == 2)
     if len(stale) > max(50, n_jr // 20) and not a.force_retract:
         sys.exit("ABORT: %d of %d journalled rows lost their proof — more than expected; check row_periods / the slices, "

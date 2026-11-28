@@ -152,7 +152,9 @@ def same_sum(a, b):          # the §181d year gate: H1 + H2 == FY
 
 
 def same_row(a, b):          # a stored figure equals the filing's (both 2-dp crore)
-    return abs(a - b) <= 0.02
+    # rounded before the compare: 7.11 - 7.09 is 0.020000000000000462 in binary floating point, 7.10 - 7.08 is
+    # 0.019999999999999574 — the same two-paise gap passed or failed by accident (runbook §213e)
+    return round(abs(a - b), 6) <= 0.02
 
 
 def proves(s, col, m):
