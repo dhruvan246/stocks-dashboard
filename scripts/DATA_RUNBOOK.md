@@ -31081,6 +31081,13 @@ from its file (OtherInstitutions shares / total; the tool's `d1` is sometimes 2 
   labelled "Other", so not unnamed), NAKSH Mar-20 (named + labelled + unnamed mix), RAMINFO Mar-20 (file has no total).
 - Smaller one-quarter blips went in under the rule although the next filing shows nothing foreign (THAKKERS 0.95,
   INDSUCR 0.98, CONTCHM 0.65, HITTCO 0.38) — the filing's own line, flagged to the user.
+- **2026-11-28 hand reads of the not-done ones.** RAMINFO Mar-20 FILLED: Institutions 570 sh = MF 220 (DII 0.0033) + Any
+  Other 350 unnamed (FII 0.0052); total 6,713,640 (the tool's d1 0.0085 wrongly took the whole 570). JAGAJITIND x4 HELD:
+  unnamed Any Other 1,714,817 sh shown as 8.19 % on a base of ~20.94 M (promoter 15,645,365 = 74.72 %) while the file
+  tags totals of 25,210,000 and 46,148,112; neighbours store 0.02 % — the rule would give FII 8.19 %, a >5 pp jump.
+  NAKSH Mar-20 HELD: Institutions 456,000 sh are all "Any Other" = Aryaman Capital Markets 44,000 (named), Clearing
+  Member 12,000, HUF 4,000 and 396,000 unnamed (6.02 %); next quarter stores FII 0 — the filer has put public holders
+  under Institutions (the ALNATRD pattern). LUDLOWJUT x7: rows labelled "Other", not unnamed — left held.
 
 ## §247 — Site-wide redesign "Look C" (2026-11-22, user chose Look C, then "apply to all")
 
