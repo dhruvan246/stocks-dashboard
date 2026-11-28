@@ -1041,7 +1041,8 @@ def build(cache, window=None):
             if r_[3]: code_isins[str(r_[0])].add(str(r_[3]).upper())
     except Exception as e:
         print("WARN bse_universe.json unreadable (%s)" % e)
-    by_id_sym = {str(v): k for k, v in bs.get("by_id", {}).items()}
+    import bse_resolve as _BRk
+    by_id_sym = _BRk.page_code2sym(bs.get("by_id", {}))   # a conflict-ledger scrip's page key is '<T>-BSE' (2026-11-28)
     # a scrip's FORMER ISIN, measured on BSE's own bhavcopy (not in bse_universe, which carries today's): 511628 traded as
     # INE417D01012 on 2020-03-31 .. 2021-01-04 (now INE417D01020) - its Mar-2020 SHP prints "INS417D01012" (§180g)
     for c_, i_ in FORMER_ISIN.items(): code_isins[c_] |= set(i_)
