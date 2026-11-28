@@ -1155,7 +1155,9 @@ def handle_sme(code, miss, dl, code2tk, xbrl_symbol, stored=None):
         # (fill-only) and build_row_periods marks it 6 months from that proof ("bse-pf", ISIN-joined). The NSE stores are
         # never given a half (they carry no row length); before this change the half was held.
         kind = "bse" if (d["how"] == "half" or not tgt) else "nse"
-        if d["how"] == "quarter" and not d.get("derived"):
+        # a q1q2q3q4 quarter's OneD carries the filer's wrong six-month label, which the main-board parsers reject
+        # (they returned None for MCCHRLS-B Mar-25): its figures are the decision's own OneD column, like a derived quarter
+        if d["how"] == "quarter" and not d.get("derived") and (d.get("pf") or {}).get("how") != "q1q2q3q4":
             vals = parse_values(src["xml"], basis, src.get("fname"))   # the OneD quarter, exactly as a main-board filing
         else:
             vals = {"pat_s": None, "pat_c": None, "rev_s": None, "rev_c": None, "op_s": None, "op_c": None,

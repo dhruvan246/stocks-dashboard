@@ -247,4 +247,16 @@ by = {g["qe"]: g for g in got}
 check("handle_sme q2 record", not by[20200930]["half"] and by[20200930]["rev_s"] == 153.51 and by[20200930]["pat_s"] == 3.5
       and by[20200930]["pf"]["how"] == "h1-q1" and by[20200930]["kind"] == "bse" and by[20200930]["op_s"] is None)
 check("handle_sme q2 June row not emitted", 20200630 not in by)
+# 18. handle_sme end to end for the mislabelled Jan-Mar quarter: figures are the OneD column (the parsers reject the
+#     six-month label and once returned None for MCCHRLS-B Mar-25)
+td3 = tempfile.mkdtemp()
+s, d, m, j = qyear()
+dl = []
+for f in (j, s, d, m):
+    p = os.path.join(td3, f["fname"]); open(p, "w").write(f["xml"]); dl.append((p, f["fname"], ""))
+got, held = F.handle_sme(CODE, None, dl, {CODE: None}, _NoNse, stored={})
+by = {g["qe"]: g for g in got}
+check("handle_sme q4 record", 20210331 in by and not by[20210331]["half"] and by[20210331]["pf"]["how"] == "q1q2q3q4"
+      and by[20210331]["rev_s"] == round(QV[3][0] * K / 1e7, 2) and by[20210331]["pat_s"] == round(QV[3][1] * K / 1e7, 2)
+      and by[20210331]["rev_s"] is not None)
 print("ok — %d checks" % n[0])
