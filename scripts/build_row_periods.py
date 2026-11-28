@@ -204,7 +204,8 @@ def page_resolver(fin_dir):
         while s in rmap and s not in seen and rmap[s] != s:
             seen.add(s); s = rmap[s]
         return s
-    code2tk = {str(v): k for k, v in json.load(open(os.path.join(HERE, "bse_scrips.json"), encoding="utf-8"))["by_id"].items()}
+    import bse_resolve as _BRk
+    code2tk = _BRk.page_code2sym(json.load(open(os.path.join(HERE, "bse_scrips.json"), encoding="utf-8"))["by_id"])
     have = {f[:-5] for f in os.listdir(fin_dir) if f.endswith(".json")}
     sys.path.insert(0, HERE)
     from build_stock_fin import slug, nse_tape_isin

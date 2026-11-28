@@ -616,7 +616,7 @@ def targets(today, extra=None):
     # routes (history / vision) stored rev+PAT without detail, so the page lacked detail for those quarters and the
     # px-only test never targeted them (BSE-only detail at the latest Jun quarter: 7 of 2,159). Detail is keyed by the
     # BSE ticker; a ticker that is also an NSE tape key never takes BSE detail (apply's clash guard), so it is not chased.
-    code2tk = {str(v): k for k, v in json.load(open(os.path.join(HERE, "bse_scrips.json")))["by_id"].items()}
+    code2tk = bse_resolve.page_code2sym(json.load(open(os.path.join(HERE, "bse_scrips.json")))["by_id"])
     due = due_quarters(today)
     filed = early_filed(due)
     early = []
@@ -671,7 +671,7 @@ def fetch(budget, fills_path, from_dir=None, codes=None, extra=None):
     today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()   # IST day (runners are UTC)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     bs = json.load(open(os.path.join(HERE, "bse_scrips.json")))
-    code2tk = {str(v): k for k, v in bs["by_id"].items()}
+    code2tk = bse_resolve.page_code2sym(bs["by_id"])   # conflict-ledger scrips -> their own '<T>-BSE' page
     fills = []
     tmpd = os.path.join(os.environ.get("RUNNER_TEMP") or "/tmp", "bse_xbrl_dl"); os.makedirs(tmpd, exist_ok=True)
     try:
@@ -1034,7 +1034,7 @@ def heal_sme(src_dir, dry=False):
     bfd = json.load(open(bf_p, encoding="utf-8")); px = bfd.get("px", {})
     xl = json.loads(gzip.decompress(open(x_p, "rb").read()))
     smes = sme_codes()
-    code2tk = {str(v): k for k, v in json.load(open(os.path.join(HERE, "bse_scrips.json")))["by_id"].items()}
+    code2tk = bse_resolve.page_code2sym(json.load(open(os.path.join(HERE, "bse_scrips.json")))["by_id"])
     pop = {c: sorted(q for q, cell in px[c].items() if isinstance(cell, dict) and cell.get("src") == "bse-xbrl")
            for c in px if c in smes}
     pop = {c: q for c, q in pop.items() if q}
