@@ -30634,6 +30634,19 @@ A check that would have caught MAKS without a person: the cash-flow statement's 
 
 **Before the full run:** build the cash-flow PBT cross-check, take the LAST profit row before EPS, treat any "from <date>" header as a stub, flag a company whose CIN year falls inside the printed years, and read the Indian-GAAP balance sheet. Until then count on a page check per stock.
 
+**Full run counts (2026-11-29, batches b01–b11, hand path, strict reader + page checks).** 473 symbols were attempted: 457 had a prospectus by ISIN or by an earlier name, plus 16 of the 19 with no row under the current name that were found on NSE's list (b11).
+- 409 stocks written to `docs/ipo_fin`. Their full-year P&L years proven: 258 with 3 or more, 42 with 2, 18 with 1, and 91 with a balance sheet or cash flow only.
+- 59 held, with nothing stored. Examples: NIRMAN/FROG/AMBEY, text layouts the strict reader does not read, and IDEALTECHO, whose only column was our error.
+- 6 skipped as old documents: PARAMPARA and ALCODIS (earlier-name prospectuses from 2016–17), and JAIPURKURT, LGHL, HPIL and TEMBO (every period before 2020-03-31).
+- 2 no_document: ETL (the only NSE row is a different issuer) and DIL (no NSE row). The SEBI list was not searched.
+- The 57 symbols with a 2019 first bar (`~/stocks-cache/smeE/skipped_2019.json`) were not attempted.
+- The top hold reasons: a cash-flow total not printed; no revenue/total-income/total-expenses row in order; two grand totals not printed; no date over the column.
+
+Every push was fill-only, with changed existing 0 against origin/main, except the commits that corrected our own files after a page check: 78282776c0 (PELATRO, IDEALTECHO), 2e7dfda40a (APEXECO EPS zeros) and bfc4372651 (KKJEWELS "Adjusted" EPS stored as diluted).
+Before publishing, `~/stocks-cache/smeE/eps_check.py` keeps an EPS only when the P&L page or its neighbours print it on a basic/diluted line. Example: TECHLABS con, where the standalone EPS had been stored against the con P&L. `strip_pre2020.py` drops periods before 2020-03-31.
+
+Read-only re-scan of the daily job's 149 files (`~/stocks-cache/allfill/smeE_existing_scan.json`): 8,039 cells equal, 35 differ in 11 stocks, and 362 stored columns are ones the strict reader would hold (78 stocks). These have not been page-read and stay UNKNOWN: ARCIL FUSIONCX GREENASIA HEROMOTORS JPL LALITHAA MILKYMIST MPIMANIPAL PRAMODINI SHANKESH ZETWERK.
+
 ## §233 — Market cap ON a past date: per-quarter exact caps for the All Picks rewind (2026-11-03, user: "Yes, use that day's")
 
 **Ask.** All Picks' "All qualifying at rebalance" strip showed a rewound date's cap as that day's price × TODAY's share count.
