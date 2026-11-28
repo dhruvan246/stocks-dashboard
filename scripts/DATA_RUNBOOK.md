@@ -30414,6 +30414,31 @@ PVRINOX Dec-18, STLTECH Jun-15, GPPL Sep-18, JKTYRE Mar-13, BALLARPUR Jun-16, AS
 **Announce dates of these fills (added 2-Nov):** `backfill_ipo_bases.py --reapply` sets ann = max(SEBI deadline, listing date in docs/ipos.json) on `via: ipo_fin` cells only (§99 rule). The deadline alone dated JPL's Jun-25 quarter 14-Aug-25, 14 months before it listed. A migrating SME's listing date is its new-board date, which is when that prospectus printed the figure.
 
 
+## §232b — Older NSE SME listings (2020 onward): pre-listing years from each prospectus, TRIAL of 20 (2026-11-28)
+
+**Scope measured.** `~/stocks-cache/smeC/gapclass_after.json`: 582 symbols carry a pre-listing gap reason; 29 already hold 3+ annual years in `docs/ipo_fin`; 553 to do. NSE's offer-document list (`corporates/offerdocs?index=sme`, 1,382 rows back to 2017) matches 530 of them by ISIN or name (524 final prospectus, 6 RHP); 23 have no row under the current name. 57 of the 553 have a first bar in 2019, so they listed before 2020. Only the trial of 20 has been run; the other 533 are NOT started.
+
+**How to run.** `IPO_DOC_CACHE=~/stocks-cache/smeE/docs python3 -X utf8 scripts/fetch_new_listing_financials.py --symbols-file <list.json> --no-results --no-annual`. The list is `[{sym, name, listed, docs: [[kind, url], ...], hold: [[basis, period key, pl|bs|cf|all], ...]}]`. With this option the script writes `docs/ipo_fin/<SYM>.json` only: no quarter goes to `ipo_base_fills.json` (the listing-date floor of those fills reads `docs/ipos.json`, which older listings are not on), the retry ledger sits beside the list file, and the daily job's default path is unchanged (JPL re-read before and after: 10 of 10 periods identical).
+
+**Strict gates in a hand run** (`strict_pl`, `strict_bs`, `strict_cf`, `strict_clean`): total income and other income must be printed; a printed tax row or the printed lines between PBT and PAT must close PBT − PAT (a zero sum does not count); a balance sheet needs both totals; a cash flow needs all four totals; tax rows that do not close and cost lines of a column with no total-expenses row are dropped.
+
+**The arithmetic gates are NOT enough on these documents. Every stock needs its page checked by a person.** Found in 20 stocks, all on text pages:
+| Trap | Example | What the reader did |
+|---|---|---|
+| PBT label wraps, its numbers land on another line | SIDDHIKA p164 | daily gate: PBT = PAT = 256.44 with tax 97.91 printed. Strict gate holds it. |
+| Joint-venture share printed AFTER "profit for the year" | MAKS p160 FY22 | net profit 0.51 stored; the (9+10) row is −1.07. Passes both gates. |
+| Previous-year tax printed after the first profit-after-tax row | C2C p195 FY24 | 12.40 stored; final row is 12.28. Passes both gates. |
+| Company formed from a firm: stub columns and the firm's year | MEDISTEP p222/p223 | "3 July 2023 to 31 March 2024" dated as FY24. Passes both gates. |
+| "Combined (firm & company)" columns | BIOPOL p213 | FY24 combined figure read as the company's year. |
+| Tax row = current-year line only | FIDEL p142 | daily gate keeps tax 1.01 where the total is 1.73; strict gate drops the row, PAT proven by the printed lines. |
+| Profit row with no label; whole-rupee page with no unit; table not built | TAC p177, DESTINY p102, VCL p163, SHYAMDHANI p74, ARVINDPORT p174 | nothing read; read by hand from the text. |
+| Prospectus listed under the earlier company name, no ISIN on the row | ALUWIND, ARVINDPORT (old symbol ACSAL) | no match; identity proven by the ISIN printed inside the prospectus. |
+A check that would have caught MAKS without a person: the cash-flow statement's first row (profit before tax) must equal the P&L's PBT for the same column. Not built yet. The Indian-GAAP balance sheet ("Total" printed twice, no "Total assets" label) is not read at all: 0 of 20 stocks got a balance sheet.
+
+**Trial result (20 symbols, listing years 2020-2026).** Prospectus found 20 of 20 (18 by ISIN on NSE, 2 under an earlier name); scanned 0 of 20. Annual years proven: 18 stocks with 3, 2 stocks with 1 (MEDISTEP, BIOPOL: firm and combined columns held). 56 year columns live: 34 by the reader, 22 by hand read into `scripts/ipo_fin_reads.json` (each re-added in code before storing: rev + other = total, total − expenses = PBT, PBT − tax = PAT). 11 stocks needed no hand read, 9 did. Cash flow for 13 stocks, balance sheet for 0. Quarters to fundamentals: 0. Screener after-check (`gate_new_listings_screener.py --out`): 409 cells, 408 match, 1 UNKNOWN (SUNREST FY22 sales: ours 26.89 is the printed 2,688.75 on p146; Screener 24.6, its row not identified). Per-symbol record: `~/stocks-cache/allfill/smeE_outcomes.json`.
+
+**Before the full run:** build the cash-flow PBT cross-check, take the LAST profit row before EPS, treat any "from <date>" header as a stub, flag a company whose CIN year falls inside the printed years, and read the Indian-GAAP balance sheet. Until then count on a page check per stock.
+
 ## §233 — Market cap ON a past date: per-quarter exact caps for the All Picks rewind (2026-11-03, user: "Yes, use that day's")
 
 **Ask.** All Picks' "All qualifying at rebalance" strip showed a rewound date's cap as that day's price × TODAY's share count.

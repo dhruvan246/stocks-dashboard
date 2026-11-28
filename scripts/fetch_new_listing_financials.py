@@ -600,6 +600,64 @@ def to_fill_cells(sym, fin, fills, src, today):
     return n
 
 
+PL_F = ("rev", "oi", "ti", "exp", "exc", "pbt", "pbt0", "tax", "assoc", "ctax", "dtax", "pat", "np", "own", "eps_b", "eps_d", "fc", "dep", "emp")
+BS_F = ("assets", "sc", "oeq", "nci", "eq", "tel", "ppe", "cwip", "gw", "invnt", "rec", "cash", "borr")
+CF_F = ("cfo", "cfi", "cff", "capex", "netc")
+
+
+def strict_pl(p, tol):
+    """Hand runs over older SME prospectuses (runbook §232b): every leg of the proof must be PRINTED. The daily gate
+    passes a column whose tax row is missing, and one whose 'profit before tax' row is really the profit after tax
+    (SIDDHIKA p164: the wrapped PBT label lost its numbers, pbt = pat = 256.44 against a printed tax of 97.91)."""
+    ok, why = R.check_pl(p, tol)
+    why = list(why)
+    if p.get("ti") is None or (p.get("oi") is None and "_isum" not in p): why.append("total income or other income not printed: revenue unproven")
+    if p.get("pbt") is None or p.get("pat") is None: why.append("no profit before tax: profit unproven")
+    else:
+        gap = p["pbt"] - p["pat"] + (p.get("assoc") or 0)
+        t = max(tol * 2, abs(p["pat"]) * 0.02)
+        tax = p.get("tax") if p.get("tax") is not None else ((p.get("ctax") or 0) + (p.get("dtax") or 0) if (p.get("ctax") is not None or p.get("dtax") is not None) else None)
+        by_row = tax is not None and (R.near(gap, tax, t) or R.near(p["pbt"] - p["pat"], tax, t))
+        by_lines = "_tsum" in p and abs(p["_tsum"]) > tol and R.near(abs(p["pbt"] - p["pat"]), abs(p["_tsum"]), max(tol * 2, abs(p["pat"]) * 0.002))
+        if not (by_row or by_lines): why.append("no printed tax closes pbt-pat")
+    return not why, why
+
+
+def strict_bs(p, tol):
+    if p.get("assets") is None or p.get("tel") is None: return False, ["total assets or total equity and liabilities not printed"]
+    return R.check_bs(p, tol)
+
+
+def strict_cf(p, tol):
+    if None in (p.get("cfo"), p.get("cfi"), p.get("cff"), p.get("netc")): return False, ["a cash-flow total is not printed"]
+    return R.check_cf(p, tol)
+
+
+def strict_clean(fin):
+    """After a strict read: tax rows that do not themselves close pbt-pat (the column was proven by its printed lines) and
+    cost lines of a column with no total-expenses row are dropped, never mended. A record left with no statement total goes."""
+    for b in fin.values():
+        for key in list(b):
+            rec = b[key]
+            if rec.get("pbt") is not None and rec.get("pat") is not None:
+                gap, t = rec["pbt"] - rec["pat"], max(0.03, abs(rec["pat"]) * 0.02)
+                gaps = (gap, gap + (rec.get("assoc") or 0))
+                if rec.get("tax") is not None and not any(R.near(g, rec["tax"], t) for g in gaps): rec.pop("tax")
+                lines = [f for f in ("ctax", "dtax") if rec.get(f) is not None]
+                if lines and not any(R.near(g, sum(rec[f] for f in lines), t) for g in gaps):
+                    for f in lines: rec.pop(f)
+            if rec.get("exp") is None:
+                for f in R.DETAIL: rec.pop(f, None)
+            if not any(rec.get(f) is not None for f in ("rev", "assets", "cfo")): b.pop(key)
+
+
+def save_all(state, state_path, fills, ledger, hand):
+    json.dump(state, open(state_path, "w", encoding="utf-8"), indent=0, sort_keys=True)
+    if hand is None:
+        json.dump(fills, open(FILLS, "w", encoding="utf-8"), separators=(",", ":"))
+        json.dump(ledger, open(ANNUAL, "w", encoding="utf-8"), indent=0, sort_keys=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
@@ -608,15 +666,28 @@ def main():
     ap.add_argument("--no-results", action="store_true", help="prospectus only")
     ap.add_argument("--reread", action="store_true", help="read the documents again even when the same document was read before")
     ap.add_argument("--no-annual", action="store_true", help="skip the annual reports")
+    ap.add_argument("--symbols-file", default="", help="hand run over older listings (runbook §232b): a JSON list of "
+                    "{sym, name, listed, docs: [[kind, url], ...], hold: [[basis, period key, pl|bs|cf|all], ...]}. Display files only: no quarter goes to the fill ledger, "
+                    "and the retry ledger is kept beside that file, not in the repo")
     a = ap.parse_args()
     t0 = time.time()
     today = datetime.date.today().isoformat()
     os.makedirs(OUT, exist_ok=True)
-    state = load(STATE, {})
+    hand = load(a.symbols_file, None) if a.symbols_file else None
+    state_path = a.symbols_file[:-5] + "_state.json" if hand is not None else STATE
+    state = load(state_path, {})
     ledger = load(ANNUAL, {})
     fills = load(FILLS, {})
     listed = load(os.path.join(DOCS, "ipos.json"), {}).get("listed", [])
     only = {s for s in a.only.split(",") if s}
+    given, holds = {}, {}
+    if hand is not None:
+        # older listings are not on docs/ipos.json; their documents were matched by ISIN beforehand
+        listed = [[h["sym"], h["name"], "SME", h.get("listed"), 0, None, None] for h in hand]
+        given = {h["sym"]: [tuple(d[:2]) for d in h.get("docs") or []] for h in hand}
+        only = only or {h["sym"] for h in hand}
+        holds = {h["sym"]: h.get("hold") or [] for h in hand}
+        R.KINDS.update(pl=(R.PL, strict_pl), bs=(R.BS, strict_bs), cf=(R.CF, strict_cf))
     todo = []
     # bond issues on the same list (10MWL29: issue price 1,00,000) are not shares and have no statement page of their own
     listed = [r for r in listed if not (r[0][0].isdigit() and (r[4] or 0) >= 1000)]
@@ -644,14 +715,15 @@ def main():
         st["tries"] = st.get("tries", 0) + 1; st["last"] = today
         fin, held, used, src = {"con": {}, "std": {}}, [], [], None
         try:
-            kind, page = find_doc(name)
+            cands = given.get(sym) or []
+            kind, page = cands[0] if cands else find_doc(name)
             prior = load(os.path.join(OUT, sym + ".json"), {})
             if page and not a.reread and (prior.get("src") or {}).get("page") == page:      # same document: keep its read, only results can be new
                 src = prior["src"]
                 fin = {b: {k: v for k, v in (prior.get(b) or {}).items() if v.get("_src") != "results"} for b in ("con", "std")}
             elif page:
                 path, url = fetch_pdf(page, sym)
-                for k2, u2 in nse_hit(norm(name)) if not path else []:      # a dead link: the next document of this company
+                for k2, u2 in (cands[1:] if cands else nse_hit(norm(name))) if not path else []:      # a dead link: the next document of this company
                     if u2 != page:
                         path, url = fetch_pdf(u2, sym)
                         if path:
@@ -660,6 +732,7 @@ def main():
                 if path:
                     fin, held, used = read_prospectus(path)
                     src = {"kind": kind, "page": page, "url": url or page, "pages": used}
+                    if hand is not None: strict_clean(fin)
                     for b in fin.values():
                         for rec in b.values(): rec["_src"] = kind
             st["doc"] = page
@@ -690,26 +763,29 @@ def main():
         if not a.no_annual:
             try: do_annual(sym, name, fin, st, ledger, a)
             except Exception as e: print("%s: annual reports ERROR %s" % (sym, str(e)[:160]), flush=True)
+        for basis, key, group in holds.get(sym, []):
+            # a column a person found wrong on the page (stub dated as a year, a firm's column, a profit row before a later line)
+            rec = fin.get(basis, {}).get(key)
+            if rec is None: continue
+            for f in {"pl": PL_F, "bs": BS_F, "cf": CF_F, "all": PL_F + BS_F + CF_F}[group]: rec.pop(f, None)
+            if not any(rec.get(f) is not None for f in ("rev", "assets", "cfo")): fin[basis].pop(key)
         apply_reads(sym, fin)
-        n_ann = sum(1 for b in fin.values() for k in b if k.endswith("|12"))
+        n_ann = sum(1 for b in fin.values() for k in b if k.endswith("|12") and (hand is None or b[k].get("rev") is not None))
         if not any(fin.values()):
             st.update(status="pending", why="no document on NSE or SEBI" if not page else "no statement read", held=len(held))
-            json.dump(ledger, open(ANNUAL, "w", encoding="utf-8"), indent=0, sort_keys=True)
+            if hand is None: json.dump(ledger, open(ANNUAL, "w", encoding="utf-8"), indent=0, sort_keys=True)
             print("%s: pending (%s)" % (sym, st["why"]), flush=True); continue
         drop_impossible_years(fin)
         payload = {"sym": sym, "name": name, "listed": r[3], "src": src, "results": rsrc, "con": fin["con"], "std": fin["std"], "on": today}
         json.dump(payload, open(os.path.join(OUT, sym + ".json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
-        nq = to_fill_cells(sym, fin, fills, (src or {}).get("url") or "results", today)
+        # a hand run writes no quarter: the listing-date floor of these fills reads docs/ipos.json, which older listings are not on
+        nq = to_fill_cells(sym, fin, fills, (src or {}).get("url") or "results", today) if hand is None else 0
         st.update(status="done" if n_ann else "partial", periods=sum(len(b) for b in fin.values()), annual=n_ann, held=len(held), fills=nq, why=None)
-        st["held_detail"] = held[:12]
+        st["held_detail"] = held[:12] if hand is None else held
         done += 1
         print("%s: con %d std %d periods, %d annual, %d new quarter cells, %d held" % (sym, len(fin["con"]), len(fin["std"]), n_ann, nq, len(held)), flush=True)
-        json.dump(state, open(STATE, "w", encoding="utf-8"), indent=0, sort_keys=True)
-        json.dump(fills, open(FILLS, "w", encoding="utf-8"), separators=(",", ":"))
-        json.dump(ledger, open(ANNUAL, "w", encoding="utf-8"), indent=0, sort_keys=True)
-    json.dump(state, open(STATE, "w", encoding="utf-8"), indent=0, sort_keys=True)
-    json.dump(fills, open(FILLS, "w", encoding="utf-8"), separators=(",", ":"))
-    json.dump(ledger, open(ANNUAL, "w", encoding="utf-8"), indent=0, sort_keys=True)
+        save_all(state, state_path, fills, ledger, hand)
+    save_all(state, state_path, fills, ledger, hand)
     print("DONE: %d stocks written this run" % done, flush=True)
 
 
