@@ -313,6 +313,36 @@ def parse_bs_only(xml, fname, sym, ctx, end):
         bs_sums(xml, icid, row, money)
         if row.get("eq") is not None:
             owners_eq(xml, fname, icid, row, b)
+    # ---- cash flow (2026-11-28): the same rule as a quarterly filing — any plain D context ending at the period end,
+    # the LONGEST wins, its length stored as cf_d (a March SME / integrated file tags the YEAR's cash flow on FourD, a
+    # September one the Apr-Sep half on OneD). Only for a single-basis file with a balance sheet read above; before this
+    # an SME company's yearly cash flow was dropped whenever its OneD was the half (KALYANI-BSE FY25/26, FOCUS-BSE FY24-26).
+    if len(used) == 1:
+        b = next(iter(used))
+        cf_ctx = {cid: days_between(c[1], c[2]) for cid, c in ctx.items()
+                  if cid in ("OneD", "FourD") and c[0] == "D" and c[2] == end and days_between(c[1], c[2]) > 0
+                  and ("consol" in nat.get(cid, nat.get("OneD", ""))) == (b == "c")}
+        capex_by_ctx = {}
+        for _tag, ccid, raw in RE_CAPEX.findall(xml):
+            try:
+                capex_by_ctx.setdefault(ccid, float(raw))
+            except ValueError:
+                pass
+        best = (0, {})
+        for key, names in CF.items():
+            for ccid, val in facts_by_ctx(xml, names).items():
+                d = cf_ctx.get(ccid)
+                if not d:
+                    continue
+                if d > best[0]:
+                    best = (d, {})
+                if d == best[0]:
+                    best[1][key] = money(val)
+                    if ccid in capex_by_ctx:
+                        best[1]["capex"] = money(capex_by_ctx[ccid])
+        if best[1] and out[b]:
+            out[b].update(best[1])
+            out[b]["cf_d"] = best[0]
     for b in ("s", "c"):
         if out[b] == {"tx": "na"}:
             out[b] = {}
