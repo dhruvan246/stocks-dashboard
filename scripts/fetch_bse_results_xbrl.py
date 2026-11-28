@@ -66,6 +66,7 @@ RE_SCRIP = re.compile(r"<in-(?:capmkt|bse-fin):ScripCode[^>]*>\s*([^<\s]+)\s*<")
 RE_NAT = re.compile(r"NatureOfReportStandaloneConsolidated[^>]*>\s*([^<]+)<")
 RE_ISIN = re.compile(r"<in-(?:capmkt|bse-fin):ISIN[^>]*>\s*([A-Z0-9]{12})\s*<")
 RE_END4 = re.compile(r'<xbrli:context id="FourD">.*?<xbrli:endDate>([\d-]+)<', re.S)
+RE_START1 = re.compile(r'<xbrli:context id="OneD">.*?<xbrli:startDate>([\d-]+)<', re.S)
 RE_START4 = re.compile(r'<xbrli:context id="FourD">.*?<xbrli:startDate>([\d-]+)<', re.S)
 SME_GROUPS = ("M", "MT", "MS")                               # BSE SME board groups (docs/bse_universe.json col 4)
 
@@ -414,10 +415,18 @@ def prov_h1(s):
     same fiscal year and ending on the file's 30-Sep. Files without FourD (9 of 55 cached Sep files) stay held — their
     OneD may be the half or a quarter."""
     f4 = s.get("four")
-    if not f4 or f4.get("rev") is None or not s.get("xml"):
+    if not s.get("xml"):
+        return False
+    apr = "%d-04-01" % (s["qe"] // 10000)
+    if not f4 or f4.get("rev") is None:
+        # 2026 "IFOtherthan" half-year files (VANS 544971, CORE4 545007 Sep-26; 2026-11-28) carry NO FourD: their OneD
+        # context itself runs 1-Apr → 30-Sep, the same proof by the column's own dates → the OneD column is the half.
+        f1 = s.get("one"); m = RE_START1.search(s["xml"])
+        if f4 is None and f1 and f1.get("rev") is not None and m and m.group(1) == apr and not RE_START4.search(s["xml"]):
+            return "one"
         return False
     m = RE_START4.search(s["xml"])
-    return bool(m) and m.group(1) == "%d-04-01" % (s["qe"] // 10000)
+    return "four" if (m and m.group(1) == apr) else False
 
 
 def sme_decide(files, stored=None):
@@ -455,7 +464,7 @@ def sme_decide(files, stored=None):
                 # context (1-Apr → 30-Sep; all 46 cached Sep files with FourD measured so) — stored with h=1 + prov,
                 # re-decided by the year's arithmetic the day the Mar filing lands (targets() re-lists prov cells).
                 c4 = lambda v: None if v is None else round(v / 1e7, 4)
-                f4 = s["four"]
+                f4 = s[prov_h1(s)]
                 d.update(how="half", prov=1, rev=f4["rev"], pat=f4["pat"],
                          pf={"prov": 1, "h1": c4(f4["rev"]), "pat": [c4(f4["pat"]), None, None], "f": [s["fname"]]},
                          one_is_row=bool(s["one"]) and not (differs(s["one"]["rev"], f4["rev"]) or differs(s["one"]["pat"], f4["pat"])))
@@ -928,7 +937,8 @@ def apply(fills_path):
         if f["kind"] == "bse":                                    # cards showed Op. profit "—" although the XBRL had it)
             cur = px.setdefault(str(f["code"]), {})
             old = cur.get(str(qe))
-            if (pat is not None or rev is not None) and (old is None or old.get("prov") or (old.get("basis") == "S" and basis == "C"
+            if (pat is not None or rev is not None) and (old is None or (old.get("prov") and not (f.get("prov") and old.get("basis") == "C" and basis == "S"))
+                                                           or (old.get("basis") == "S" and basis == "C"
                                                                          and old.get("src") == "bse-xbrl")):
                 if old is None or old.get("src") == "bse-xbrl":   # consolidated outranks standalone within this route only
                     rec = {"pat": pat, "ann": f["ann"] or 0, "basis": basis, "src": "bse-xbrl"}
