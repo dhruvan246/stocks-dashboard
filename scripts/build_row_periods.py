@@ -184,6 +184,27 @@ def pf_ok(qe, cell):
     return same_row(rev, h1 if qe % 10000 == 930 else h2)
 
 
+def pf3_ok(qe, cell):
+    """Re-check a THREE-PIECE migration-year proof (fetch_bse_results_xbrl.three_piece_proof, runbook §213d): the Sep row
+    of a year the company filed as an Apr-Sep half-year (SME board) + Oct-Dec and Jan-Mar quarters (main board). h1 + q3
+    + q4 == fy on revenue with every piece non-zero, the same identity on profit with all four printed, each period the
+    filing's own context (Apr-Sep / Oct-Dec / Jan-Mar / Apr-Mar), and the stored revenue is h1."""
+    pf = cell.get("pf") or {}
+    if pf.get("how") != "h1q3q4" or qe % 10000 != 930:
+        return False
+    h1, q3, q4, fy, rev, p = pf.get("h1"), pf.get("q3"), pf.get("q4"), pf.get("fy"), cell.get("rev"), pf.get("pat") or []
+    if None in (h1, q3, q4, fy, rev) or not (h1 and q3 and q4 and fy) or not same_sum(h1 + q3 + q4, fy):
+        return False
+    if len(p) != 4 or any(x is None for x in p) or not same_sum(p[0] + p[1] + p[2], p[3]):
+        return False
+    y = qe // 10000
+    want = {"h1": ["%d-04-01" % y, "%d-09-30" % y], "q3": ["%d-10-01" % y, "%d-12-31" % y],
+            "q4": ["%d-01-01" % (y + 1), "%d-03-31" % (y + 1)], "fy": ["%d-04-01" % y, "%d-03-31" % (y + 1)]}
+    if (pf.get("ctx") or {}) != want:
+        return False
+    return same_row(rev, h1)
+
+
 def prov_ok(qe, cell):
     """A BSE provisional Apr-Sep half (fetch_bse_results_xbrl.prov_h1, runbook §195 Option A): h=1 + prov, no h2 / fy yet
     (the March filing has not landed), the stored revenue is the half the cell's own proof carries."""
@@ -434,7 +455,8 @@ def main():
             if not (str(qe).isdigit() and isinstance(c, dict) and c.get("h") == 1):
                 continue
             prov = prov_ok(int(qe), c)          # §195 Option A: a provisional H1 is a 6-month row too, marked "prov"
-            if not (prov or pf_ok(int(qe), c)):
+            three = (not prov) and pf3_ok(int(qe), c)   # §213d: H1 + Q3 + Q4 = FY (SME → main migration year)
+            if not (prov or three or pf_ok(int(qe), c)):
                 continue
             if qe in out.get(sym, {}):
                 continue                                    # the files already decided this row
@@ -451,6 +473,11 @@ def main():
             if prov:
                 if len(rv.get(qs[0]) or ()) > i and rv[qs[0]][i] is not None:
                     continue                                # a June quarter on the basis: a quarterly series, no half
+            elif three:
+                # the year's own tiling is H1 (6) + Q3 (3) + Q4 (3): the Dec / Mar rows beside it ARE its quarters, so
+                # the veto below applies only when a June quarter sits on the basis and the four rows sum to the year
+                if len(rv.get(qs[0]) or ()) > i and rv[qs[0]][i] is not None and same_sum(sum(vals), c["pf"]["fy"]):
+                    continue
             elif any(len(rv.get(q) or ()) > i and rv[q][i] is not None for q in (qs[0], qs[2])) and \
                     same_sum(sum(vals), c["pf"]["fy"]):
                 continue                                    # quarters already tile the year (the file rule's veto)
@@ -472,8 +499,9 @@ def main():
                 half = pp_[0] if pp_ else None
                 ok_ = half is not None and pv is not None and same_row(pv, half) and (po is None or same_row(po, pv))
             else:
-                half = (pp_[0] if int(qe) % 10000 == 930 else pp_[1]) if len(pp_) == 3 and all(x is not None for x in pp_) else None
-                ok_ = (half is not None and same_sum(pp_[0] + pp_[1], pp_[2]) and pv is not None and same_row(pv, half)
+                n_ = 4 if three else 3                  # [h1, h2, fy]  /  three-piece [h1, q3, q4, fy]
+                half = (pp_[0] if int(qe) % 10000 == 930 else pp_[1]) if len(pp_) == n_ and all(x is not None for x in pp_) else None
+                ok_ = (half is not None and same_sum(sum(pp_[:-1]), pp_[-1]) and pv is not None and same_row(pv, half)
                        and (po is None or same_row(po, pv)))
             e_["p" + ("c" if i == 1 else "s")] = pv if ok_ else None
             e_["p" + ("s" if i == 1 else "c")] = po if ok_ else None

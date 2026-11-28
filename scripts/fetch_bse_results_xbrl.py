@@ -173,6 +173,11 @@ def partner_qe(q):
     return {930: (q // 10000 + 1) * 10000 + 331, 331: (q // 10000 - 1) * 10000 + 930}.get(q % 10000)
 
 
+def year_dec(q):
+    """The Oct-Dec quarter-end of the fiscal year a Sep / Mar quarter-end belongs to (Sep y → Dec y, Mar y → Dec y-1)."""
+    return {930: (q // 10000) * 10000 + 1231, 331: (q // 10000 - 1) * 10000 + 1231}.get(q % 10000)
+
+
 def sme_codes():
     """Scrip codes on BSE's SME board (groups M / MT / MS in docs/bse_universe.json)."""
     try:
@@ -339,6 +344,106 @@ def differs(a, b):
     return a is not None and b is not None and abs(a - b) > max(_unit(a), _unit(b), 1)
 
 
+def ctx_dates(xml, cid):
+    """(startDate, endDate) of one duration context of a results file, as the file itself states them, else None."""
+    m = re.search(r'<xbrli:context id="%s">(.*?)</xbrli:context>' % cid, xml, re.S)
+    if not m:
+        return None
+    a = re.search(r"<xbrli:startDate>\s*([\d-]+)", m.group(1)); b = re.search(r"<xbrli:endDate>\s*([\d-]+)", m.group(1))
+    return (a.group(1), b.group(1)) if a and b else None
+
+
+def closes3(a, b, c, total):
+    """a + b + c == total under closes()'s own allowance (1.5 x the coarsest rounding unit of the figures) — NOT widened
+    for the fourth figure (runbook §213d)."""
+    if a is None or b is None or c is None or total is None:
+        return False
+    return abs(a + b + c - total) <= 1.5 * max(_unit(a), _unit(b), _unit(c), _unit(total), 1)
+
+
+def owners_printed(xml, cid):
+    """A consolidated column prints the owners' share of the profit (not None; not a 0 beside a non-zero total — the
+    mis-tag sme_column would replace with the total)."""
+    from build_revop import metrics_for
+    try:
+        _r, _o, _e, tot, own = metrics_for(xml, cid)
+    except Exception:
+        return False
+    return own is not None and not (own == 0 and tot)
+
+
+def sme_read_q3(xml, code):
+    """An October-December QUARTER file of the scrip: {qe, basis, one} when the file's OWN OneD context runs 1-Oct →
+    31-Dec, else None. The third filing of an SME → main-board migration year (three_piece_proof)."""
+    sc = RE_SCRIP.search(xml)
+    if not sc or sc.group(1).strip() != str(code):
+        return None
+    d = ctx_dates(xml, "OneD")
+    if not d or not d[1].endswith("-12-31") or d[0] != d[1][:4] + "-10-01":
+        return None
+    nat = RE_NAT.search(xml)
+    basis = "C" if nat and nat.group(1).strip().lower().startswith("consol") else "S"
+    return {"qe": int(d[1].replace("-", "")), "basis": basis, "one": sme_column(xml, "OneD", basis)}
+
+
+def three_piece_proof(s, q3s, ms):
+    """SME → MAIN-BOARD MIGRATION YEAR (user rule 2026-11-28, runbook §213d): the company filed a half-year for Apr-Sep on
+    the SME board and then QUARTERS for Oct-Dec and Jan-Mar on the main board, so H1 + H2 = FY can never close. The year
+    is accepted when  H1 (Apr-Sep) + Q3 (Oct-Dec) + Q4 (Jan-Mar) == FY  in the company's own filings, on revenue AND on
+    profit, same basis, to closes()'s allowance. Used ONLY when every period is the file's own context:
+      s   the Sep filing, a column whose context runs 1-Apr → 30-Sep (two such columns must carry the same figures)
+      q3  a Dec filing whose OneD runs 1-Oct → 31-Dec (sme_read_q3)
+      m   the Mar filing: OneD 1-Jan → 31-Mar, FourD 1-Apr → 31-Mar
+    All three revenue pieces and the year non-zero, profit printed on all four; consolidated additionally needs the
+    owners' share printed in all four columns (profit basis = owners; a missing owners' line holds the basis).
+    → (s's column, q3, m) of the EARLIEST Mar / Dec filings that close, or None."""
+    y = s["qe"] // 10000
+    xml = s.get("xml")
+    if not xml or s["qe"] % 10000 != 930:
+        return None
+    apr, mar = "%d-04-01" % y, "%d-03-31" % (y + 1)
+    cols = [c for c, cid in (("four", "FourD"), ("one", "OneD")) if s.get(c) and ctx_dates(xml, cid) == (apr, "%d-09-30" % y)]
+    if not cols or (len(cols) == 2 and (differs(s["one"]["rev"], s["four"]["rev"]) or differs(s["one"]["pat"], s["four"]["pat"])
+                                        or (s["one"]["pat"] is None) != (s["four"]["pat"] is None))):
+        return None
+    c = cols[0]; h = s[c]; hcid = "FourD" if c == "four" else "OneD"
+    con = s["basis"] == "C"
+    if not h["rev"] or h["pat"] is None or (con and not owners_printed(xml, hcid)):
+        return None
+    for m in ms:
+        if m["basis"] != s["basis"] or not m.get("xml") or not m["one"] or not m["four"]:
+            continue
+        if ctx_dates(m["xml"], "OneD") != ("%d-01-01" % (y + 1), mar) or ctx_dates(m["xml"], "FourD") != (apr, mar):
+            continue
+        q4, fy = m["one"], m["four"]
+        if not q4["rev"] or not fy["rev"] or q4["pat"] is None or fy["pat"] is None:
+            continue
+        if con and not (owners_printed(m["xml"], "OneD") and owners_printed(m["xml"], "FourD")):
+            continue
+        for q in q3s:
+            if q["qe"] != y * 10000 + 1231 or q["basis"] != s["basis"] or not q.get("xml") or not q["one"]:
+                continue
+            q3 = q["one"]
+            if not q3["rev"] or q3["pat"] is None or (con and not owners_printed(q["xml"], "OneD")):
+                continue
+            if closes3(h["rev"], q3["rev"], q4["rev"], fy["rev"]) and closes3(h["pat"], q3["pat"], q4["pat"], fy["pat"]):
+                return c, q, m
+    return None
+
+
+def proof3(s, c, q, m):
+    """The "pf" of a three-piece year (three_piece_proof), ₹ crore to 4 dp: h1 + q3 + q4 == fy on revenue, "pat" the same
+    identity on profit [h1, q3, q4, fy], "f" the Sep, Dec and Mar filings, "ctx" each column's own context dates."""
+    c4 = lambda v: None if v is None else round(v / 1e7, 4)
+    hcid = "FourD" if c == "four" else "OneD"
+    return {"how": "h1q3q4", "h1": c4(s[c]["rev"]), "q3": c4(q["one"]["rev"]), "q4": c4(m["one"]["rev"]),
+            "fy": c4(m["four"]["rev"]),
+            "pat": [c4(s[c]["pat"]), c4(q["one"]["pat"]), c4(m["one"]["pat"]), c4(m["four"]["pat"])],
+            "f": [s["fname"], q["fname"], m["fname"]],
+            "ctx": {"h1": list(ctx_dates(s["xml"], hcid)), "q3": list(ctx_dates(q["xml"], "OneD")),
+                    "q4": list(ctx_dates(m["xml"], "OneD")), "fy": list(ctx_dates(m["xml"], "FourD"))}}
+
+
 def sep_split(s):
     """A Sep filing whose two columns carry DIFFERENT figures (revenue; PAT when both revenues are zero — MANAS sells
     nothing), so its Apr-Sep figure is ambiguous until something closes it. Not split: OneD empty (DHARNI), OneD == FourD
@@ -429,9 +534,11 @@ def prov_h1(s):
     return "four" if (m and m.group(1) == apr) else False
 
 
-def sme_decide(files, stored=None):
+def sme_decide(files, stored=None, q3=None):
     """Every Sep / Mar row one SME scrip's results files decide (runbook §194). files: sme_read() dicts + fname / ann;
-    stored: stored_rows() of the scrip (the June quarter that proves a quarterly year).
+    stored: stored_rows() of the scrip (the June quarter that proves a quarterly year); q3: sme_read_q3() dicts
+    (+ fname / ann / xml) — the Oct-Dec quarter files, used ONLY by the three-piece migration-year branch (§213d), which
+    also returns that year's Dec and Mar rows as quarters.
     → [{qe, basis, how, rev, pat (rupees), src (the filing whose date the row carries), one_is_row, pf, why}]
       how 'half'    the Apr-Sep (Sep row) or Oct-Mar (Mar row) half, proven by year_proof → stored with h=1 and pf
           'quarter' a Jul-Sep / Jan-Mar quarter of a year the company reported quarterly (sep_quarter) → stored as
@@ -444,7 +551,9 @@ def sme_decide(files, stored=None):
     order = sorted(files, key=lambda f: (f.get("ann") or 99999999, f.get("fname") or ""))
     seps = [f for f in order if f["qe"] % 10000 == 930]
     mars = [f for f in order if f["qe"] % 10000 == 331]
+    q3s = sorted(q3 or [], key=lambda f: (f.get("ann") or 99999999, f.get("fname") or ""))
     rows = []
+    three = {}                                               # id(Mar filing) → (s, c, q, m) of a three-piece year
     for s in seps:
         y = s["qe"] // 10000 + 1
         ms = sorted((m for m in mars if m["qe"] == y * 10000 + 331), key=lambda m: m["basis"] != s["basis"])
@@ -458,6 +567,16 @@ def sme_decide(files, stored=None):
                 h1 = s[c]["rev"]
                 d.update(how="half", rev=h1, pat=s[c]["pat"], pf=proof(s, c, m, how),
                          one_is_row=bool(s["one"]) and not (differs(s["one"]["rev"], h1) or differs(s["one"]["pat"], s[c]["pat"])))
+            elif q3s and three_piece_proof(s, q3s, ms):
+                # THREE-PIECE MIGRATION YEAR (§213d): H1 (Apr-Sep, SME half-year) + Q3 + Q4 (main-board quarters) == FY.
+                # Reached only after the two-filing proofs above failed; the half is stored as the 6-month row it is.
+                c, q, m = three_piece_proof(s, q3s, ms)
+                d.update(how="half", rev=s[c]["rev"], pat=s[c]["pat"], pf=proof3(s, c, q, m),
+                         one_is_row=bool(s["one"]) and not (differs(s["one"]["rev"], s[c]["rev"]) or differs(s["one"]["pat"], s[c]["pat"])))
+                if id(m) not in three:
+                    three[id(m)] = (s, c, q, m)
+                    rows.append({"qe": q["qe"], "basis": q["basis"], "src": q, "how": "quarter", "rev": q["one"]["rev"],
+                                 "pat": q["one"]["pat"], "one_is_row": True})
             elif not ms and prov_h1(s):
                 # PROVISIONAL H1 (user, 2026-09-27: "Option A" — SME results must show after the Sep quarter, not a year
                 # later): no Mar filing yet, and the Sep file's FourD column is the Apr-Sep year-to-date by its own
@@ -471,7 +590,9 @@ def sme_decide(files, stored=None):
             else:
                 d.update(how="hold", why="no Mar %d filing to close H1 + H2 = FY" % y if not ms else
                          "no Mar %d filing closes H1 + H2 = FY" % y + (" (OneD %s ≠ FourD %s)" % (
-                             cr(s["one"]["rev"]), cr(s["four"]["rev"])) if sep_split(s) else ""))
+                             cr(s["one"]["rev"]), cr(s["four"]["rev"])) if sep_split(s) else "")
+                         + ("; H1 + Q3 + Q4 = FY not proven either (§213d)"
+                            if ms and any(q["qe"] == s["qe"] + 301 and q["basis"] == s["basis"] for q in q3s) else ""))
         rows.append(d)
     for m in mars:
         y = m["qe"] // 10000
@@ -487,6 +608,9 @@ def sme_decide(files, stored=None):
                 d.update(how="quarter", rev=mo["rev"], pat=mo["pat"], one_is_row=True)
             else:
                 d.update(how="hold", why="quarterly year: no Jan-Mar quarter in this Mar filing")
+        elif not pr and id(m) in three:
+            # three-piece migration year (§213d): this Mar filing's OneD is the Jan-Mar quarter by its own context
+            d.update(how="quarter", rev=m["one"]["rev"], pat=m["one"]["pat"], one_is_row=True)
         elif pr:
             s, c, how = pr
             h1, fy = s[c]["rev"], m["four"]["rev"]
@@ -742,11 +866,12 @@ def fetch(budget, fills_path, from_dir=None, codes=None, extra=None):
             # an SME year is decided from its Sep AND Mar filings together (§194): fetch each missing quarter's partner
             # too — unless the quarter was held last time and neither filing's link set has changed since
             held_was = (st.get("held") or {}) if isinstance(st, dict) else {}
-            links = lambda q: sorted({l for l, _f, ql in files if label_qe(ql) in (q, partner_qe(q))})
+            # (+ the year's Oct-Dec quarter when one is listed: the third filing of a migration year, §213d)
+            links = lambda q: sorted({l for l, _f, ql in files if label_qe(ql) in (q, partner_qe(q), year_dec(q))})
             need = set()
             for q in want:
                 if held_was.get(str(q)) != links(q):
-                    need |= {q, partner_qe(q)}
+                    need |= {q, partner_qe(q), year_dec(q)}
             held_was = {k: v for k, v in held_was.items() if int(k) in want and v == links(int(k))}
         # DOWNLOAD ONLY WHAT IS MISSING (2026-09-26): the first CI run fetched every listed file (60-200 per scrip)
         # before checking the quarter — thousands of requests for a 30-scrip budget, the kind of burst BSE rate-limits.
@@ -845,6 +970,18 @@ def sme_files(code, dl):
     return files
 
 
+def sme_q3_files(code, dl):
+    """sme_read_q3() every downloaded Oct-Dec quarter file of one scrip (+ fname, path, xml, ann) — §213d."""
+    files = []
+    for p, fname, fdt in dl:
+        xml = open(p, encoding="utf-8", errors="replace").read()
+        f = sme_read_q3(xml, code)
+        if f:
+            f.update(p=p, fname=fname, xml=xml, ann=ann_from_name(fname, f["qe"], fdt))
+            files.append(f)
+    return files
+
+
 def handle_sme(code, miss, dl, code2tk, xbrl_symbol, stored=None):
     """SME scrip (runbook §194): the Sep and Mar filings of each year are decided TOGETHER (sme_decide), so dl carries
     the partner filing of every missing quarter; stored = stored_rows() of the scrip. → (fill records for missing
@@ -858,7 +995,7 @@ def handle_sme(code, miss, dl, code2tk, xbrl_symbol, stored=None):
                                  .get("px", {}).get(str(code)))
         except (OSError, ValueError):
             stored = {}
-    for d in sme_decide(sme_files(code, dl), stored):
+    for d in sme_decide(sme_files(code, dl), stored, sme_q3_files(code, dl)):
         qe, basis, src = d["qe"], d["basis"], d["src"]
         if want is not None and qe not in want:
             continue
@@ -1053,7 +1190,8 @@ def heal_sme(src_dir, dry=False):
     for code in sorted(pop):
         fdt = listing_dates(src_dir, code)
         files = sme_files(code, [(os.path.join(src_dir, f), f, fdt.get(f, "")) for f in byc.get(code, [])])
-        dec = {(d["qe"], d["basis"]): d for d in sme_decide(files, stored_rows(px[code]))}
+        dl_ = [(os.path.join(src_dir, f), f, fdt.get(f, "")) for f in byc.get(code, [])]
+        dec = {(d["qe"], d["basis"]): d for d in sme_decide(files, stored_rows(px[code]), sme_q3_files(code, dl_))}
         tk = code2tk.get(code)
         if tk and bse_resolve.bse_blocked_under(tk, None, code):
             tk = None                                        # §203: xl[tk] is another company's detail — never edited
@@ -1082,7 +1220,8 @@ def heal_sme(src_dir, dry=False):
                         "proven half %s / %s" % (cr(d["rev"]), cr(d["pat"])))
             C[v] += 1
             print("  %-6s %-10s %s %s rev %s pat %s → %-10s %s%s" % (code, tk or "", qe, cell.get("basis"), r0, p0, v, note,
-                  ("  [%s: %s + %s = %s]" % (d["pf"]["how"], d["pf"]["h1"], d["pf"]["h2"], d["pf"]["fy"])) if v.startswith("half") else ""))
+                  ("  [%s: %s + %s = %s]" % (d["pf"]["how"], d["pf"]["h1"], d["pf"].get("h2", "%s + %s" % (d["pf"].get("q3"), d["pf"].get("q4"))),
+                                             d["pf"]["fy"])) if v.startswith("half") else ""))
             if v in ("half", "half-fixed"):
                 if v == "half-fixed":
                     cell["was"] = {"rev": r0, "pat": p0}

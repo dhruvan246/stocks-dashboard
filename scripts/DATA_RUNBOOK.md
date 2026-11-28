@@ -27203,6 +27203,54 @@ Mar-26 XBRL, k = 2, file-keyed). Seven store cells changed, nothing else (measur
   TCI-for-profit case; 20 other cells differ from the file's first column and were NOT judged (ADDICTIVE, DENTALKART, ENSER, FLYSBS,
   GANESHIN, IPSL, MAHICKRA, SAHAJSOLAR, RNFI, SECL, JFLLIFE, VGINFOTECH, SWARAJ, PELATRO — mostly quarter-vs-half column differences).
 
+**§213d — SME → MAIN-BOARD MIGRATION YEAR: H1 + Q3 + Q4 = FY (user, 2026-11-28: approved; agent bseC). RULE IN CODE, 0 CELLS FILLED — the filings are not on this Mac.**
+A company that moved from the BSE SME board (half-yearly filer) to the main board (quarterly filer) inside a fiscal year files
+an Apr-Sep half-year, then an Oct-Dec quarter and a Jan-Mar quarter. H1 + H2 = FY (§196) can never close for that year, so its
+September row was HELD (class "C migration year" of `~/stocks-cache/allfill/bseB_outcomes.json`, 12 rows; + VOEPL Sep-2025).
+- **Rule (`fetch_bse_results_xbrl.three_piece_proof`, called from `sme_decide` only after the two-filing proofs fail).** The
+  year is accepted when H1 + Q3 + Q4 = FY on revenue AND on profit, same basis, and every period is the FILE'S OWN context:
+  the Sep filing's column runs 1-Apr → 30-Sep (a Jul-Sep label never counts; two Apr-Sep columns must agree), the Dec filing's
+  OneD runs 1-Oct → 31-Dec (`sme_read_q3`; a nine-month OneD is not a Q3 file), the Mar filing's OneD runs 1-Jan → 31-Mar and
+  its FourD 1-Apr → 31-Mar. All three revenue pieces non-zero, profit printed on all four; consolidated needs the owners'
+  share printed in all four columns (`owners_printed` — a missing owners' line holds the basis). Tolerance = `closes3`: the
+  SAME 1.5 x coarsest-rounding-unit allowance as `closes`, NOT widened for the fourth figure. The earliest Mar / Dec filings
+  that close win (original before revision).
+- **What is stored.** Sep row = the 6-month half: `h=1`, `pf {"how": "h1q3q4", h1, q3, q4, fy, pat [h1, q3, q4, fy], f [Sep,
+  Dec, Mar file], ctx {h1, q3, q4, fy: [start, end]}}` (no `h2`). Dec and Mar rows = plain 3-month quarters (`how: quarter`,
+  no `h`). `build_row_periods.pf3_ok` re-checks the carried proof (sum, profit, the four context windows, stored revenue =
+  h1) and marks the Sep row `m: 6, src: bse-pf`; the "quarters already tile the year" veto does not apply to such a year
+  (its Dec / Mar rows ARE its quarters) unless a June quarter sits on the basis and the four rows sum to the year.
+  `fetch()` now also downloads the year's Dec quarter for an SME scrip's missing Sep / Mar (`year_dec`; a held quarter is
+  re-read once because its link set gains the Dec file).
+- **Worked example (test only — NOT stored).** VEEFIN 543931 FY26 standalone, read this session from the cached files:
+  Sep `IFOtherthan_543931_1311202521127.xml` OneD 2025-04-01 → 2025-09-30 revenue 26.3839 / profit 6.4430; Mar
+  `IFOtherthan_543931_1452026155049.xml` OneD 2026-01-01 → 2026-03-31 24.1672 / 5.7559, FourD 2025-04-01 → 2026-03-31
+  70.7369 / 18.2038 (INR, figures to ₹ thousand). The year closes only if the Dec quarter prints 20.1858 / 6.0049; the Dec
+  file `IFOtherthan_543931_2312026192136.xml` is NOT cached, so the row is UNKNOWN. With a Dec file crafted to those
+  figures in a scratch dir the branch returns Sep = half (pf h1q3q4), Dec and Mar = quarters; consolidated stays HELD (the
+  IFOtherthan format prints no owners' line: `ProfitLossForThePeriod` = before-minority 15.9796 + "minority" 7.4639 = 23.4435
+  in Mar OneD, but 8.2072 − 1.0350 = 7.1722 in Sep — the sign is not consistent, and our PDF read stored 8.52).
+- **Measured 2026-11-28 (origin 0ddd052b88).** 13 rows in scope: the Sep row is absent from the page on 12 (INA Sep-25
+  holds a consolidated quarter 414.86 beside a Jun-25 quarter). Result files listed for those years (Sep / Dec / Mar, revisions included): 56 distinct; on this Mac: 4 (VEEFIN
+  Sep-25 and Mar-26, both bases). **Filled 0, UNKNOWN (file not cached) 13, changed existing 0.** No request was made
+  to BSE (another session held the one-requester slot, §181). Per-row file lists: `~/stocks-cache/allfill/bseC3_outcomes.json`.
+- **Verified.** `python3 scripts/test_sme_three_piece.py` (32 checks, synthetic files: closure, every context window,
+  1 vs 2 rounding units, owners' line, original-vs-revision, handle_sme end to end, pf3_ok). Old code vs new code on the
+  400 cached SME files (81 scrips, 22 Dec-quarter files among them): 326 decisions identical, `--heal-sme --dry` output
+  identical, `--from-dir` fills identical (15), `build_row_periods` output byte-identical; a stored pair-proof cell
+  rewritten as a three-piece proof on a scratch copy got the identical 6-month mark. fetch() run against a fake listing
+  server (cached listing + files, network disabled): the Dec file is requested and the Sep fill carries the proof.
+- **To finish (needs the BSE slot).** Put each row's Sep, Dec and Mar files (names in the outcomes file) into
+  `~/stocks-cache/bse_sme_xbrl`, then `--fetch --extra <[{code, sym, q: [Sep qe], sme: 1}]> --from-dir` is NOT enough
+  (from-dir takes `sme` from docs/bse_universe.json, and none of the 13 scrips is in it — they are NSE-listed now): run `sme_decide(sme_files, stored_rows, sme_q3_files)` per
+  scrip, record contexts / unit / both closures per row, then `--apply` the fills, regenerate row_periods, §213 detail.
+- **Open (user).** (1) VOEPL Sep-25: the page already holds its June-2025 quarter (201.89 / 203.19), so a 6-month Apr-Sep
+  row beside it overlaps three months; Q2 = H1 − Q1 would be the other way to store it. (2) AVL FY21 was noted as
+  747.9923 vs 747.9925 — ₹2,000 apart on 4-dp crore figures; if its files are rounded to ₹1,000 that is outside 1.5 units
+  (₹1,500) and the row stays held under the unwidened tolerance; four independently rounded figures would need 2 units.
+  (3) VEEFIN's page is keyed as an NSE company with no ISIN on record, so `bse_blocked_under` keeps scrip 543931's h=1
+  cells (Sep-23 … Mar-25) off it: the page shows no result row for those four halves.
+
 ## §210c — ORIGINAL FILING WINS for the PDF halves: 306 cells retracted, 170 re-stored (2026-09-28)
 **Found by the §213 session:** four §210a rows disagreed with an NSE XBRL original — EMKAYTOOLS Sep-24 0.82 vs 54.76 (the
 Mar-25 filing's comparative restated to continuing operations after the Dec-2024 demerger), ALUWIND Sep-25 65.44 vs 64.46,
