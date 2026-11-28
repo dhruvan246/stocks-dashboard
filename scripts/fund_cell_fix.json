@@ -7228,15 +7228,6 @@
    "found": "StockView profit file n500_profit_stnd_2009_2026_2026-10-21 cell-by-cell check 2026-10-21 (user: \"continue with the fix\") - batch 2, 2018+ XBRL"
   },
   {
-   "sym": "ADANIENSOL",
-   "qe": "20220630",
-   "basis": "std",
-   "was": -16.96,
-   "fixed": -0.17,
-   "why": "BSE XBRL results filing https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_539254_482022122431.xml (filed 2022-08-04T15:28:54; ScripCode 539254, OneD context 20220630, 91 days, Standalone): ProfitLossForPeriod -0.17 cr (PBT -0.1696, tax 0.0). SECOND: BSE detailed result scrip 539254 qtr 114.00 (period 01-Apr-22 to 30-Jun-22) Net Profit -0.17 cr = same. Stored -16.96 sits on no row of this filing; store = as-filed, PAT after all items.",
-   "found": "StockView profit file n500_profit_stnd_2009_2026_2026-10-21 cell-by-cell check 2026-10-21 (user: \"continue with the fix\") - batch 2, 2018+ XBRL"
-  },
-  {
    "sym": "ADANIGREEN",
    "qe": "20250331",
    "basis": "std",
@@ -38210,6 +38201,78 @@
    "fixed": 0.41,
    "found": "smeD corrections 2026-11-28 (user-approved read of each filing; runbook \u00a7213c)",
    "why": "OUR ERROR (\u00a70 cell-by-cell, read 2026-11-28): Cyber Media Research & Services Ltd (NSE SME CMRSL), consolidated, quarter Jan-Mar 2025. Stored 0.34 = Total Comprehensive Income, not profit. Primary: the quarter's own filing of 27-May-2025 \u2014 NSE XBRL INTEGRATED_FILING_INDAS_1453804_27052025100411_WEB.xml (Consolidated, OneD 2025-01-01..2025-03-31, LevelOfRounding Lakhs, rupee values): ProfitBeforeTax 6,212,000 - TaxExpense 2,159,000 = ProfitLossForPeriod 4,053,000 = 0.4053 cr; OtherComprehensiveIncomeNetOfTaxes -648,000; ComprehensiveIncomeForThePeriod 3,405,000 = 0.3405. Second reading: results PDF CMRSL_27052025133858_cmrslquickresults.pdf p2 (Rupees in Lakhs), column Quarter Ended 31-03-2025: PBT 62.12, current tax 17.02, deferred 4.57, Profit for the period 40.54, OCI (6.48), Total Comprehensive Income 34.05, Non-controlling interests '-', row 'Profit attributable to owners' 34.05. That last row equals row 10 (comprehensive income) in every column, so it is comprehensive income attributable to owners; there is no minority (only a wholly owned Singapore subsidiary, note to the results), so owners' profit = profit for the period. Year closes on profit: 0.6237 (Jun-24) + 0.5560 (Sep-24) + 0.7151 (Dec-24) + 0.4053 = 2.3001 = the file's year column 23,001,000. How it was stored: backfill_ipo_bases (ipo_base_fills.json, via text, 2026-07-23) read the 31-03-2025 comparative column of CMRSL_06052026143026_cmrslufr310326.pdf and took its 'Profit attributable to owners' row (34.05). NOTE: the company re-filed these results on 30-Jun-2025 (half-year format; tax on OCI 1.63 moved out of the tax line: H2 113.67, year 231.65) and the Mar-26 PDF comparative prints 42.17 for this quarter; the cell follows the quarter's own first filing (40.53/40.54 lakh -> 0.41)."
+  },
+  {
+   "sym": "ENSER",
+   "qe": "20250331",
+   "basis": "con",
+   "was": 4.02,
+   "fixed": 3.75,
+   "why": "OUR ERROR (\u00a70 cell-by-cell): Enser Communications Ltd (NSE SME ENSER), consolidated, half-year Oct-2024..Mar-2025. Stored 4.02 = profit BEFORE non-controlling interest; the store column is the owners' share. The company's original 24-May-2025 outcome printed only the year; its 27-Jun-2025 reply to NSE (ENSER06_27062025135950_Resultsqueryreplysigned.pdf p14, Rs lakh) prints the half 01.10.2024-31.03.2025: revenue 3,829.94, profit 402.23, owners 374.85, NCI 27.38. Same day XBRL INTEGRATED_FILING_NONINDAS_1472904 OneD revenue 382,994,000, ProfitLossForThePeriod 40,223,000 (total; minority tag 0). Second: the Mar-2026 outcome's Mar-25 half column prints 402.23 total. 374.85 lakh = 3.75 cr.",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "IPSL",
+   "qe": "20250331",
+   "basis": "con",
+   "was": 0.0,
+   "fixed": 4.09,
+   "why": "OUR ERROR (\u00a70 cell-by-cell): IPSL (NSE SME), consolidated, half-year Oct-2024..Mar-2025. Stored 0.00. Own filing XBRL INTEGRATED_FILING_NONINDAS_1442287_17052025054749 (17-May-2025, Consolidated, OneD 2024-10-01..2025-03-31): ProfitLossForThePeriod 40,912,000 (after share of associate), before-minority 38,772,000, minority 0 -> 4.09 cr. Second: IPSL_28052026225903_Result.pdf p11 (Rs lakh) prints the comparative half Mar-25 profit 409.12, revenue 17,440.40.",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "MAHICKRA",
+   "qe": "20250331",
+   "basis": "std",
+   "was": 2.53,
+   "fixed": 1.19,
+   "why": "OUR ERROR (\u00a70 cell-by-cell): Mahickra Chemicals (NSE SME MAHICKRA), standalone, half-year Oct-2024..Mar-2025. Stored 2.53 = the YEAR (253.34 lakh). Mahickra_30052026183349_Outcome.pdf p7 (Rs lakh): half ended 31-Mar-25 profit 118.70, revenue 4,446.56; year 253.34. Own XBRL INTEGRATED_FILING_NONINDAS_1462363_02062025071906 OneD profit 11,870,000, FourD 25,334,000 -> 1.19 cr.",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "SAHAJSOLAR",
+   "qe": "20250331",
+   "basis": "con",
+   "was": 23.23,
+   "fixed": 22.84,
+   "why": "OUR ERROR (\u00a70 cell-by-cell): Sahaj Solar (NSE SME SAHAJSOLAR), consolidated, half-year Oct-2024..Mar-2025. Stored 23.23 = profit BEFORE minority. Own XBRL INTEGRATED_FILING_NONINDAS_1424302_24042025091249 OneD: before-minority 232,334,000, minority -3,923,000, ProfitLossForThePeriod (owners) 228,411,000 -> 22.84 cr. Second: the Mar-2026 outcome SahajSolar_16052026164254 p18 (Rs lakh) prints the Mar-25 half: before minority 2,323.34, minority 39.23, owners 2,284.11.",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "SECL",
+   "qe": "20250331",
+   "basis": "std",
+   "was": -0.08,
+   "fixed": -0.03,
+   "why": "OUR ERROR (\u00a70 cell-by-cell): Salasar Exteriors and Contour (NSE SME SECL), standalone, half-year Oct-2024..Mar-2025. Stored -0.08 / revenue 2.04 = the Mar-2026 outcome's RESTATED comparative (SECL_28052026184104 p7: 204.35 / (8.27) lakh). The half's OWN filing, SECL_29052025204816_outcome.pdf p3 (29-May-2025, 'RUPEES IN LAKHS'): half 31.03.2025 revenue 327.40, PBT 21.99, tax 25.00, profit (3.01); H1 30.09.2024 78.37 / 76.64; year 405.77 / 73.63. Second: re-filed XBRL INTEGRATED_FILING_NONINDAS_1486168_18072025120440 OneD 2024-10-01..2025-03-31 revenue 3.27, profit -0.03 (the first XBRL 1458245 repeated the H1 column 0.78 / 0.77). As-reported convention (runbook \u00a768a): -0.03 cr, revenue 3.27 cr.",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "SWARAJ",
+   "qe": "20250930",
+   "basis": "con",
+   "was": 8.89,
+   "fixed": 8.96,
+   "why": "OUR ERROR (\u00a70 cell-by-cell): Swaraj Suiting (NSE SWARAJ), consolidated, quarter Jul-Sep 2025 (read from the year-later filing's comparative column; the Sep-25 own filing was half-yearly). SWARAJ_14112026200817_Regu30BMOutcome14Nov2026.pdf p9 (Rs lakh) quarter 30.09.2025: revenue 12,738.44, profit from continuing operations 888.83, share of profit of associate 7.28, total profit 896.11, basic EPS 4.07 (= 896.11 / 220.18 lakh shares on capital 2,201.83; 888.83 would give 4.04). Stored 8.89 = profit BEFORE the associate's share. Second: own Sep-25 con half XBRL INTEGRATED_FILING_NONINDAS_1576118 carries both figures (17.02 before associate, 17.91 after); no minority line. 896.11 lakh = 8.96 cr.",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "VEEFIN",
+   "qe": "20260331",
+   "basis": "con",
+   "was": 23.44,
+   "fixed": 8.52,
+   "why": "OUR ERROR (\u00a70 cell-by-cell): Veefin Solutions (BSE 543931 / NSE VEEFIN), consolidated, quarter Jan-Mar 2026. BSE XBRL IFOtherthan_543931_1452026155148.xml (Consolidated, OneD 2026-01-01..2026-03-31): PBT 292,058,000 - tax 132,262,000 = ProfitLossForPeriodBeforeMinorityInterest 159,796,000; ProfitLossOfMinorityInterest 74,639,000; ProfitLossForThePeriod 234,435,000 = before-minority PLUS minority (filer sign slip; the Sep-25 file 131120252132 subtracts: 82,072,000 - 10,350,000 = 71,722,000). Owners = 15.9796 - 7.4639 = 8.5157 cr. EPS arbitrates: basic 3.41 -> 8.52 / 3.41 = 2.50 cr shares (paid-up 25.44 cr = 2.544 cr shares); 23.44 / 3.41 = 6.87 cr shares is impossible. Year closes: FourD owners 31.9626 - 9.1777 = 22.7849 (EPS 9.44) = H1 7.1722 + Q3 7.10 (stored) + Q4 8.5157. Results PDF not read (not on this Mac; BSE-only then).",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "ADANIENSOL",
+   "qe": "20220630",
+   "basis": "std",
+   "was": -0.17,
+   "fixed": -16.96,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, reverses the retracted 2026-10-21 entry): ADANITRANS_03082022190527_ATL.pdf p4 (NSE outcome 3-Aug-2022, signed by Deloitte Haskins & Sells): 'STATEMENT OF STANDALONE UNAUDITED FINANCIAL RESULTS FOR THE QUARTER ENDED 30th JUNE, 2022', Rs in Crores: revenue 83.30, other income 177.00, finance costs 192.67, depreciation 0.03, PBT (16.96), tax nil, profit (16.96), EPS (0.33). The XBRL INDAS_627672_3586 / BSE Main_Ind_As_539254_482022122431 declares Lakhs over crore figures (1/100), which scale_fix.json (k=-2, \u00a7184a) already corrects to -16.96; the 2026-10-21 entry read the unscaled tag as -0.17. op -1.26 / EBIT -1.29 / revenue 83.30 on the page already follow the statement (-16.96 + 192.67 + 0.03 - 177.00 = -1.26).",
+   "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
   }
  ],
  "retracted": [
@@ -39616,6 +39679,16 @@
    "why": "\u00a7239b pre-2020 read. ACIL_SELetter30052017 p2 (image read 17-Nov-2026): column '3 months ended 31st March 2017' standalone prints Net Profit/(Loss) after tax (4,563.32) lakh, tax rows blank, EPS (1.47). Stored -49.81 = that figure less the 417.35 earlier-year tax printed only in the full-year column; the quarter column is kept as printed.",
    "found": "pre-2020 second-reading read 2026-11-17 (\u00a7239c): each cell's own filing",
    "retracted_why": "RETRACTED 2026-11-17 (\u00a7239c/\u00a7240): RULE, user decision 'Back to -49.81'. The three-month column of ACIL_SELetter30052017 p2 prints (4,563.32) lakh with no tax, but the full-year column carries earlier-year tax 417.35 and net loss (7,078.77); full year minus the other three quarters = -49.81, which BSE's detailed-result table also shows (entry of runbook \u00a7109h, FY-consistency identity). The quarter is stored as the balancing figure, not the printed column."
+  },
+  {
+   "sym": "ADANIENSOL",
+   "qe": "20220630",
+   "basis": "std",
+   "was": -16.96,
+   "fixed": -0.17,
+   "why": "BSE XBRL results filing https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_539254_482022122431.xml (filed 2022-08-04T15:28:54; ScripCode 539254, OneD context 20220630, 91 days, Standalone): ProfitLossForPeriod -0.17 cr (PBT -0.1696, tax 0.0). SECOND: BSE detailed result scrip 539254 qtr 114.00 (period 01-Apr-22 to 30-Jun-22) Net Profit -0.17 cr = same. Stored -16.96 sits on no row of this filing; store = as-filed, PAT after all items.",
+   "found": "StockView profit file n500_profit_stnd_2009_2026_2026-10-21 cell-by-cell check 2026-10-21 (user: \"continue with the fix\") - batch 2, 2018+ XBRL",
+   "retracted_why": "RETRACTED 2026-11-29 (smeF, \u00a7213e): wrong side of a scale slip. ADANITRANS_03082022190527_ATL.pdf p4 (NSE outcome 3-Aug-2022, signed by Deloitte Haskins & Sells): 'STATEMENT OF STANDALONE UNAUDITED FINANCIAL RESULTS FOR THE QUARTER ENDED 30th JUNE, 2022', Rs in Crores: revenue 83.30, other income 177.00, finance costs 192.67, depreciation 0.03, PBT (16.96), tax nil, profit (16.96), EPS (0.33). The XBRL INDAS_627672_3586 / BSE Main_Ind_As_539254_482022122431 declares Lakhs over crore figures (1/100), which scale_fix.json (k=-2, \u00a7184a) already corrects to -16.96; the 2026-10-21 entry read the unscaled tag as -0.17. op -1.26 / EBIT -1.29 / revenue 83.30 on the page already follow the statement (-16.96 + 192.67 + 0.03 - 177.00 = -1.26)."
   }
  ]
 }
