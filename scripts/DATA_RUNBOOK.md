@@ -31258,6 +31258,10 @@ from its file (OtherInstitutions shares / total; the tool's `d1` is sometimes 2 
   NAKSH Mar-20 HELD: Institutions 456,000 sh are all "Any Other" = Aryaman Capital Markets 44,000 (named), Clearing
   Member 12,000, HUF 4,000 and 396,000 unnamed (6.02 %); next quarter stores FII 0 — the filer has put public holders
   under Institutions (the ALNATRD pattern). LUDLOWJUT x7: rows labelled "Other", not unnamed — left held.
+- **2026-11-28 user decision (option B, "go ahead with all as recommended"): leave blank.** The 19 held quarters where the
+  rule's FII jumps >1 pp against both adjacent stored quarters stay EMPTY for the FII/DII split: AJWAFUN x8 (2020-03..2021-12),
+  INCON x3, CHDCHEM Jun-21, ANDREWYU Mar-22, ORIENTPPR Jun-20, JAGAJITIND x4, NAKSH Mar-20. Marked `user_decision` in
+  `_shp_allstocks_holds.json`; do not re-ask, do not fill under the rule. Not covered: CHDCHEM Jun-20 and LUDLOWJUT x7 ("Other").
 
 ## §247 — Site-wide redesign "Look C" (2026-11-22, user chose Look C, then "apply to all")
 
