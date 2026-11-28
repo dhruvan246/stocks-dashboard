@@ -1123,6 +1123,8 @@ function renderFunds(){
   // half-year rows, and what the TTM cards were built from (§198)
   if(show.some(e=>{ const m=FIN_PD&&FIN_PD[String(e)]; return m===6||m===12; }))
     notes.push('Rows tagged “6 mo” are <b>half-year results</b> — the company filed six months in one result (Apr–Sep or Oct–Mar). Their YoY compares with the same half a year earlier, and is blank where the row a year earlier covers a different length.');
+  if(show.some(e=>FIN_PD&&FIN_PD[String(e)]===6&&isProv(e)))
+    notes.push('<span class="text-amber-600">“6 mo · unconfirmed”</span>: this half-year comes from the September filing alone. It is confirmed or corrected when the March filing closes the year.');
   const tEl=FY_MON[Math.floor(tE/100)%100]+' '+Math.floor(tE/10000);
   const piece=s=>{ if(typeof s!=='number') return spanOf(s.h,3)+' (the '+spanOf(s.h,6)+' half less the '+spanOf(s.q,3)+' quarter)';
     const L=lenRev(s); return 'the '+spanOf(s,L)+(L===3?' quarter':(L===6?' half':' year')); };
@@ -1143,7 +1145,7 @@ function renderFunds(){
    FIN_X = {qEnd: {s:{...}, c:{...}}}: EPS, interest/depreciation/tax, balance sheet (half-yearly),
    cash flow (+cf_d period days — filers tag quarter, H1 or FY periods), segments, bank health.
    Consolidated preferred per quarter, standalone fallback — same rule as the summary table. */
-let FIN_X=null, FIN_PD=null, FIN_PP=null, FIN_RB=null, DEEP_TAB=null;
+let FIN_X=null, FIN_PD=null, FIN_PP=null, FIN_PV=null, FIN_RB=null, DEEP_TAB=null;
 /* How many months a result row covers (runbook §191). Rows are keyed by quarter-end only, so a quarter and a half-year
    look alike: an SME half-yearly filer's Sep row is Apr–Sep and its Mar row Oct–Mar. The fin slice's `pd` lists the rows
    the filings PROVE are 6 (or 12) months — scripts/build_row_periods.py, H1 + H2 = the printed full year; every other
@@ -1153,7 +1155,10 @@ const rowMonths=e=>{ const m=FIN_PD&&FIN_PD[String(e)]; return (m===6||m===12)?m
 const spanOf=(e,m)=>{ const y=Math.floor(e/10000), mo=Math.floor(e/100)%100, i=y*12+mo-m, sy=Math.floor(i/12), sm=i%12+1;
   return sy===y?FY_MON[sm]+'–'+FY_MON[mo]+' '+y:FY_MON[sm]+' '+sy+' – '+FY_MON[mo]+' '+y; };
 // the " 6 mo" tag a row of proven length carries — the results table and the Financial-detail card's Quarterly tab (§213)
-const monTag=(e,m)=>(m!==6&&m!==12)?'':` <span class="text-[10px] font-normal text-slate-400" title="${m===12?'Full-year':'Half-year'} result: ${spanOf(e,m)} (${m} months in one filing, proven from the company’s filings)">${m} mo</span>`;
+const isProv=e=>!!(FIN_PV&&FIN_PV.indexOf(String(e))>=0);      // §195 Option A: a provisional SME half-year row
+const monTag=(e,m)=>(m!==6&&m!==12)?'':(m===6&&isProv(e))
+  ?` <span class="text-[10px] font-normal text-amber-600" title="Half-year result: ${spanOf(e,6)} — taken from the company’s September filing (its own April–September column). Unconfirmed: it is confirmed or corrected when the March filing closes the year.">6 mo · unconfirmed</span>`
+  :` <span class="text-[10px] font-normal text-slate-400" title="${m===12?'Full-year':'Half-year'} result: ${spanOf(e,m)} (${m} months in one filing, proven from the company’s filings)">${m} mo</span>`;
 const xCell=e=>{ const c=FIN_X&&FIN_X[String(e)]; if(!c) return null;
   return FB_EFF==='std'?(c.s||null):(c.c||c.s||null); };                       // follows the basis switch
 const xBasis=e=>{ const c=FIN_X&&FIN_X[String(e)]; if(!c) return '';
@@ -2290,6 +2295,7 @@ async function liveQuote(){
       REVOP={}; if(F&&F.revop) REVOP[TKR]=F.revop;
       FIN_X=(F&&F.x)||null;
       FIN_PD=(F&&F.pd)||null;                                            // half-year / full-year rows (§191)
+      FIN_PV=(F&&F.pv)||null;                                            // …that are provisional halves (§195 Option A)
       FIN_PP=(F&&F.pp)||null;                                            // …whose profit is proven too (§198)
       FIN_RB=(F&&F.rb)||null;                                            // restated comparative bases (§214b)
       SHP_GOV=(F&&F.shpGov)||null;                                       // Government row lookup

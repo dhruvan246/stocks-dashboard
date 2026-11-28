@@ -184,6 +184,14 @@ def pf_ok(qe, cell):
     return same_row(rev, h1 if qe % 10000 == 930 else h2)
 
 
+def prov_ok(qe, cell):
+    """A BSE provisional Apr-Sep half (fetch_bse_results_xbrl.prov_h1, runbook §195 Option A): h=1 + prov, no h2 / fy yet
+    (the March filing has not landed), the stored revenue is the half the cell's own proof carries."""
+    pf = cell.get("pf") or {}
+    return bool(qe % 10000 == 930 and cell.get("prov") and pf.get("prov") and pf.get("h1") is not None
+                and cell.get("rev") is not None and same_row(cell["rev"], pf["h1"]))
+
+
 def page_resolver(fin_dir):
     """Whose published page a results filing (parse()'s facts) belongs to — ONE rule for every reader of these files: this
     builder proves row lengths with it, fill_sme_halfyear_pnl.py (runbook §213) fills the proven half-years' detail with
@@ -422,7 +430,10 @@ def main():
     for code, cells, sym in pairs:
         rv = None
         for qe, c in sorted(cells.items()):
-            if not (str(qe).isdigit() and isinstance(c, dict) and c.get("h") == 1 and pf_ok(int(qe), c)):
+            if not (str(qe).isdigit() and isinstance(c, dict) and c.get("h") == 1):
+                continue
+            prov = prov_ok(int(qe), c)          # §195 Option A: a provisional H1 is a 6-month row too, marked "prov"
+            if not (prov or pf_ok(int(qe), c)):
                 continue
             if qe in out.get(sym, {}):
                 continue                                    # the files already decided this row
@@ -436,11 +447,16 @@ def main():
             y = int(qe) // 10000 + (1 if int(qe) % 10000 == 930 else 0)
             qs = [str(q) for q in ((y - 1) * 10000 + 630, (y - 1) * 10000 + 930, (y - 1) * 10000 + 1231, y * 10000 + 331)]
             vals = [rv[q][i] for q in qs if len(rv.get(q) or ()) > i and rv[q][i] is not None]
-            if any(len(rv.get(q) or ()) > i and rv[q][i] is not None for q in (qs[0], qs[2])) and \
+            if prov:
+                if len(rv.get(qs[0]) or ()) > i and rv[qs[0]][i] is not None:
+                    continue                                # a June quarter on the basis: a quarterly series, no half
+            elif any(len(rv.get(q) or ()) > i and rv[q][i] is not None for q in (qs[0], qs[2])) and \
                     same_sum(sum(vals), c["pf"]["fy"]):
                 continue                                    # quarters already tile the year (the file rule's veto)
             e_ = {"m": 6, "s": row[0] if row else None, "c": row[1] if len(row) > 1 else None,
                   "f": sorted(c["pf"].get("f") or []), "src": "bse-pf"}
+            if prov:
+                e_["prov"] = 1
             # §198: the half's PROFIT counts when the stored profit on the cell's basis is the one the proof carries
             # (pf.pat = [h1, h2, fy], which must close); the other basis may hold only the same figure (as for revenue)
             pp_ = c["pf"].get("pat") or []
@@ -451,9 +467,13 @@ def main():
                                                                   encoding="utf-8")).get("fund") or [])}
             fr = fund_all[sym].get(int(qe)) or [None] * 5
             pv, po = fr[3 if i == 1 else 1], fr[1 if i == 1 else 3]
-            half = (pp_[0] if int(qe) % 10000 == 930 else pp_[1]) if len(pp_) == 3 and all(x is not None for x in pp_) else None
-            ok_ = (half is not None and same_sum(pp_[0] + pp_[1], pp_[2]) and pv is not None and same_row(pv, half)
-                   and (po is None or same_row(po, pv)))
+            if prov:                    # the half's own profit, as the provisional proof carries it ([h1, None, None])
+                half = pp_[0] if pp_ else None
+                ok_ = half is not None and pv is not None and same_row(pv, half) and (po is None or same_row(po, pv))
+            else:
+                half = (pp_[0] if int(qe) % 10000 == 930 else pp_[1]) if len(pp_) == 3 and all(x is not None for x in pp_) else None
+                ok_ = (half is not None and same_sum(pp_[0] + pp_[1], pp_[2]) and pv is not None and same_row(pv, half)
+                       and (po is None or same_row(po, pv)))
             e_["p" + ("c" if i == 1 else "s")] = pv if ok_ else None
             e_["p" + ("s" if i == 1 else "c")] = po if ok_ else None
             out.setdefault(sym, {})[qe] = e_
@@ -526,6 +546,38 @@ def main():
                 break
     print("NSE SME result-PDF proofs: %d rows marked, %d XBRL-marked rows given their profit proof" % (n_pdf, n_pdf_pp))
 
+    # NSE SME provisional Apr-Sep halves (scripts/sme_prov_h1.json — apply_sme_prov_h1.py, runbook §195 Option A on NSE
+    # Emerge): a row no filing pair has proven is marked 6 months + "prov" while the slice publishes exactly the
+    # journalled figures on every journalled basis and nothing on the other one. Re-derived every run, never carried.
+    n_prov = 0
+    _pl = os.path.join(HERE, "sme_prov_h1.json")
+    for sym, qs in (json.load(open(_pl, encoding="utf-8")).items() if os.path.exists(_pl) else ()):
+        if sym.startswith("_") or slug(sym) not in have:
+            continue
+        F = None
+        for qe, cells in sorted(qs.items()):
+            if qe in out.get(sym, {}) or not cells:
+                continue                                    # the year's own arithmetic already decided this row
+            if F is None:
+                F = json.load(open(os.path.join(a.fin, slug(sym) + ".json"), encoding="utf-8"))
+            row = (F.get("revop") or {}).get(qe) or []
+            fr = next((r for r in (F.get("fund") or []) if str(r[0]) == qe), None) or [None] * 5
+            ok_ = True
+            for b, i, j in (("s", 0, 1), ("c", 1, 3)):
+                v, p_, cb = (row[i] if len(row) > i else None), fr[j], cells.get(b)
+                if cb is None:
+                    ok_ = ok_ and v is None and p_ is None
+                else:
+                    ok_ = ok_ and v is not None and p_ is not None and same_row(v, cb["rev"]) and same_row(p_, cb["pat"])
+            if not ok_:
+                continue
+            out.setdefault(sym, {})[qe] = {
+                "m": 6, "s": (cells.get("s") or {}).get("rev"), "c": (cells.get("c") or {}).get("rev"),
+                "ps": (cells.get("s") or {}).get("pat"), "pc": (cells.get("c") or {}).get("pat"),
+                "f": sorted({c_["f"] for c_ in cells.values()}), "prov": 1, "src": "nse-prov"}
+            n_rows += 1; n_prov += 1
+    print("NSE SME provisional halves (§195 Option A): %d rows marked 6 months, unconfirmed" % n_prov)
+
     # carry forward entries this run could not re-check (their evidence files were not scanned); "bse-pf" entries are
     # re-derived from docs/bse_fundamentals.json every run, so one that no longer proves is dropped, not carried
     old = {}
@@ -534,7 +586,7 @@ def main():
     kept = 0
     for sym, qs in old.items():
         for qe, e in qs.items():
-            if qe not in out.get(sym, {}) and not (set(e.get("f") or ()) & scanned) and e.get("src") not in ("bse-pf", "nse-pdf"):
+            if qe not in out.get(sym, {}) and not (set(e.get("f") or ()) & scanned) and e.get("src") not in ("bse-pf", "nse-pdf", "nse-prov"):
                 out.setdefault(sym, {})[qe] = e; kept += 1
     added = sum(1 for s in out for q in out[s] if q not in old.get(s, {}))
     dropped = sum(1 for s in old for q in old[s] if q not in out.get(s, {}))
@@ -549,7 +601,8 @@ def main():
     doc = {"_note": "Result rows proven to cover 3, 6 or 12 months (runbook §191, §194, §198) — built by "
                     "scripts/build_row_periods.py; never edit by hand. {SYM: {qEnd: {m: months, s/c: the revenue "
                     "proven, ps/pc: the profit proven (null = none or contradicted), f: evidence filings, "
-                    "src: 'bse-pf' when proven by a BSE h=1 cell's arithmetic, 'nse-pdf' by a result PDF's year (§210a)}}}"}
+                    "src: 'bse-pf' when proven by a BSE h=1 cell's arithmetic, 'nse-pdf' by a result PDF's year (§210a), "
+                    "'nse-prov' + prov: 1 = a PROVISIONAL Apr-Sep half, its year not closed yet (§195 Option A)}}}"}
     doc.update({s: dict(sorted(out[s].items())) for s in sorted(out)})
     with open(a.out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, separators=(",", ":"))

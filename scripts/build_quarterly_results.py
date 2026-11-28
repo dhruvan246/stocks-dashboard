@@ -17,7 +17,7 @@ Output (compact):
 {"updated","asof","quarters":[QE ints newest-first ×13],
  "co":{SYM:{"n":name,"s":sector,"i":industry,"m":mcap_cr,"p":last close (absent if stale),"f":0|1 bank/nbfc,"x":index bitmask,
             "e":"YYYY-MM-DD"|0 predicted next result date,
-            "q":[null | [revS,opS,patS,revC,opC,patC,ann,rx,sr] ×13 aligned to quarters]}}}
+            "q":[null | [revS,opS,patS,revC,opC,patC,ann,rx,sr(,1 = provisional SME Apr-Sep half, §195 Option A)] ×13 aligned to quarters]}}}
 x bits: 1=Nifty50 2=Nifty100 4=Nifty500 8=Midcap150 16=Smallcap250 32=F&O.
 rx = % move close(annDay) vs prior close; sr = % drift close(annDay) -> asof (recent quarters only).
 
@@ -175,6 +175,13 @@ def main():
         _scrips = bse_resolve.by_id()
     except Exception:
         _scrips = {}
+    # §195 Option A on NSE Emerge: provisional Apr-Sep halves journalled by apply_sme_prov_h1.py -> q-row [9] = 1
+    # (the page's "H1 · unconfirmed" tag), only while the row still holds exactly the journalled figures
+    try:
+        prov_led = {k: v for k, v in jload(os.path.join(HERE, "sme_prov_h1.json")).items() if not k.startswith("_")}
+    except (OSError, ValueError):
+        prov_led = {}
+    n_prov = 0
     syms = set(fund) | set(revop)
     for sym in sorted(syms):
         pdata = px.get(sym)
@@ -231,6 +238,14 @@ def main():
                     except Exception: pass
             if v[6] in (0, 1):
                 fin_tot += 1; fin_ones += (1 if v[6] == 1 else 0)
+        for _qk, _cells in (prov_led.get(sym) or {}).items():
+            i = qidx.get(int(_qk)) if _qk.isdigit() else None
+            if i is None or rows[i] is None or not _cells:
+                continue
+            if all(rows[i][0 if b == "s" else 3] is not None and rows[i][2 if b == "s" else 5] is not None
+                   and abs(rows[i][0 if b == "s" else 3] - c_["rev"]) < 0.006
+                   and abs(rows[i][2 if b == "s" else 5] - c_["pat"]) < 0.006 for b, c_ in _cells.items()):
+                rows[i] = rows[i] + [1]; n_prov += 1
         _kk = klass.get(sym) or klass.get(sym + ".NS") or {}
         _macro = (_kk.get("macro") or (slim_meta.get(sym) or {}).get("sector") or meta.get("ind") or "")
         _fin_sector = "financial" in _macro.lower()

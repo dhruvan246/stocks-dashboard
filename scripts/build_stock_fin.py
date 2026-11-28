@@ -44,6 +44,9 @@ WHAT IT REPLACES
          any other row of a year that holds a half-year as UNKNOWN length (§198).
   pp     [qEnd, …] — the rows of pd whose PROFIT is proven too (it equals what the proving
          filing prints); a pd row's profit counts toward a TTM only when listed here (§198).
+  pv     [qEnd, …] — the rows of pd that are PROVISIONAL halves (runbook §195 Option A): an SME Apr-Sep half
+         stored from the September filing's own Apr-Sep column before the March filing closes the year. The
+         pages label them "unconfirmed"; apply_sme_prov_h1.py --redecide / the BSE fetcher re-decide them.
   rb     {"F|B": {basis: {field: [base, cur]}}} — RESTATED COMPARATIVE BASES (runbook §214b, user policy A
          2026-11-17): the figure the company printed for quarter B beside the current figure of quarter F in F's own
          filing (scripts/restated_bases.json; rule and schema in scripts/rbase.py). Growth of F against B uses `base`
@@ -614,12 +617,14 @@ def main():
             payload["revop"] = r
         # row lengths (runbook §191): a mark is published only while the row still carries the revenue it was proven on
         # — a row another writer changed afterwards reads as a quarter again (its year goes blank, never wrong)
-        pd, pp = {}, []
+        pd, pp, pv = {}, [], []
         fq = {str(x[0]): x for x in (f or [])}
         for qe, e in (resolve(rowp, sym) or {}).items():
             row = (r or {}).get(qe) or []
             if row and same(row[0], e.get("s")) and same(row[1] if len(row) > 1 else None, e.get("c")):
                 pd[qe] = e["m"]
+                if e.get("prov"):
+                    pv.append(qe)           # §195 Option A: a provisional half — the page labels it "unconfirmed"
                 # §198: the row's PROFIT counts for that length only while every profit stored on it is the proven one
                 fr = fq.get(qe) or [None] * 5
                 if all(v is None or same(v, e.get(k)) for k, v in (("ps", fr[1]), ("pc", fr[3]))):
@@ -632,6 +637,8 @@ def main():
             payload["pd"] = pd
             if pp:
                 payload["pp"] = pp
+            if pv:
+                payload["pv"] = pv
             months[sym] = {qe: (m if qe in pp else -m) for qe, m in pd.items()}
             pd_rows += len(pd); pd_syms += 1
         row = resolve(shp_rows, sym)

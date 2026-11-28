@@ -25994,6 +25994,53 @@ SME files by dropping each year's Mar filing: 46/48 provisional H1s equal the la
 `build_bse_results` puts `1` at q-row [9] for a prov cell → quarterly-results.html shows "H1 · unconfirmed".
 OPEN: `build_row_periods.pf_ok` does not yet accept prov cells (needs h2/fy) — a prov Sep row is not marked 6 months on
 the stock page until handled (no prov cell can exist before the Oct-Nov 2026 Sep filings).
+**§195a — Option A on NSE Emerge: the Sep-2026 half-years show now, as unconfirmed (user, 2026-11-28: "yes").**
+The NSE SME Sep-2026 results sat empty because the §181d gate stores a half only when its year closes (H1 + H2 = FY), and
+FY27 cannot close before the Mar-2027 filing. `scripts/apply_sme_prov_h1.py` (new) stores the half now, marked provisional.
+- **Rule.** A September XBRL whose year has no March filing yet is stored only when the filing's OWN context for the stored
+  column runs 1-Apr → 30-Sep: the OneD column when OneD is Apr-Sep, else FourD when FourD is Apr-Sep and OneD Jul-Sep.
+  A company with a June quarter that year (stored or on file) reports quarters → HELD. Figures from that filing only:
+  revenue + period profit; consolidated needs the owners' share printed non-zero. Fill-only: a basis is written only when
+  its revenue and profit slots are empty in all three stores and the row's other basis holds nothing unproven.
+- **Two screens hold a figure, never change it.** Revenue 30x above / below the median of the stock's last four stored
+  rows (PARTH Sep-2025 printed 8,039,927 cr for 80.40), and a disagreement with our own PDF read of the same filing
+  (`docs/vision_fills.json`, same basis, more than 1% + 0.02 apart on revenue or profit).
+- **Marks.** Journal `scripts/sme_prov_h1.json` {SYM: {qe: {s|c: {rev, pat, col, ctx, f, ann, pdf}}}}; `row_periods.json`
+  entry `{"m": 6, "prov": 1, "src": "nse-prov"}` (re-derived from the journal by `build_row_periods` on every rebuild);
+  slice key `pv` (build_stock_fin) → stock.html / stock-old.html tag the row "6 mo · unconfirmed" with a note under the
+  table; `build_quarterly_results` puts 1 at q-row [9] → quarterly-results shows "H1 · unconfirmed" (same tag the vision
+  halves carry). `fund_months.json` gives the row +6 (its profit counts in the engines' TTM as a six-month figure).
+- **The §195 OPEN item is closed.** `build_row_periods.prov_ok` accepts a BSE `h=1, prov=1, pf.prov=1` cell (no h2 / fy):
+  the row is marked 6 months + `prov` while the slice holds pf.h1 and no June quarter sits on that basis. 8 old BSE rows
+  got the mark (BINDALEXPO / PBFL / ZINEMA Sep-21, GHUSHINE / JFL Sep-20, FRANKLIN / PYXISFIN / STELLAR Sep-24 — years
+  whose March filing never reached the fetcher). NOT done: the 744 BSE vision halves (`hy=1, prov=1`, no pf) are still
+  unmarked rows on the stock page; the same mark would fit them.
+- **Re-decision — a prov cell stays WANTED.** After every `fetch_sme_xbrl.py --list --fetch` run
+  `apply_sme_prov_h1.py --redecide --apply`: with the year's March filing in the cache, the year's arithmetic decides
+  (the journalled filing's column first, then any revision / column of the period). Proven, same figure → the mark
+  loses `prov`. Proven, other figure → the proven half overwrites the provisional one. Not proven → the provisional
+  figure is WITHDRAWN. Every write is guarded: only while the stores still hold exactly the journalled figures, so a
+  proven cell or anyone else's later value is never touched. Then rebuild slices to a scratch dir and run
+  `fill_sme_halfyear_pnl.py --apply` so the detail of a withdrawn row is taken back (§213a). A prov cell with no March
+  filing after 15-Jun prints as OVERDUE.
+- **No overlay can freeze a prov value.** vision_fills applies to empty cells only (it adds only `op` beside an agreeing
+  profit); `revop_fundamentals.json` (the ledger build_revop re-applies) is edited in the same step as sf_revop by both
+  the fill and the withdrawal; the §213 journal takes its lines back when a row loses its mark.
+- **Holdout (FY26, the Mar-2026 filings hidden).** Without the screens 452 of 460 provisional Sep-2025 halves equal the
+  stored proven half (8 differ, 1.7%: PARTH unit slip, 6 profit-only, BRIGHT); with the screens and the quarterly-filer
+  hold 421 of 424 (3 differ, 0.7%: DANISH, SAWALIYA, SUNREST — profit only). Fill → re-decide run on a scratch copy of
+  the stores: 458 provisional → 418 proven with the same figure, 36 withdrawn (their year does not close on the files:
+  the §181d "FY does not close" class), 4 still without a March filing; 0 cells other than the journalled ones changed.
+- **Measured 2026-11-28 (scope = the 521 NSE SME stocks with no Sep-2026 result row; 7,592 cached files).** 480 cells
+  on 463 stocks stored (all from the OneD column; 294 also equal our PDF read), changed existing 0. Left: 21 stocks with
+  no cached Sep-2026 XBRL on a published page, 225 consolidated cells whose owners' share is not printed (most have
+  their standalone cell stored; 2 stocks have no cell at all for it), 48 cells of quarterly filers (28 stocks), 4 where
+  our PDF read differs (ANLON 74.34 vs 59.72 revenue, PROFX 92.85 vs 4,677.98 revenue, CONTI and ISHAN on profit — to be
+  read from the filing before either is stored), 4 possible unit slips (EMKAYTOOLS 1.07 vs median 41.04, OWAIS 0.09 vs
+  108.28, RADIOWALLA 1,058,103.50 vs 10.24, SIMCA 109.24 vs 7,850.73 — SIMCA's stored history is the suspect side). The §213 path supports the
+  prov mark: the same 480 cells got their P&L lines, op and EBIT from the same file (journal sme_halfyear_fills.json).
+  Not in the approved scope, same rule would apply: 18 other NSE SME stocks with a cached Sep-2026 file (recent
+  listings / stocks outside the point-in-time gap list). Per-cell outcomes: `~/stocks-cache/allfill/smeD_outcomes.json`.
 **§200a — LIVE, and one regression the merge itself caused (2026-09-27 ~20:15-20:40 IST).** CI run 36326676000 (f282b7b91):
 the five MANUAL RENAME MERGE lines with the same adj, release re-published, sf-data rev 5531b96cc3, nTot 5256 → 5251; live
 stk/AURIGROW from 2018-05-11, GTECJAINX 2017-08-07, SONAMLTD 2018-06-14, URAVIDEF 2018-03-28, WEL 2019-08-06; the five old
@@ -27105,6 +27152,31 @@ payloads — re-run on fresh origin).
 revenue / profit only); the P&L tab rounds to whole crores, so tiny SMEs read "0" / "1"; a consolidated view still mixes a standalone
 H1 with a consolidated H2 in one year where only H2 was filed consolidated (§191's per-row pick — SUNLITE FY26); fetch_bse_results_xbrl
 `heal_sme` does not know `pm` (0 of the 505 filled symbols are BSE tickers with h=1 cells today).
+
+**§213b — NSE SME results the cached XBRL can still prove (smeD, 2026-11-28, pushed 5352220bdd, changed existing 0).**
+Scope: the 50 result cells classed "XBRL cached, not a half-year header" / "fetch failed" / "held: isin" on 22-Nov. Each
+file's columns were read and a cell written only when its year closes from the files: Sep column (OneD or FourD) + Mar
+OneD = Mar FourD within 0.02 cr on revenue AND on profit with all three non-zero; consolidated additionally needs the
+owners' share printed non-zero and closing. Quarterly SME filers (MWL, CMRSL, PRITIKA): Sep OneD = Q2 proven by Q1 + Q2
+= Sep FourD, Mar OneD = Q4 by nine months + Q4 = FY. **31 cells filled** (34 basis-figures; 25 rows marked 6 months in
+row_periods.json add-only, each re-derived identically by a full build_row_periods run; 18 of them got P&L lines + op +
+EBIT via §213, 232 lines). **19 left:** no Sep-2022 XBRL exists (4: ABCOTS, ISHAN, JAINAM, MANAV Mar-23); the Mar file
+prints no second-half column (4: AKANKSHA, CLSL, RCDL Mar-24 …) — H2 = FY − H1 is a user rule; revenue does not close (4:
+DUGLOBAL FY24 prints 7.1098 where 71.098 closes, RADIOWALLA Sep-24 967.87 where 9.6787 closes, DENTALKART, MWL Mar-24);
+no partner file (3: MARINETRAN, GRAPHISAD Mar-25 XBRL = HTTP 404, GPECO); AESTHETIK con profit does not close; INNOVANA
+Mar-24 nine months + Q4 ≠ FY; AILIMITED Sep-23 closes but its header-less file cannot be dated by build_row_periods;
+PATTECH Mar-24 stored profit 101.17 vs the file's 1.0117 (candidate correction, NOT changed). Identity read from the file
+where the ISIN is mistyped: KCK Mar-25 (INE01JE01027 for INE0J1E01027), DUCOL (INE0LZ001015 for INE0LZO01015),
+DENTALKART (INEON5801013). The 74 detail cells of the same classes: none fillable by §213 — 71 sit on rows that are not
+proven 6-month rows (no stored half, or a year that does not close), 3 are rows proven in this pass whose half is not a
+file's first column. **The fill was run with the retract-first step disabled** (fill-only brief): the committed
+fill_sme_halfyear_pnl.py would take back 5 journalled rows that no longer prove (INSPIRE / KRISHCA Mar-26 std, TIRUPATI
+Sep-24 std, Mar-25 std + con) — still to be decided. A full build_row_periods regen also differs from the committed list
+beyond these keys (21 marks dropped, 29 changed, NIRMITEE +8) — not shipped, needs its own review.
+**SHP, same pass.** The 52 "quarter outside fetched NSE master window" cells are all quarter 2019-09-30. NSE's SME master
+30-09-2019 → 17-04-2020 lists 174 Sep-2019 filings; 49 files of 48 in-scope symbols were read (45 parse with a closing
+institutions block, 3 parser-refused: MILTON, SHUBHLAXMI, OSWALSEEDS; SSINFRA ambiguous). **Nothing stored**: a Sep-2019
+quarter is pre-2020 data for non-Nifty-500 stocks (standing rule). The gap lister should stop counting 2019-09-30.
 
 ## §210c — ORIGINAL FILING WINS for the PDF halves: 306 cells retracted, 170 re-stored (2026-09-28)
 **Found by the §213 session:** four §210a rows disagreed with an NSE XBRL original — EMKAYTOOLS Sep-24 0.82 vs 54.76 (the
