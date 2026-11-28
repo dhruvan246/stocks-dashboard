@@ -27282,6 +27282,32 @@ September row was HELD (class "C migration year" of `~/stocks-cache/allfill/bseB
   an SME scrip — the nightly never sends them through `sme_decide`) the June files change 729 decisions in 223 scrips:
   704 quarterly years the old three-piece branch would call an Apr-Sep half (h1q3q4) become the Jul-Sep quarter H1 − Q1,
   24 become holds (June file unusable), 1 Mar quarter (512149 FY25) gains the q1q2q3q4 note; nothing of these is stored.
+  **Measured run (2026-11-29, agent bseD, origin 91c2ecb075; 67 files: 62 + 5 VEEFIN, 31 BSE requests, 0 fails, one
+  requester).** Fix found on the real files: the q1q2q3q4 quarter's figures must come from the decision's OneD column —
+  `parse_values` (main-board parsers) rejects the six-month label and returned None for MCCHRLS-B (bb78ca123e, +1 test,
+  56 checks). Gaps in rupees (piece sum − FY; allowance 1.5 × coarsest unit):
+  FILLED (9530186ac9, changed existing 0): MODIS Sep-25 std half 83.39 / 12.00 (rev 0, pat −1,000 vs 15,000); VEEFIN
+  Sep-25 std half 26.38 / 6.44 (0 / 0); VOEPL Sep-25 std Jul-Sep quarter 97.07 / −3.31 = H1 298.96 / 3.27 − Q1 201.89 /
+  6.58 (the H1 profit is below Q1's in the filer's own files; Q1..Q4 = FY 834.81 / 15.79 exact); MCCHRLS-B Mar-25 std
+  Jan-Mar 1.92 / −19.85 (Q1..Q4 = FY 9.83 / −59.08, gap 0 / 0). row_periods: MODIS and VEEFIN Sep-25 marked 6 (bse-pf);
+  only those two entries were written (a full local rebuild differs from the committed list by +30 −17 ~38 rows from
+  cache differences that are not this job's).
+  HELD, the year does not close on profit (revenue gap in brackets): AVL FY21 std +85,988,000 (−2,000) — H1 7.59 + Q3
+  8.48 + Q4 17.21 = 33.27 vs FY 24.68 cr; BCPL FY21 −2,000 (0); DJML −1,792,100 (+100); DYCL −500,000 (0); HPIL
+  +1,174,000 (0); SCPL +465,000 (0); SKYGOLD −33,000 (0); SMLT −1,025,400 (rev −1,609,000 too); MANOMAY no Apr-Sep
+  context in the Sep file; VOEPL con +32,000 (0) and no owners' line printed; VEEFIN con −34,275,000; MCCHRLS-B con: the
+  Mar file has no OneD column; COMPEAU std rev +5,152,000 / pat +104,000, con rev +5,152,000 (and no owners' line);
+  TOYAMSL rev −11,143,000 / +15,773,000 (con / std), pat +377,797,000 / +305,480,000.
+  HELD by rule although std closes: INA Sep-25 std half 65.14 / 5.69 (0 / −1,000) — the page's con Sep-25 is already a
+  quarter 414.86 / 36.86 (= con H1 776.75 − the stored Jun-25 361.89 on revenue; profit 42.97 + 36.86 = 79.83 vs con H1
+  80.07, the H1 file printing no owners' line), so a 6-month std row would sit in a mixed-length row. Left as stored.
+  VEEFIN re-read (BSE 543931): con halves Sep-23 9.05 / 0.98, Mar-24 15.92 / 6.42, Sep-24 19.09 / 3.52, Mar-25 59.51 /
+  9.86 each EQUAL their files' own OneD columns (NonBanking_..._6112023224412 / _2942024202757 / _11112024161939,
+  IFOtherthan_..._2842025231239; each file "Consolidated", none prints an owners' line). Sep-26 std (vision cell 25.86 /
+  6.99, op 13.97) DIFFERS from Integrated_Finance_Ind_As_543931_26102026195337, whose only period is OneD 1-Apr → 30-Sep-2026
+  = 49.19 / 13.97 (so the stored op equals the file's six-month PROFIT); H1 − the Jun-26 std file (IFOtherthan_543931_
+  1282026183357, own Apr-Jun 23.14 / 6.74) = 26.04 / 7.23. Not changed: the h1-q1 rule needs the year to close, and
+  FY27 has no Mar filing yet; the result PDF was not read. Open item — re-decide after the Mar-27 filing.
 
 ## §210c — ORIGINAL FILING WINS for the PDF halves: 306 cells retracted, 170 re-stored (2026-09-28)
 **Found by the §213 session:** four §210a rows disagreed with an NSE XBRL original — EMKAYTOOLS Sep-24 0.82 vs 54.76 (the
