@@ -28,10 +28,13 @@ TOTALISH = re.compile(r"^(\W*\w{0,4}\W+)?(total|sub-?total|net current tax|net t
 EXP_ROW = re.compile(r"^total (expenses?|expenditure)\b", re.I)
 END_ROW = re.compile(r"earnings? per|\beps\b|^basic\b|^diluted\b|other comprehensive|^paid[- ]up|^notes? ", re.I)
 TAX_LINE = re.compile(r"\btax|\bmat\b", re.I)
+NOT_TAX = re.compile(r"net of tax|share (of|in)\b|associate|joint venture|equity method", re.I)      # "share of profit of associates (net of tax)" is not a tax line
 GRAND = re.compile(r"^(grand\s+)?total(\s*[\(\[].*[\)\]])?\s*:?$|^total (equity and liabilities|liabilities and equity|equity & liabilities|assets|liabilities)\b", re.I)
 COMBINED = re.compile(r"\bcombined\b|pro[- ]?forma|erstwhile|partnership firm|proprietor", re.I)
 CIN = re.compile(r"\b[UL]\d{5}[A-Z]{2}((?:19|20)\d{2})[A-Z]{3}\d{6}\b")
 FROM = re.compile(r"\bfrom\s+(the\s+)?(date\b|incorporation|\d|1st|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d)", re.I)
+FY_RANGE = re.compile(r"(?<![\d,.])(20\d\d)\s*[-–/]\s*(\d\d)(?![\d,.])")
+YEAR_ENDS = set()          # 31 March year-ends the document itself prints in full ("31st March 2023"); set per document by read_prospectus
 CFPBT = re.compile(r"(profit|loss|surplus).*before.*(tax|extra)|before tax", re.I)
 
 
@@ -64,7 +67,13 @@ def grid_table(page):
     for h in heads:
         if not h: out.append(None); continue
         t = h["txt"].lower()
-        out.append({"d": h["d"], "m": h["m"], "txt": h["txt"], "basis": h.get("basis"), "from": bool(FROM.search(t)), "two": len(R.dates_in(h["txt"])) >= 2})
+        d, m = h["d"], h["m"]
+        fyr = FY_RANGE.findall(h["txt"])
+        if fyr and not R.dates_in(h["txt"]):                                     # "2022-23" is the year ended March 2023, never 2022
+            y1, y2 = int(fyr[-1][0]), int(fyr[-1][1])
+            d = (y1 + 1) * 10000 + 331 if y2 == (y1 + 1) % 100 and (y1 + 1) * 10000 + 331 in YEAR_ENDS else None
+            m = 12 if d else None
+        out.append({"d": d, "m": m, "txt": h["txt"], "basis": h.get("basis"), "from": bool(FROM.search(t)), "two": len(R.dates_in(h["txt"])) >= 2})
     n = len(cols)
     return out, fix_wraps([{"text": r["text"], "vals": [r["vals"].get(i) for i in range(n)]} for r in rows])
 
@@ -276,7 +285,7 @@ def walk_pl(rows, ncol, tol):
                 if seen_tax: pat = v
                 continue
             if TOTALISH.search(lab): pend.append((v, True)); continue
-            if TAX_LINE.search(lab) and not seen_tax:
+            if TAX_LINE.search(lab) and not NOT_TAX.search(lab) and not seen_tax:
                 seen_tax = True
                 if pend and any(abs(p) > tol for p, tot in pend if not tot): why = "lines stand between the last profit row and the first tax line"; break
                 pbt = cur
@@ -492,11 +501,19 @@ def prove_unit(pg, pages, texts):
 SCALE_SKIP = ("_eps_b", "_eps_d", "_b", "_two", "_by")
 
 
+def set_year_ends(texts):
+    YEAR_ENDS.clear()
+    for t in texts:
+        for m in re.finditer(r"31(?:st)?\s*(?:,|of)?\s*march\s*,?\s*(20\d\d)|march\s*31\s*(?:st)?\s*,?\s*(20\d\d)|31\s*[./-]\s*0?3\s*[./-]\s*(20\d\d)", t, re.I):
+            YEAR_ENDS.add(int(next(g for g in m.groups() if g)) * 10000 + 331)
+
+
 def read_prospectus(path):
     """Same return shape as the daily reader's read_prospectus, plus flags: (res, held, used, flags)."""
     import fetch_new_listing_financials as F
     doc = fitz.open(path)
     texts = [doc[i].get_text() for i in range(len(doc))]
+    set_year_ends(texts)
     alltext = re.sub(r"[ \t]+", " ", "\n".join(texts))
     inc_year, inc_date = incorporation(texts)
     whole_con = sum(len(re.findall(r"restated\s+consolidated|consolidated\s+restated", t, re.I)) for t in texts)
