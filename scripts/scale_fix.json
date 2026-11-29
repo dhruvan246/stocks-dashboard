@@ -2867,6 +2867,28 @@
    },
    "was_fund": 904.29,
    "fixed_fund": 9.04
+  },
+  {
+   "sym": "IMPAL",
+   "qe": "20260630",
+   "basis": "std",
+   "k": -2,
+   "file": "INTEGRATED_FILING_INDAS_1705022_30072026030857_WEB_xml",
+   "why": "Filer-side power-of-ten, k=-2 (the filing is 10^-2 of true): the filer typed its Rs-crore figures into a template declaring LevelOfRounding=Lakhs, so RevenueFromOperations 23429000 (2.3429 cr) is the printed 234.29 crore. OWN PDF: BSE 590065 announcement 2026-07-30 16:18, AttachHis B109980C-2B5F-4C78-A8E6-D8865773A30C-161802.pdf page 2, 'Rs in Crores', quarter ended 30/06/2026: revenue 234.29, other income 9.67, finance cost -, D&A 0.41, PBT 27.44, PAT 21.70, EPS 17.38. YTD ANCHOR: the Sep-26 filing (BSE Integrated_Finance_Ind_As_590065_29102026045429.xml, LevelOfRounding=Crores) H1 minus its quarter = 100 x this filing EXACTLY on revenue (4559900000-2217000000=2342900000), other income (96.7 cr), PBT (274.4), PAT (217.0), D&A (4.1); its PDF (AttachLive 378B2DA7-0A5C-4E04-98D5-C09063401935-115127.pdf p2) prints the Jun-26 column 234.29 / 21.70 and H1 455.99 = 221.70 + 234.29. PaidUpValueOfEquityShareCapital 1248000 = 0.01 x the true 12.48 cr. EPS filed 17.38 is correct (21.70 cr / 1.248 cr shares) -- per-share tags NOT scaled. BSE's own XBRL copy Integrated_Finance_Ind_As_590065_30072026030907.xml carries the same scaled values (23429000 / 2170000). op = PBT + fin + D&A - OI = 27.44 + 0 + 0.41 - 9.67 = 18.18; ebit = PBT + fin - OI = 17.77. Found by the vision_fills x100 scan (vision 234.29 vs stored 2.34). 2026-11-29 IST",
+   "was_revop": {
+    "rev": 2.3429,
+    "op": 0.1818,
+    "pat": 0.217,
+    "ebit": 0.1777
+   },
+   "fixed_revop": {
+    "rev": 234.29,
+    "op": 18.18,
+    "pat": 21.7,
+    "ebit": 17.77
+   },
+   "was_fund": 0.217,
+   "fixed_fund": 21.7
   }
  ]
 }
