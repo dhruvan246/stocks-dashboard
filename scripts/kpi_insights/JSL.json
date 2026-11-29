@@ -309,6 +309,27 @@
    "title": "Investor Presentation Feb 2023",
    "read": "2026-10-27",
    "by": "claude-session"
+  },
+  "0f70eaf3-957c-44bb-89dc-c74367958600.pdf": {
+   "kind": "ar",
+   "date": "2024-08-14",
+   "title": "Annual Report 2023-24",
+   "read": "2026-11-29",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "76790532508.pdf": {
+   "kind": "ar",
+   "date": "2022-09-08",
+   "title": "Annual Report FY22",
+   "read": "2026-11-29",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "c6705952-f6a4-4c55-ab69-8434cc800b92.pdf": {
+   "kind": "ar",
+   "date": "2023-08-31",
+   "title": "Annual Report 2022-23",
+   "read": "2026-11-29",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -1475,6 +1496,7 @@
    "kind": "flow",
    "y": {
     "20210331": 824825.0,
+    "20220331": 1670618.0,
     "20230331": 1764405.0,
     "20240331": 2174610.0
    },
@@ -1542,10 +1564,10 @@
      "21,74,610"
     ],
     "y:20230331": [
-     "7273cb94-0e54-4db0-8517-6035121e1fee.pdf",
-     3,
-     "SS sales volume (MT)",
-     "17,64,405"
+     "c6705952-f6a4-4c55-ab69-8434cc800b92.pdf",
+     143,
+     "Sales Volume (Tonnes)",
+     "1,764,405"
     ],
     "q:20240630": [
      "7590ca9a-bada-4f83-9904-7e8898af9a39.pdf",
@@ -1582,11 +1604,18 @@
      4,
      "FY21 Sales volume was recorded at 824,825 tonnes",
      "824,825"
+    ],
+    "y:20220331": [
+     "c6705952-f6a4-4c55-ab69-8434cc800b92.pdf",
+     143,
+     "Sales Volume (Tonnes)",
+     "1,670,618"
     ]
    },
    "latest": {
     "q:20210930": "2022-02-07",
-    "q:20240331": "2024-07-30"
+    "q:20240331": "2024-07-30",
+    "y:20230331": "2024-05-15"
    }
   },
   {
@@ -2011,6 +2040,44 @@
    }
   },
   {
+   "name": "Total Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 4363.0,
+    "20240331": 5737.0,
+    "20250331": 5898.0,
+    "20260331": 6953.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "0b1892b9-12c2-4cd9-af23-4b25e56b3015.pdf",
+     35,
+     "Employees (Tax Performance Data)",
+     "6,953"
+    ],
+    "y:20250331": [
+     "0b1892b9-12c2-4cd9-af23-4b25e56b3015.pdf",
+     35,
+     "Employees (Tax Performance Data)",
+     "5,898"
+    ],
+    "y:20240331": [
+     "0f70eaf3-957c-44bb-89dc-c74367958600.pdf",
+     110,
+     "Employees Total",
+     "5737"
+    ],
+    "y:20230331": [
+     "0f70eaf3-957c-44bb-89dc-c74367958600.pdf",
+     110,
+     "Employees Total",
+     "4363"
+    ]
+   }
+  },
+  {
    "name": "Countries Reach",
    "unit": "count",
    "kind": "level",
@@ -2192,26 +2259,50 @@
    }
   },
   {
-   "name": "Total Employees",
+   "name": "Total Permanent Employees",
    "unit": "count",
    "kind": "level",
    "y": {
-    "20250331": 5898.0,
-    "20260331": 6953.0
+    "20230331": 4332.0,
+    "20240331": 4907.0
    },
    "q": {},
    "src": {
-    "y:20260331": [
-     "0b1892b9-12c2-4cd9-af23-4b25e56b3015.pdf",
-     35,
-     "Employees (Tax Performance Data)",
-     "6,953"
+    "y:20240331": [
+     "0f70eaf3-957c-44bb-89dc-c74367958600.pdf",
+     110,
+     "Total Permanent Employees",
+     "4907"
     ],
-    "y:20250331": [
-     "0b1892b9-12c2-4cd9-af23-4b25e56b3015.pdf",
-     35,
-     "Employees (Tax Performance Data)",
-     "5,898"
+    "y:20230331": [
+     "0f70eaf3-957c-44bb-89dc-c74367958600.pdf",
+     110,
+     "Total Permanent Employees",
+     "4332"
+    ]
+   }
+  },
+  {
+   "name": "Total Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 369.0,
+    "20240331": 345.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "0f70eaf3-957c-44bb-89dc-c74367958600.pdf",
+     110,
+     "Total Permanent Workers",
+     "345"
+    ],
+    "y:20230331": [
+     "0f70eaf3-957c-44bb-89dc-c74367958600.pdf",
+     110,
+     "Total Permanent Workers",
+     "369"
     ]
    }
   },
@@ -2955,5 +3046,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-27"
+ "updated": "2026-11-29"
 }
