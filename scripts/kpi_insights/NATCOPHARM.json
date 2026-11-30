@@ -253,6 +253,27 @@
    "title": "Investor Presentation May 2024 (FY24)",
    "read": "2026-10-27",
    "by": "claude-session"
+  },
+  "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf": {
+   "kind": "ar",
+   "date": "2022-09-02",
+   "title": "Annual Report for the Financial Year 2021-22",
+   "read": "2026-11-30",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "9e3df443-5edb-4c91-a080-90b4b23ec76e.pdf": {
+   "kind": "res",
+   "date": "2022-11-22",
+   "title": "Related Party Transactions For The Half Year Ended 30Th September, 2022",
+   "read": "2026-11-30",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf": {
+   "kind": "ar",
+   "date": "2024-09-04",
+   "title": "41st Annual Report for the year 2023-24",
+   "read": "2026-11-30",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -643,7 +664,8 @@
     "y:20200331": "2021-02-15",
     "y:20210331": "2022-02-17",
     "y:20220331": "2023-02-09",
-    "y:20230331": "2023-11-15"
+    "y:20230331": "2023-11-15",
+    "y:20240331": "2024-09-04"
    }
   },
   {
@@ -801,6 +823,149 @@
    ]
   },
   {
+   "name": "Employee Turnover Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20200331": 9.02,
+    "20210331": 10.38,
+    "20220331": 17.84,
+    "20230331": 16.23,
+    "20240331": 15.66
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Permanent Employees",
+     "17.84"
+    ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Permanent Employees",
+     "10.38"
+    ],
+    "y:20200331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Permanent Employees",
+     "9.02"
+    ],
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     130,
+     "Permanent Employees | Total",
+     "15.66"
+    ],
+    "y:20230331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     130,
+     "Permanent Employees | Total",
+     "16.23"
+    ]
+   },
+   "latest": {
+    "y:20220331": "2024-09-04"
+   }
+  },
+  {
+   "name": "Worker Turnover Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20200331": 0.2,
+    "20210331": 0.37,
+    "20220331": 0.49,
+    "20230331": 4.37,
+    "20240331": 0.35
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     130,
+     "Permanent Workers | Total",
+     "0.49"
+    ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Permanent Workers",
+     "0.37"
+    ],
+    "y:20200331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Permanent Workers",
+     "0.20"
+    ],
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     130,
+     "Permanent Workers | Total",
+     "0.35"
+    ],
+    "y:20230331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     130,
+     "Permanent Workers | Total",
+     "4.37"
+    ]
+   },
+   "restated": [
+    [
+     "y:20220331",
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     0.39,
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     0.49
+    ]
+   ]
+  },
+  {
+   "name": "Equity Shares Bought-back",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20190331": 2015656.0,
+    "20200331": 984344.0,
+    "20230331": 87050.0,
+    "20240331": 3360245.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     169,
+     "Equity shares bought-back",
+     "9,84,344"
+    ],
+    "y:20190331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     169,
+     "Equity shares bought-back",
+     "20,15,656"
+    ],
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     301,
+     "Equity shares bought-back",
+     "33,60,245"
+    ],
+    "y:20230331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     301,
+     "Equity shares bought-back",
+     "87,050"
+    ]
+   },
+   "latest": {
+    "y:20200331": "2024-09-04"
+   }
+  },
+  {
    "name": "Oncology Products Count",
    "unit": "count",
    "kind": "level",
@@ -863,6 +1028,37 @@
    ]
   },
   {
+   "name": "Manufacturing Facilities - Agrochemical",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 2.0,
+    "20250331": 2.0,
+    "20260331": 2.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "0d25dc00-4a7e-4acc-b5a8-d747c870ab2f.pdf",
+     60,
+     "two for agrochemicals (doc period)",
+     "2"
+    ],
+    "y:20250331": [
+     "08737473-9fef-496b-881b-746b8ab600b1.pdf",
+     51,
+     "two agrochemicals ... manufacturing facilities (doc period)",
+     "2"
+    ],
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     54,
+     "agrochemical manufacturing operations are housed at two facilities (doc period)",
+     "2"
+    ]
+   }
+  },
+  {
    "name": "Oncology Brands Over Rs 100 Million Sales",
    "unit": "count",
    "kind": "level",
@@ -890,6 +1086,100 @@
      9,
      "6 brands with INR 100mn+ sales in the oncology segment",
      "6"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20210331": 3271.0,
+    "20220331": 3512.0,
+    "20240331": 3493.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Permanent (D) (doc period)",
+     "3512"
+    ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     113,
+     "Total employee/ workers in respective categories (D)",
+     "3271"
+    ],
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     147,
+     "Permanent employees | Total | Total (A)",
+     "3,493"
+    ]
+   }
+  },
+  {
+   "name": "Standalone Total Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 4144.0
+   },
+   "q": {
+    "20220331": 4760.0,
+    "20240331": 4762.0
+   },
+   "src": {
+    "y:20260331": [
+     "0d25dc00-4a7e-4acc-b5a8-d747c870ab2f.pdf",
+     108,
+     "Total employees (D + E)",
+     "4144"
+    ],
+    "q:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     80,
+     "number of permanent employees on the rolls of Company as on March 31, 2022",
+     "4760"
+    ],
+    "q:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     98,
+     "The number of permanent employees on the rolls of Company as on March 31, 2024",
+     "4762"
+    ]
+   }
+  },
+  {
+   "name": "Subsidiaries Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20240331": 11.0,
+    "20250331": 11.0,
+    "20260331": 13.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "0d25dc00-4a7e-4acc-b5a8-d747c870ab2f.pdf",
+     60,
+     "supported by 13 subsidiaries/step-down subsidiaries (doc period)",
+     "13"
+    ],
+    "y:20250331": [
+     "08737473-9fef-496b-881b-746b8ab600b1.pdf",
+     51,
+     "The Company has 11 subsidiaries including two step-down subsidiaries (doc period",
+     "11"
+    ],
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     75,
+     "The Company has 11 subsidiaries (doc period)",
+     "11"
     ]
    }
   },
@@ -955,6 +1245,30 @@
    }
   },
   {
+   "name": "Accounts Payable Days",
+   "unit": "days",
+   "kind": "level",
+   "y": {
+    "20230331": 125.0,
+    "20240331": 121.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     142,
+     "Number of days of accounts payables",
+     "121"
+    ],
+    "y:20230331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     142,
+     "Number of days of accounts payables",
+     "125"
+    ]
+   }
+  },
+  {
    "name": "Dealer Channel Sales Share",
    "unit": "%",
    "kind": "level",
@@ -1003,26 +1317,146 @@
    }
   },
   {
-   "name": "Manufacturing Facilities - Agrochemical",
-   "unit": "count",
+   "name": "ESI Coverage (Employees)",
+   "unit": "%",
    "kind": "level",
    "y": {
-    "20250331": 2.0,
-    "20260331": 2.0
+    "20210331": 39.62,
+    "20220331": 31.15
    },
    "q": {},
    "src": {
-    "y:20260331": [
-     "0d25dc00-4a7e-4acc-b5a8-d747c870ab2f.pdf",
-     60,
-     "two for agrochemicals (doc period)",
-     "2"
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "ESI",
+     "31.15"
     ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "ESI",
+     "39.62"
+    ]
+   }
+  },
+  {
+   "name": "ESI Coverage (Workers)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20210331": 7.15,
+    "20220331": 6.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "ESI",
+     "6.0"
+    ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "ESI",
+     "7.15"
+    ]
+   }
+  },
+  {
+   "name": "ESOPs Exercised",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20210331": 269850.0,
+    "20220331": 182340.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     243,
+     "Exercised during the year",
+     "1,82,340"
+    ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     243,
+     "Exercised during the year",
+     "2,69,850"
+    ]
+   }
+  },
+  {
+   "name": "Gratuity Coverage (Employees)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20210331": 100.0,
+    "20220331": 100.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "Gratuity",
+     "100"
+    ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "Gratuity",
+     "100"
+    ]
+   }
+  },
+  {
+   "name": "Manufacturing Facilities - API",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 2.0,
+    "20250331": 2.0
+   },
+   "q": {},
+   "src": {
     "y:20250331": [
      "08737473-9fef-496b-881b-746b8ab600b1.pdf",
      51,
-     "two agrochemicals ... manufacturing facilities (doc period)",
+     "Two API and intermediate units (doc period)",
      "2"
+    ],
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     54,
+     "API and API intermediaries manufacturing units (doc period)",
+     "2"
+    ]
+   }
+  },
+  {
+   "name": "Manufacturing Facilities - Formulation",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 6.0,
+    "20250331": 5.0
+   },
+   "q": {},
+   "src": {
+    "y:20250331": [
+     "08737473-9fef-496b-881b-746b8ab600b1.pdf",
+     51,
+     "five formulation plants (doc period)",
+     "5"
+    ],
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     54,
+     "pharma formulation facilities (doc period)",
+     "6"
     ]
    }
   },
@@ -1051,26 +1485,98 @@
    }
   },
   {
-   "name": "Subsidiaries Count",
+   "name": "Other than Permanent Employees",
    "unit": "count",
    "kind": "level",
    "y": {
-    "20250331": 11.0,
-    "20260331": 13.0
+    "20220331": 735.0,
+    "20240331": 269.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Other than Permanent (E) (doc period)",
+     "735"
+    ],
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     147,
+     "Other than Permanent employees | Total | Total (A)",
+     "269"
+    ]
+   }
+  },
+  {
+   "name": "PF Coverage (Employees)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20210331": 100.0,
+    "20220331": 100.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "PF",
+     "100"
+    ],
+    "y:20210331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     112,
+     "PF",
+     "100"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 513.0,
+    "20240331": 523.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Permanent (F) (doc period)",
+     "513"
+    ],
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     147,
+     "Permanent workers | Total | Total (A)",
+     "523"
+    ]
+   }
+  },
+  {
+   "name": "R&D Centers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 2.0,
+    "20260331": 2.0
    },
    "q": {},
    "src": {
     "y:20260331": [
-     "0d25dc00-4a7e-4acc-b5a8-d747c870ab2f.pdf",
-     60,
-     "supported by 13 subsidiaries/step-down subsidiaries (doc period)",
-     "13"
+     "1842b22f-cb53-45cb-bcb2-0388e7070364.pdf",
+     6,
+     "2 R&D centres",
+     "2"
     ],
-    "y:20250331": [
-     "08737473-9fef-496b-881b-746b8ab600b1.pdf",
-     51,
-     "The Company has 11 subsidiaries including two step-down subsidiaries (doc period",
-     "11"
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     54,
+     "dedicated R&D centres (doc period)",
+     "2"
     ]
    }
   },
@@ -1139,6 +1645,23 @@
    }
   },
   {
+   "name": "Board of Directors Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 9.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Board of Directors (doc period)",
+     "9"
+    ]
+   }
+  },
+  {
    "name": "Canada Product Approvals",
    "unit": "count",
    "kind": "level",
@@ -1173,6 +1696,23 @@
    },
    "latest": {
     "q:20210331": "2021-11-15"
+   }
+  },
+  {
+   "name": "Differently Abled Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 1.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Total differently abled workers (F + G) (doc period)",
+     "1"
+    ]
    }
   },
   {
@@ -1220,6 +1760,23 @@
    ]
   },
   {
+   "name": "Female Directors Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 1.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     105,
+     "Female (doc period)",
+     "1"
+    ]
+   }
+  },
+  {
    "name": "Manufacturing Facilities (Total)",
    "unit": "count",
    "kind": "level",
@@ -1237,36 +1794,36 @@
    }
   },
   {
-   "name": "Manufacturing Facilities - API",
-   "unit": "count",
-   "kind": "level",
+   "name": "Median remuneration of employees",
+   "unit": "H",
+   "kind": "flow",
    "y": {
-    "20250331": 2.0
+    "20220331": 481344.0
    },
    "q": {},
    "src": {
-    "y:20250331": [
-     "08737473-9fef-496b-881b-746b8ab600b1.pdf",
-     51,
-     "Two API and intermediate units (doc period)",
-     "2"
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     80,
+     "Median remuneration of employees for the FY 2021-22",
+     "4,81,344"
     ]
    }
   },
   {
-   "name": "Manufacturing Facilities - Formulation",
+   "name": "Other than Permanent Workers",
    "unit": "count",
    "kind": "level",
    "y": {
-    "20250331": 5.0
+    "20240331": 477.0
    },
    "q": {},
    "src": {
-    "y:20250331": [
-     "08737473-9fef-496b-881b-746b8ab600b1.pdf",
-     51,
-     "five formulation plants (doc period)",
-     "5"
+    "y:20240331": [
+     "d5a992a3-1b5a-44b4-8e5b-343b600e56fc.pdf",
+     147,
+     "Other than Permanent workers | Total | Total (A)",
+     "477"
     ]
    }
   },
@@ -1339,19 +1896,19 @@
    }
   },
   {
-   "name": "R&D Centers",
+   "name": "Permanent Workers in Unions",
    "unit": "count",
    "kind": "level",
    "y": {
-    "20260331": 2.0
+    "20220331": 513.0
    },
    "q": {},
    "src": {
-    "y:20260331": [
-     "1842b22f-cb53-45cb-bcb2-0388e7070364.pdf",
-     6,
-     "2 R&D centres",
-     "2"
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     113,
+     "No. of employees / workers in respective category, who are part of association(s",
+     "513"
     ]
    }
   },
@@ -1407,23 +1964,6 @@
    }
   },
   {
-   "name": "Standalone Total Employees",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20260331": 4144.0
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "0d25dc00-4a7e-4acc-b5a8-d747c870ab2f.pdf",
-     108,
-     "Total employees (D + E)",
-     "4144"
-    ]
-   }
-  },
-  {
    "name": "Standalone Total Workers",
    "unit": "count",
    "kind": "level",
@@ -1437,6 +1977,23 @@
      108,
      "Total workers (F + G)",
      "916"
+    ]
+   }
+  },
+  {
+   "name": "Unions Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 5.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "0b877c6e-fc84-48cc-bd1f-2f57d5f66617.pdf",
+     113,
+     "Unions (doc period)",
+     "5"
     ]
    }
   }
@@ -1906,5 +2463,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-27"
+ "updated": "2026-11-30"
 }
