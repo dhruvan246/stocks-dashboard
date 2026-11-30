@@ -1,0 +1,355 @@
+{
+ "date": "2026-11-30",
+ "asof": "2026-11-30",
+ "run_started": "2026-11-30 19:37 IST",
+ "run_finished": "2026-11-30 21:55 IST",
+ "mode": "scheduled cloud routine",
+ "universe": 1217,
+ "environment": {
+  "sandbox": "Fresh clone, throwaway cloud VM, clock UTC; every timestamp here taken from TZ=Asia/Kolkata date. HEAD at start d9feb53a; origin/main fetched at 20:57 IST (a06c9147).",
+  "python": "The pip/python split is STILL in the image and still bites the routine's own step-0 command: python3 is 3.11.18 at /usr/local/bin/python3, but `pip` targets 3.13 site-packages, so `pip install --quiet pymupdf xlrd` printed 'Requirement already satisfied' while `import fitz` and `import xlrd` both still failed. Fixed in this run with `python3 -m pip install pymupdf xlrd`, which is the command the routine's step 0 should use. This is the fourth consecutive run to hit it (26, 27 and now 30 November).",
+  "bse": "BSE reachable and never once 403ed: the step-0 probe returned 200 and every BSE read in this run (bhavcopies, whole-day announcement lists, 240-day per-scrip lists, shareholding XBRL, company headers, PDFs) succeeded. One PDF needed the AttachHis folder after AttachLive served BSE's 730-byte 'This page can't be displayed' error page - the usual AttachLive/AttachHis fallback, not a block.",
+  "blocked_from_this_sandbox": "Everything that is not BSE. Measured, each with its own error: www.pib.gov.in (403 at the agent proxy, and ENOTFOUND via WebFetch), westmetall.com, markets.businessinsider.com, www.metalbook.com, ibjarates.com, rubberboard.gov.in, www.chinimandi.com, ppac.gov.in, steel.gov.in, tradingeconomics.com, www.guidechem.com, caionline.in, www.indianspices.com, eaindustry.nic.in, tradestat.commerce.gov.in, forum.valuepickr.com (curl exit 56 / ENOTFOUND), cdn.syndication.twimg.com (curl exit 56 / ENOTFOUND), threadreaderapp.com, www.nseindia.com (403 - this one is NSE's own bot wall, not the proxy; nsearchives.nseindia.com resolves and serves PDFs). WebSearch works and was the only route to X and ValuePickr content.",
+  "git": "`git fetch origin` (all refs) ran for 25 minutes without finishing and was killed; `git fetch origin main` completed in 3.5 seconds. The repo is a shallow partial clone, so `git log -1 -- <path>` points at the history boundary commit and must not be read as 'this commit changed that file'."
+ },
+ "feeds_status": {
+  "built": "2026-11-27 19:47 IST - NOT today's",
+  "where": "GitHub Actions (ideas-feeds.yml) run 46428277549, conclusion CANCELLED",
+  "read": "feeds_status.json was read before any lane was called blocked, per the PLAYBOOK. It is three days old because today's workflow never reached the step that writes it.",
+  "what_happened": "The workflow started at 18:55 IST and was killed by its own `timeout-minutes: 90` at 20:26 IST while step 23 (`updates.py`) was still running. Steps 24 (Record status and guard every output), 25 (Save the builders' cache) and 26 (COMMIT THE FEEDS) were all skipped, so NOTHING the workflow computed today was committed. Steps 1-22 had all succeeded on the runner: the PIB read, the government X accounts, global spot, the Ministry of Steel report, the Indian prints, WPI, the trade panel, universe, scan, signals, the scorecard, the order-book ledger, breakout watch and order wins. All of it was discarded with the runner.",
+  "why_it_matters": "This is the SECOND time the same failure mode has hit this workflow. The comment on line 40 of ideas-feeds.yml records the first: 'was 45: from 2026-10-26 Scorecard (~10 min) + order-book ledger (~23 min) pushed the job past 45 and every run was killed before \"Commit the feeds\", so govt.json and the other feeds froze.' The limit was raised to 90 then. updates.py has since grown to 96 cards and the job has now outgrown 90 minutes too. Until the limit is raised or the updates sweep is split into its own workflow, the government lane will be dead every day, because PIB is unreachable from the routine's sandbox and the Action is the only thing that can read it.",
+  "prior_runs": "46007022851 (27-Nov) took 52 minutes and succeeded; 45829038238 (26-Nov) 48 minutes; 45623473325 (25-Nov) 33 minutes. Today's was still going at 90."
+ },
+ "filings_status": {
+  "announcements_total": 568,
+  "announcements_reported": 569,
+  "announcements_capped": true,
+  "note": "scan.py read 568 of the 569 rows BSE reports for 2026-11-30, so the count is a floor and the read was correctly not cached. 56 of those rows classified inside the universe; 6 candidates at score >= 4 - the thinnest candidate list in a week, and every one of the six scored exactly 4.0. scan SELFTEST PASS (the OCCL trade-remedy case)."
+ },
+ "candidates_considered": [
+  {
+   "name": "Eimco Elecon (India) Ltd",
+   "scrip": "523708",
+   "score": 4.0,
+   "signals": "VOL + BREAKOUT",
+   "verdict": "RESEARCHED AND PUBLISHED (card 2026-11-30-EIMCOELECO, lane filing). The scan surfaced it on price alone - Rs 2,901.45, a 65-day high, +9.4% on 4.4x its 60-day median volume - which under the PLAYBOOK's triage rule 2 is watch-list material unless a filing or result explains it. A 240-day dossier found one: the Q2 & H1 FY27 results, press release and first-ever investor presentation filed 13-Oct-2026, stating revenue Rs 57 cr (+70.9% YoY), EBITDA Rs 11 cr (+108.8%), PAT Rs 8 cr (+46.5%) and an order book of Rs 133 cr as on 30-Sep-2026 against Rs 44 cr a year earlier (+202%). Market cap Rs 1,674 cr, inside the Rs 300-7,500 cr band where the 2026-09-22 study found the 5x odds peak."
+  },
+  {
+   "name": "Rays of Belief Ltd (Mom's Belief)",
+   "scrip": "544906",
+   "score": 4.0,
+   "signals": "VOL + BREAKOUT",
+   "verdict": "WATCH-LISTED, not researched. +11.3% today on 11.0x its 60-day median volume at the window high, Rs 655 cr market cap - the loudest price action on the list. BSE's own list for 20-Oct to 30-Nov was read (8 rows): H1 FY27 results 12-Nov, a monitoring-agency report 14-Nov, a 'Change in Management' intimation 18-Nov and - the telling one - a 'Clarification Regarding E-Mail/Notice Dated October 19, 2026, Regarding Movement In Share Price' on 21-Oct. Nothing filed today, and the PLAYBOOK skips price-movement clarifications and management changes outright. A recent IPO (neurodevelopmental-intervention centres) still finding its level; revisit on a results or order filing."
+  },
+  {
+   "name": "B.R.Goyal Infrastructure Ltd",
+   "scrip": "544335",
+   "score": 4.0,
+   "signals": "VOL + BREAKOUT",
+   "verdict": "NOT a new idea - already published (card 2026-11-05). +4.2% on 8.2x volume at the window high. Today's filing was opened and written up through the updates sweep instead: the postal-ballot notice seeking shareholder approval for managerial remuneration ABOVE the statutory ceiling plus pay rises for two promoter-family executive directors (logged tone bad)."
+  },
+  {
+   "name": "GHCL Textiles Ltd",
+   "scrip": "543918",
+   "score": 4.0,
+   "signals": "VOL + BREAKOUT",
+   "verdict": "WATCH-LISTED, not researched. +24.2% over 20 sessions, +2.6% today on 4.8x volume at the window high, Rs 1,477 cr market cap. BSE's list for 20-Oct to 30-Nov was read: the most recent relevant filing is a 'Clarification On Increase In Volume' dated 20-Nov-2026 - i.e. the company itself told the exchange it has no explanation for the move. The PLAYBOOK skips clarifications. Yarn spinning is in the Cotton group (strength 1.57, WPI-led and seven months stale), so the commodity lane cannot corroborate it either."
+  },
+  {
+   "name": "Gennex Laboratories Ltd",
+   "scrip": "531739",
+   "score": 4.0,
+   "signals": "DEAL x3",
+   "verdict": "NOT researched, and the filing could not be read. Three SEBI SAST Regulation 29(2) disclosures for Premier Fiscal Services Pvt Ltd, filed 30-Nov between 17:49 and 17:51. The attachment was downloaded (1.67 MB, 4 pages) and has NO TEXT LAYER - it is an image-only scan, and no OCR is available in this sandbox, so the size of the acquisition is UNKNOWN and is not guessed here. Independently of that, scan.py's own rule never opens takeover filings and the PLAYBOOK's triage skips promoter/shareholder changes. Market cap Rs 204 cr, price -26.1% over the 65-day window."
+  },
+  {
+   "name": "United Polyfab Gujarat Ltd",
+   "scrip": "544756",
+   "score": 4.0,
+   "signals": "RESULT + FUNDRAISE",
+   "verdict": "NOT researched - fails two explicit filters. The filing is the allotment of 2,29,51,550 equity shares at Rs 18.89 (face value Rs 1, premium Rs 17.89) on conversion of warrants: a fund-raise with no stated use of proceeds, which the PLAYBOOK's triage skips. And it is illiquid - median 60-day turnover Rs 5.5 lakh against the Rs 25 lakh floor, so scan.py itself marks it liquid=false."
+  }
+ ],
+ "signals_considered": [
+  {
+   "group": "ALL 53 GROUPS",
+   "strength": null,
+   "direction": "n/a",
+   "verdict": "THE COMMODITY LANE HAD NO FRESH DATA TODAY AND NOTHING WAS PUBLISHED FROM IT. This is the honest headline, not a summary of weak signals. signals.py was re-run at 19:43 IST and 42 groups clear the strength bar on paper, but every panel underneath it is carried forward: spot_date 2026-11-27 19:08 IST (spot.py fetched 0 of its commodities - westmetall.com and markets.businessinsider.com both 403), wpi_month 2026-04 (SEVEN MONTHS STALE), trade_month 2026-09. india_spot.py ran and rebuilt india_history.json.gz (278 series, 82,404 dated points) but appended ZERO new history rows: of its twelve sources, nine were blocked at the proxy (metalbook, ibja, rubber, sugar, fuel, guidechem, cai, spices, te - each 'previous rows kept' by design) and the three that answered are BSE-sourced and had no new revision to report (nmdc 2 rows, moil 3 rows, minsteel 3 rows read from the committed file). minsteel.py could not reach steel.gov.in and left its file untouched; the Ministry of Steel series still ends SEPTEMBER 2026. So not one price in the panel carries today's date, and the strongest 'up' groups - crude oil 10.70, silver 10.16, polypropylene 10.00, solar wafers 10.00, tungsten 10.00, coking coal 7.14, sulphuric acid 6.97, benzene/PTA/MEG 6.03 - are led by WPI legs computed on February-to-April 2026 or by trade unit prices from September. Publishing a commodity idea off that would be publishing a seven-month-old price move as today's signal."
+  },
+  {
+   "group": "Steel (HRC, rebar)",
+   "strength": 1.94,
+   "direction": "up",
+   "verdict": "Checked specifically because it was the best fresh signal on 27-Nov. It is not fresh now: the Indian prints behind it (MetalBook Mumbai TMT/HRC/CRC) could not be refreshed - metalbook.com 403 - so the panel holds rows dated up to early November, and the Ministry of Steel monthly series still ends September 2026. The strength figure is carried by a Trading Economics global proxy (HRC Steel 1y +58.1%) read on 26-Nov. No new idea."
+  },
+  {
+   "group": "Dye intermediates (H-acid, vinyl sulphone, naphthol acids)",
+   "strength": 4.29,
+   "direction": "up",
+   "verdict": "Not publishable today. The leg is an export unit price for HS 29222160 (h-acid) 1m +42.9% from the September 2026 trade panel, and the Guidechem Chinese domestic quotes that would corroborate it are blocked (guidechem.com returned 0 of 81 rows), leaving the committed rows dated May to July 2026. The mapped small caps (Bodal, Kiri, Bhageria, AksharChem, Shree Pushkar) all carry documented exposure in the map, so this group is the first to revisit the day the panels refresh - but a two-month-old trade print is not a trigger."
+  },
+  {
+   "group": "Zinc and lead",
+   "strength": 4.39,
+   "direction": "up",
+   "verdict": "Not publishable today. WPI Zinc Concentrate 12m +65.8% on an April 2026 index. The mapped recyclers in the band (Gravita, Pondy Oxides, Nile) are inventory-gain plays whose case needs a CURRENT LME/India print, and westmetall.com (the LME source) was 403."
+  }
+ ],
+ "govt_considered": [
+  {
+   "source": "PIB",
+   "release": "NOT READ - the lane did not run today",
+   "verdict": "THE GOVERNMENT LANE DID NOT RUN FOR 2026-11-30, and this is a failure to fix, not a quiet day. govt.py was run by the routine at 19:41 IST and could not reach www.pib.gov.in (403 Forbidden at the agent proxy); it correctly left docs/ideas/govt.json untouched, printed 'today could not be read; the government lane did NOT run for today', and recorded 2026-11-30, 2026-11-29, 2026-11-28 and 2026-11-26 as UNREAD for retry. The committed govt.json is still the Action's 27-Nov read (0 kept, 0 unmapped). The ideas-feeds Action DID read PIB successfully today - its step 7 completed success - but the job was cancelled at the 90-minute timeout before 'Commit the feeds', so that read exists nowhere. No kept release and no unmapped release could therefore be considered, no theme_map.json change was warranted, and it is NOT known whether today's releases contained anything above the Rs 1,000 cr floor."
+  }
+ ],
+ "govt_lane": "DID NOT RUN - reported as a failure, not as a zero. PIB is unreachable from this sandbox (403 at the proxy on both urllib and WebFetch) and the only component that can reach it, the ideas-feeds Action, was killed by its 90-minute timeout before it could commit. Whether any decision above the Rs 1,000 cr outlay floor was announced on 28, 29 or 30 November is UNKNOWN. govt.py has those four dates queued as UNREAD and will retry them, so the gap is recoverable once the workflow lands again.",
+ "commodity_lane": "NOTHING PUBLISHED, and for once not because the signals were weak but because NONE OF THEM IS CURRENT. No price in the panel carries today's date: spot.py fetched zero commodities, india_spot.py appended zero history rows with nine of twelve sources blocked, minsteel.py could not reach steel.gov.in, wpi.py could not reach eaindustry.nic.in (panel still ends April 2026) and trade.py could not reach tradestat (still September 2026). india_history.json.gz WAS rebuilt (278 series, 82,404 points) so the page's click-through charts are intact. The three groups closest to actionable - dye intermediates, zinc/lead and steel - are each named above with the specific stale source that blocks them.",
+ "orderbook_lane": "NOTHING PUBLISHED, and no new candidate existed. orderbook_signals.json carried the Action's 27-Nov build, so per the routine's own instruction `orderbook.py --refresh` was run here: it finished at 21:13 IST, 475 rows (from 474). The yoy_pct >= 50 set is UNCHANGED at 50 rows and every one of them is already in orderbook_jumps.json, so there is no backlog and nothing newly surfaced. Of the 42 rows with yoy >= 50 and check false, 20 belong to already-published cards and the remaining 22 were all checked against the filings on earlier runs and left unpublished on their own merits (verdicts in the ledger: CONFIRMED, CORRECTED or NOT A JUMP). No row changed verdict today.",
+ "orderbook_jumps_table": "NO ROW ADDED; the ledger stands at 61 rows and has NO pending backlog. Every row of the refreshed orderbook_signals.json with yoy_pct >= 50 (50 of them) was checked against orderbook_jumps.json by key and all 50 were already present, so step 4a-ii had nothing to check this run. ob_tracker.py was run after the refresh: 42 qualifying rows priced, 0 carried forward stale, plus 26 order-wins rows priced, 0 stale. ONE candidate was deliberately NOT added, and the reason is the point: Eimco Elecon's order book went Rs 44 cr (30-Sep-2025) to Rs 133 cr (30-Sep-2026), +202%, which would qualify on the numbers - but BOTH figures come from the SAME document. Its Q2 FY26 results filing of 09-Oct-2025 was downloaded and read in this run (13 pages, 28,594 characters) and contains no order-book figure at all, and there was no October 2025 presentation or press release, so the year-ago side cannot be read from its own filing as the confirmed-jumps rule requires. It is published as a filing-lane card instead, with that limitation stated on the card.",
+ "orderwins_lane": "NOTHING PUBLISHED and NO NEW FLAG TO CHECK. orderwins_signals.json is the Action's 27-Nov build (order_wins.py was not re-run here - the routine's instructions ask for a refresh of orderbook.py only, and the file's 20 flagged rows were all already in orderwins_verified.json, which holds 43 rows). So step 4a-iii had no unverified flag this run. The staleness is real and is listed under data_problems: four order-win letters from 28-30 November were found by this run's own whole-market BSE read (Oriental Rail Rs 4.26 cr, Jindal Drilling's two ONGC awards, Dee Development US$3.33 mn, Dilip Buildcon's Rs 578.60 cr L-1) and none of them is in the committed sums yet.",
+ "researched": [
+  {
+   "scrip": "523708",
+   "nse": "EIMCOELECO",
+   "name": "Eimco Elecon (India) Ltd",
+   "lane": "filing",
+   "verdict": "PUBLISHED",
+   "reason": "The only name on today's list with a hard, document-verified trigger inside the band. Underground mining equipment - LHDs, side-dump loaders, the CM-3500 continuous-miner package, feeder breakers, piling rigs - with 1,065 machines in the field (683 coal, 382 non-coal) and Coal India's subsidiaries, SCCL, MOIL, Hutti Gold, UCIL and Tata Steel named as customers in the deck. Read in this run: the Q2 & H1 FY27 results with press release (13-Oct-2026), the first-ever investor presentation (13-Oct-2026), the FY2025-26 annual report, the Rs 45.56 cr Kanjari land sale-deed filing (20-Apr-2026), the DW-220 product launch (27-Oct-2026), the Q2 FY26 results (09-Oct-2025), three shareholding-pattern XBRL files and two BSE company headers. What makes it an idea: product revenue Rs 17 cr to Rs 37 cr in the quarter (+118%) with the order book at Rs 133 cr against Rs 44 cr, after a FY26 in which revenue FELL 6.5% - the inflection is visible in the book before it is visible in the P&L. What keeps confidence at medium: no revenue guidance of any kind, no stated execution period for the order book (so every forward number on the card is a labelled assumption), the book is only 0.50x trailing sales, the CFO left on 30-Oct-2026 with no successor announced in any filing since, and at 39.76x trailing earnings - a third of which is mutual-fund income on a Rs 213 cr investment book, about 46x on the operating business alone - the price already carries the recovery. Two things that are genuinely clean: the 73.64% to 48.96% promoter fall is Tamrock Great Britain Holdings' entire 24.68% sold by offer for sale on 24-25 September 2025 and reclassified to public, not promoter selling; and there is no debt."
+  },
+  {
+   "scrip": "544906",
+   "nse": "",
+   "name": "Rays of Belief Ltd",
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Triaged on its own BSE filing list, not deep-researched. The loudest volume on the list (11.0x) but the company's most relevant filing is a clarification on price movement, and the only November filings are results (12-Nov) and a change in management (18-Nov) - all three categories the PLAYBOOK's triage skips. Nothing filed today."
+  },
+  {
+   "scrip": "543918",
+   "nse": "GHCLTEXTIL",
+   "name": "GHCL Textiles Ltd",
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Triaged on its own BSE filing list. It filed a 'Clarification On Increase In Volume' on 20-Nov-2026, which is the company saying it has nothing to disclose; the PLAYBOOK skips clarifications. No filing today."
+  },
+  {
+   "scrip": "531739",
+   "nse": "",
+   "name": "Gennex Laboratories Ltd",
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "The SAST Regulation 29(2) attachment is an image-only scan with no text layer and no OCR is available here, so the acquisition size is UNKNOWN and was not guessed. Takeover filings are outside the triage anyway."
+  }
+ ],
+ "published": [
+  "2026-11-30-EIMCOELECO"
+ ],
+ "x_checked": [
+  {
+   "name": "Eimco Elecon (India) Ltd",
+   "posts_found": 5,
+   "result": "WebSearch over x.com and twitter.com for the company name, EIMCOELECO, the order book and Q2 FY27. Five posts name the company with substance. ONE NEW POINT MATCHED TO A PRIMARY DOCUMENT, and it is a good one: @RakJhun's claim of a 'Vijay Kedia 1.45% stake revealed in the June Quarter' was checked against BSE's own shareholding-pattern XBRL for March, June and September 2026 - Kedia Securities Private Limited holds 83,930 shares (1.45%), ABSENT in March-2026, first appearing in the June-2026 quarter and unchanged at 30-Sep-2026, disclosed under 'clearing members, more than 1 percent of shareholding'. Worth about Rs 24.4 cr at today's close, not the ~Rs 15 cr the post quoted at the time. @_Investor_Feed_'s order-book post (+202% to Rs 133 cr, Q2 revenue Rs 57 cr, PAT Rs 8 cr) matches the 13-Oct press release exactly, and the 'debt-free' claim matches the balance sheet (nil non-current borrowings at Sep-26, Mar-26, Mar-25, Mar-24). NOT VERIFIED and listed as such on the card: that the stake is Vijay Kedia personally rather than Kedia Securities Private Limited, and the 'dominant share in underground coal mining equipment' claim, for which no company document read here gives a market share. LIMIT ON THIS SWEEP, stated because it changes what the result means: cdn.syndication.twimg.com is unreachable from this sandbox (curl exit 56, WebFetch ENOTFOUND), so NO post could be read in full - every quote above comes from the search result's own text. Search indexing also lags, so a post from today may not have surfaced."
+  },
+  {
+   "name": "Rays of Belief Ltd",
+   "posts_found": 4,
+   "result": "WebSearch on x.com/twitter.com. Four posts, all from the IPO period (the company's own @Momsbelief handle, Sushil Finance's IPO update, IPOWatch's UDRHP alert and an applicant's verdict post). Useful only as background - a for-profit social enterprise running neurodevelopmental-intervention centres, 60,00,000-share all-fresh issue, and one post pricing the IPO at about 100x FY26 earnings. NOTHING matched to a primary filing because the name was not deep-researched, and nothing explains today's 11x-volume move. No post could be read in full (twimg blocked)."
+  },
+  {
+   "name": "GHCL Textiles Ltd",
+   "posts_found": 2,
+   "result": "WebSearch on x.com/twitter.com for the company, the ticker and Q2 FY27. Only two relevant posts and neither is current: one calls an unspecified quarterly result 'above average numbers' with no period or figures, and an older post (about 618 days old) summarises management's ambition to double revenue over three to five years with a 17-20% EBITDA margin target. NEITHER was matched to a filing - the card was not written, so no verification was attempted. Nothing on X explains the volume either, consistent with the company's own 20-Nov clarification."
+  }
+ ],
+ "valuepickr_checked": [
+  {
+   "name": "Eimco Elecon (India) Ltd",
+   "threads_found": 4,
+   "result": "A dedicated thread exists - 'EIMCO ELECON -- flag breakout' (Stock Opportunities, topic 457, at least 3 pages and running back to a 2012 post) - plus substantive mentions in the Elecon Engineering thread (topic 310), Ranvir's Portfolio (topic 1237, pages 73 and 93) and Bull therapy 101 (topic 16338, page 101). forum.valuepickr.com IS BLOCKED from this sandbox (curl exit 56, WebFetch ENOTFOUND), so NO thread could be opened: post counts, activity dates and attributed quotes are unavailable and the PLAYBOOK's 'read the dedicated thread in full' could not be done. Threads were found and their content summarised from WebSearch result text only, and the card says so. THREE FORUM POINTS MATCHED TO PRIMARY DOCUMENTS: the long-standing '~25% foreign promoter-group overhang' (FY26 annual report note 32 - Tamrock's 14,23,875 shares, 24.68%, sold by offer for sale 24-25 September 2025 and reclassified to public, so the overhang members worried about is RESOLVED); that the integrated continuous-miner package exists (FY26 chairman's statement, 'among the few players... capable of providing an integrated, one-stop solution'); and the 7-tonne and 10-tonne LHDs (presentation product timeline, 2017 and 2020). THREE NOT VERIFIED and listed as such on the card: 'only Indian company to make underground mining equipment', '~65% of underground coal production met by SDLs and LHDs supplied by Eimco' and '~80% of sales from underground mining equipment' - the company reports ONE segment, 'Machinery and Spares', and discloses no market share and no mining-versus-construction split. One forum order-book figure ('Rs 39 cr, down from Rs 125 cr') is undated in the blurb and does not reconcile with the company's own Rs 44 cr / Rs 133 cr, so it is treated as an earlier year and not used."
+  },
+  {
+   "name": "Rays of Belief Ltd",
+   "threads_found": 0,
+   "result": "Not searched on ValuePickr - the name was triaged, not researched, and forum.valuepickr.com is unreachable from this sandbox in any case."
+  },
+  {
+   "name": "GHCL Textiles Ltd",
+   "threads_found": 0,
+   "result": "Not searched on ValuePickr - triaged, not researched, and the host is unreachable from this sandbox."
+  }
+ ],
+ "updates_sweep": {
+  "queue": "THE COMMITTED QUEUE IS THREE DAYS OLD AND THE SWEEP WAS DONE WITHOUT IT. docs/ideas/updates_queue.json still carries 'built 2026-11-27 19:47 IST' because the ideas-feeds Action was cancelled before it could commit today's. Its 94 ideas all show status complete with second_reader_misses 0 and second_reader_problems [], but that describes 27 November, not today, and it has no row for the two cards published since.",
+  "updates_py": "RUN TWICE AND IT DID NOT FINISH EITHER TIME. First attempt (--selftest, 20:20 IST) was killed at the 30-minute background limit with no output. Second attempt was restarted at 20:59 IST with a two-hour limit and ran for 56 minutes with no output and no cache activity in its last six (its NSE legs retry with backoff against a host that 403s this sandbox) and was STOPPED at 21:56 IST so the day's work could be landed. No SELFTEST PASS line was seen and docs/ideas/updates_queue.json is UNCHANGED by this run. Its NSE legs cannot succeed here anyway - www.nseindia.com answers 403 to this sandbox (NSE's own bot wall; one [agent-proxy] line also recorded www.nseindia.in refused) - so the queue it would have written would have been BSE-only.",
+  "what_was_done_instead": "A full second-reader sweep by hand, over exactly the window the last sweep left open. BSE's whole-market announcement list was read for 28, 29 and 30 November, every page, checked against BSE's own count: 245 of 245 rows, 34 of 34, and 600 of 600 - COMPLETE READS, no cap. Every row was matched to the 96 published cards by scrip code, giving 19 hits. Each non-routine hit was downloaded and read as a PDF (one needed the AttachHis fallback). 21 updates were written across 13 cards and updates_checked was set to 2026-11-30 on all 96.",
+  "coverage_gap": "HONEST LIMIT: a BSE whole-day read covers only BSE. The NSE-only feeds that updates.py exists to cover - board-meeting intimations, SAST Reg 29, PIT, shareholding, integrated results, annual reports and credit ratings filed to NSE but not BSE - were NOT read today, and the NSE-only cards (FRESHARA and the other NSE-only order-book names, which carry scrip '') cannot appear in a BSE day list at all. If a card's company filed only with NSE on 28-30 November, this sweep missed it. That gap closes when the Action lands again.",
+  "guidance_changes": "ONE, and it was a correction. MOREPENLAB's guidance line said 'earnings calls have not resumed since May-2025'. They have: the Q2 FY27 call was held 25-Nov-2026 and its transcript was filed today. The field was rewritten to carry the call and management's new number - 'we are pretty comfortable with at least 15% to 20% growth in the CDMO business from where we are today' - together with the refusals that came with it (no profitability guidance, no annualising of H1) and the stated seasonality. Logged as a `guidance` update. Every other swept card's guidance line was re-checked against the filings read and none had changed.",
+  "updates_written": [
+   {
+    "ticker": "ANTELOPUS",
+    "n": 1,
+    "tones": [
+     "bad"
+    ],
+    "what": "BSE and NSE each fined Rs 3,00,900 for a board that fails Regulation 17(1) composition; appointment 'underway'."
+   },
+   {
+    "ticker": "ORIRAIL",
+    "n": 1,
+    "tones": [
+     "neutral"
+    ],
+    "what": "Rs 4.26 cr order from Rail Coach Factory Kapurthala, 50 seat-and-berth sets for Amrit Bharat 3.0 coaches, by 27-Aug-2027 - 0.6% of the Rs 700 cr FY27 guidance, so neutral on the card's own size rule."
+   },
+   {
+    "ticker": "NDRAUTO",
+    "n": 1,
+    "tones": [
+     "neutral"
+    ],
+    "what": "Three institutional meetings on 2-Dec with named counterparties (Helios, Dron, Piper Serica, Nirmal Bang AIF, Capri Global and others) - first visible institutional interest on a card published ten days ago."
+   },
+   {
+    "ticker": "JINDRILL",
+    "n": 1,
+    "tones": [
+     "good"
+    ],
+    "what": "Two ONGC Notification of Awards, Jindal Star and Virtue-I, three years each at day rates of Rs 52.51 lakh and Rs 51.99 lakh: about Rs 381 cr a year and Rs 1,144 cr over three years at FULL utilisation, i.e. 0.69x the Rs 1,652 cr order book. These are the two awards management said on 16-Nov would lift the book."
+   },
+   {
+    "ticker": "ZELIO",
+    "n": 2,
+    "tones": [
+     "neutral",
+     "good"
+    ],
+    "what": "Board meets 3-Dec to allot Rs 83.0 cr of equity to non-promoters and Rs 85.0 cr of warrants to promoters, both at Rs 853 - 37.7% below today's Rs 1,369.05 close. Plus a price update: +29.5% from the call price."
+   },
+   {
+    "ticker": "MOREPENLAB",
+    "n": 3,
+    "tones": [
+     "neutral",
+     "bad",
+     "bad"
+    ],
+    "what": "Q2 FY27 transcript filed: earnings calls have resumed (card corrected), CDMO growth put at 'at least 15% to 20%', no profitability guidance, H2 seasonally weak. Separately flagged: management says the big CDMO order is served out by Q4 and the replacement is not signed - 'I'm equally curious as you are'. Plus a price update: -33.7% from the call price."
+   },
+   {
+    "ticker": "BHARATSE",
+    "n": 1,
+    "tones": [
+     "good"
+    ],
+    "what": "ITAT Delhi dismissed the revenue's appeal for AY 2014-15; demand remains Nil. Closes a contingency open since April."
+   },
+   {
+    "ticker": "SUGSLLOYD",
+    "n": 1,
+    "tones": [
+     "neutral"
+    ],
+    "what": "Launched the Smart Integrated Fault Passage Indicator SCFI-1s, an upgrade in the distribution-automation line; no order or revenue figure given."
+   },
+   {
+    "ticker": "BRGIL",
+    "n": 1,
+    "tones": [
+     "bad"
+    ],
+    "what": "Postal ballot seeks special resolutions for managerial remuneration ABOVE the prescribed limits and pay rises for executive directors Utpal Goyal and Yash Goyal. Straight to the card's promoter-pay red flag."
+   },
+   {
+    "ticker": "PSPPROJECT",
+    "n": 1,
+    "tones": [
+     "neutral"
+    ],
+    "what": "Postal ballot for additional related-party limits of Rs 105 cr (Adani Estate Management, on top of Rs 524 cr) and Rs 150 cr (Adani Infra, on top of Rs 593 cr) plus a new one with Inspire Buildwell; AIIL holds 34.41%. Neutral because for a contractor this is work coming IN from its controlling shareholder - with the concentration risk stated."
+   },
+   {
+    "ticker": "RECODE",
+    "n": 2,
+    "tones": [
+     "neutral",
+     "bad"
+    ],
+    "what": "Pilot of in-venue make-up studios at two Chandigarh marriage palaces, space rent-free, scale 'depending on how the pilot performs'; no numbers. Plus a price update: -32.3% from the call price against guidance of at least 50% FY27 growth and H1 at +24.0%."
+   },
+   {
+    "ticker": "DEEDEV",
+    "n": 2,
+    "tones": [
+     "neutral",
+     "bad"
+    ],
+    "what": "Two HRSG piping purchase orders of US$3.33 mn (about Rs 30 cr), 2.6% of a year's sales, so neutral. Plus a price update: -24.1% from the call price."
+   },
+   {
+    "ticker": "DBL",
+    "n": 1,
+    "tones": [
+     "good"
+    ],
+    "what": "Declared L-1 bidder on NBCC's Rs 578.60 cr Srinagar satellite-township package, 24 months plus 2 years O&M - 8.3% of FY26 standalone revenue and a step toward the Rs 10,000-12,000 cr inflow guidance, with L-1-is-not-an-award stated."
+   },
+   {
+    "ticker": "MSAFE",
+    "n": 2,
+    "tones": [
+     "neutral",
+     "bad"
+    ],
+    "what": "Virtual group investor meeting 3-Dec. Plus a price update: -20.3% from the call price with no filing explaining it."
+   },
+   {
+    "ticker": "SPMLINFRA",
+    "n": 1,
+    "tones": [
+     "neutral"
+    ],
+    "what": "Group analyst meet hosted by Go India Advisors at BKC; guidance of 'a minimum 25% growth' unchanged for the third communication running."
+   }
+  ],
+  "skipped_as_routine": "NUCLEUS (registrar's corporate-office address change), SUSAN (newspaper publication) and SUGSLLOYD's second filing (PIT Regulation 7(2)(b) disclosure). ANTELOPUS already carried a price update at -22.2% from 09-Nov so today's -26.8% was not duplicated, per the rule never to rewrite an older update."
+ },
+ "scorecard": {
+  "count": 96,
+  "median_ret": -3.2,
+  "mean_ret": -1.7,
+  "up": 35,
+  "median_peak": 5.7,
+  "hit_20": 18,
+  "hit_50": 4,
+  "stale": 0,
+  "note": "96 ideas, all 96 priced from BSE/NSE history, none carried forward stale. Median return -3.2% and 35 of 96 above the call price; 18 have touched +20% and 4 have touched +50% at some point since their call. Today's new card prices at 0.0% by construction (call close Rs 2,901.45, the 30-Nov BSE close). The five price moves of 20% or more that the sweep logged today were four down (MOREPENLAB -33.7%, RECODE -32.3%, DEEDEV -24.1%, MSAFE -20.3%) and one up (ZELIO +29.5%), which is the honest shape of the book right now."
+ },
+ "note": "A day defined by infrastructure, not by research. The ideas-feeds Action computed every feed and then threw them away when its 90-minute timeout fired inside updates.py, so the government lane did not run at all and every commodity panel is carried forward - no price in the panel bears today's date. That is the second time this exact failure has hit this workflow, and the first time is written into a comment in the workflow file. The filings lane still produced one real idea: Eimco Elecon, whose order book went from Rs 44 cr to Rs 133 cr over the year to September and whose product revenue more than doubled in the quarter, published at medium confidence because management gives no revenue guidance, the book's execution period is undisclosed, the CFO has left with no successor named, and 39.8x trailing earnings already pays for the recovery. The updates sweep was rebuilt by hand from complete BSE whole-day reads for 28, 29 and 30 November (245/245, 34/34, 600/600 rows) rather than from the stale queue, producing 21 updates on 13 cards and one guidance correction; the NSE-only side of that sweep is the acknowledged gap.",
+ "data_problems": [
+  "**THE IDEAS-FEEDS ACTION COMMITTED NOTHING TODAY, AND IT IS THE SECOND TIME THIS EXACT FAILURE HAS HIT.** Run 46428277549 started 18:55 IST and was killed by its own `timeout-minutes: 90` (ideas-feeds.yml line 40) at 20:26 IST while step 23, `updates.py`, was still running. Steps 24 (Record status), 25 (Save cache) and 26 (COMMIT THE FEEDS) were skipped. Steps 1-22 had all succeeded on the runner - PIB, government X accounts, global spot, Ministry of Steel, the Indian prints, WPI, trade, universe, scan, signals, scorecard, order-book ledger, breakout watch, order wins - and every one of those reads was discarded. Measured: 61 commits landed on origin/main today and not one is a 'Daily Ideas feeds' commit. The comment on line 40 records the first occurrence ('was 45: ... every run was killed before \"Commit the feeds\", so govt.json and the other feeds froze'); the limit was raised to 90 then, and the job has now outgrown 90 as well (prior runs: 52 min on 27-Nov, 48 min on 26-Nov, 33 min on 25-Nov). FIX NEEDED BY A HUMAN: raise `timeout-minutes`, or split the updates sweep into its own workflow, or commit the feeds BEFORE running updates.py. Until then the government lane is dead every single day, because PIB is unreachable from the routine's sandbox and the Action is the only component that can read it.",
+  "**The government lane did not run for 2026-11-30.** govt.py got 403 Forbidden at the agent proxy for www.pib.gov.in (and ENOTFOUND through WebFetch), correctly left docs/ideas/govt.json untouched, and queued 2026-11-30, 2026-11-29, 2026-11-28 and 2026-11-26 as UNREAD for retry. Whether any decision above the Rs 1,000 cr outlay floor was announced on those days is UNKNOWN. The committed govt.json is the Action's 27-Nov read (0 kept, 0 unmapped).",
+  "**docs/ideas/feeds_status.json is three days old** (built 2026-11-27 19:47 IST) because today's workflow never reached the step that writes it. Any future run reading it must not mistake it for today's host-by-host result.",
+  "**WPI panel is SEVEN MONTHS stale - latest month 2026-04 - and it still dominates the commodity ranking.** wpi.py could not reach eaindustry.nic.in from here (403 at the proxy) and the step also failed on the Actions runner on 27-Nov (feeds_status.steps_failed = ['wpi']), so this is a genuine data gap and not a sandbox artefact. The committed file is wpi.json.gz built 2026-10-26 from indx_download_1112/monthly_index_202606.xls with 169 months ending 2026-04. Consequence, measured: five of the eight strongest 'up' groups today (crude oil 10.70, silver 10.16, sulphuric acid 6.97, benzene/PTA/MEG 6.03, carbon black 4.43) are led by WPI legs computed on February-to-April 2026 data.",
+  "**Trade panel is two months old** (trade_month 2026-09): trade.py could not reach tradestat.commerce.gov.in (403 at the proxy; it was also blocked from the Actions runner on 27-Nov). Three more of today's strongest groups (polypropylene 10.00, solar wafers 10.00, tungsten 10.00, coking coal 7.14) rest on September unit prices.",
+  "**spot.py fetched ZERO commodities** - westmetall.com and markets.businessinsider.com both 403 at the proxy - so spot.json and spot_series.json were left untouched and signals.json still carries spot_date 2026-11-27 19:08 IST. There is no LME print in this run, which is what blocks the zinc/lead recycler case specifically.",
+  "**india_spot.py: nine of twelve sources blocked, ZERO history rows appended.** Blocked at the proxy, each 'previous rows kept' by design: metalbook, ibja, rubber, sugar, fuel, guidechem (0 of 81 quotes), cai, spices, te. The three that answered are BSE-sourced and had nothing new: nmdc 2 rows, moil 3 rows, minsteel 3 rows from the committed file. india_history.json.gz WAS rebuilt (278 series, 82,404 dated points), so the page's click-a-price charts are intact, but not a single price in the panel carries today's date.",
+  "**Ministry of Steel series still ends September 2026** (about two months' lag): minsteel.py could not reach steel.gov.in ('listing page 0 failed... keeping what was listed so far; no report listed; committed file left as it was'). Any steel claim in this run would have been a September print.",
+  "**updates.py did not finish in two attempts and docs/ideas/updates_queue.json is UNCHANGED (built 2026-11-27 19:47 IST).** First attempt (--selftest, started 20:20 IST) was killed at the 30-minute background limit with no output at all; the second, restarted 20:59 IST with a two-hour limit, ran for 56 minutes with no output and no cache activity in its last six (its NSE legs retry with backoff against a host that 403s this sandbox) and was STOPPED at 21:56 IST so the day's work could be landed. No SELFTEST PASS line was ever seen, so the Viviana self-test is UNVERIFIED this run, and second_reader_misses / second_reader_problems could not be reported from today's data (the committed file's 0 and [] describe 27 November).",
+  "**www.nseindia.com answers 403 to this sandbox** (NSE's own bot wall - it is not the agent proxy; nsearchives.nseindia.com resolves and serves PDFs, and one [agent-proxy] line recorded www.nseindia.in refused). So updates.py's NSE legs - the separate feeds for board meetings, SAST Reg 29, PIT, shareholding patterns, integrated results, annual reports and credit ratings - cannot run from here at all.",
+  "**The hand-built sweep covers BSE only, so NSE-only filings on 28-30 November were missed.** BSE's whole-market lists were read completely (245/245 rows for 28-Nov, 34/34 for 29-Nov, 600/600 for 30-Nov) and matched to all 96 cards by scrip code, but a card whose company filed only with NSE in that window does not appear, and the NSE-only cards that carry scrip '' - FRESHARA among them - cannot appear in a BSE day list under any circumstances. This is the one place where 'no filing may be missed' was not met today.",
+  "**forum.valuepickr.com is unreachable from this sandbox** (curl exit 56 'recv failure', WebFetch ENOTFOUND), so the PLAYBOOK's requirement to read the dedicated thread in full could not be met for Eimco Elecon. Threads were found and summarised from WebSearch result text only; post counts, activity dates and attributed quotes are unavailable and the card says so.",
+  "**cdn.syndication.twimg.com is unreachable from this sandbox** (curl exit 56, WebFetch ENOTFOUND), so no X post could be read by id. Every X quote in this run comes from the search result's own text, capped at the PLAYBOOK's 15 words. WebSearch itself worked.",
+  "**The python3/pip split is still in the image, fourth run running.** `pip install --quiet pymupdf xlrd` (the routine's own step-0 command) installs into /usr/local/lib/python3.13/site-packages while python3 is 3.11.18 and reads /usr/local/lib/python3.11/dist-packages, so it reported 'Requirement already satisfied' while `import fitz` still failed. `python3 -m pip install pymupdf xlrd` fixes it and is what step 0 should say.",
+  "**scan.py's announcement read was capped again: 568 rows read of the 569 BSE reports for 2026-11-30.** scan.py correctly refused to cache the read and flagged announcements_capped true, so the count is a floor. One row is unaccounted for and it is not known which.",
+  "**Gennex Laboratories' SAST filing could not be read.** The 30-Nov Regulation 29(2) attachment for Premier Fiscal Services Pvt Ltd downloads fine (1.67 MB, 4 pages) but has NO TEXT LAYER - an image-only scan - and no OCR is available in this sandbox. The size of the acquisition is UNKNOWN and was not guessed.",
+  "**orderwins_signals.json is three days stale and four known order-win letters are missing from it.** order_wins.py was not re-run (the routine's instructions call for refreshing orderbook.py only) so the file is the Action's 27-Nov build. This run's own whole-market BSE read found four order letters filed 28-30 November that are therefore not in any running sum yet: Oriental Rail Rs 4.26 cr (28-Nov), Jindal Drilling's two ONGC awards (29-Nov), Dee Development US$3.33 mn / about Rs 30 cr (30-Nov) and Dilip Buildcon's Rs 578.60 cr L-1 position (30-Nov).",
+  "**`git fetch origin` (all refs) hangs in this environment.** It ran 25 minutes without finishing and had to be killed; `git fetch origin main` completed in 3.5 seconds. Related trap worth recording: the clone is SHALLOW as well as blob:none, so `git log -1 -- <path>` returns the history-boundary commit (526b9b0b here) and must not be read as 'that commit changed this file'.",
+  "**BSE's AttachLive folder served its 730-byte 'This page can't be displayed' error page** for two documents that AttachHis then served correctly (Eimco's 09-Oct-2025 results and its 20-Apr-2026 land filing). Not a block and not rate limiting - the usual AttachLive/AttachHis fallback, recorded so a future run does not read an error page as an empty filing.",
+  "**Eimco Elecon's order-book jump could not be two-side confirmed, so it is NOT in the confirmed-jumps table.** The company states both Rs 133 cr (30-Sep-2026) and Rs 44 cr (30-Sep-2025) in the SAME document, its 13-Oct-2026 press release. Its Q2 FY26 results filing of 09-Oct-2025 was downloaded and read here (13 pages, 28,594 characters) and contains no order-book figure at all, and there was no October 2025 presentation or press release - the 13-Oct-2026 deck is the company's first. The card carries the limitation in its own words.",
+  "**Eimco Elecon's credit-rating announcement of 18-Aug-2026 was NOT read in this run** and is listed on the card's Unknowns as the first thing to read next: the agency, the rating, the direction of any change and any revenue expectation in the rationale are all unknown.",
+  "**govt.py DROPPED the 2026-11-27 day record and did not queue it for retry - a builder defect, left in place rather than hand-edited.** docs/ideas/govt_history.json held `2026-11-27: {scanned 38, kept 0, unmapped 0, opened 5, read_at 2026-11-27 18:57 IST, final: FALSE}`. Because that entry was not final, today's run tried to re-read 27-Nov, could not reach PIB, and REMOVED the entry - while queueing only 2026-11-30, 2026-11-29, 2026-11-28 and 2026-11-26 as unread_days. So 27 November is now neither recorded nor queued, and the Action's measured read of it (38 releases scanned, 0 kept) survives only in docs/ideas/runs/2026-11-27.json. The file is committed exactly as the builder wrote it, per the repo rule never to hand-edit a derived file and the routine's instruction not to touch scripts/ideas/*.py. FIX FOR THE OWNER: when a non-final day cannot be re-read, govt.py should keep the existing entry and add that day to unread_days, not delete it.",
+  "**Three builder outputs inside docs/ideas/ are not on the routine's explicit `git add` list and were added anyway, deliberately:** govt_history.json (govt.py's day ledger and unread-day queue - without it tomorrow's run would not know 26/28/29/30 November are unread), moil_history.json (the MOIL manganese-ore letter series that india_spot.py maintains) and orderwins_tracker.json (written by ob_tracker.py, which the routine is instructed to run). Committing the runs of those builders without their output files would leave the committed state internally inconsistent. Everything committed is inside docs/ideas/; nothing outside it was touched and no scripts/ideas/*.py was edited."
+ ]
+}
