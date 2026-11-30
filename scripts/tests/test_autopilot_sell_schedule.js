@@ -41,7 +41,7 @@ ok('hand button untouched',/sellBasketStart\(sid\); return;/.test(src)); ok('rob
 ok('plan only with autoPlan',/if \(opts\.autoPlan\)\{ const A = autoSellPlan/.test(src));
 // zba91 — the hand Buy buttons use the same hand plan; the auto-pilot's buy leg does not
 ok('buy: 3 hand buttons wired',(src.match(/let P = planBasket\(orders, 'buy'\); if \(!P\) return;\n  \{ const A = autoSellPlan\(orders, 0, true\)/g)||[]).length===3);
-ok('buy: ⚡ button wired, robot excluded',/let P = planBasket\(orders, 'buy'\); if \(!P\) return \{ err: 'NSE closed' \};\n  if \(!opts\.auto\)\{ const A = autoSellPlan\(orders, 0, true\)/.test(src));
+ok('buy: ⚡ button and robot both wired (zba92)',/let P = planBasket\(orders, 'buy'\); if \(!P\) return \{ err: 'NSE closed' \};\n  \{ const A = autoSellPlan\(orders, 0, true\)/.test(src)&&/await zbPlaceAll\(\{ auto: true \}\)/.test(src));
 ok('buy: no plain const plan left',!/const P = planBasket\(orders, 'buy'\)/.test(src));
 {const B=[{tradingsymbol:'AAA',product:'MTF',transaction_type:'BUY',quantity:1005,_px:100},{tradingsymbol:'BBB',product:'CNC',transaction_type:'BUY',quantity:7,_px:50}];const Q=autoSellPlan(B,at(9,30),true);
  ok('buy: 10 parts, qty kept, side+product kept',Q.R===10&&Q.slices.filter(z=>z.tradingsymbol==='AAA').length===10&&Q.slices.filter(z=>z.tradingsymbol==='AAA').reduce((a,z)=>a+z.quantity,0)===1005&&Q.slices.filter(z=>z.tradingsymbol==='BBB').length===7&&Q.slices.every(z=>z.transaction_type==='BUY')&&Q.slices[0].product==='MTF',Q.R);

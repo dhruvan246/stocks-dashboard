@@ -2800,7 +2800,7 @@ async function zbPlaceAll(opts){
   await loadTicks();
   orders.forEach(o => { const r = ZB.rows.find(x => x.sym === o.tradingsymbol); o._px = (r && r.px) || o.price || 0; });
   let P = planBasket(orders, 'buy'); if (!P) return { err: 'NSE closed' };
-  if (!opts.auto){ const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba91: the hand ⚡ Buy button — 10 equal parts over the next 30 minutes; the auto-pilot's buy leg keeps the liquidity-sized slices
+  { const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba91: the hand ⚡ Buy button — 10 equal parts over the next 30 minutes · zba92 (user 30-Nov "Yes, 10 parts"): the auto-pilot's 09:30 buy leg too
   const slices = P.slices;
   if (BUYSLICER[ZB.id]) buyStop(ZB.id);
   BUYSLICER[ZB.id] = { slices: slices, i: 0, n: slices.length, btn: null, t: 0, gapS: P.gapS, endBy: P.endBy, note: planNote(P) };
@@ -3052,7 +3052,7 @@ function renderAuto(){
         ((r.moves || []).length ? ' · move ' + r.moves.map(x => esc(x.sym) + ' ' + x.qty.toLocaleString('en-IN') + ' \u2192 ' + esc(x.to)).join(', ') : '') +
         (P.leg === 'buy' ? ' · ' + (r.buys.length ? 'buy ' + r.buys.map(x => esc(x.sym) + ' ' + x.qty.toLocaleString('en-IN') + (x.product === 'CNC' ? ' (cash)' : '')).join(', ') : 'no buys') : '') +
         (r.note ? ' · <i>' + esc(r.note) + '</i>' : '') + '</div>').join(''); }
-  box.innerHTML = '<div class="bal"><div class="bal-h"><b>Auto-pilot</b> ' + state + '<span class="sub">sells 14:45\u201315:15 in 10 parts on ' + esc(tg.tlab) + ' · buys at 09:30 on ' + esc(tg.t1lab) +
+  box.innerHTML = '<div class="bal"><div class="bal-h"><b>Auto-pilot</b> ' + state + '<span class="sub">sells 14:45\u201315:15 in 10 parts on ' + esc(tg.tlab) + ' · buys from 09:30 in 10 parts on ' + esc(tg.t1lab) +
     ' · you still log in to Zerodha that morning</span><span class="go">' +
     '<button class="btn" id="spAutoPv">Preview</button> ' +
     (a.armed ? '<button class="btn" id="spAutoOff">Disarm</button>' : '<button class="btn on" id="spAutoArm">Arm for ' + esc(tg.tlab) + '</button>') + '</span></div>' +
