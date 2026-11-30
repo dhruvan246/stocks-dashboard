@@ -23505,6 +23505,37 @@ To make another row exact, write both numbers unrounded from NSE's ex-day row �
 20230720", 1 of 5,335 symbols differs, 5,669 pre-ex bars of c/h/l/op/vw x 0.9999748 within rounding, bar 19-Jul-2023 1290.0324 -> 1290.0000,
 ex-day and later bars untouched; second pass byte-identical. Checked after the push (2026-11-25): run 45463619769 logged `SELF-HEAL RELIANCE ex 20230720 ... rescaled 5669 pre-ex points`; live sf-data rev e65a6196d6 -> 687a272c2c, the same fingerprint as the dry-run store (whole payload equal); live stk/RELIANCE.json = dry run on all 6,499 bars. The 8 favourites, saved window and from 2010: 0 months with a different pick, CAGR unchanged to 2 decimals. Quantmac r13 month-end file, RELIANCE, 3 indicators x 213 months = 639 cells: 18 differed by up to 0.0037 points before (Jul 2023 - Apr 2024), 0 differ by more than 0.0005 after. Not checked: docs/stock_data.bin (dashboard bin, follows on its own >5-day rule) and the Charts page against TradingView after the fix.
 
+### 170g. Ex-date day: the live price is on the new share count, the stored history is not yet — TECHM 1:1 bonus, 2026-11-30  (user: "tech mahindra showing -51 % today", "make sure it doesn't happen in future")
+
+**What happened.** TECHM went ex-bonus (1:1) on Mon 30-Nov-2026. At 08:05 IST the quote worker (Yahoo NSE) already returned
+`ltp 906.95` (Friday's close on the new share count) with `prevClose 1854.7` (Thursday, old count). The price store still ended on
+Friday at 1813.90 — correctly: the nightly build bakes an official factor only once the ex-date bar has landed. `applyLiveOverlay`
+spliced 906.95 after 1813.90, so every live screen (All Picks, Saved Strategies, Strategy Backtest live picks, the terminal's Live
+picks and the rebalance auto-pilot that re-screens through it) saw a −50% day, and `lpDayMove` printed −51%. Stored backtests were
+not affected (no live bar in them).
+
+**Fix (both engines — `docs/backtest-engine.js` and the copy in `docs/stock-backtest.html`).** While the live bar is on, a stock
+whose official ex-date in `docs/actions.json` (types `B` bonus, `S` face-value split) falls after its last stored bar and on/before
+the live date has its history scaled by the official factor (prices × f, volumes ÷ f) — only when the quote itself sits nearer the
+adjusted level than the raw one and within 25% of it. The quote's `prevClose` is corrected the same way when it is still on the old
+count. `clearLiveOverlay` restores the exact stored numbers. Rights and demergers are not handled (no factor is knowable before the
+ex-day tape).
+
+**Safety net.** Any live price ≤ −33% / ≥ +50% against the last stored close with no factor applied is listed by `liveSuspects()`;
+All Picks names those stocks in its status line ("⚠ check before trusting picks"). Nothing is changed for them — a real crash
+(POLICYBZR 2026-09-24, −36%, `noadjust` in corp_actions.json, 11× volume, no split event) looks the same.
+
+**Measured 30-Nov.** Store (`sf_recent`, ver 2026-11-27:35d3d3c136), last 365 days: 40 one-bar moves beyond −33%/+50% in 4,036
+series; one PIT-N500 member, POLICYBZR 24-Sep (real fall, above). The rest: 13 ETF unit steps of ×0.1/×0.01 (NOT read), rights
+entitlements (-RE), relistings after 500+ day gaps, SADHNANIQ/SETCO/CCAVENUE (NOT read). `docs/stock_data.bin` (dashboard file):
+93 of 94 official factors in the window show no step (SAHANA 2026-07-31 ×0.8333 NOT read); KAPSTON, OLIL, BANSALWIRE, VGL carry a
+factor-sized step 4–10 days BEFORE their ex-date in that file only — absent in the store — NOT explained yet.
+
+**Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
+and prevClose scaled, exact restore, unadjusted quote left alone, already-baked bar left alone). On any ex-date morning, All Picks'
+status line must read "split/bonus today, history adjusted: <SYM>" and that stock's day move must be an ordinary number.
+
+
 ### 170e. CORRECTION — UNIONBANK 2009-05-13 restored (2026-09-26, user-approved)
 The 7 "older rows re-priced" in §170a included UNIONBANK 20090513 — but that row is NOT a demerger: it is one of the 4
 large-dividend separations of the user-approved 2026-08-23 dividend sweep (59b967a18; Rs 5 = 3.03% of 165.00, (prev-div)/prev =

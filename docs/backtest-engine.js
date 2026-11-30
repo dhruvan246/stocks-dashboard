@@ -427,6 +427,11 @@ function caRestore() {
     for (const k in k0.a) for (let i = 0; i < k0.n; i++) s[k][i] = k0.a[k][i]; }
   LIVE_CA = [];
 }
+// Safety net (user 2026-11-30: "make sure it doesn't happen in future"): a live price a third below / half above the
+// last stored close with NO split or bonus on NSE's list for it. Nothing is changed for these — a real crash looks the
+// same — they are only named, so the page can say "check this one" instead of quietly screening on it.
+let LIVE_SUS = [];
+function liveSuspects() { return LIVE_SUS.slice(); }
 function liveCaInfo() { return LIVE_CA.map(x => ({ sym: x.sym, f: x.f })); }
 // Remove the synthetic bars (idempotent — every re-run clears before it re-fetches).
 function clearLiveOverlay() {
@@ -436,7 +441,7 @@ function clearLiveOverlay() {
     if (s.d[s.d.length - 1] !== LIVE_BAR.off) continue;      // not ours (data refreshed under us)
     for (const k of ['d', 'p', 'h', 'l', 'hb', 'lb', 'v', 'dv']) if (s[k] && s[k].length) s[k].pop();
   }
-  caRestore();                                           // after the pops: the saved arrays never held the live bar
+  LIVE_SUS = []; caRestore();                            // after the pops: the saved arrays never held the live bar
   LIVE_BAR = { off: null, syms: [], quotes: {}, at: 0 };
 }
 async function _liveFetch(chunk, quotes) {
@@ -500,7 +505,7 @@ async function applyLiveOverlay(cfg, onProgress, pre) {
       await Promise.all(rb.slice(i, i + LIVE_CONC).map(b => _liveFetch(b, quotes).catch(() => 0)));
     }
   }
-  const spliced = [], ca = await caPending();
+  const spliced = [], ca = await caPending(); LIVE_SUS = [];
   for (const sym in quotes) {
     const px = quotes[sym].ltp; if (!(px > 0)) continue;
     const s = SERIES[sym]; if (!s || !s.d || !s.d.length) continue;
@@ -508,6 +513,7 @@ async function applyLiveOverlay(cfg, onProgress, pre) {
     if (s.d[last] >= off) continue;                    // series already covers today — nothing to add
     if (ca[sym]) { const f = caLiveFactor(s, px, ca[sym], off); if (f) caApply(sym, s, f, quotes[sym]); }   // ex-date today: history onto the new share count
     const cp = Math.round(px * 100);
+    { const r0 = cp / s.p[last]; if (s.p[last] > 0 && (r0 <= 0.67 || r0 >= 1.5)) LIVE_SUS.push({ sym, r: r0 }); }
     s.d.push(off); s.p.push(cp);
     if (s.h) s.h.push(cp);                             // LTP only: no intraday range is available
     if (s.l) s.l.push(cp);

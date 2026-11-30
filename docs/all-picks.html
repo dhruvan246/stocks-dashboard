@@ -624,12 +624,19 @@ function prefetchLive() {
     return set.size && set.size <= LIVE_MAX ? liveFetchQuotes([...set], null, 99) : null;   // every batch at once
   }).catch(() => null);
 }
+// Ex-date day (2026-11-30, TECHM 1:1 bonus read −51%): say which stocks were put on today's share count, and name any
+// stock whose live price is a third below / half above its last close with no split or bonus on record.
+function liveNotes() {
+  const adj = typeof liveCaInfo === 'function' ? liveCaInfo() : [], sus = typeof liveSuspects === 'function' ? liveSuspects() : [];
+  return (adj.length ? ` · split/bonus today, history adjusted: ${adj.map(x => x.sym).join(', ')}` : '')
+    + (sus.length ? ` · ⚠ check before trusting picks — no split/bonus on record: ${sus.slice(0, 6).map(x => x.sym + ' ' + ((x.r - 1) * 100).toFixed(0) + '%').join(', ')}${sus.length > 6 ? ' +' + (sus.length - 6) + ' more' : ''}` : '');
+}
 function stampLive(live) {
   LAST_LIVE = live || LAST_LIVE;
   const el = $('upd'); if (!el) return;
   el.textContent = ASOF ? `· rewind · prices at the ${ASOF} close`
     : SNAP_AT ? `· saved view from ${snapWhen(SNAP_AT)} · updating…`
-    : LAST_LIVE.n ? `· 🟢 live · ${LAST_LIVE.n} quotes at ${new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'})}`
+    : LAST_LIVE.n ? `· 🟢 live · ${LAST_LIVE.n} quotes at ${new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'})}` + liveNotes()
     : (typeof SF !== 'undefined' && SF) ? `· prices as of ${SF.end} close` : '';   // SF is null until the engine loads
 }
 
