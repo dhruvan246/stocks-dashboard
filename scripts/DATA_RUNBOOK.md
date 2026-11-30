@@ -23537,6 +23537,13 @@ two STORED closes differ by ≤ −33% / ≥ +50% (a bar baked without its facto
 nothing, and the robot's ntfy carries the message; hand buttons are unchanged. Test: `node scripts/tests/test_autopilot_bigmove.js
 docs/strategies-panel.js` (11 checks). Not exercised against a connected Zerodha session.
 
+**Sell-leg schedule (zba88, user 30-Nov: "selling bhi auto pilot … 2.45 se 3.15 k beech 30 mins me 10 times split").** The robot is
+now dispatched 14:40 IST on T (`rebalance-autopilot.yml`, passes 15:00 / 15:20); `autoRun('sell')` waits for 14:45:00, then each
+strategy's sell basket uses `autoSellPlan`: every order in 10 equal parts (more only past 80,000 shares a part), rounds spaced so
+the last goes out by 15:15 (3 stocks → 189 s gaps); started late the gaps shrink (min 10 s); with < 2 min of the window left the
+usual `fitPlan` (done by 15:29) is used. Hand Sell buttons unchanged. Arming stays the user's tap. Test: `node
+scripts/tests/test_autopilot_sell_schedule.js docs/strategies-panel.js` (19 checks). First real run: the next month-end.
+
 **Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
 and prevClose scaled, exact restore, unadjusted quote left alone, already-baked bar left alone). On any ex-date morning, All Picks'
 status line must read "split/bonus today, history adjusted: <SYM>" and that stock's day move must be an ordinary number.

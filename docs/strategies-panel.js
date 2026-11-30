@@ -2344,8 +2344,9 @@ async function sellBasketStart(id, opts){
     if (mq + cq > 0) sent[h.sym] = mq + cq;
   });
   if (!orders.length){ ktoast('Zerodha shows no sellable shares for these exits \u2014 nothing sent', 6000); return { nothing: true }; }
-  const P = opts.dry ? fitPlan(orders) : planBasket(orders, 'sell'); if (!P) return { err: 'NSE closed' };   // the clock: slices + gaps that finish by 15:29 (a dry rehearsal sizes them any time)
-  if (opts.dry) return { dry: true, orders: orders.map(o => ({ sym: o.tradingsymbol, qty: o.quantity, product: o.product })), slices: P.slices.length, short: short, moves: moves };
+  let P = opts.dry ? fitPlan(orders) : planBasket(orders, 'sell'); if (!P) return { err: 'NSE closed' };
+  if (opts.autoPlan){ const A = autoSellPlan(orders, opts.dry ? opts.at : 0); if (A) P = A; }   // zba88: the auto-pilot's 14:45–15:15 schedule   // the clock: slices + gaps that finish by 15:29 (a dry rehearsal sizes them any time)
+  if (opts.dry) return { dry: true, orders: orders.map(o => ({ sym: o.tradingsymbol, qty: o.quantity, product: o.product })), slices: P.slices.length, short: short, moves: moves, how: P.how, gapS: P.gapS, rounds: P.R };
   if (short.length) ktoast('\u26a0 selling fewer shares than the ledger for ' + short.join(', '), 7000);
   const slices = P.slices;
   if (BUYSLICER[id]) buyStop(id);
@@ -2447,8 +2448,35 @@ function fitPlan(orders, now){
   }
   return P(buySlices(orders, 1), 3, 'burst');
 }
+/* zba88 (user 2026-11-30: "aage se mujhe selling bhi auto pilot karni hai … 2.45 se 3.15 k beech 30 mins me 10 times split
+   hokar"): the AUTO-PILOT's sell leg sells every exit in 10 equal parts spread from 14:45 to 15:15 IST — each order cut into
+   10 (more only if a part would pass Zerodha's 80,000-share single-order limit), one round of all stocks, then a wait sized
+   so the LAST round goes out by 15:15. Started late it squeezes the waits (never under 10 s); with under two minutes of the
+   window left it returns null and the usual close-fitting plan (fitPlan, done by 15:29) takes over. The hand Sell buttons are
+   unchanged (liquidity-sized slices). endBy stays the 15:29 exchange guard so a slow round is never dropped at 15:15. */
+const AUTO_SELL_FROM_S = 14 * 3600 + 45 * 60, AUTO_SELL_TO_S = 15 * 3600 + 15 * 60, AUTO_SELL_PARTS = 10;
+function eqSlices(orders, parts){
+  const per = {};
+  orders.forEach(o => { const n = Math.max(1, Math.min(o.quantity, Math.max(parts, Math.ceil(o.quantity / 80000))));
+    const base = Math.floor(o.quantity / n), extra = o.quantity - base * n, list = [];
+    for (let i = 0; i < n; i++) list.push(Object.assign({}, o, { quantity: base + (i < extra ? 1 : 0) }));
+    per[o.tradingsymbol + '|' + (o.product || '')] = list; });
+  const out = []; let more = true, round = 0;
+  while (more){ more = false; for (const k in per){ const l = per[k]; if (l.length){ const sl = l.shift(); sl._round = round; out.push(sl); if (l.length) more = true; } } round++; }
+  return out;
+}
+function autoSellPlan(orders, now){
+  now = now || Date.now(); const s = istSecOf(now);
+  if (s >= AUTO_SELL_TO_S - 120 || s < OPEN_S) return null;
+  const slices = eqSlices(orders, AUTO_SELL_PARTS), R = planRounds(slices), per = sliceSecs();
+  const budget = AUTO_SELL_TO_S - Math.max(s, AUTO_SELL_FROM_S), roundDur = slices.length / R * per;
+  const gap = R > 1 ? Math.floor((budget - R * roundDur) / (R - 1)) : 0;
+  if (R > 1 && gap < MIN_GAP_S) return null;
+  return { slices, gapS: Math.max(3, gap), how: 'timed', endBy: sendByMs(now), n0: slices.length, R, left: Math.max(0, Math.round(budget)) };
+}
 function planNote(P){
   if (!P || P.how === 'normal') return '';
+  if (P.how === 'timed') return ' · auto-pilot: ' + P.R + ' equal parts, ' + P.gapS + ' s apart, last by 3:15';
   const m = Math.floor(P.left / 60), s = P.left % 60, left = m ? m + ' min' + (s ? ' ' + s + ' s' : '') : s + ' s';
   return ' · ⏱ ' + left + ' to the 3:30 close — ' + (P.how === 'gaps' ? 'gaps cut to ' + P.gapS + ' s'
     : P.how === 'bigger' ? 'bigger slices (' + P.n0 + ' → ' + P.slices.length + ')' + (P.R > 1 ? ', ' + P.gapS + ' s apart' : ', one round')
@@ -2801,7 +2829,7 @@ async function pickModeSet(mode){   // the Live / Rebalance picks switch — awa
   }
 }
 /* ================= AUTO-PILOT (approved by the user 2026-09-29; built Oct 2026) =================
-   The robot (scripts/rebalance_autopilot.mjs, GitHub Actions, dispatched 14:30 IST on T and 09:30 on T+1, plus watch
+   The robot (scripts/rebalance_autopilot.mjs, GitHub Actions, dispatched 14:40 IST on T (first sell order 14:45, zba88) and 09:30 on T+1, plus watch
    passes) opens this page with the pf token and calls window.spAuto. It drives the SAME code as the buttons — one source
    of truth, so the robot and the manual flow cannot disagree:
      prepare(leg)  the checklist's own fixes (cloud slicer, Live/Rebalance picks, fresh picks, the cash plan) until green
@@ -2928,6 +2956,7 @@ function autoBigMoves(){
   }
   return out;
 }
+const autoAt1445 = () => Math.floor((Date.now() + 330 * 60000) / 864e5) * 864e5 - 330 * 60000 + AUTO_SELL_FROM_S * 1000;   // today's 14:45:00 IST
 async function autoRun(leg, opts){
   opts = opts || {}; const dry = !!opts.dry, RW = rebalWindow(), a = autoDoc();
   const out = { leg: leg, dry: dry, at: Date.now(), done: [], skipped: [], errors: [] };
@@ -2939,6 +2968,8 @@ async function autoRun(leg, opts){
   if (!Z.connected) return fail('Zerodha is not connected — log in to Kite');
   if (!dry && !cloudOn()) return fail('the cloud slicer is off');
   { const big = autoBigMoves(); if (big.length) return fail('unexplained big move, no split or bonus on record — ' + big.slice(0, 5).join('; ') + (big.length > 5 ? ' +' + (big.length - 5) + ' more' : '') + '. Nothing was sent; check the stock and place today\'s orders by hand if the move is real'); }
+  if (!dry && leg === 'sell'){ const w = AUTO_SELL_FROM_S - istSecOf(Date.now());       // zba88: the robot is dispatched at 14:40 and gets ready; the first order waits for 14:45
+    if (w > 0 && w <= 20 * 60){ autoLog('Sell leg ready — first orders at 2:45 pm, 10 parts to 3:15', 'i'); await autoSleep(w * 1000); } }
   const jobs = await autoJobs(), list = autoList(), gap = opts.gapMs != null ? opts.gapMs : AUTO_GAP_MS;
   const num = it => '#' + (favNumOf(it.cfg) || '?');
   let first = true;
@@ -2950,7 +2981,7 @@ async function autoRun(leg, opts){
     if (autoJobFor(jobs, it.id, 'SELL', true)){ out.skipped.push(num(it) + ' sell: a sell basket is still running'); continue; }
     if (leg === 'sell' && (zbSoldSet().has(it.id) || autoJobFor(jobs, it.id, 'SELL'))){ out.skipped.push(num(it) + ' sell: already sent today'); continue; }
     await pace();
-    const r = await sellBasketStart(it.id, dry ? { dry: true } : { auto: true });
+    const r = await sellBasketStart(it.id, dry ? { dry: true, autoPlan: leg === 'sell', at: autoAt1445() } : { auto: true, autoPlan: leg === 'sell' });
     if (r && r.err) out.errors.push(num(it) + ' sell: ' + r.err);
     else if (r && (r.sent || r.dry)) out.done.push({ id: it.id, num: num(it), side: 'SELL', stocks: dry ? r.orders.length : r.sent, slices: r.slices, orders: dry ? r.orders : undefined });
   }
@@ -3012,7 +3043,7 @@ function renderAuto(){
         ((r.moves || []).length ? ' · move ' + r.moves.map(x => esc(x.sym) + ' ' + x.qty.toLocaleString('en-IN') + ' \u2192 ' + esc(x.to)).join(', ') : '') +
         (P.leg === 'buy' ? ' · ' + (r.buys.length ? 'buy ' + r.buys.map(x => esc(x.sym) + ' ' + x.qty.toLocaleString('en-IN') + (x.product === 'CNC' ? ' (cash)' : '')).join(', ') : 'no buys') : '') +
         (r.note ? ' · <i>' + esc(r.note) + '</i>' : '') + '</div>').join(''); }
-  box.innerHTML = '<div class="bal"><div class="bal-h"><b>Auto-pilot</b> ' + state + '<span class="sub">sells at 14:30 on ' + esc(tg.tlab) + ' · buys at 09:30 on ' + esc(tg.t1lab) +
+  box.innerHTML = '<div class="bal"><div class="bal-h"><b>Auto-pilot</b> ' + state + '<span class="sub">sells 14:45\u201315:15 in 10 parts on ' + esc(tg.tlab) + ' · buys at 09:30 on ' + esc(tg.t1lab) +
     ' · you still log in to Zerodha that morning</span><span class="go">' +
     '<button class="btn" id="spAutoPv">Preview</button> ' +
     (a.armed ? '<button class="btn" id="spAutoOff">Disarm</button>' : '<button class="btn on" id="spAutoArm">Arm for ' + esc(tg.tlab) + '</button>') + '</span></div>' +

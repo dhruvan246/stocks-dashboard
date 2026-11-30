@@ -1,7 +1,7 @@
 # Rebalance AUTO-PILOT (approved by the user 2026-09-29; built Oct 2026) — scripts/rebalance_autopilot.mjs.
 #
 # Drives the terminal's own Strategies panel (window.spAuto) on the rebalance days: the sell leg on the month's last
-# trading day (T, from 14:30 IST) and stragglers + buys on the next trading day (T+1, from 09:30 IST; buffer to T+3).
+# trading day (T, dispatched 14:40 IST; sells go out 14:45-15:15 in 10 parts, zba88) and stragglers + buys on the next trading day (T+1, from 09:30 IST; buffer to T+3).
 # It acts ONLY when the user ARMED that rebalance on the panel's Auto-pilot box; otherwise every pass exits in seconds
 # at the pre-check (no browser). Every pass is idempotent — it sends only baskets not already sent — so the later
 # passes pick up anything the first one could not (e.g. a Kite login that came late) and capture sell proceeds.
@@ -19,8 +19,8 @@ on:
   # The script decides the exact days from the NSE holiday calendar: T = the month's last trading day (24th-31st),
   # T+1..T+3 = the first trading days of the next month (1st-8th).
   # dispatch-cron: "45 3 1-8,24-31 * *"   # 09:15 IST — Kite-login check on armed T / T+1 mornings
-  # dispatch-cron: "0 9 24-31 * *"        # 14:30 IST — SELL leg
-  # dispatch-cron: "20,40 9 24-31 * *"    # 14:50, 15:10 IST — sell passes (anything unsent, problems)
+  # dispatch-cron: "10 9 24-31 * *"       # 14:40 IST — SELL leg (gets ready; first order 14:45, 10 parts to 15:15)
+  # dispatch-cron: "30,50 9 24-31 * *"    # 15:00, 15:20 IST — sell passes (anything unsent, problems)
   # dispatch-cron: "0,15 10 24-31 * *"    # 15:30, 15:45 IST — last pass: proceeds of the finished sell baskets
   # dispatch-cron: "0 4 1-8 * *"          # 09:30 IST — BUY leg (stragglers first, then each strategy's basket)
   # dispatch-cron: "20,40 4 1-8 * *"      # 09:50, 10:10 IST — buy passes
