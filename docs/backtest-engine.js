@@ -380,14 +380,63 @@ function liveInfo() { return { off: LIVE_BAR.off, n: LIVE_BAR.syms.length, at: L
 function istToday() { return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10); }
 // The date a LIVE screen runs for: today, but never before the last bar we actually hold.
 function liveScreenDate() { const t = istToday(), e = (SF && SF.end) || t; return t > e ? t : e; }
+
+/* ---- ex-date day: a split/bonus that takes effect TODAY (user 2026-11-30: TECHM 1:1 bonus, ex 30-Nov, read −51% and
+   came up as a pick). The baked history still ends on the last session BEFORE the ex-date, at the old share count; the
+   live quote is already at the new one (906.95 against a 1813.90 Friday close). Spliced as-is, every screen sees a fake
+   crash. So for a stock whose official ex-date (actions.json, NSE's corporate-actions list) falls after its last baked
+   bar and on/before the live date, AND whose quote really sits at the adjusted level, the history is scaled by the
+   official factor for as long as the live bar is on (prices × f, volumes ÷ f) and the quote's previous close with it.
+   clearLiveOverlay puts the exact original numbers back. The nightly build then bakes the same factor for good. ---- */
+let CA_P = null, LIVE_CA = [];
+function caFactorOf(type, text) {
+  let m;
+  if (type === 'B' && (m = /Bonus\s+(\d+)\s*:\s*(\d+)/i.exec(text || ''))) { const a = +m[1], b = +m[2]; return a > 0 && b > 0 ? b / (a + b) : 0; }
+  if (type === 'S' && (m = /From\s+R[se]\.?\s*([\d.]+).*?To\s+R[se]\.?\s*([\d.]+)/i.exec(text || ''))) { const x = +m[1], y = +m[2]; return x > 0 && y > 0 && y < x ? y / x : 0; }
+  return 0;
+}
+function caPending() {
+  if (CA_P) return CA_P;
+  CA_P = fetch('./actions.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    const out = {};
+    for (const r of ((j && j.rows) || [])) { const f = caFactorOf(r[3], r[4]); if (f > 0 && f < 1 && r[0] && r[1]) (out[r[1]] = out[r[1]] || []).push({ ex: r[0], f }); }
+    return out;
+  }).catch(() => { CA_P = null; return {}; });
+  return CA_P;
+}
+// f to scale s's history by, or 0. px = the live price; the quote itself must agree that the action is in the price.
+function caLiveFactor(s, px, list, off) {
+  const last = s.d.length - 1, lastOff = s.d[last], lastPx = s.p[last] / 100; let f = 1;
+  for (const a of (list || [])) { const eo = dayOff(a.ex); if (eo > lastOff && eo <= off) f *= a.f; }
+  if (!(f > 0) || f === 1 || !(lastPx > 0)) return 0;
+  const r = px / lastPx, dAdj = Math.abs(Math.log(r / f)), dRaw = Math.abs(Math.log(r));
+  return dAdj < dRaw && dAdj < Math.log(1.25) ? f : 0;
+}
+function caApply(sym, s, f, q) {
+  const n = s.d.length, keep = { sym, s, n, f, a: {} };
+  for (const k of ['p', 'h', 'l', 'v']) { if (!s[k] || s[k].length !== n) continue; keep.a[k] = s[k].slice();
+    for (let i = 0; i < n; i++) s[k][i] = k === 'v' ? Math.round(s[k][i] / f) : Math.round(s[k][i] * f); }
+  if (q && q.prevClose > 0 && q.ltp > 0) { const r = q.ltp / q.prevClose;     // a previous close still at the old share count
+    if (Math.abs(Math.log(r / f)) < Math.abs(Math.log(r))) { keep.q = q; keep.pc = q.prevClose; q.prevClose = q.prevClose * f; } }
+  LIVE_CA.push(keep);
+}
+function caRestore() {
+  for (const k0 of LIVE_CA) { const s = SERIES[k0.sym];
+    if (k0.q) k0.q.prevClose = k0.pc;
+    if (!s || s !== k0.s || s.d.length !== k0.n) continue;      // data was reloaded under us — nothing of ours left in it
+    for (const k in k0.a) for (let i = 0; i < k0.n; i++) s[k][i] = k0.a[k][i]; }
+  LIVE_CA = [];
+}
+function liveCaInfo() { return LIVE_CA.map(x => ({ sym: x.sym, f: x.f })); }
 // Remove the synthetic bars (idempotent — every re-run clears before it re-fetches).
 function clearLiveOverlay() {
-  if (LIVE_BAR.off == null) { LIVE_BAR = { off: null, syms: [], quotes: {}, at: 0 }; return; }
+  if (LIVE_BAR.off == null) { caRestore(); LIVE_BAR = { off: null, syms: [], quotes: {}, at: 0 }; return; }
   for (const sym of LIVE_BAR.syms) {
     const s = SERIES[sym]; if (!s || !s.d || !s.d.length) continue;
     if (s.d[s.d.length - 1] !== LIVE_BAR.off) continue;      // not ours (data refreshed under us)
     for (const k of ['d', 'p', 'h', 'l', 'hb', 'lb', 'v', 'dv']) if (s[k] && s[k].length) s[k].pop();
   }
+  caRestore();                                           // after the pops: the saved arrays never held the live bar
   LIVE_BAR = { off: null, syms: [], quotes: {}, at: 0 };
 }
 async function _liveFetch(chunk, quotes) {
@@ -451,12 +500,13 @@ async function applyLiveOverlay(cfg, onProgress, pre) {
       await Promise.all(rb.slice(i, i + LIVE_CONC).map(b => _liveFetch(b, quotes).catch(() => 0)));
     }
   }
-  const spliced = [];
+  const spliced = [], ca = await caPending();
   for (const sym in quotes) {
     const px = quotes[sym].ltp; if (!(px > 0)) continue;
     const s = SERIES[sym]; if (!s || !s.d || !s.d.length) continue;
     const last = s.d.length - 1;
     if (s.d[last] >= off) continue;                    // series already covers today — nothing to add
+    if (ca[sym]) { const f = caLiveFactor(s, px, ca[sym], off); if (f) caApply(sym, s, f, quotes[sym]); }   // ex-date today: history onto the new share count
     const cp = Math.round(px * 100);
     s.d.push(off); s.p.push(cp);
     if (s.h) s.h.push(cp);                             // LTP only: no intraday range is available
