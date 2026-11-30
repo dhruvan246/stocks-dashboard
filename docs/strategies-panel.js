@@ -1499,14 +1499,14 @@ function renderExitAll(){
   const rows = exitAllRows(), n = rows.length, est = rows.reduce((s, r) => s + (r.val || 0), 0);
   const B = BUYSLICER['__exitall__'];
   const note = !Z.connected ? 'Connect Zerodha (Positions &amp; funds) to arm this.'
-    : n ? 'Account <b>' + esc(Z.user || '?') + '</b> · ' + n + ' holding' + (n === 1 ? '' : 's') + (est ? ' · ≈ ' + zinr(est) : '') + ' — sold in ADV slices, limit ≤' + sliceRng() + '% below live.'
+    : n ? 'Account <b>' + esc(Z.user || '?') + '</b> · ' + n + ' holding' + (n === 1 ? '' : 's') + (est ? ' · ≈ ' + zinr(est) : '') + ' — sold in 10 equal parts a holding over 30 minutes, limit ≤' + sliceRng() + '% below live.'
         : 'No sellable holdings in this account right now.';
   const btn = B ? '<button class="btn sell" id="exitAllGo">Selling ' + B.i + '/' + B.n + '</button>'
     : (Z.connected && n ? '<button class="btn sell" id="exitAllGo">Exit all ' + n + '</button>' : '');
   return '<div class="bal" style="border:1px solid var(--down)"><div class="bal-h">' +
     '<b style="color:var(--down)">🚨 Exit everything</b><span class="sub">' + note + ' <b>Ignores the rebalance window.</b></span>' +
     '<span class="go">' + btn + '</span></div>' +
-    '<div class="khelp">One tap arms, a second within 8s fires. Every holding sells at once (round-robin ADV slices), MTF as MTF + demat as CNC; pledged shares stay. What it sells is saved so you can re-enter the same book later from the Buy side. Tap the counter to stop.</div></div>';
+    '<div class="khelp">One tap arms, a second within 8s fires. Every holding sells together in 10 equal parts spread over 30 minutes (squeezed to finish by 3:29 when less is left), MTF as MTF + demat as CNC; pledged shares stay. What it sells is saved so you can re-enter the same book later from the Buy side. Tap the counter to stop.</div></div>';
 }
 function wireExitAll(){ const g = $('exitAllGo'); if (!g) return;
   g.onclick = () => { if (BUYSLICER['__exitall__']){ const S = BUYSLICER['__exitall__']; buyStop('__exitall__', 'Exit-all stopped — ' + S.i + '/' + S.n + ' slices sent, rest kept'); return; } exitAllStart(); }; }
@@ -1529,7 +1529,8 @@ async function exitAllStart(){
     if (r.coll > 0) pledged.push(r.sym + ' (' + r.coll + ')');
   });
   if (!orders.length){ ktoast('Nothing sellable'); return; }
-  const P = planBasket(orders, 'sell'); if (!P) return;
+  let P = planBasket(orders, 'sell'); if (!P) return;
+  { const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba90 (user 30-Nov: "exit all button me bhi 10 parts kar do"): 10 equal parts a holding over the next 30 minutes
   exitSnapSet(snap);                                     // persist the book BEFORE firing, so re-entry survives a reload
   if (pledged.length) ktoast('⚠ pledged shares NOT sold (unpledge first): ' + pledged.join(', '), 8000);
   const slices = P.slices;

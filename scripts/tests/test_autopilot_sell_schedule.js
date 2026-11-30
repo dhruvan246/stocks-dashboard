@@ -33,6 +33,9 @@ ok('auto note unchanged',/auto-pilot: 10 equal parts, \d+ s apart, last by 3:15/
 let H2=autoSellPlan(O,at(15,4),true); ok('hand at 3:04: squeezed to the 3:29 send-by',H2&&H2.R===10&&(H2.R-1)*(H2.gapS+rd)+rd<=1500.5&&/last by 3:29/.test(planNote(H2)),H2&&H2.gapS);
 ok('hand at 3:27:30 -> null (usual close plan)',autoSellPlan(O,at(15,27,30),true)===null); ok('hand at 3:26 squeezed or null',(x=>x===null||x.gapS>=10)(autoSellPlan(O,at(15,26),true)));
 ok('hand wiring',/else if \(!opts\.auto && !opts\.dry\)\{ const A = autoSellPlan\(orders, 0, true\)/.test(src));
+// zba90 — Exit all uses the same hand plan
+ok('exit-all wiring',/let P = planBasket\(orders, 'sell'\); if \(!P\) return;\n  \{ const A = autoSellPlan\(orders, 0, true\); if \(A\) P = A; \}/.test(src));
+{ const big=[]; for(let i=0;i<14;i++) big.push({tradingsymbol:'S'+i,quantity:1000+i,product:i%2?'MTF':'CNC'}); const E=autoSellPlan(big,at(10,0),true); const rdE=E.slices.length/E.R*3.3; ok('exit-all 14 holdings: 140 slices, 10 rounds, done in 30 min',E.slices.length===140&&E.R===10&&(E.R-1)*(E.gapS+rdE)+rdE<=1800.5,E.gapS); }
 // wiring
 ok('hand button untouched',/sellBasketStart\(sid\); return;/.test(src)); ok('robot passes autoPlan on sell leg only',/\{ auto: true, autoPlan: leg === 'sell' \}/.test(src));
 ok('plan only with autoPlan',/if \(opts\.autoPlan\)\{ const A = autoSellPlan/.test(src));
