@@ -1441,7 +1441,8 @@ async function buyResidual(){
   const orders = res.map(r => { const q = liveQ(r.sym); return { variety:'regular', validity:'DAY', tag:'swresid',
     tradingsymbol: r.sym, exchange:'NSE', transaction_type:'BUY', order_type:'MARKET', quantity: Math.floor(+r.qty),
     product: (r.product || 'MTF'), _px: (q && q.ltp != null ? q.ltp : (+r.px || 0)) }; });
-  const P = planBasket(orders, 'buy'); if (!P) return;
+  let P = planBasket(orders, 'buy'); if (!P) return;
+  { const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba91 (user 30-Nov: "buy button me bhi 10 parts kar do"): 10 equal parts a stock over the next 30 minutes
   const slices = P.slices;
   if (BUYSLICER['__residual__']) buyStop('__residual__');
   BUYSLICER['__residual__'] = { slices: slices, i: 0, n: slices.length, btn: null, t: 0, gapS: P.gapS, endBy: P.endBy, note: planNote(P) };
@@ -1553,7 +1554,7 @@ function renderReenter(){
     '<span class="go">' + btn + ' <button class="btn" id="reenterX" title="Forget this exit basket">✕</button></span></div>' +
     '<div class="twrap"><table><thead><tr><th>Stock</th><th>Qty to buy back</th></tr></thead><tbody>' +
     syms.map(x => '<tr><td><b>' + esc(x) + '</b></td><td>' + bySym[x].toLocaleString('en-IN') + '</td></tr>').join('') +
-    '</tbody></table></div><div class="khelp">One tap arms, a second buys back exactly these — ADV slices, limit ≤' + sliceRng() + '% above live, same product as sold (MTF→MTF, demat→CNC; an MTF-blocked name auto-routes to CNC). ✕ forgets the basket.</div></div>';
+    '</tbody></table></div><div class="khelp">One tap arms, a second buys back exactly these — 10 equal parts a stock over 30 minutes, limit ≤' + sliceRng() + '% above live, same product as sold (MTF→MTF, demat→CNC; an MTF-blocked name auto-routes to CNC). ✕ forgets the basket.</div></div>';
 }
 function wireReenter(){ const g = $('reenterGo'), x = $('reenterX');
   if (x) x.onclick = () => { if (BUYSLICER['__reenter__']){ ktoast('Stop the re-entry first'); return; } exitSnapSet([]); ktoast('Exit basket forgotten'); renderCards(); };
@@ -1570,7 +1571,8 @@ async function reenterStart(){
   const orders = rows.map(r => { const q = liveQ(r.sym); return { variety:'regular', validity:'DAY', tag:'swreenter',
     tradingsymbol: r.sym, exchange:'NSE', transaction_type:'BUY', order_type:'MARKET', quantity: Math.floor(+r.qty),
     product: (r.product || 'MTF'), _px: (q && q.ltp != null ? +q.ltp : 0) }; });
-  const P = planBasket(orders, 'buy'); if (!P) return;
+  let P = planBasket(orders, 'buy'); if (!P) return;
+  { const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba91 (user 30-Nov: "buy button me bhi 10 parts kar do"): 10 equal parts a stock over the next 30 minutes
   const slices = P.slices;
   if (BUYSLICER['__reenter__']) buyStop('__reenter__');
   BUYSLICER['__reenter__'] = { slices: slices, i: 0, n: slices.length, btn: g || null, t: 0, gapS: P.gapS, endBy: P.endBy, note: planNote(P) };
@@ -1592,10 +1594,11 @@ async function buyAllStart(rows){
   const orders = live.map(r => ({ variety: 'regular', validity: 'DAY', tag: 'swbasket', tradingsymbol: r.sym,
     exchange: 'NSE', transaction_type: 'BUY', order_type: 'MARKET', quantity: r.qty, product: 'MTF', _px: r.px }));
   if (!Z.connected || Z.directBlocked){ ktoast('Not connected for paced slices — use each strategy’s ⚡ dialog to send via the Zerodha basket', 5600); return; }
-  const P = planBasket(orders, 'buy'); if (!P) return;
+  let P = planBasket(orders, 'buy'); if (!P) return;
+  { const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba91 (user 30-Nov: "buy button me bhi 10 parts kar do"): 10 equal parts a stock over the next 30 minutes
   const slices = P.slices;
   BUYSLICER['__all__'] = { slices: slices, i: 0, n: slices.length, btn: null, t: 0, gapS: P.gapS, endBy: P.endBy, note: planNote(P) };
-  ktoast('Buying all ' + live.length + ' stocks in ' + slices.length + ' liquidity-sized slices (1% of each stock\u2019s 10-day traded value, \u20b95L\u2013\u20b91Cr) every ' + P.gapS + 's, each a limit \u2264' + sliceRng() + '% above live' + planNote(P) + ' \u2014 keep this tab open; tap the counter to stop', P.how === 'normal' ? 7000 : 9000);
+  ktoast('Buying all ' + live.length + ' stocks in ' + slices.length + (P.how === 'timed' ? ' slices' : ' liquidity-sized slices (1% of each stock\u2019s 10-day traded value, \u20b95L\u2013\u20b91Cr) every ' + P.gapS + 's') + ', each a limit \u2264' + sliceRng() + '% above live' + planNote(P) + ' \u2014 keep this tab open; tap the counter to stop', P.how === 'normal' ? 7000 : 9000);
   renderCards();
   buyFire('__all__');
 }
@@ -2796,13 +2799,14 @@ async function zbPlaceAll(opts){
     if (kiteSend(orders)){ zbSetBought(ZB.id, true, sentMap(orders)); $('zbWrap').classList.remove('open'); } return { popup: true }; }
   await loadTicks();
   orders.forEach(o => { const r = ZB.rows.find(x => x.sym === o.tradingsymbol); o._px = (r && r.px) || o.price || 0; });
-  const P = planBasket(orders, 'buy'); if (!P) return { err: 'NSE closed' };
+  let P = planBasket(orders, 'buy'); if (!P) return { err: 'NSE closed' };
+  if (!opts.auto){ const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba91: the hand ⚡ Buy button — 10 equal parts over the next 30 minutes; the auto-pilot's buy leg keeps the liquidity-sized slices
   const slices = P.slices;
   if (BUYSLICER[ZB.id]) buyStop(ZB.id);
   BUYSLICER[ZB.id] = { slices: slices, i: 0, n: slices.length, btn: null, t: 0, gapS: P.gapS, endBy: P.endBy, note: planNote(P) };
   zbSetBought(ZB.id, true, sentMap(orders));
   $('zbWrap').classList.remove('open');
-  ktoast('Buying in ' + slices.length + ' liquidity-sized slices (1% of the stock\u2019s 10-day traded value, \u20b95L\u2013\u20b91Cr each) every ' + P.gapS + 's, each a limit \u2264' + sliceRng() + '% above live' + planNote(P) + ' \u2014 keep this tab open; tap the \u26a1 counter to stop', P.how === 'normal' ? 6500 : 9000);
+  ktoast('Buying in ' + slices.length + (P.how === 'timed' ? ' slices' : ' liquidity-sized slices (1% of the stock\u2019s 10-day traded value, \u20b95L\u2013\u20b91Cr each) every ' + P.gapS + 's') + ', each a limit \u2264' + sliceRng() + '% above live' + planNote(P) + ' \u2014 keep this tab open; tap the \u26a1 counter to stop', P.how === 'normal' ? 6500 : 9000);
   renderCards();
   const sentId = ZB.id; buyFire(sentId);
   return { sent: orders.length, slices: slices.length };

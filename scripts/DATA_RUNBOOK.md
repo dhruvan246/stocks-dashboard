@@ -23546,7 +23546,9 @@ scripts/tests/test_autopilot_sell_schedule.js docs/strategies-panel.js` (27 chec
 **zba89 (same day, user: "manual sell button me bhi 10 parts kar do"):** a strategy's own Sell button uses the same plan with
 `hand = true` — 10 equal parts over the 30 minutes from the tap, or up to the 15:29 send-by when less is left; under 2 minutes
 → `fitPlan`. `sellRuntime` (card + checklist estimate) now counts 10 parts a stock over 30 min. **zba90 (same day, "exit all button me bhi 10 parts kar do"):** Exit all uses the same hand plan — 10 equal parts a
-holding over 30 min from the second tap (29 checks).
+holding over 30 min from the second tap (29 checks). **zba91 (same day, "buy button me bhi 10 parts kar do"):** the four hand buy
+buttons (a strategy's ⚡ Buy, Buy all, Buy remaining, Re-enter) use the same hand plan; the auto-pilot's 09:30 buy leg
+(`zbPlaceAll({auto:true})`) keeps the liquidity-sized `fitPlan` slices (34 checks).
 
 **Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
 and prevClose scaled, exact restore, unadjusted quote left alone, already-baked bar left alone). On any ex-date morning, All Picks'
