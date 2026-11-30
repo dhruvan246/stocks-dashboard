@@ -23542,7 +23542,10 @@ now dispatched 14:40 IST on T (`rebalance-autopilot.yml`, passes 15:00 / 15:20);
 strategy's sell basket uses `autoSellPlan`: every order in 10 equal parts (more only past 80,000 shares a part), rounds spaced so
 the last goes out by 15:15 (3 stocks → 189 s gaps); started late the gaps shrink (min 10 s); with < 2 min of the window left the
 usual `fitPlan` (done by 15:29) is used. Hand Sell buttons unchanged. Arming stays the user's tap. Test: `node
-scripts/tests/test_autopilot_sell_schedule.js docs/strategies-panel.js` (19 checks). First real run: the next month-end.
+scripts/tests/test_autopilot_sell_schedule.js docs/strategies-panel.js` (27 checks). First real run: the next month-end.
+**zba89 (same day, user: "manual sell button me bhi 10 parts kar do"):** a strategy's own Sell button uses the same plan with
+`hand = true` — 10 equal parts over the 30 minutes from the tap, or up to the 15:29 send-by when less is left; under 2 minutes
+→ `fitPlan`. `sellRuntime` (card + checklist estimate) now counts 10 parts a stock over 30 min. Exit-all is unchanged (ADV slices).
 
 **Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
 and prevClose scaled, exact restore, unadjusted quote left alone, already-baked bar left alone). On any ex-date morning, All Picks'

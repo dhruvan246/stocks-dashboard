@@ -595,7 +595,7 @@ function wizardSteps(){
     { const P = cpDoc(), fz = cpSellsStarted();
       S('cplan', P ? (P.acct.short ? 'warn' : 'ok') : 'warn', P ? 'Cash plan ' + hhmm(new Date(P.at + 330 * 60000)) + (P.acct.short ? ' \u2014 short ' + zinr(P.acct.short) : ' \u2014 spare ' + zinr(P.acct.spare)) : 'Cash plan not worked out yet',
         P ? (fz ? 'frozen \u2014 the sells have started' : 'refreshes itself every 5 min until the first sell basket') : 'every slot the same size, Cash % of the shares kept back as cash', (P && fz) ? '' : 'cplan'); }
-    S('timing', !loaded.length ? 'off' : (!todo ? 'ok' : (late ? 'warn' : 'info')), todo ? (slices + ' slice' + (slices === 1 ? '' : 's') + ' still to send' + (startBy ? ' \u2014 start by ' + startBy + ' for a 3:28 finish' : '')) : (withEx ? 'All exit shares sent' : 'Nothing to sell'), late ? 'past the start-by time \u2014 start now' : ('now ' + hhmm(now) + ' IST'), todo ? 'sellside' : '');
+    S('timing', !loaded.length ? 'off' : (!todo ? 'ok' : (late ? 'warn' : 'info')), todo ? (slices + ' slice' + (slices === 1 ? '' : 's') + ' still to send, 10 equal parts a stock over 30 min' + (startBy ? ' \u2014 start by ' + startBy + ' for the full spread before 3:28' : '')) : (withEx ? 'All exit shares sent' : 'Nothing to sell'), late ? 'past the start-by time \u2014 start now' : ('now ' + hhmm(now) + ' IST'), todo ? 'sellside' : '');
     S('sent', withEx ? (sent === withEx ? 'ok' : (sent ? 'warn' : 'bad')) : 'off', 'Sell baskets sent ' + sent + '/' + withEx, '', sent < withEx ? 'sellside' : '');
     const cap = books.filter(it => proceedsOf(it.id)).length;
     S('proceeds', sent ? (cap >= sent ? 'ok' : 'warn') : 'off', 'Sell proceeds captured ' + cap + '/' + sent, (sent && cap < sent) ? 'auto-captures ~2 min after a basket finishes \u00b7 \u21bb proceeds chip to redo' : 'funds tomorrow\u2019s buys', '');
@@ -2154,10 +2154,9 @@ function sellRuntime(exitRows){
   let mx = 0, tot = 0;
   exitRows.forEach(r => { const px = (r.px != null ? r.px : (r.h.avg || 0)), q = r.h.qty || 0;
     if (!(px > 0) || !(q > 0)) return;
-    const chunk = Math.min(80000, Math.max(1, Math.floor(advSliceCap(r.h.sym) / px)));
-    const n = Math.ceil(q / chunk); mx = Math.max(mx, n); tot += n; });
+    const n = Math.max(1, Math.min(q, Math.max(AUTO_SELL_PARTS, Math.ceil(q / 80000)))); mx = Math.max(mx, n); tot += n; });   // zba89: the Sell button's 10 equal parts
   if (!tot) return null;
-  const mins = Math.max(1, Math.round(((mx - 1) * sliceGap() + tot * 3) / 60));
+  const mins = 30;                                                                                                             // spread over 30 minutes (autoSellPlan)
   const t = 15 * 60 + 28 - mins;
   return { tot: tot, mins: mins, startBy: (t > 9 * 60 && mins > 3) ? (Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')) : null };
 }
@@ -2263,7 +2262,7 @@ function sellCardHTML(it, disp, favNum){
     const nMv = exits.filter(r => r.mv > 0).length, mvTxt = nMv ? ' · ' + nMv + ' stock' + (nMv === 1 ? '' : 's') + ' partly or wholly moving to another strategy at the close (not sold)' : '';
     const todo = exits.filter(r => r.remain == null ? (r.mv || 0) < r.h.qty : r.remain > 0);      // shares still to sell (demat-aware; a wholly moved exit has none)
     const rt = (pickSet || isReset) && todo.length ? sellRuntime(todo.map(r => ({ h: { sym: r.h.sym, qty: (r.remain != null ? r.remain : r.h.qty), avg: r.h.avg }, px: r.px }))) : null;
-    const rtTxt = rt ? ' \u00b7 \u2248 ' + rt.tot + ' slice' + (rt.tot === 1 ? '' : 's') + ', ~' + rt.mins + ' min at ' + sliceGap() + 's gap' + (rt.startBy ? ' \u2014 start by ' + rt.startBy + ' for a 3:28 finish' : '') : '';
+    const rtTxt = rt ? ' \u00b7 \u2248 ' + rt.tot + ' slice' + (rt.tot === 1 ? '' : 's') + ' (10 equal parts a stock), spread over ~' + rt.mins + ' min' + (rt.startBy ? ' \u2014 start by ' + rt.startBy + ' for the full spread before 3:28' : '') : '';
     body = '<div class="twrap"><table><thead><tr><th>Stock</th><th>Held</th><th>Live \u20b9</th><th title="Zerodha’s MTF leverage today (no MTF = full cash)">MTF</th><th>Value</th>' + pickColHead(X.cols) + '<th></th></tr></thead><tbody>' +
       rows.map(r => '<tr' + (r.stays ? ' style="opacity:.45"' : '') + '><td><b>' + esc(r.h.sym) + '</b>' + nameTag(r.h.sym) +
         (r.bd ? ' <span class="tag" style="background:color-mix(in srgb,#c98500 18%,transparent);color:#c98500" title="' + esc(r.bd) + '">borderline</span>' : '') + '</td>' +
@@ -2345,7 +2344,8 @@ async function sellBasketStart(id, opts){
   });
   if (!orders.length){ ktoast('Zerodha shows no sellable shares for these exits \u2014 nothing sent', 6000); return { nothing: true }; }
   let P = opts.dry ? fitPlan(orders) : planBasket(orders, 'sell'); if (!P) return { err: 'NSE closed' };
-  if (opts.autoPlan){ const A = autoSellPlan(orders, opts.dry ? opts.at : 0); if (A) P = A; }   // zba88: the auto-pilot's 14:45–15:15 schedule   // the clock: slices + gaps that finish by 15:29 (a dry rehearsal sizes them any time)
+  if (opts.autoPlan){ const A = autoSellPlan(orders, opts.dry ? opts.at : 0); if (A) P = A; }
+  else if (!opts.auto && !opts.dry){ const A = autoSellPlan(orders, 0, true); if (A) P = A; }   // zba89: the hand Sell button — 10 equal parts over the next 30 minutes   // zba88: the auto-pilot's 14:45–15:15 schedule   // the clock: slices + gaps that finish by 15:29 (a dry rehearsal sizes them any time)
   if (opts.dry) return { dry: true, orders: orders.map(o => ({ sym: o.tradingsymbol, qty: o.quantity, product: o.product })), slices: P.slices.length, short: short, moves: moves, how: P.how, gapS: P.gapS, rounds: P.R };
   if (short.length) ktoast('\u26a0 selling fewer shares than the ledger for ' + short.join(', '), 7000);
   const slices = P.slices;
@@ -2465,18 +2465,22 @@ function eqSlices(orders, parts){
   while (more){ more = false; for (const k in per){ const l = per[k]; if (l.length){ const sl = l.shift(); sl._round = round; out.push(sl); if (l.length) more = true; } } round++; }
   return out;
 }
-function autoSellPlan(orders, now){
+/* zba89 (user 30-Nov: "manual sell button me bhi 10 parts kar do"): hand = true is a strategy's own Sell button — the same 10
+   equal parts, spread over the 30 minutes from the tap (or up to the 15:29 send-by when less is left). */
+function autoSellPlan(orders, now, hand){
   now = now || Date.now(); const s = istSecOf(now);
-  if (s >= AUTO_SELL_TO_S - 120 || s < OPEN_S) return null;
+  const FROM = hand ? s : AUTO_SELL_FROM_S, TO = hand ? Math.min(s + 1800, SEND_BY_S) : AUTO_SELL_TO_S;
+  if (s >= TO - 120 || s < OPEN_S) return null;
   const slices = eqSlices(orders, AUTO_SELL_PARTS), R = planRounds(slices), per = sliceSecs();
-  const budget = AUTO_SELL_TO_S - Math.max(s, AUTO_SELL_FROM_S), roundDur = slices.length / R * per;
+  const budget = TO - Math.max(s, FROM), roundDur = slices.length / R * per;
   const gap = R > 1 ? Math.floor((budget - R * roundDur) / (R - 1)) : 0;
   if (R > 1 && gap < MIN_GAP_S) return null;
-  return { slices, gapS: Math.max(3, gap), how: 'timed', endBy: sendByMs(now), n0: slices.length, R, left: Math.max(0, Math.round(budget)) };
+  const lastBy = (x => { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60); return (h > 12 ? h - 12 : h) + ':' + String(m).padStart(2, '0'); })(TO);
+  return { slices, gapS: Math.max(3, gap), how: 'timed', hand: !!hand, lastBy: lastBy, endBy: sendByMs(now), n0: slices.length, R, left: Math.max(0, Math.round(budget)) };
 }
 function planNote(P){
   if (!P || P.how === 'normal') return '';
-  if (P.how === 'timed') return ' · auto-pilot: ' + P.R + ' equal parts, ' + P.gapS + ' s apart, last by 3:15';
+  if (P.how === 'timed') return ' · ' + (P.hand ? '' : 'auto-pilot: ') + P.R + ' equal parts, ' + P.gapS + ' s apart, last by ' + (P.lastBy || '3:15');
   const m = Math.floor(P.left / 60), s = P.left % 60, left = m ? m + ' min' + (s ? ' ' + s + ' s' : '') : s + ' s';
   return ' · ⏱ ' + left + ' to the 3:30 close — ' + (P.how === 'gaps' ? 'gaps cut to ' + P.gapS + ' s'
     : P.how === 'bigger' ? 'bigger slices (' + P.n0 + ' → ' + P.slices.length + ')' + (P.R > 1 ? ', ' + P.gapS + ' s apart' : ', one round')

@@ -27,6 +27,12 @@ let B=autoSellPlan([{tradingsymbol:'BIG',quantity:1000000,product:'CNC'}],at(14,
 let T=autoSellPlan([{tradingsymbol:'TINY',quantity:4,product:'CNC'}],at(14,45)); ok('tiny',T.slices.length===4&&T.slices.every(x=>x.quantity===1));
 // MTF + CNC of the same stock stay separate orders
 let M=autoSellPlan([{tradingsymbol:'X',quantity:100,product:'MTF'},{tradingsymbol:'X',quantity:55,product:'CNC'}],at(14,45)); ok('products separate',M.slices.filter(x=>x.product==='CNC').reduce((a,x)=>a+x.quantity,0)===55&&M.slices.length===20);
+// zba89 — the hand Sell button: 10 equal parts over 30 minutes from the tap
+let H=autoSellPlan(O,at(11,0),true); ok('hand: 10 rounds',H.R===10&&H.slices.length===30&&H.hand===true); ok('hand: same gap as a full window',H.gapS===P.gapS,H.gapS); ok('hand note',/^ · 10 equal parts, \d+ s apart, last by 11:30$/.test(planNote(H)),planNote(H));
+ok('auto note unchanged',/auto-pilot: 10 equal parts, \d+ s apart, last by 3:15/.test(planNote(P)),planNote(P));
+let H2=autoSellPlan(O,at(15,4),true); ok('hand at 3:04: squeezed to the 3:29 send-by',H2&&H2.R===10&&(H2.R-1)*(H2.gapS+rd)+rd<=1500.5&&/last by 3:29/.test(planNote(H2)),H2&&H2.gapS);
+ok('hand at 3:27:30 -> null (usual close plan)',autoSellPlan(O,at(15,27,30),true)===null); ok('hand at 3:26 squeezed or null',(x=>x===null||x.gapS>=10)(autoSellPlan(O,at(15,26),true)));
+ok('hand wiring',/else if \(!opts\.auto && !opts\.dry\)\{ const A = autoSellPlan\(orders, 0, true\)/.test(src));
 // wiring
 ok('hand button untouched',/sellBasketStart\(sid\); return;/.test(src)); ok('robot passes autoPlan on sell leg only',/\{ auto: true, autoPlan: leg === 'sell' \}/.test(src));
 ok('plan only with autoPlan',/if \(opts\.autoPlan\)\{ const A = autoSellPlan/.test(src));
