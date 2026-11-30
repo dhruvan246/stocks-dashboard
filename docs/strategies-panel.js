@@ -2903,6 +2903,31 @@ async function autoPreview(leg){
   }
   return out;
 }
+/* zba87 (user 2026-11-30, after TECHM's 1:1 bonus read −51% on its ex-date: "Yes, add that"): the auto-pilot does not run while
+   a stock it is about to act on — a ⭐ strategy's current pick or a holding it would sell — shows a move of a third down / half
+   up that no split or bonus on NSE's list explains. Two readings: the live price against the last stored close (the engine's
+   liveSuspects) and the last stored close against the one before it (a bar baked without its factor). A real crash looks the
+   same, so nothing is decided for the user: the run stops, says which stock, and the hand buttons stay as they were. */
+function autoBigMoves(){
+  const want = new Set();
+  for (const it of autoList()){
+    const p = PICKS[it.id]; if (p) for (const r of (p.rows || [])){ if (r.tkr) want.add(r.tkr); if (r.sym) want.add(r.sym); }
+    try { for (const r of (sellExits(it).exits || [])) if (r.h && r.h.sym) want.add(r.h.sym); } catch(e){}
+  }
+  const out = [], seen = new Set(), pc = x => (x >= 1 ? '+' : '') + ((x - 1) * 100).toFixed(0) + '%';
+  const sus = typeof liveSuspects === 'function' ? liveSuspects() : [];
+  for (const x of sus) if (want.has(x.sym) && !seen.has(x.sym)){ seen.add(x.sym); out.push(x.sym + ' ' + pc(x.r) + ' live against the last close'); }
+  const liveSet = new Set((typeof LIVE_BAR !== 'undefined' && LIVE_BAR && LIVE_BAR.syms) || []);
+  for (const sym of want){
+    if (seen.has(sym)) continue;
+    const s = (typeof SERIES !== 'undefined' && SERIES) ? SERIES[sym] : null; if (!s || !s.p) continue;
+    const n = s.p.length - (liveSet.has(sym) ? 1 : 0); if (n < 2 || !(s.p[n - 2] > 0)) continue;
+    if (s.d[n - 1] - s.d[n - 2] > 10) continue;                       // back from a long halt — not a one-day move
+    const r = s.p[n - 1] / s.p[n - 2];
+    if (r <= 0.67 || r >= 1.5){ seen.add(sym); out.push(sym + ' ' + pc(r) + ' on its last stored day'); }
+  }
+  return out;
+}
 async function autoRun(leg, opts){
   opts = opts || {}; const dry = !!opts.dry, RW = rebalWindow(), a = autoDoc();
   const out = { leg: leg, dry: dry, at: Date.now(), done: [], skipped: [], errors: [] };
@@ -2913,6 +2938,7 @@ async function autoRun(leg, opts){
   if (dry && !(leg === 'sell' ? RW.sellIn : RW.buyIn)) out.note = 'rehearsal — today is not the ' + leg + ' day, so this shows what would go out if it were';
   if (!Z.connected) return fail('Zerodha is not connected — log in to Kite');
   if (!dry && !cloudOn()) return fail('the cloud slicer is off');
+  { const big = autoBigMoves(); if (big.length) return fail('unexplained big move, no split or bonus on record — ' + big.slice(0, 5).join('; ') + (big.length > 5 ? ' +' + (big.length - 5) + ' more' : '') + '. Nothing was sent; check the stock and place today\'s orders by hand if the move is real'); }
   const jobs = await autoJobs(), list = autoList(), gap = opts.gapMs != null ? opts.gapMs : AUTO_GAP_MS;
   const num = it => '#' + (favNumOf(it.cfg) || '?');
   let first = true;

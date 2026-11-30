@@ -23531,6 +23531,12 @@ entitlements (-RE), relistings after 500+ day gaps, SADHNANIQ/SETCO/CCAVENUE (NO
 93 of 94 official factors in the window show no step (SAHANA 2026-07-31 ×0.8333 NOT read); KAPSTON, OLIL, BANSALWIRE, VGL carry a
 factor-sized step 4–10 days BEFORE their ex-date in that file only — absent in the store — NOT explained yet.
 
+**Auto-pilot gate (zba87, user 30-Nov: "Yes, add that").** `autoRun` in `docs/strategies-panel.js` stops before any order is built
+when `autoBigMoves()` is non-empty: a ⭐ strategy's current pick or a holding it would sell that is in `liveSuspects()`, or whose last
+two STORED closes differ by ≤ −33% / ≥ +50% (a bar baked without its factor; gaps over 10 days ignored). It names the stock, sends
+nothing, and the robot's ntfy carries the message; hand buttons are unchanged. Test: `node scripts/tests/test_autopilot_bigmove.js
+docs/strategies-panel.js` (11 checks). Not exercised against a connected Zerodha session.
+
 **Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
 and prevClose scaled, exact restore, unadjusted quote left alone, already-baked bar left alone). On any ex-date morning, All Picks'
 status line must read "split/bonus today, history adjusted: <SYM>" and that stock's day move must be an ordinary number.
