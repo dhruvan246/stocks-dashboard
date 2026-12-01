@@ -1,5 +1,5 @@
 {
- "built": "2026-11-27 21:30 IST",
+ "built": "2026-12-01 (routine step 4a)",
  "how": "each figure checked against the filing it came from (both the latest and the year-ago document opened); true_yoy_pct compares like with like ~12 months apart",
  "rows": [
   {
@@ -1032,6 +1032,27 @@
     "https://nsearchives.nseindia.com/corporate/FRESHARA_19112026140303_NSE_presentation_intimation_19112026_signed.pdf"
    ],
    "checked": "2026-11-27"
+  },
+  {
+   "key": "544501",
+   "name": "Sugs Lloyd Ltd",
+   "latest_verdict": "CORRECT (value and as-on) / TRIGGER DATE WRONG",
+   "latest_correct_value_cr": 1068.0,
+   "latest_as_on": "2026-09-30",
+   "year_ago_verdict": "CORRECT (value and as-on)",
+   "year_ago_correct_value_cr": 409.59,
+   "year_ago_as_on": "2025-09-30",
+   "true_yoy_pct": 160.7,
+   "book_to_ttm_sales": 2.73,
+   "script_yoy_pct": 160.5,
+   "notes": "Both figures check out against the filings they come from, and both as-on dates are stated by the company rather than inferred. The screen's ₹1,067 cr comes from the 01-Dec-2026 corporate presentation; the same book was first filed on 31-Oct-2026 as ₹1,068 cr (₹929 cr Power T&D + ₹139 cr Solar) and restated as ₹1,067 cr on the 03-Nov call (transcript filed 05-Nov) - a ₹1 cr rounding difference, not two books. What is wrong is the DATE the market is credited with seeing the jump: order_book.json carries no reading between 22-May-2026 and 01-Dec-2026 while reporting read_status \"complete\" through 01-Dec-2026, so both the 31-Oct press release and the 05-Nov transcript were missed by orderbook.py. book_to_ttm_sales 2.73 = ₹1,068 cr over TTM revenue ₹390.7 cr (FY26 ₹300.73 less H1 FY26 ₹123.3 plus H1 FY27 ₹213.31); the deck's 3.5x cover is against FY26 revenue. Already a published card (2026-09-22-SUGSLLOYD), so not an order-book-lane candidate.",
+   "docs": [
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6b658e97-c9f6-4576-8308-0b779174bc62.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9549ec04-8714-4874-9a16-55319798b195.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/999ca64a-41ed-4a4a-8a5d-946ae0193bbd.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c9649f2e-f088-4fcd-b26a-384eb9b4fbd4.pdf"
+   ],
+   "checked": "2026-12-01"
   }
  ]
 }
