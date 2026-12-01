@@ -92,6 +92,27 @@
    "title": "Outcome Of Meeting Of The Board Of Directors - Unaudited Financial Results For The Quarter Ending June 30, 2024",
    "read": "2026-10-30",
    "by": "gemini:gemini-3-flash-preview"
+  },
+  "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf": {
+   "kind": "res",
+   "date": "2024-04-25",
+   "title": "Outcome of meeting of the Board of Directors - Financial Results",
+   "read": "2026-12-01",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf": {
+   "kind": "ar",
+   "date": "2024-05-31",
+   "title": "TTML Annual Report 2023-24",
+   "read": "2026-12-01",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "adae3908-b612-4b01-9b90-43d2ded5e78b.pdf": {
+   "kind": "res",
+   "date": "2024-02-06",
+   "title": "Outcome Of Meetings Of The Board Of Directors - Financial Results",
+   "read": "2026-12-01",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -101,7 +122,9 @@
    "kind": "flow",
    "y": {},
    "q": {
+    "20221231": 0.51,
     "20230630": 2.33,
+    "20230930": 0.65,
     "20231231": 1.45,
     "20240630": 0.66,
     "20240930": 0.56,
@@ -121,9 +144,9 @@
      "0.56"
     ],
     "q:20231231": [
-     "a7673d44-831e-4477-93af-282aab917d5d.pdf",
-     3,
-     "Bad debts to Account rKeivable ratio",
+     "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf",
+     5,
+     "vii) Bad debts to Account rl'C.....bIc ratio (%)",
      "1.45"
     ],
     "q:20240630": [
@@ -137,7 +160,22 @@
      3,
      "vii) Bad debts to Account receivable ratio (%)*",
      "2.33"
+    ],
+    "q:20230930": [
+     "adae3908-b612-4b01-9b90-43d2ded5e78b.pdf",
+     3,
+     "(vi) Bad debts to Account receivable ratio",
+     "0.65"
+    ],
+    "q:20221231": [
+     "adae3908-b612-4b01-9b90-43d2ded5e78b.pdf",
+     3,
+     "(vi) Bad debts to Account receivable ratio",
+     "0.51"
     ]
+   },
+   "latest": {
+    "q:20231231": "2025-01-23"
    }
   },
   {
@@ -147,6 +185,7 @@
    "y": {},
    "q": {
     "20230630": 22.0,
+    "20231231": 15.5,
     "20240331": 25.0,
     "20240630": 30.0,
     "20240930": 33.0
@@ -175,6 +214,12 @@
      3,
      "x) Debtors turnover (no. of days)",
      "22"
+    ],
+    "q:20231231": [
+     "adae3908-b612-4b01-9b90-43d2ded5e78b.pdf",
+     3,
+     "(ix) Debtors turnover",
+     "15.50"
     ]
    }
   },
@@ -202,10 +247,188 @@
      "73"
     ],
     "y:20240331": [
-     "a8663733-cbaf-448a-91c1-4268847e9ffc.pdf",
-     101,
-     "Number of dealers / distributors to whom sales are made, FY 2023-24",
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     95,
+     "Number of dealers / distributors to whom sales are made",
      "21"
+    ]
+   },
+   "latest": {
+    "y:20240331": "2025-05-05"
+   }
+  },
+  {
+   "name": "Employee Turnover Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20220331": 20.0,
+    "20230331": 23.0,
+    "20240331": 17.6
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     86,
+     "Permanent Employee (Total)",
+     "17.6"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     86,
+     "Permanent Employee (Total)",
+     "23"
+    ],
+    "y:20220331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     86,
+     "Permanent Employee (Total)",
+     "20"
+    ]
+   }
+  },
+  {
+   "name": "Debtors Turnover [no. of days]",
+   "unit": "no. of days",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20230331": 35.0,
+    "20240331": 31.0
+   },
+   "src": {
+    "q:20240331": [
+     "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf",
+     5,
+     "x) Debtors turnover [no. of days]",
+     "31"
+    ],
+    "q:20230331": [
+     "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf",
+     5,
+     "x) Debtors turnover [no. of days]",
+     "35"
+    ]
+   }
+  },
+  {
+   "name": "Employees Receiving Performance Reviews",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20230331": 345.0,
+    "20240331": 373.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     98,
+     "Performance and career development reviews (Total No.)",
+     "373"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     98,
+     "Performance and career development reviews (Total No.)",
+     "345"
+    ]
+   }
+  },
+  {
+   "name": "Employees Trained on Health and Safety",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20230331": 368.0,
+    "20240331": 369.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     98,
+     "On Health and Safety measures (Total No.)",
+     "369"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     98,
+     "On Health and Safety measures (Total No.)",
+     "368"
+    ]
+   }
+  },
+  {
+   "name": "Employees Trained on Skill Upgradation",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20230331": 320.0,
+    "20240331": 336.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     98,
+     "On Skill upgradation (Total No.)",
+     "336"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     98,
+     "On Skill upgradation (Total No.)",
+     "320"
+    ]
+   }
+  },
+  {
+   "name": "Fatalities",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20230331": 0.0,
+    "20240331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     99,
+     "Fatalities caused",
+     "0"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     99,
+     "Fatalities caused",
+     "0"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR)",
+   "unit": "per one million-man hour",
+   "kind": "flow",
+   "y": {
+    "20230331": 0.0,
+    "20240331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     99,
+     "Lost Time Injury Frequency Rate (LTIFR)",
+     "0"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     99,
+     "Lost Time Injury Frequency Rate (LTIFR)",
+     "0"
     ]
    }
   },
@@ -214,6 +437,7 @@
    "unit": "count",
    "kind": "level",
    "y": {
+    "20240331": 2.0,
     "20260331": 2.0
    },
    "q": {},
@@ -223,6 +447,12 @@
      101,
      "National (No. of States) (doc period)",
      "2"
+    ],
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     86,
+     "National (No. of States)",
+     "2"
     ]
    }
   },
@@ -231,6 +461,7 @@
    "unit": "count",
    "kind": "level",
    "y": {
+    "20240331": 385.0,
     "20260331": 396.0
    },
    "q": {},
@@ -240,6 +471,162 @@
      101,
      "Employees, Permanent (D), Total (A) (doc period)",
      "396"
+    ],
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     86,
+     "Permanent (D)",
+     "385"
+    ]
+   }
+  },
+  {
+   "name": "Sales to Related Parties",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20230331": 11.0,
+    "20240331": 11.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     95,
+     "Sales (Sales to related parties / Total Sales)",
+     "11"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     95,
+     "Sales (Sales to related parties / Total Sales)",
+     "11"
+    ]
+   }
+  },
+  {
+   "name": "Total Recordable Work-Related Injuries",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20230331": 0.0,
+    "20240331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     99,
+     "Total recordable work-related injuries",
+     "0"
+    ],
+    "y:20230331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     99,
+     "Total recordable work-related injuries",
+     "0"
+    ]
+   }
+  },
+  {
+   "name": "Digital Courses Completed",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20240331": 3131.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     43,
+     "employees completed digital courses",
+     "3,131"
+    ]
+   }
+  },
+  {
+   "name": "Learning Hours",
+   "unit": "hours",
+   "kind": "flow",
+   "y": {
+    "20240331": 4342.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     43,
+     "clocking hours of learning",
+     "4,342"
+    ]
+   }
+  },
+  {
+   "name": "Other than Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20240331": 161.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     86,
+     "Other than Permanent (E)",
+     "161"
+    ]
+   }
+  },
+  {
+   "name": "Sales to Dealers/Distributors",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 0.57
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     95,
+     "Sales to dealers / distributors as % of total sales",
+     "0.57"
+    ]
+   }
+  },
+  {
+   "name": "Sales to Top 10 Dealers/Distributors",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 91.99
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     95,
+     "Sales to top 10 dealers / distributors as % of total sales to dealers / distribu",
+     "91.99"
+    ]
+   }
+  },
+  {
+   "name": "Total Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20240331": 546.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "64c2e414-d05e-4fc1-b930-c03d9993c1c9.pdf",
+     86,
+     "Total Employees (D+E)",
+     "546"
     ]
    }
   }
@@ -288,6 +675,50 @@
    "page": 3,
    "label": "x) Debtors turnover (no. of days)",
    "why": "period_type FY but the label reads as a quarter: 'March 31, 2024'"
+  },
+  {
+   "doc": "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf",
+   "metric": "Debtors Turnover [no. of days]",
+   "unit": "no. of days",
+   "period": "March 31, 2024",
+   "value": 32.0,
+   "as_printed": "32",
+   "page": 5,
+   "label": "x) Debtors turnover [no. of days]",
+   "why": "period_type FY but the label reads as a quarter: 'March 31, 2024'"
+  },
+  {
+   "doc": "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf",
+   "metric": "Debtors Turnover [no. of days]",
+   "unit": "no. of days",
+   "period": "March 31, 2023",
+   "value": 31.0,
+   "as_printed": "31",
+   "page": 5,
+   "label": "x) Debtors turnover [no. of days]",
+   "why": "period_type FY but the label reads as a quarter: 'March 31, 2023'"
+  },
+  {
+   "doc": "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf",
+   "metric": "Bad Debts to Account Receivable Ratio [%]",
+   "unit": "%",
+   "period": "March 31, 2024",
+   "value": 2.12,
+   "as_printed": "2.12",
+   "page": 5,
+   "label": "vii) Bad debts to Account rl'C.....bIc ratio (%)",
+   "why": "period_type FY but the label reads as a quarter: 'March 31, 2024'"
+  },
+  {
+   "doc": "5c354c6d-852e-4902-bf1c-6ba591da135e.pdf",
+   "metric": "Bad Debts to Account Receivable Ratio [%]",
+   "unit": "%",
+   "period": "March 31, 2023",
+   "value": 1.45,
+   "as_printed": "1.45",
+   "page": 5,
+   "label": "vii) Bad debts to Account rl'C.....bIc ratio (%)",
+   "why": "period_type FY but the label reads as a quarter: 'March 31, 2023'"
   }
  ],
  "catalog": [
@@ -646,5 +1077,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-08",
  "catalog_ver": 5,
- "updated": "2026-10-30"
+ "updated": "2026-12-01"
 }
