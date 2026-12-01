@@ -881,7 +881,7 @@ function planCompute(inp){
     const exits = rows.filter(r => sellAll || (reset ? !(r.sym in keep) : !pset.has(r.sym)));
     const picks = (reset || sellAll) ? pk : pk.filter(s => !held.has(s));
     const carry = Math.max(0, +st.carry || 0);   // the strategy's own cash from its last rebalance (already inside inp.free)
-    const o = S[st.id] = { num: st.num, rule: excl ? 'excl' : 'slot', pct: 1, keep: keep, stays: stays, picks: picks, normal: {}, tgt: {}, px: {}, buyQ: {}, holdQ: {}, freed: 0, keptEq: 0, left: 0, fx: {}, xv: {}, trim: {}, carry: Math.round(carry), cashV: 0, excl: excl, sellAll: sellAll, staysV: 0, sharesV: 0 };
+    const o = S[st.id] = { num: st.num, rule: excl ? 'excl' : 'slot', pct: 1, keep: keep, stays: stays, picks: picks, normal: {}, tgt: {}, px: {}, buyQ: {}, holdQ: {}, freed: 0, keptEq: 0, left: 0, fx: {}, xv: {}, trim: {}, top: {}, carry: Math.round(carry), cashV: 0, excl: excl, sellAll: sellAll, staysV: 0, sharesV: 0 };
     const sFx = st.soldFx || {}, sXv = st.soldXv || {};   // T+1 re-plan: what the T sells already freed / were worth (frozen in the plan)
     exits.forEach(r => { o.fx[r.sym] = freed(r.sym, r.qty); o.xv[r.sym] = r.qty * price(r.sym); });
     Object.keys(sFx).forEach(s => { o.fx[s] = (o.fx[s] || 0) + sFx[s]; o.xv[s] = (o.xv[s] || 0) + (sXv[s] || 0); });
@@ -891,7 +891,7 @@ function planCompute(inp){
        trimmed), the rest is bought on MTF at v ÷ leverage (+ 0.12% charges), or in full when Zerodha won't fund it */
     const cost = (s, v) => { const p = price(s), kq = keep[s] || 0, kv = kq * p, kept = Math.min(v, kv), rest = Math.max(0, v - kv);
       return (kv > 0 ? kept * eqPs(s) / p : 0) + (mtfOk(s) ? rest / LV[s] + 0.0012 * rest : rest * 1.0012); };
-    W[st.id] = { cost: cost, carry: carry };
+    W[st.id] = { cost: cost, carry: carry, rows: rows };
   }
   /* the account: one P for every slot — the own money in the plan buys the slots and leaves c of the shares as cash */
   const ids = Object.keys(S), sumV = m => Object.keys(m).reduce((a, k) => a + m[k], 0);
@@ -906,7 +906,9 @@ function planCompute(inp){
      the SHARE VALUE its own exits sell (a reset strategy: its whole book, kept re-picks included), so a strategy that grew stays
      bigger and one that fell stays smaller; then every slot is multiplied by ONE number K, solved so that the own money left as
      cash = Cash % of all shares. A strategy with picks but nothing to give up (an empty book) takes the average slot. */
-  const BASE = {}; let engK = 0;
+  const BASE = {}, NM = {}; let engK = 0;
+  const slotE = (id, x) => { const n = S[id].picks.length, m = NM[id] || 0; return (x > 1 && m) ? BASE[id] * (1 + (x - 1) * n / (n + m)) : x * (BASE[id] || 0); };
+  const topE = (id, x) => { const n = S[id].picks.length, m = NM[id] || 0; return (x > 1 && m) ? (x - 1) * BASE[id] * n / (n + m) : 0; };   // one stay's top-up value
   if (byEng && k){
     ids.forEach(id => { const o = S[id], n = o.picks.length; if (!n) return;
       const v = sumV(o.xv) + Object.keys(o.keep).reduce((a, s) => a + o.keep[s] * price(s), 0); BASE[id] = v > 0 ? v / n : 0; });
@@ -914,24 +916,39 @@ function planCompute(inp){
     const mean = nHave ? have.reduce((a, id) => a + BASE[id] * S[id].picks.length, 0) / nHave : (inp.fixBase > 0 ? +inp.fixBase : 1);
     ids.forEach(id => { if (S[id].picks.length && !(BASE[id] > 0)) BASE[id] = mean; });
     const sumB = ids.reduce((a, id) => a + (BASE[id] || 0) * S[id].picks.length, 0), minB = Math.min.apply(null, ids.filter(id => BASE[id] > 0).map(id => BASE[id]));
-    const totK = x => ids.reduce((a, id) => a + S[id].picks.reduce((b, s) => b + W[id].cost(s, x * BASE[id]), 0), 0) + c * (x * sumB + staysV);
+    /* zba93 (user 1-Dec, "that 40 lakh should be divided by 3 — 13, 13, 13 — the stock already held gets 13 too"): when K > 1 a
+       HOLD strategy's extra, (K − 1) × what its exits sell, is split equally over ALL its slots — the new picks AND the stocks
+       that stay — instead of going into the new picks alone (1-Dec: #8's ₹11 L all went into APTUS, none into INTELLECT /
+       POLICYBZR). The strategy buys the same total; a stay gets a small top-up buy. K ≤ 1: as before, only the new slots
+       shrink and a stay is never sold. A reset strategy already re-weights its whole book. A stay whose share buys less than
+       one share stays as it is. In the plan a topped-up stay is a kept pick: keep = its shares, top = the shares to add. */
+    ids.forEach(id => { const o = S[id]; NM[id] = (!o.sellAll && o.picks.length && BASE[id] > 0) ? o.stays.length : 0; });
+    const topCost = (s, t) => mtfOk(s) ? t / LV[s] + 0.0012 * t : t * 1.0012;
+    const totK = x => ids.reduce((a, id) => a + S[id].picks.reduce((b, s) => b + W[id].cost(s, slotE(id, x)), 0) + (NM[id] && x > 1 ? S[id].stays.reduce((b, s) => b + topCost(s, topE(id, x)), 0) : 0), 0) + c * (x * sumB + staysV);
     engK = inp.fixK > 0 ? +inp.fixK : solveUp(totK, E, Math.max(1, E) * 10 / minB);
+    ids.forEach(id => { const o = S[id], t = topE(id, engK); if (!(t > 0)) return;
+      o.slotE = slotE(id, engK);   // its new slots' size, fixed before the stays join the pick list
+      o.stays.slice().forEach(s => { const p = price(s), tq = p > 0 ? Math.floor(t / p) : 0, rq = W[id].rows.filter(r => r.sym === s).reduce((a, r) => a + r.qty, 0);
+        if (!(tq > 0) || !(rq > 0)) return;
+        o.keep[s] = rq; o.top[s] = tq; o.topV = Math.round(t); o.picks.push(s); o.px[s] = +p.toFixed(2); o.stays.splice(o.stays.indexOf(s), 1); });
+      o.staysV = W[id].rows.filter(r => o.stays.indexOf(r.sym) >= 0).reduce((a, r) => a + r.qty * price(r.sym), 0); });
   }
   /* zba74 'exit' sizing (user 13-Nov: "whatever amount is exited should only be replaced, rest entire go to cash"): each
      strategy splits the SHARE VALUE its exits sell (live price × qty) equally over its new picks — same value, whatever the
      new pick's MTF; a kept re-pick stays as it is (no top-up, no trim). Free cash and every rupee the buys don't use stay cash. */
-  const slotOf = (o, s, id) => { if (byEng) return engK * (BASE[id] || 0); if (!byExit) return P; if (o.keep[s]) return o.keep[s] * price(s);
+  const slotOf = (o, s, id) => { if (byEng) return o.top[s] ? (o.keep[s] + o.top[s]) * price(s) : o.slotE != null ? o.slotE : engK * (BASE[id] || 0); if (!byExit) return P; if (o.keep[s]) return o.keep[s] * price(s);
     const nNew = o.picks.filter(x => !o.keep[x]).length; return nNew ? sumV(o.xv) / nNew : 0; };
   if (gone.length) warn.push((inp.mode === 'all' ? 'Not in the demat any more (sold — the money is in the free cash): ' : 'Not in the Zerodha holdings — counted as ₹0 freed: ') + gone.join(', '));
-  let freedT = 0, keptT = 0, spentT = 0, slotsV = 0;
+  let freedT = 0, keptT = 0, spentT = 0, slotsV = 0, topStayV = 0, topOldV = 0, topEqT = 0;
   ids.forEach(id => { const o = S[id], w = W[id];
-    o.picks.forEach(s => { const p = o.px[s], kq = o.keep[s] || 0, sl = slotOf(o, s, id), q = p > 0 ? (byExit && kq ? kq : Math.floor(sl / p)) : 0;
+    o.picks.forEach(s => { const p = o.px[s], kq = o.keep[s] || 0, sl = slotOf(o, s, id), q = p > 0 ? (o.top[s] ? kq + o.top[s] : byExit && kq ? kq : Math.floor(sl / p)) : 0;
       if (kq > q){ const t = kq - q; o.trim[s] = t; o.fx[s] = freed(s, t); o.xv[s] = t * price(s); o.keep[s] = q; }   // a kept re-pick above its slot sells only the extra
       o.holdQ[s] = Math.max(o.keep[s] || 0, q); o.buyQ[s] = Math.max(0, q - (o.keep[s] || 0)); o.tgt[s] = Math.round(sl); o.normal[s] = Math.round(sl); });
-    o.freed = sumV(o.fx); o.keptEq = Object.keys(o.keep).reduce((a, s) => a + o.keep[s] * eqPs(s), 0);
-    o.avail = o.freed + o.keptEq + w.carry;
+    o.freed = sumV(o.fx); o.keptEq = Object.keys(o.keep).reduce((a, s) => a + (o.top[s] ? 0 : o.keep[s] * eqPs(s)), 0);   // zba93: a topped-up stay's equity is not money the plan freed
+    o.avail = o.freed + o.keptEq + w.carry + Object.keys(o.top).reduce((a, s) => a + o.keep[s] * eqPs(s), 0);
     const spent = o.picks.reduce((a, s) => a + w.cost(s, (o.holdQ[s] || 0) * (o.px[s] || 0)), 0);   // at the rounded quantities
     const sv = o.picks.reduce((a, s) => a + (o.holdQ[s] || 0) * (o.px[s] || 0), 0);
+    Object.keys(o.top).forEach(s => { topStayV += (o.holdQ[s] || 0) * (o.px[s] || 0); topOldV += o.keep[s] * (o.px[s] || 0); topEqT += w.cost(s, o.keep[s] * (o.px[s] || 0)); });   // zba93: a topped-up stay is not a slot, and its old loan is not this plan's
     o.sharesV = sv + o.staysV; o.left = o.avail - spent;   // its own money the slots did not use (negative = it draws on the account)
     o.cashV = byExit ? Math.max(0, Math.round(o.left)) : Math.round(c * o.sharesV);   // its share of the cash kept back: Cash % of its shares ('exit': what its sells freed that the buys didn't use)
     freedT += o.freed; keptT += o.keptEq; spentT += spent; slotsV += sv;
@@ -953,7 +970,7 @@ function planCompute(inp){
       st.rows.forEach(r => { if (!(r.qty > 0) || o.fx[r.sym] == null || !pos(r.sym) || o.trim[r.sym]) return;   // a trimmed kept re-pick just sells its extra
         (sellers[r.sym] = sellers[r.sym] || []).push({ id: st.id, num: o.num || 0, a: r.qty, left: r.qty, ad: r.date || '' }); }); });
     Object.keys(sellers).sort().forEach(sym => {
-      const buyers = Object.keys(S).map(id => ({ id: id, num: S[id].num || 0, q: (S[id].buyQ || {})[sym] || 0 })).filter(b => b.q > 0).sort(ord);
+      const buyers = Object.keys(S).map(id => ({ id: id, num: S[id].num || 0, q: (S[id].top || {})[sym] ? 0 : (S[id].buyQ || {})[sym] || 0 })).filter(b => b.q > 0).sort(ord);   // zba93: a stay's top-up is a plain buy, never a move
       if (!buyers.length) return;
       const p = price(sym), cc = mtfOk(sym) ? p / LV[sym] + 0.0012 * p : 1.0012 * p, dps = cc - (eqPs(sym) - 0.0011 * p);
       buyers.forEach(b => { let need = b.q;
@@ -966,9 +983,9 @@ function planCompute(inp){
       const cut = Math.min(x.q, Math.ceil((buf - sp) / -x.dps)); x.q -= cut; sp += cut * -x.dps; });
   }
   const moves = xf.filter(x => x.q > 0).map(x => { const d = Math.round(x.q * x.dps); delete x.dps; x.d = d; return x; });
-  const netD = moves.reduce((a, x) => a + x.d, 0), spare = gross + netD, sharesV = slotsV + staysV;
+  const netD = moves.reduce((a, x) => a + x.d, 0), spare = gross + netD, sharesV = slotsV + ids.reduce((a, id) => a + (S[id].staysV || 0), 0);
   const net = moves.length ? { n: moves.length, sh: moves.reduce((a, x) => a + x.q, 0), d: netD, chg: Math.round(moves.reduce((a, x) => a + 0.0023 * x.q * x.px, 0)) } : undefined;
-  return { S: S, acct: { free: Math.round(inp.free || 0), freed: Math.round(freedT), own: Math.round(E), slotP: Math.round(byEng ? (k ? slotsV / k : 0) : P), engK: byEng ? engK : undefined, slots: k, shares: Math.round(sharesV), loan: Math.round(slotsV - spentT), cashPct: c, size: byExit ? 'exit' : byEng ? 'eng' : 'slot',
+  return { S: S, acct: { free: Math.round(inp.free || 0), freed: Math.round(freedT), own: Math.round(E), slotP: Math.round(byEng ? (k ? (slotsV - topStayV) / k : 0) : P), engK: byEng ? engK : undefined, slots: k, shares: Math.round(sharesV), loan: Math.round(slotsV - topOldV - (spentT - topEqT)), cashPct: c, size: byExit ? 'exit' : byEng ? 'eng' : 'slot',
                          need: Math.round(freedT + (inp.free || 0) - gross), spare: Math.round(spare), short: spare < 0 ? Math.round(-spare) : 0, trims: [], net: net }, warn: warn, xf: moves };
 }
 /* the plan for THIS rebalance (synced basket doc), and its reading for one strategy */
@@ -1046,8 +1063,10 @@ function planNeed(it, cp, sym, px){
   const full = (px > 0 && cp.px[sym] > 0) ? Math.floor(q * cp.px[sym] / px) : q, mvL = xfIn(it.id, sym), mvIn = xfSum(mvL), got = Math.max(heldFresh(it, sym), obGot(it.id, sym));   // zba59: the book (reconciled) or today's order book, whichever knows more
   // zba60: the planned SHARE count reached (moved in + bought) = done, whatever today's price does to the rupee re-scale —
   // a strategy that bought its whole basket must not show "Buy the rest" because a pick fell since the plan
-  const done = mvIn + got >= q;
-  return { full: full, mvIn: mvIn, mvFrom: mvL.map(x => xfNum(x.from)).join('+'), got: got, done: done, need: done ? 0 : Math.max(0, full - mvIn - got) };
+  let done = mvIn + got >= q, need = done ? 0 : Math.max(0, full - mvIn - got);
+  if ((cp.top || {})[sym]){ const h = heldFor(it.cfg), hq = h ? h.rows.filter(r => r.sym === sym).reduce((a, r) => a + r.qty, 0) : 0, room = Math.max(0, (cp.holdQ[sym] || 0) - hq);   // zba93: a stay's top-up — never past its planned holding (the books add the top-up to the old row)
+    need = Math.min(need, room); if (!room) done = true; }
+  return { full: full, mvIn: mvIn, mvFrom: mvL.map(x => xfNum(x.from)).join('+'), got: got, done: done, need: need };
 }
 const cpSellsStarted = () => zbSoldSet().size > 0;
 /* zba55: true only on the IST day the first sell basket went out — the freeze protects the slot size while baskets are in flight that day, not on the buy day after */
@@ -1176,11 +1195,11 @@ function cashPlanHTML(list){
   const rowsH = list.map(it => { const o = P.S[it.id]; if (!o) return ''; const cur = planFor(it), n = o.num || favNumOf(it.cfg);
     const rule = o.rule === 'excl' ? '<span class="tag exit" title="Outside the chosen mix — sells everything, buys nothing; its money joins the plan">not in the plan · sells all</span>'
       : o.sellAll ? '<span class="tag warn" title="Sell all &amp; re-enter: every holding sells, every slot is bought fresh">sells all · ' + o.picks.length + ' slot' + (o.picks.length === 1 ? '' : 's') + '</span>'
-      : o.picks.length ? '<span class="tag off">' + o.picks.length + ' slot' + (o.picks.length === 1 ? '' : 's') + ' × ' + zinr(planSize(P) !== 'slot' ? (o.tgt[o.picks.find(x => !(o.keep || {})[x]) || o.picks[0]] || 0) : (P.acct.slotP || 0)) + '</span>' : '<span class="tag off">no new pick</span>';
+      : o.picks.length ? (nw => '<span class="tag off">' + nw + ' slot' + (nw === 1 ? '' : 's') + ' × ' + zinr(planSize(P) !== 'slot' ? (o.tgt[o.picks.find(x => !(o.keep || {})[x]) || o.picks[0]] || 0) : (P.acct.slotP || 0)) + '</span>' + (nw < o.picks.length ? ' <span class="tag keep" title="The extra this strategy buys is split equally over all its stocks: each stock that stays gets a small top-up buy">' + (o.picks.length - nw) + ' top-up' + (o.picks.length - nw === 1 ? '' : 's') + ' × ' + zinr(o.topV || 0) + '</span>' : ''))(o.picks.filter(x => !(o.top || {})[x]).length) : '<span class="tag off">no new pick</span>';
     const cells = o.picks.map(s => { const kq = (o.keep || {})[s] || 0, L = (P.lev || {})[s];
       const mi = (P.xf || []).filter(x => x.to === it.id && x.sym === s).reduce((a, x) => a + x.q, 0);   // zba47: arrives by a move
       return '<b>' + esc(s) + '</b> ' + zinr(o.holdQ[s] * o.px[s]) + ' <span class="sym">' + (o.holdQ[s] || 0).toLocaleString('en-IN') + ' sh' +
-        (kq ? ' · ' + kq.toLocaleString('en-IN') + ' kept' : '') + (mi ? ' · ' + mi.toLocaleString('en-IN') + ' moved in' : '') + (L != null && L > 1.05 ? '' : ' · no MTF') + '</span>'; });
+        (kq ? ' · ' + kq.toLocaleString('en-IN') + ((o.top || {})[s] ? ' stay + ' + o.top[s].toLocaleString('en-IN') + ' top-up' : ' kept') : '') + (mi ? ' · ' + mi.toLocaleString('en-IN') + ' moved in' : '') + (L != null && L > 1.05 ? '' : ' · no MTF') + '</span>'; });
     (o.stays || []).forEach(s => cells.push('<span class="sym">keeps ' + esc(s) + '</span>'));
     return '<tr><td><span class="snum' + (mixMarks(it.cfg, SM).length ? ' mixc' : '') + '">#' + n + '</span></td><td style="white-space:normal;text-align:left">' + rule +
       (cur || !o.picks.length ? '' : ' <span class="tag exit" title="The screen changed since the plan was worked out — this strategy falls back to the normal sizing">picks changed</span>') +
@@ -1191,7 +1210,7 @@ function cashPlanHTML(list){
 }
 function cpRuleText(){
   if (planSize(cpDoc()) === 'exit' && cpOpts().size === 'exit') return 'Rule (13 Nov, <b>Replace exits only</b>): each strategy sells its exits and re-buys <b>the same share value</b> (live price × shares sold), split equally over its new picks — each bought at its full Zerodha MTF leverage, or in full cash when Zerodha won’t fund it (that extra own money comes from the free cash). A strategy with no exits buys nothing; a reset strategy’s kept re-pick stays as it is. <b>Free cash and everything the buys don’t use stay as cash</b> — no Cash % target. <b>Sell all &amp; re-enter</b>: every holding is an exit, so each strategy re-buys its whole book value. <b>Sizing</b> → Rule B (Equal slots + Cash %) brings back the default.';
-  if (cpOpts().size === 'eng') return 'Rule E (27 Nov, the default): <b>the backtest engine’s sizing with the Cash % rule</b>. Each strategy’s new picks share <b>the share value its own exits sell</b> (live price × shares sold), so a strategy that grew stays bigger and one that fell stays smaller; then every slot is multiplied by one number so that the own money left as <b>cash = Cash % of everything held in shares</b> (10% → a 10% fall is covered). Each pick is bought at its full Zerodha MTF leverage (1x when Zerodha won’t fund it). Stocks that stay are not resized. A strategy with an empty book takes the average slot.';
+  if (cpOpts().size === 'eng') return 'Rule E (27 Nov, the default): <b>the backtest engine’s sizing with the Cash % rule</b>. Each strategy’s new picks share <b>the share value its own exits sell</b> (live price × shares sold), so a strategy that grew stays bigger and one that fell stays smaller; then every slot is multiplied by one number so that the own money left as <b>cash = Cash % of everything held in shares</b> (10% → a 10% fall is covered). Each pick is bought at its full Zerodha MTF leverage (1x when Zerodha won’t fund it). When that number is above 1, a strategy that keeps some stocks splits its extra <b>equally over all its stocks</b>: each stock that stays gets a small top-up buy (1 Dec); when it is 1 or less, stocks that stay are not touched. A strategy with an empty book takes the average slot.';
   return 'Rule B (29 Oct): <b>every slot of every strategy gets the same value</b>, each pick bought at its full Zerodha MTF leverage (1x when Zerodha won’t fund it), and the slot size is set so that the own money left as <b>cash = Cash % of everything held in shares</b> (10% → a 10% fall is covered). Own money = free cash in Zerodha (incl. unsettled sale proceeds) + what the exits free after the loan + the equity in re-picks a reset strategy keeps; ACTIVE / GPECO and anything outside the strategy books stay out. An empty slot takes nothing — the picks that exist share all of it. <b>Swap exits only</b> sells just the exits (a hold strategy’s stays ride, a reset strategy’s re-pick is topped up or trimmed to the slot); <b>Sell all &amp; re-enter</b> sells every holding and buys every slot fresh on the buy day from the actual cash. <b>Plan for</b> a saved mix: a strategy outside it sells everything and buys nothing.';
 }
 function cpControlsHTML(P, frozen){
@@ -1269,7 +1288,7 @@ function swapCheckHTML(list){
       if (sc && bc && !bm && !sm) grp.cc.push('#' + n);
       if (!exits.length && bm) grp.mm.push('#' + n); }
     const sells = exits.map((r, i) => '<b>' + esc(r.sym) + '</b> <span class="sym">' + ((o.trim || {})[r.sym] ? (o.trim[r.sym]).toLocaleString('en-IN') + ' extra · ' : '') + esc(sk[i].t) + '</span>').join('<br>') || '<span class="sym">none</span>';
-    const bys = buys.map((s, i) => '<b>' + esc(s) + '</b> <span class="sym">' + bk[i] + '</span>').join('<br>') || '<span class="sym">none</span>';
+    const bys = buys.map((s, i) => '<b>' + esc(s) + '</b> <span class="sym">' + bk[i] + ((o.top || {})[s] ? ' · top-up ' + o.top[s].toLocaleString('en-IN') + ' sh' : '') + '</span>').join('<br>') || '<span class="sym">none</span>';
     const oM = AM && AM.R.S[it.id], swM = (AM && AM.sw[it.id]) || {};
     const buysM = oM ? (oM.picks || []).filter(s => (oM.buyQ || {})[s] > 0) : [];
     const allM = !oM ? '<span class="sym">—</span>' : buysM.map(s => { const lv = AM.lev[s];
@@ -1734,7 +1753,7 @@ function zbRender(){
       : r.st === 'fail' ? '<span class="zchip bad" title="' + esc(r.msg) + '">FAILED</span>'
       : r.st ? '<span class="zchip open">' + esc(r.st) + '</span>' : '';
     h += '<tr><td><input type="checkbox" data-i="' + i + '"' + (r.on ? ' checked' : '') + '></td>' +
-      '<td><b>' + esc(r.sym) + '</b>' + (r.forS ? ' <span class="tag keep" title="' + esc(r.forS) + ' has no MTF — the next-ranked MTF stock">for ' + esc(r.forS) + '</span>' : '') + (r.back ? ' <span class="tag" style="background:color-mix(in srgb,#c98500 18%,transparent);color:#c98500" title="Sold on the month-end close but still in the official screen \u2014 same quantity back">buy back</span>' : r.kept ? ' <span class="tag keep">kept \u2014 riding, not re-bought</span>' : (r.mvIn || r.got) ? ' <span class="tag keep" title="Netting: shares another strategy sells this rebalance move here at the official close instead (no trade), and shares this strategy already got this rebalance are not bought again \u2014 only the rest is bought">' + [r.mvIn ? r.mvIn.toLocaleString('en-IN') + ' move in from ' + esc(r.mvFrom) : '', r.got ? r.got.toLocaleString('en-IN') + ' already bought' : ''].filter(Boolean).join(' \u00b7 ') + '</span>' : (Z.held.has(r.sym) ? ' ' + heldTag(r.sym, zit) : '')) + (r.live ? '' : ' <span class="badge">EOD</span>') + '</td>' +
+      '<td><b>' + esc(r.sym) + '</b>' + (r.forS ? ' <span class="tag keep" title="' + esc(r.forS) + ' has no MTF — the next-ranked MTF stock">for ' + esc(r.forS) + '</span>' : '') + (r.back ? ' <span class="tag" style="background:color-mix(in srgb,#c98500 18%,transparent);color:#c98500" title="Sold on the month-end close but still in the official screen \u2014 same quantity back">buy back</span>' : r.kept ? ' <span class="tag keep">kept \u2014 riding, not re-bought</span>' : (r.topup && !(r.mvIn || r.got)) ? ' <span class="tag keep" title="Already held: the cash plan adds a few shares to it">top-up</span>' : (r.mvIn || r.got) ? ' <span class="tag keep" title="Netting: shares another strategy sells this rebalance move here at the official close instead (no trade), and shares this strategy already got this rebalance are not bought again \u2014 only the rest is bought">' + [r.mvIn ? r.mvIn.toLocaleString('en-IN') + ' move in from ' + esc(r.mvFrom) : '', r.got ? r.got.toLocaleString('en-IN') + ' already bought' : ''].filter(Boolean).join(' \u00b7 ') + '</span>' : (Z.held.has(r.sym) ? ' ' + heldTag(r.sym, zit) : '')) + (r.live ? '' : ' <span class="badge">EOD</span>') + '</td>' +
       '<td>' + (r.px ? '₹' + (+r.px).toFixed(2) + baCell(r.sym) : '—') + '</td>' +
       '<td class="limcol"><input class="zbl" type="number" min="0" step="0.05" data-i="' + i + '" value="' + ((r.limit > 0 ? r.limit : r.px) || 0).toFixed(2) + '"' + (r.on ? '' : ' disabled') + '></td>' +
       '<td><input class="zbq" type="number" min="0" step="1" data-i="' + i + '" value="' + r.qty + '"' + (r.on ? '' : ' disabled') + '></td>' +

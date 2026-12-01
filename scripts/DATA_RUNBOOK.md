@@ -23551,6 +23551,18 @@ buttons (a strategy's ⚡ Buy, Buy all, Buy remaining, Re-enter) use the same ha
 (`zbPlaceAll({auto:true})`) kept the liquidity-sized `fitPlan` slices (34 checks). **zba92 (same day, user "Yes, 10 parts"):** the
 auto-pilot's buy leg uses the hand plan too — each strategy's basket in 10 equal parts over 30 min from the moment it is sent.
 
+**zba93 (2026-12-01, user: "that 40 lakh should be divided by 3 — the stock already held gets 13 too").** Rule E (`planCompute`, `size:'eng'`)
+used to put a strategy's whole extra, (K − 1) × what its exits sell, into its NEW picks; a stock that stayed got nothing (1-Dec: #8 sold
+₹2.69 Cr of VMM, the ₹11.0 L extra all went into APTUS, none into INTELLECT / POLICYBZR). Now, when K > 1, a HOLD strategy splits that
+extra equally over ALL its stocks: new slot = exits ÷ n + extra ÷ (n + m), each of its m stays gets a top-up buy of extra ÷ (n + m). The
+strategy buys the same total and the cash rule is unchanged. In the plan a topped-up stay is a kept pick (`keep` = its shares, `top` =
+shares to add, `buyQ` = the top-up, `holdQ` = both), so the buy baskets and the auto-pilot send it through the existing kept-re-pick
+top-up path; `planNeed` caps it at the planned holding less the book row, and the books add a tagged top-up to the old row
+(`ledger_core.js` topups). Not changed: K ≤ 1 (new slots shrink, a stay is never sold), reset strategies, Rule A / Rule B plans, a stay
+whose share buys less than one share (stays as it is, that money stays cash), netting (a top-up is always a plain buy, never a move).
+Checks: `node ~/stocks-portfolio/tests/test_topup_zba93.js docs/strategies-panel.js` (32 checks: maths, real basket loop, real plan
+table, a plan saved before zba93) and `test_eng_zba83.js` on the real 27-Nov plan.
+
 **Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
 and prevClose scaled, exact restore, unadjusted quote left alone, already-baked bar left alone). On any ex-date morning, All Picks'
 status line must read "split/bonus today, history adjusted: <SYM>" and that stock's day move must be an ordinary number.
