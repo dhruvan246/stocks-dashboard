@@ -23560,7 +23560,7 @@ shares to add, `buyQ` = the top-up, `holdQ` = both), so the buy baskets and the 
 top-up path; `planNeed` caps it at the planned holding less the book row, and the books add a tagged top-up to the old row
 (`ledger_core.js` topups). Not changed: K ≤ 1 (new slots shrink, a stay is never sold), reset strategies, Rule A / Rule B plans, a stay
 whose share buys less than one share (stays as it is, that money stays cash), netting (a top-up is always a plain buy, never a move).
-Checks: `node ~/stocks-portfolio/tests/test_topup_zba93.js docs/strategies-panel.js` (32 checks: maths, real basket loop, real plan
+Checks: `node ~/stocks-portfolio/tests/test_topup_zba93.js docs/strategies-panel.js` (31 checks: maths, real basket loop, real plan
 table, a plan saved before zba93) and `test_eng_zba83.js` on the real 27-Nov plan.
 
 **Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
