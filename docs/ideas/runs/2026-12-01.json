@@ -1,0 +1,270 @@
+{
+ "date": "2026-12-01",
+ "asof": "2026-12-01",
+ "run_started": "2026-12-01 19:37 IST",
+ "run_finished": "2026-12-01 20:40 IST",
+ "mode": "scheduled cloud routine",
+ "universe": 1200,
+ "environment": {
+  "sandbox": "Fresh clone, throwaway cloud VM, clock UTC; every timestamp here from TZ=Asia/Kolkata date. HEAD at start 692740875798e6cf5217cc35bf8f2dc8b2579d4d; origin/main fetched at 19:40 IST (c2144829).",
+  "python": "THE PIP/PYTHON SPLIT IS STILL IN THE IMAGE AND STILL BREAKS THE ROUTINE'S OWN STEP 0 - fifth consecutive run (26, 27, 30 Nov and today). `pip install --quiet pymupdf xlrd` printed 'Requirement already satisfied' while `import fitz` and `import xlrd` both failed, because python3 is 3.11.18 but `pip` targets 3.13 site-packages. Fixed here with `python3 -m pip install pymupdf xlrd`, which is what step 0 should run. IT COST REAL DATA THIS RUN, see data_problems: minsteel.py and wpi.py died on the import, and scan.py's SELFTEST FAILED because body-text classification needs fitz.",
+  "bse": "BSE reachable all run and never once 403ed. The step-0 probe returned 200 and every BSE read succeeded: bhavcopies, whole-market announcement lists for 30-Nov (650/650 rows) and 01-Dec (739/739 rows), per-scrip 240-day lists, company headers and every filing PDF opened.",
+  "blocked_from_this_sandbox": "Everything that is not BSE, each measured with its own error: www.pib.gov.in (403 at the agent proxy), westmetall.com, markets.businessinsider.com, www.metalbook.com, ibjarates.com, rubberboard.gov.in, www.chinimandi.com, ppac.gov.in, steel.gov.in, tradingeconomics.com, www.guidechem.com, caionline.in, www.indianspices.com, eaindustry.nic.in, tradestat.commerce.gov.in; forum.valuepickr.com (curl exit 56), cdn.syndication.twimg.com (curl exit 56), threadreaderapp.com (curl exit 56). NSE: www.nseindia.com answers 301 and redirects to www.nseindia.in, which the proxy refuses (403 connect_rejected) - so NSE is unreachable by any route. nsearchives.nseindia.com resolves. WebSearch works and was the only route to X and ValuePickr content.",
+  "git": "`git fetch origin` (all refs) ran past 120 s and was backgrounded; `git rev-parse origin/main` resolved fine afterwards. Partial clone (blob:none), so history questions were kept to tree-level commands."
+ },
+ "feeds_status": {
+  "built": "2026-11-27 19:47 IST - FOUR DAYS OLD, not today's",
+  "where": "GitHub Actions (ideas-feeds.yml) run 46656203462, conclusion CANCELLED",
+  "read": "feeds_status.json was read before any lane was called blocked, per the PLAYBOOK. It is four days old because neither today's nor Monday's workflow reached the step that writes it.",
+  "what_happened": "The workflow started at 18:55:44 IST and was killed by its own `timeout-minutes: 90` at 20:26:04 IST while step 23 (updates.py) was still running. Step 23 shows conclusion `cancelled`; step 24 (Record status and guard every output) and step 26 (COMMIT THE FEEDS) both show `skipped`. Steps 1-22 had ALL succeeded on the runner - the PIB read, the government X accounts, global spot, the Ministry of Steel report, the Indian prints, WPI, the trade panel, universe, scan, signals, the scorecard, the order-book ledger, breakout watch, order wins and the jumps tracker. Every one of those reads was discarded with the runner. Measured: no 'Daily Ideas feeds' commit exists on origin/main for 2026-12-01.",
+  "why_it_matters": "THIS IS THE THIRD OCCURRENCE OF THE SAME FAILURE MODE AND THE SECOND DAY RUNNING. The comment on line 40 of ideas-feeds.yml records the first ('was 45: from 2026-10-26 Scorecard (~10 min) + order-book ledger (~23 min) pushed the job past 45 and every run was killed before \"Commit the feeds\", so govt.json and the other feeds froze'); the limit was raised to 90 then, and updates.py has since grown to 96 cards so the job has outgrown 90 as well. Consequence: the government lane is dead EVERY DAY, because PIB is unreachable from the routine's sandbox and the Action is the only component that can read it. Four trading days of PIB releases (26, 27, 28, 30 Nov and 01 Dec) are now unread.",
+  "prior_runs": "46428277549 (30-Nov) cancelled at 90 min; 46007022851 (27-Nov) 52 min, success; 45829038238 (26-Nov) 48 min; 45623473325 (25-Nov) 33 min.",
+  "fix_needed_by_a_human": "Raise `timeout-minutes` in .github/workflows/ideas-feeds.yml, OR split the updates sweep into its own workflow, OR move 'Commit the feeds' ahead of updates.py so a slow sweep can no longer cost the day's data. The routine is forbidden to touch files outside docs/ideas/, so it cannot do this itself."
+ },
+ "filings_status": {
+  "announcements_total": 730,
+  "announcements_reported": 737,
+  "announcements_capped": true,
+  "announcements_source": "bse",
+  "announcements_blocked": false,
+  "note": "The committed scan is the third of three reads this run and it stopped at 730 of the 737 rows BSE then reported, so its count is a floor and the read was correctly not cached. The two earlier reads in the same hour were COMPLETE (733/733 at 19:55 and 734/734 at 19:57) and the candidate list was identical in all three - 9 candidates, every one of them unchanged - so the cap cost no candidate. A separate complete whole-day read for the updates sweep at 20:00 IST got 739/739. 59 of the day's rows classified inside the universe. scan SELFTEST: FAILED on the first two runs and PASSED on the third - see data_problems."
+ },
+ "candidates_considered": [
+  {
+   "name": "Asgard Alcobev Ltd",
+   "scrip": "512025",
+   "score": 8.0,
+   "signals": "DEAL x2 + VOL + BREAKOUT",
+   "verdict": "NOT PUBLISHED - the filings behind the loudest price action on the list are a PROMOTER PLEDGE. Rs 39.85, +15.8% on 51.3x its 60-day median volume at the 65-day high, +40.5% over 20 sessions, market cap Rs 1,242 cr. Both DEAL filings were opened: they are disclosures under SAST Regulations 31(2)/31(3) and 29(2), filed 30-Nov-2026, in which promoter Mr Ronak Jain states he has 'encumbered my 25,00,000 Equity Shares by creating pledge in favour of Kotak Mahindra bank'. That is a red flag, not a trigger, and nothing else was filed to explain the move. The PLAYBOOK's triage rule 2 watch-lists a pure price move with no explanatory filing; a pledge makes it worse, not better. Watch-listed."
+  },
+  {
+   "name": "HP Adhesives Ltd",
+   "scrip": "543433",
+   "score": 5.0,
+   "signals": "ORDER x3 + VOL",
+   "verdict": "NOT PUBLISHED - all three 'ORDER' filings are INCOME-TAX APPEAL ORDERS, not order wins. All three were opened. They are CIT(Appeals)/NFAC orders dated 30-Nov-2026 on the erstwhile partnership HP International: AY 2014-15 penalty of Rs 2,70,375 under s.271(1)(c) UPHELD (appeal dismissed); AY 2019-20 additions of Rs 4,02,553 DELETED and the appeal allowed; and the consequent s.270A penalty of Rs 2,82,394 deleted. The classification is not a scan defect - the COMPANY filed them under BSE's own 'Award_of_Order_Receipt_of_Order' sub-category, which the scan reads. Net of the three, a small tax win; immaterial either way against a Rs 283 cr market cap, and median turnover is Rs 1.1 lakh a day (the scan marks it illiquid)."
+  },
+  {
+   "name": "Veegaland Developers Ltd",
+   "scrip": "544923",
+   "score": 4.0,
+   "signals": "VOL + BREAKOUT",
+   "verdict": "WATCH-LISTED, not researched. +9.9% today on 6.1x its 60-day median volume at the window high, Rs 771 cr market cap, Rs 42.0 lakh median turnover. NO filing at all in the day's list to explain it, which is exactly the case the PLAYBOOK's triage rule 2 sends to the watch list rather than the research queue. Only 49 days of price history (recent listing). Revisit on a filing or a result."
+  },
+  {
+   "name": "7Seas Entertainment Ltd",
+   "scrip": "540874",
+   "score": 4.0,
+   "signals": "VOL + BREAKOUT",
+   "verdict": "WATCH-LISTED, not researched. +8.5% today on 3.3x volume at the window high, +46.5% over the 65-day window, Rs 273 cr market cap. No filing in the day's list. Pure price action - watch list, not research."
+  },
+  {
+   "name": "S H Kelkar and Company Ltd",
+   "scrip": "539450",
+   "score": 4.0,
+   "signals": "RESULT x2 + DEAL x2",
+   "verdict": "NOT PUBLISHED. The two filings are one event filed twice: a board-meeting outcome of 01-Dec-2026 approving the INCORPORATION OF A WHOLLY OWNED SUBSIDIARY. The scan's RESULT/DEAL tags come from the words 'Outcome of Board Meeting', not from a result. No number, no stated purpose in the subject, and the price fell 1.9% on 1.0x volume. Market cap Rs 1,836 cr. The PLAYBOOK skips a trigger that is only an announcement with no number."
+  },
+  {
+   "name": "AYM Syntex Ltd",
+   "scrip": "508933",
+   "score": 4.0,
+   "signals": "ORDER x2",
+   "verdict": "NOT PUBLISHED - misclassified. Both filings are a SCHEME OF ARRANGEMENT / amalgamation-merger-demerger update, tagged ORDER because such filings quote NCLT 'orders'. A corporate restructuring with no value in the subject line, on a day the stock fell 2.2% on 0.7x volume. Market cap Rs 1,546 cr."
+  },
+  {
+   "name": "Gennex Laboratories Ltd",
+   "scrip": "531739",
+   "score": 4.0,
+   "signals": "DEAL x2",
+   "verdict": "NOT PUBLISHED. Two SAST Regulation 29(2) disclosures; the stock fell 1.2% on 0.7x volume and is 26.8% below its 65-day high. Market cap Rs 202 cr, at the very bottom of the band. Takeover-disclosure filings are in the category the PLAYBOOK says never to open as a trigger."
+  },
+  {
+   "name": "Sotefin Bharat Ltd",
+   "scrip": "544832",
+   "score": 4.0,
+   "signals": "ORDER",
+   "verdict": "NOT PUBLISHED - a real order, far too small. The filing was opened and the annexure read in full: a work order from Mangal Buildhome Private Limited for a -2+2 level puzzle parking system for 'Aarya By Mangal', Juhu, Mumbai, 28 car spaces, consideration Rs 1,13,00,000 excluding GST (Rs 1,33,34,000 with GST), handover planned in the 24th week, price subject to steel and USD-INR variation, liquidated damages 0.5% a week capped at 5%. Against the 2026-09-22 order study's test that is Rs 1.13 cr - well under 10% of any year of sales for a Rs 379 cr company, the bucket that reached 2x only 21.4% of the time. The stock also did nothing (-0.2% on 0.5x volume, 22.9% below the window high). SME."
+  },
+  {
+   "name": "Aeroflex Enterprises Ltd",
+   "scrip": "511076",
+   "score": 4.0,
+   "signals": "CAPEX",
+   "verdict": "NOT A NEW IDEA - ALREADY PUBLISHED (card 2026-10-14-AEROENTER), and today's filing was written up through the updates sweep instead. The filing is the only hard number on the whole candidate list: the liquid-cooling SFN skid assembly capacity at material subsidiary Aeroflex Industries has gone from 12,000 to 15,000 pieces per annum with effect from today. That is precisely the milestone the card's guidance track-record line was watching (guided 'by June/July 2026' in the 01-Apr-2026 filing, 12,000 done with 3,000 to come 'by December 2026' in the 14-Oct-2026 filing), so it lands five months after the original schedule and on time against the reset one. A 240-day dossier was built for it. Logged as a capex update, tone good."
+  }
+ ],
+ "signals_considered": [
+  {
+   "group": "ALL 53 GROUPS",
+   "strength": null,
+   "direction": "n/a",
+   "verdict": "THE COMMODITY LANE HAD NO FRESH DATA TODAY AND NOTHING WAS PUBLISHED FROM IT. That is the honest headline, not a summary of weak signals. signals.py was re-run at 19:59 IST and 42 of 53 groups clear the strength bar on paper, but every panel underneath is carried forward: spot_date 2026-11-27 19:08 IST (spot.py fetched 0 of its commodities - westmetall.com and markets.businessinsider.com both 403), wpi_month 2026-04 (SEVEN MONTHS STALE), trade_month 2026-09. india_spot.py ran and rebuilt india_history.json.gz (276 series, 82,378 dated points) but appended ZERO new history rows: nine of its twelve sources were blocked at the proxy (metalbook, ibja, rubber, sugar, fuel, guidechem, cai, spices, te - each 'previous rows kept' by design) and the three that answered are BSE-sourced and had no new revision (nmdc 2 rows, moil 1 row, minsteel 3 rows read from the committed file). So not one price in the panel carries today's date, and the strongest 'up' groups - crude oil 10.70, silver 10.16, polyethylene/polypropylene 10.00, solar cells/wafers 10.00, tungsten 10.00, coking coal 7.14, sulphuric acid 6.97, benzene/PTA/MEG 6.03 - are led by WPI legs computed on February-to-April 2026 or by trade unit prices from September. Publishing off that would be publishing a seven-month-old price move as today's signal. EVERY STAMP EXCEPT india_built IS MORE THAN 3 TRADING DAYS OLD."
+  },
+  {
+   "group": "Crude oil",
+   "strength": 10.7,
+   "direction": "up",
+   "verdict": "Not publishable. The whole signal is WPI: Crude Petroleum 3m +85.6% and 12m +88.1%, Petrol 1m +24.5%, Petroleum Coke 1m +22.6% - all computed on a panel whose latest month is APRIL 2026. The india rows under it (PPAC metro petrol and diesel, Rs/litre) came back with no price and no date because ppac.gov.in is blocked. A 7-month-old index move is not today's news."
+  },
+  {
+   "group": "Steel (HRC, rebar)",
+   "strength": 1.94,
+   "direction": "up",
+   "verdict": "Checked specifically because it was the best FRESH signal on 27-Nov. Still not fresh. The Indian prints behind it (MetalBook Mumbai TMT / HRC / CRC) could not be refreshed - metalbook.com 403 at the proxy - and minsteel.py could not reach steel.gov.in, so the Ministry of Steel monthly series still ends SEPTEMBER 2026 (I am quoting that month, not a current one). The strength figure is carried by a Trading Economics global proxy read on 26-Nov. No new idea."
+  },
+  {
+   "group": "Iron ore (NMDC administered)",
+   "strength": null,
+   "direction": "n/a",
+   "verdict": "NMDC was reachable (it is a BSE source) and was re-read: 2 rows, no new price letter. NMDC revises roughly monthly, so no change is the expected answer. Nothing to quote and no basis_break to flag because no window was quoted."
+  },
+  {
+   "group": "Dye intermediates (H-acid, vinyl sulphone, naphthol acids)",
+   "strength": 4.29,
+   "direction": "up",
+   "verdict": "Not publishable today, for the same reason as on 30-Nov. The leg is an export unit price for HS 29222160 (h-acid) 1m +42.9% from the SEPTEMBER 2026 trade panel, and the Guidechem Chinese domestic quotes that would corroborate it are blocked (guidechem.com parsed 0 of 81 rows), leaving the committed rows dated 27-Nov and older. The mapped small caps (Bodal, Kiri, Bhageria, AksharChem, Shree Pushkar) all carry documented exposure in the map, and Bodal Chemicals is already a published card (2026-11-06), so there is nothing new to add on an uncorroborated single-month customs leg."
+  },
+  {
+   "group": "Lithium carbonate and battery materials",
+   "strength": -5.56,
+   "direction": "down",
+   "verdict": "The only group past the 2.0 'down' bar. It is internally contradictory and therefore not usable: the SAME HS 2825 prefix shows export unit price 1m -55.6% and import unit price 1m +44.0% in the same September 2026 month, while Cobalt (global) is 1m +28.0%. A prefix whose two sides move 100 points apart in a month is a mix effect in an 8-to-10-code basket, not a price. Per the PLAYBOOK no short idea is published from a 'down' group in any case; noted as a watch line only."
+  },
+  {
+   "group": "WPI-led groups generally",
+   "strength": null,
+   "direction": "n/a",
+   "verdict": "STRUCTURAL WARNING, repeated from 30-Nov because it has not been fixed: the WPI panel's latest month is 2026-04 and it still dominates the ranking. wpi.py could not reach eaindustry.nic.in from here (403), and the WPI step ALSO failed on the Actions runner on 27-Nov (feeds_status.steps_failed = ['wpi']), so this is a genuine data gap and not a sandbox artefact. Five of the eight strongest 'up' groups today are led by a WPI leg."
+  }
+ ],
+ "govt_considered": [
+  {
+   "source": "PIB",
+   "release": "NOT READ - the lane did not run today",
+   "verdict": "THE GOVERNMENT LANE DID NOT RUN FOR 2026-12-01, and this is a failure to fix, not a quiet day. govt.py was run at 19:41 IST and could not reach www.pib.gov.in (403 Forbidden at the agent proxy); it correctly left docs/ideas/govt.json untouched, printed 'today could not be read; docs/ideas/govt.json LEFT UNCHANGED. The government lane did NOT run for today.', and recorded 2026-12-01, 11-30, 11-29, 11-28, 11-27 and 11-26 as UNREAD for retry. The committed govt.json is still the Action's 27-Nov read (built 2026-11-27 18:57 IST, 0 kept, 0 unmapped). The ideas-feeds Action DID read PIB successfully today - its step 7 completed success - but the job was cancelled at the 90-minute timeout before 'Commit the feeds', so that read exists nowhere. No kept release and no unmapped release could be considered, no theme_map.json change was warranted, and it is NOT KNOWN whether any decision above the Rs 1,000 cr outlay floor was announced on 26-28, 30 November or 1 December."
+  }
+ ],
+ "govt_lane": "DID NOT RUN - reported as a failure, not as a zero. PIB is unreachable from this sandbox (403 at the proxy) and the only component that can reach it, the ideas-feeds Action, was killed by its 90-minute timeout before it could commit - for the second day running and the third time overall. Whether any Rs 1,000 cr-plus decision was announced on 26, 27, 28, 30 November or 1 December is UNKNOWN. govt.py has those six dates queued as UNREAD and will retry them, so the gap is recoverable once the workflow lands again - but it will not land until a human changes the workflow.",
+ "commodity_lane": "NOTHING PUBLISHED, and again not because the signals are weak but because NONE OF THEM IS CURRENT. No price in the panel carries today's date: spot.py fetched zero commodities (both its hosts 403), india_spot.py appended zero history rows with nine of twelve sources blocked, minsteel.py could not reach steel.gov.in (series still ends September 2026), wpi.py could not reach eaindustry.nic.in (panel still ends April 2026) and trade.py could not reach tradestat (still September 2026). india_history.json.gz WAS rebuilt (276 series, 82,378 points), so the page's click-through charts are intact. No `high_since` verdict was quoted anywhere in this run and no window across an NMDC basis change was quoted.",
+ "orderbook_lane": "NOTHING PUBLISHED, and no new candidate existed. orderbook_signals.json carried the 30-Nov build, so per the routine's own instruction orderbook.py --refresh was run here: it finished at 20:13 IST with 476 rows (from 475). The yoy_pct >= 50 set is 51 rows (from 50) and the one new row is SUGS LLOYD - which is ALREADY A PUBLISHED CARD (2026-09-22-SUGSLLOYD), so it is not an order-book-lane candidate. Of the 43 rows with yoy >= 50 and check false, 22 belong to already-published cards and the remaining 21 were all checked against the filings on earlier runs and left unpublished on their own merits; every one of the 21 is already in orderbook_jumps.json. No row changed verdict today. 1 row checked and appended to orderbook_verified.json (now 54 rows); its quote was CORRECT on both values and both as-on dates, but the TRIGGER DATE the screen implies is wrong by five weeks - see data_problems.",
+ "orderbook_jumps_table": "1 ROW ADDED, ledger now 62 rows, no pending backlog. Every row of the refreshed orderbook_signals.json with yoy_pct >= 50 (51 of them) was checked against orderbook_jumps.json by key, BSE code, NSE symbol and ISIN; 50 were already present and one was new. SUGS LLOYD (BSE SME 544501) - CONFIRMED, qualifies true, true YoY +160.7%. Both ends were read from the company's own BSE filings in this run and both are company-wide totals whose as-on date the company STATES rather than leaving to be inferred: Rs 1,068 cr as on 30-Sep-2026 from the H1 FY27 press release filed 31-Oct-2026 ('Outstanding Order book of Rs 1068 crore as on 30 September 2026', split Rs 929 cr Power T&D + Rs 139 cr Solar = 1,068), against Rs 409.59 cr as on 30-Sep-2025 from the H1 FY26 press release filed 13-Nov-2025 ('Robust Order Book: Rs 409.59 crore', split Solar Rs 288.03 + Electrical Rs 113.97 + Civil Rs 7.59 = 409.59). Order book / TTM revenue 2.73x (TTM revenue Rs 390.7 cr); the company's own 3.5x cover is against FY26 revenue. ob_tracker.py was then run: 43 qualifying rows priced, 0 carried forward stale, plus 26 order-wins rows priced, 0 stale. What the price says about this jump is worth reading: entry at the 02-Nov-2026 close of Rs 244.05 (the first trading day after the 31-Oct trigger filing) to Rs 212.65 today is -12.9%, with a peak of only +7.0% on 06-Nov - the market has NOT rewarded a 2.6x order book in the month since it saw it.",
+ "orderwins_lane": "NOTHING PUBLISHED and NO NEW FLAG TO CHECK. orderwins_signals.json was four days stale (27-Nov), so order_wins.py was re-run here: it read 34 order-win letters over 5 days and added 32 wins, and rebuilt the signals at 20:15 IST - 127 companies with wins since their last stated book, 19 at >= 0.5x. ALL 19 flagged rows are already in orderwins_verified.json (43 rows), so step 4a-iii had no unverified flag this run. The re-run also cleared the staleness the 30-Nov log flagged: the 28-30 November letters are now in the sums. Its NSE legs failed (403 at the proxy on 27 and 28 November feeds), so today's additions are BSE-sourced only.",
+ "researched": [
+  {
+   "scrip": "511076",
+   "nse": "AEROENTER",
+   "name": "Aeroflex Enterprises Ltd",
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED - already published 2026-10-14; written up as an update",
+   "reason": "The only candidate on the list with a hard, document-verified number, and it belongs to a card that already exists. A 240-day dossier was built. Today's Reg 30 filing states that the liquid-cooling SFN skid assembly capacity at material subsidiary Aeroflex Industries Ltd has risen from 12,000 to 15,000 pieces per annum with effect from 01-Dec-2026, in continuation of the 14-Oct-2026 intimation. This is the exact milestone the card's guidance track-record line was built to watch: the subsidiary guided 15,000 'by June/July 2026' on 01-Apr-2026, then reported 12,000 complete with 3,000 due 'by December 2026' on 14-Oct-2026. So it is about five months late on the original schedule and on time against the reset one. Next step on the Rs 202 cr programme is 30,000 pieces p.a. phased to March 2028, unchanged by today's filing. The filing gives no revenue per skid and no order cover, so nothing in the card's model can be re-derived from it. Logged as a capex update, tone good."
+  },
+  {
+   "scrip": "512025",
+   "nse": "",
+   "name": "Asgard Alcobev Ltd",
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Triaged on its own filings, which were both opened. The loudest price action on the list (+15.8% on 51.3x median volume, at the 65-day high, Rs 1,242 cr) is explained by nothing the company filed, and what it DID file on 30-Nov-2026 is a promoter pledge: Mr Ronak Jain encumbered 25,00,000 equity shares in favour of Kotak Mahindra Bank, disclosed under SAST Reg 31(2)/31(3) and Reg 29(2). A pledge is a red flag; the move stays unexplained. Watch-listed."
+  },
+  {
+   "scrip": "543433",
+   "nse": "HPAL",
+   "name": "HP Adhesives Ltd",
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Triaged on its own filings, all three opened. The three ORDER-tagged filings are income-tax appellate orders from CIT(A)/NFAC dated 30-Nov-2026 on the erstwhile partnership HP International - a Rs 2,70,375 penalty upheld for AY 2014-15, and for AY 2019-20 additions of Rs 4,02,553 deleted with the consequent Rs 2,82,394 s.270A penalty deleted. Immaterial against a Rs 283 cr market cap, and the scan's tag came from BSE's own sub-category, which the company chose. No order win exists."
+  },
+  {
+   "scrip": "544832",
+   "nse": "",
+   "name": "Sotefin Bharat Ltd",
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Triaged on its own filing, opened and read in full including the Reg 30 annexure. A genuine new order - 28 car spaces of -2+2 level puzzle parking for 'Aarya By Mangal', Juhu, from Mangal Buildhome Pvt Ltd - but Rs 1.13 cr excluding GST, which against a Rs 379 cr SME is in the sub-10%-of-sales bucket the 2026-09-22 study found reached 2x only 21.4% of the time. No price reaction either (-0.2% on 0.5x volume)."
+  },
+  {
+   "scrip": "544501",
+   "nse": "",
+   "name": "Sugs Lloyd Ltd",
+   "lane": "orderbook",
+   "verdict": "NOT A NEW CARD - already published 2026-09-22; checked for the confirmed-jumps table and written up as updates",
+   "reason": "The one new order-book-jump row this run, checked against four of its own BSE filings read here (the 31-Oct-2026 H1 FY27 press release, the 13-Nov-2025 H1 FY26 press release, the 05-Nov-2026 call transcript and today's corporate presentation). CONFIRMED at +160.7%. Three updates were written on the existing card from today's and Saturday's filings: the new corporate presentation (order book Rs 1,067 cr ex-GST = 3.5x FY26 revenue, FY26 revenue Rs 300.7 cr +71%, H1 FY27 Rs 213.3 cr +73%, Q2 FY27 wins Rs 395 cr across 7 orders, net debt Rs 161.5 cr, 13.1x TTM P/E, 91% of the book with government utilities/PSUs/central schemes); a guidance note (FY28 Rs 1,000 cr restated, NO FY27 figure in the deck although the calls guide Rs 600 cr, and H1 is only 35.6% of that); and a promoter purchase (CMD Santosh Kumar Shah, 1,84,500 -> 1,87,000 shares on 27-Nov, about Rs 5.39 lakh)."
+  }
+ ],
+ "published": [],
+ "x_checked": [
+  {
+   "name": "Aeroflex Enterprises / Aeroflex Industries",
+   "posts_found": 10,
+   "new_verified_points": 1,
+   "result": "WebSearch over x.com and twitter.com for the subsidiary, the liquid-cooling skid capacity and the December-2026 date. Ten posts with substance; the thread is one of the more active small-cap data-centre threads on X. ONE NEW POINT MATCHED TO A PRIMARY DOCUMENT, and it is today's filing that settles it: the X timeline carries a capacity ladder (2,000 p.a. in December 2025, 6,000 at 31-Mar-2026, 9,000 after Q1 FY27, 15,000 'by June/July 2026' then 'by Q2 FY27') and several posts noting the 15,000 level had NOT been confirmed reached - today's Reg 30 filing confirms 15,000 effective 01-Dec-2026, i.e. the X chatter's scepticism about the schedule was right and the milestone is now real. NOT VERIFIED and not used: an 'exclusive India contract with Vertiv' and a 'Rs 45 cr order pipeline for skids' (no company document read in this run names Vertiv or that pipeline); a claim of 'targeting 1000...' cut off in the result text; and the claim that Aeroflex supplies 'skid plates' to Vertiv. LIMIT ON THIS SWEEP, stated because it changes what the result means: cdn.syndication.twimg.com is unreachable from this sandbox (curl exit 56), so NO post could be read in full - every characterisation above comes from the search result's own text, and the 15-word quote limit was not needed because nothing is quoted. Search indexing also lags a day or two, so a post from today may not have surfaced."
+  },
+  {
+   "name": "Asgard Alcobev Ltd",
+   "posts_found": 1,
+   "new_verified_points": 0,
+   "result": "WebSearch over x.com and twitter.com for the company, the scrip code, the promoter name and the pledge. Only ONE relevant post exists and it is not about today: an account describing Asgard Alcobev (formerly Banganga Paper Industries) acquiring a 78.90% stake in CMJ Breweries Private Limited by share swap, CMJ being described as the largest brewery in Northeast India and a contract-brewing partner. That is consistent with the promoter's own email domain on today's pledge filing (cmjgroup.in) but nothing in it was matched to a filing read in this run, so no point from X is used. NOTHING on X discusses the 25,00,000-share pledge to Kotak Mahindra Bank or the 51x-volume move - the nine other results were unrelated people called Ronak Jain. Could not read any post in full (twimg blocked)."
+  },
+  {
+   "name": "HP Adhesives Ltd",
+   "posts_found": 0,
+   "new_verified_points": 0,
+   "result": "Not searched on X. The name was triaged and eliminated on its own filings - the three 'orders' are income-tax appeal orders - so there was no claim to check against anything. Recorded as not searched rather than as 'nothing found'."
+  },
+  {
+   "name": "Sotefin Bharat Ltd",
+   "posts_found": 0,
+   "new_verified_points": 0,
+   "result": "Not searched on X. Eliminated on the size of the order read from the filing itself (Rs 1.13 cr), which no social post could change. Recorded as not searched rather than as 'nothing found'."
+  },
+  {
+   "name": "Sugs Lloyd Ltd",
+   "posts_found": 0,
+   "new_verified_points": 0,
+   "result": "Not searched on X this run. It is an existing card whose work today was the confirmed-jumps check and three filing-sourced updates, every number of which came from a BSE filing opened here. Recorded as not searched rather than as 'nothing found'."
+  }
+ ],
+ "valuepickr_checked": [
+  {
+   "name": "ALL NAMES",
+   "threads_found": 0,
+   "result": "forum.valuepickr.com IS BLOCKED FROM THIS SANDBOX - measured this run, curl exit 56 (connection reset) on search.json. No thread could be searched, opened or read for any name, so no post count, activity date or attributed quote is available for Aeroflex Enterprises, Asgard Alcobev, HP Adhesives, Sotefin Bharat or Sugs Lloyd. This is 'could not run', NOT 'nothing found'. threadreaderapp.com is blocked the same way (curl exit 56), so the thread-unroll route is also unavailable."
+  }
+ ],
+ "updates_sweep": {
+  "queue": "THE COMMITTED QUEUE IS FOUR DAYS OLD AND THE SWEEP WAS DONE WITHOUT IT. docs/ideas/updates_queue.json still carries 'built 2026-11-27 19:47 IST' because the ideas-feeds Action has now been cancelled before its commit step on two consecutive days. SAY IT LOUDLY: the queue's own fields - 94 ideas, every status complete, second_reader_misses 0, second_reader_problems [] - describe 27 NOVEMBER, not today, and it has no row at all for the two cards published since. second_reader_misses and second_reader_problems CANNOT be reported for today because the second reader did not run today.",
+  "updates_py": "RUN AND IT PRODUCED NOTHING. `python3 scripts/ideas/updates.py --selftest` was started at 20:02 IST and was still running with ZERO bytes of output 26 minutes later, when it was stopped so the day's work could be landed. No SELFTEST PASS line was seen and docs/ideas/updates_queue.json is UNCHANGED by this run. Its NSE legs cannot succeed here in any case: www.nseindia.com answers 301 to www.nseindia.in and the proxy refuses that host (403 connect_rejected), so the queue it would have written would have been BSE-only. NOTE for the owner: the routine prompt says updates.py exits 3 when the NSE host is blocked and leaves the queue untouched - it did leave the queue untouched, but it did not exit, it hung.",
+  "what_was_done_instead": "A full second-reader sweep by hand over exactly the window the last sweep left open. BSE's whole-market announcement list was read for 30-Nov and 01-Dec, every page, checked against BSE's own count: 650 of 650 rows and 739 of 739 rows - COMPLETE READS, no cap. The 30-Nov re-read matters: the 30-Nov routine read 600 of 600 rows that evening, so 50 filings landed on BSE after it finished, and this run's 650-row read is what catches them. Every row was matched to the 96 cards by scrip code, giving 32 hits, of which 3 were routine housekeeping and 11 were already logged by URL on their cards. The remaining 18 were each downloaded and read as PDFs. 10 updates were written across 8 cards and updates_checked was set to 2026-12-01 on all 96.",
+  "updates_written": "AEROENTER capex/good (skid capacity 12,000 -> 15,000 p.a. effective today); SUGSLLOYD filing/good (new corporate presentation, order book Rs 1,067 cr and the full FY26/H1 FY27 table) + guidance/neutral (FY28 Rs 1,000 cr restated, no FY27 figure in the deck) + corp/good (promoter buys 2,500 shares on 27-Nov); HLEGLAS corp/neutral (CFO Amit Kalra out at the close of 30-Nov, Vikas Jain appointed CFO the next day - no vacancy, but the finance seat has turned over mid-target); ORGANICREC corp/good (postal ballot to migrate from the BSE SME platform to the BSE main board with simultaneous NSE main-board listing, e-voting 02-Dec to 31-Dec) + corp/bad (CFO Jigar Gudka's resignation effective at the close of 01-Dec, no successor named in any filing read here - so the migration is being asked for without a CFO in post); TINNARUBR corp/neutral (second tranche of Rs 22.64 lakh into Tinna Rubber Chile SpA); BODALCHEM corp/neutral (Churchgate Advisory appointed IR advisor from today - the first update on that card); INDOBORAX filing/neutral (BSE surveillance asked about a volume spike, company replied the same day that nothing is pending disclosure).",
+  "read_and_judged_housekeeping": "8 filings opened and deliberately NOT written up: Nucleus Software (change in the corporate-office address of its RTA, KFin); analyst/investor-meet intimations from Shree Refrigerations (two one-on-one virtual calls on 03-Dec), Prostarm (Valorem Advisors group meet 09-Dec) and BMW Industries (Centrum 'Orion V' conference 08-Dec), each of which states that no UPSI will be shared; a second copy of the Morepen Q2 FY27 call transcript filed under a different attachment id (the transcript itself was logged on 30-Nov and the guidance line already rewritten from it); and three newspaper-publication notices (Susan Electricals, B.R.Goyal, PSP Projects).",
+  "guidance_changes": "ONE, and it is a restatement rather than a change. SUGSLLOYD's guidance line gained the 01-Dec-2026 deck: it carries the FY28 Rs 1,000 cr target as management's and shows 14.5% EBITDA margins for FY26 and H1 FY27, but gives NO FY27 revenue figure at all, so the Rs 600 cr FY27 number now rests only on the Q1 FY27 call of 31-Jul-2026 and the Q2 call of 03-Nov-2026. The track record against it was added and it is not comfortable: H1 FY27 revenue of Rs 213.3 cr is 35.6% of Rs 600 cr, so H2 has to be Rs 387 cr, 1.8x H1. Every other card's guidance line was re-checked against the filings read in this run and none of the other 17 non-routine filings carried a new call, deck or press release with a revenue, growth or margin number.",
+  "coverage_gap": "HONEST LIMIT, unchanged from 30-Nov: a BSE whole-day read covers only BSE. The NSE-only feeds that updates.py exists to cover - board-meeting intimations, SAST Reg 29, PIT, shareholding patterns, integrated results, annual reports and credit ratings filed to NSE but not BSE - were NOT read today, and the 13 NSE-only cards (which carry scrip '') cannot appear in a BSE day list at all. If a card's company filed only with NSE on 30 November or 1 December, this sweep missed it. That gap closes when the Action lands again, which needs the workflow fix above."
+ },
+ "scorecard": {
+  "count": 96,
+  "median_ret": -2.8,
+  "mean_ret": -0.9,
+  "up": 34,
+  "median_peak": 6.3,
+  "hit_20": 20,
+  "hit_50": 5,
+  "stale": 0,
+  "from_bhavcopy": 0,
+  "note": "96 ideas, all 96 priced from BSE/NSE history, none carried forward stale and none via the bhavcopy fallback. Median return -2.8% (from -3.2% on 30-Nov) and 34 of 96 above the call price; 20 have touched +20% at some point and 5 have touched +50%, both up by one since Monday. No new card was published today, so the count is unchanged."
+ },
+ "note": "A second day defined by infrastructure rather than by research, and the same piece of infrastructure. The ideas-feeds Action computed every feed again - including a successful PIB read - and threw them all away when its 90-minute timeout fired inside updates.py at 20:26 IST, before 'Commit the feeds'. That is two consecutive days and the third occurrence of a failure whose first occurrence is written into a comment in the workflow file; it needs a human to change the workflow, which this routine is not allowed to touch. So the government lane did not run for the fifth trading day in a row and every commodity panel is carried forward with no price bearing today's date. BSE, by contrast, was perfect all evening, and that is where the day's real work came from. The filings lane produced an honest ZERO: all nine scan candidates were opened and every one failed on its own documents - a promoter pledge dressed up as the loudest volume on the list (Asgard, 51x), three income-tax appeal orders filed under BSE's 'award of order' category (HP Adhesives), a wholly-owned-subsidiary incorporation and a scheme of arrangement tagged RESULT and ORDER by their boilerplate (S H Kelkar, AYM Syntex), two SAST disclosures on a falling stock (Gennex), a real but Rs 1.13 cr order (Sotefin), two pure price moves with no filing at all (Veegaland, 7Seas), and one genuine hard number that belongs to a card published on 14 October (Aeroflex). The order-book table gained one confirmed jump, Sugs Lloyd at +160.7% with both ends stated in the company's own press releases - and the useful part of it is the price: the market has had that 2.6x book since 31 October and the stock is down 12.9% since. The updates sweep was rebuilt by hand from complete BSE whole-day reads (650/650 and 739/739 rows), producing 10 updates on 8 cards, one guidance restatement, and the discovery that 50 filings had landed on 30-Nov after that evening's run finished.",
+ "data_problems": [
+  "**THE IDEAS-FEEDS ACTION COMMITTED NOTHING AGAIN TODAY - SECOND CONSECUTIVE DAY, THIRD OCCURRENCE OF THIS FAILURE.** Run 46656203462 started 2026-12-01 18:55:44 IST and was killed by its own `timeout-minutes: 90` (ideas-feeds.yml line 40) at 20:26:04 IST while step 23, `updates.py`, was running. Measured from the API: step 23 conclusion `cancelled`, step 24 (Record status and guard every output) `skipped`, step 26 (COMMIT THE FEEDS) `skipped`. Steps 1-22 had all succeeded - PIB, government X accounts, global spot, Ministry of Steel, the Indian prints, WPI, trade, universe, scan, signals, scorecard, order-book ledger, breakout watch, order wins, jumps tracker - and every one of those reads was discarded with the runner. No 'Daily Ideas feeds' commit exists on origin/main for today. The first occurrence is recorded in the workflow's own line-40 comment (limit was 45, raised to 90); updates.py has since grown to 96 cards and the job has outgrown 90 too (prior runs: 90 min cancelled on 30-Nov, 52 min on 27-Nov, 48 min on 26-Nov, 33 min on 25-Nov). FIX NEEDED BY A HUMAN: raise `timeout-minutes`, or split the updates sweep into its own workflow, or move 'Commit the feeds' ahead of updates.py. Until then the government lane is dead every single day, because PIB is unreachable from the routine's sandbox and the Action is the only component that can read it.",
+  "**THE GOVERNMENT LANE DID NOT RUN FOR 2026-12-01, and six PIB days are now unread** (26, 27, 28, 30 November and 1 December, plus 29 November). govt.py got 403 Forbidden at the agent proxy for www.pib.gov.in, correctly left docs/ideas/govt.json untouched and queued those dates as UNREAD for retry. Whether any decision above the Rs 1,000 cr outlay floor was announced on them is UNKNOWN. The committed govt.json is the Action's 27-Nov read (0 kept, 0 unmapped).",
+  "**`pip` AND `python3` STILL POINT AT DIFFERENT INTERPRETERS, AND THIS TIME IT COST DATA - fifth consecutive run.** The routine's step 0 (`pip install --quiet pymupdf`) reports 'Requirement already satisfied' while `import fitz` fails, because python3 is 3.11.18 at /usr/local/bin/python3 and `pip` installs into 3.13 site-packages. Three measured consequences before it was fixed with `python3 -m pip install pymupdf xlrd`: (a) minsteel.py died with ModuleNotFoundError on fitz and wpi.py with ModuleNotFoundError on xlrd, so both failed on the import rather than on the network; (b) **scan.py printed `SELFTEST FAIL - OCCL 30-Sep-2026 anti-dumping duty raise, generic subject: got []`**, because that case is classified from the PDF's body text and there was no PDF reader - i.e. the TRADE-remedy detection that runbook 144 added after the OCCL miss was silently dead for that whole scan; and (c) worse, `orderbook.pdf_text` CACHES the empty string it produced, so the second scan - run with fitz working - still failed the selftest from the poisoned cache entry. Clearing the empty cache file and re-running gave `scan SELFTEST PASS`. The committed scan is that third run. Step 0 of the routine prompt should use `python3 -m pip`.",
+  "**orderbook.py MISSED THE TWO FILINGS THAT FIRST STATED SUGS LLOYD'S NEW ORDER BOOK, so the screen dated the jump five weeks late.** docs/ideas/order_book.json reports `read_status: complete` through 2026-12-01 for scrip 544501 yet holds NO reading between 2026-05-22 and 2026-12-01, so orderbook_signals.json attributed the Rs 409.59 cr -> Rs 1,067 cr jump to today's corporate presentation. The figure was in fact filed on **31-Oct-2026** ('Outstanding Order book of Rs 1068 crore as on 30 September 2026', H1 FY27 press release, with a Rs 929 cr + Rs 139 cr segment split) and restated on the **03-Nov-2026 call** (transcript filed 05-Nov, 'our order book as on 30th September stood at INR1,067 crores, about 3.5x of our last year's revenue'). Both were read in this run. The jumps row and the tracker therefore use trigger_filed 2026-10-31, which changes the measured return since the jump from roughly flat to -12.9%. The parser, not the data, needs the fix; the owner owns scripts/ideas/*.py.",
+  "**docs/ideas/updates_queue.json is FOUR DAYS OLD (built 2026-11-27 19:47 IST) and today's sweep ran without it.** Its own status fields (94 ideas, all complete, second_reader_misses 0) describe 27 November. second_reader_misses and second_reader_problems are therefore NOT reportable for today - the second reader did not run. updates.py was started at 20:02 IST and had produced zero bytes 26 minutes later; it was stopped rather than allowed to hold the run. It did not exit 3 as the routine prompt expects when NSE is blocked - it hung.",
+  "**NSE is unreachable from this sandbox by any route.** www.nseindia.com answers 301 and redirects to www.nseindia.in, which the agent proxy refuses with 403 connect_rejected. Consequences recorded above: the updates sweep is BSE-only, so NSE-only filings (board-meeting intimations, SAST Reg 29, PIT, shareholding, integrated results, annual reports, credit ratings) and the 13 NSE-only cards were not covered on 30-Nov or 01-Dec; and order_wins.py's NSE legs for 27 and 28 November failed, so its new sums are BSE-sourced only.",
+  "**WPI panel is SEVEN MONTHS stale (latest month 2026-04) and still dominates the commodity ranking.** eaindustry.nic.in is 403 from here, and the WPI step ALSO failed on the Actions runner on 27-Nov (feeds_status.steps_failed = ['wpi']), so this is a real data gap rather than a sandbox artefact. Five of the eight strongest 'up' groups today are led by a WPI leg computed on February-to-April 2026 figures.",
+  "**forum.valuepickr.com, cdn.syndication.twimg.com and threadreaderapp.com are all blocked from this sandbox** (curl exit 56 on each, measured this run). So no ValuePickr thread could be opened for any researched name and no X post could be read in full - the X sweep rests on WebSearch result text alone. These are 'could not run' results and must not be read as 'nothing found'.",
+  "**The committed scan's announcement count is a floor.** It read 730 of the 737 rows BSE reported at 19:58 IST and correctly did not cache the read. Two earlier complete reads in the same hour (733/733 and 734/734) produced an identical candidate list, and a separate complete read at 20:00 IST for the updates sweep got 739/739, so no candidate was lost - but the number in the scan file is not the day.",
+  "**50 filings landed on BSE for 30-Nov AFTER the 30-Nov routine finished its read.** That run recorded a complete 600-of-600 read for the day; this run's read of the same day returned 650 of 650. All 50 were matched against the cards and the non-routine hits were read here, so the gap is closed - but it is a standing reason for the next day's sweep always to re-read the previous day rather than trust its own log.",
+  "**orderwins_tracker.json was committed although it is not in the routine prompt's git-add list.** ob_tracker.py writes both trackers; committing orderbook_tracker.json without it would leave the page's order-wins returns dated 30-Nov while the order-book ones say 01-Dec. Flagged so the owner can add it to the prompt's path list or tell the routine to leave it alone."
+ ]
+}
