@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01 20:13 IST",
+ "built": "2026-12-02 20:00 IST",
  "rule": "latest stated order book vs the one stated ~a year earlier (10-14 months before); readings come from the companies' own filings, each with its sentence and document",
  "rows": [
   {
@@ -747,7 +747,19 @@
    "yoy_pct": 160.5,
    "check": false,
    "alt_keys": [],
-   "isin": "INE0XX801016"
+   "isin": "INE0XX801016",
+   "verified": {
+    "latest_verdict": "CORRECT (value and as-on) / TRIGGER DATE WRONG",
+    "latest_correct_value_cr": 1068.0,
+    "latest_as_on": "2026-09-30",
+    "year_ago_verdict": "CORRECT (value and as-on)",
+    "year_ago_correct_value_cr": 409.59,
+    "year_ago_as_on": "2025-09-30",
+    "true_yoy_pct": 160.7,
+    "book_to_ttm_sales": 2.73,
+    "notes": "Both figures check out against the filings they come from, and both as-on dates are stated by the company rather than inferred. The screen's ₹1,067 cr comes from the 01-Dec-2026 corporate presentation; the same book was first filed on 31-Oct-2026 as ₹1,068 cr (₹929 cr Power T&D + ₹139 cr Solar) and restated as ₹1,067 cr on the 03-Nov call (transcript filed 05-Nov) - a ₹1 cr rounding difference, not two books. What is wrong is the DATE the market is credited with seeing the jump: order_book.json carries no reading between 22-May-2026 and 01-Dec-2026 while reporting read_status \"complete\" through 01-Dec-2026, so both the 31-Oct press release and the 05-Nov transcript were missed by orderbook.py. book_to_ttm_sales 2.73 = ₹1,068 cr over TTM revenue ₹390.7 cr (FY26 ₹300.73 less H1 FY26 ₹123.3 plus H1 FY27 ₹213.31); the deck's 3.5x cover is against FY26 revenue. Already a published card (2026-09-22-SUGSLLOYD), so not an order-book-lane candidate.",
+    "checked": "2026-12-01"
+   }
   },
   {
    "scrip": "NSE:SUPREMEPWR",
@@ -2306,39 +2318,6 @@
    "check": false,
    "alt_keys": [],
    "isin": "INE455K01017"
-  },
-  {
-   "scrip": "533284",
-   "name": "R P P Infra Projects Ltd",
-   "nse": "RPPINFRA",
-   "latest": {
-    "value_cr": 3750.83,
-    "as_on": "2026-09-03",
-    "quote": "City at Semmancheri, Chennai, for Rs.52.17 crores \u0007As on the date of this Report, the Company has a robust order book comprising 39 projects, with an aggregate unexecuted order value of Rs. 3,750.83 crores. \u0007The Company secured new orders aggregating Rs. 2,470.14 crores during the financial year up to 31 March 2026, reflecting the continued confidence of cus",
-    "filed": "2026-09-03",
-    "as_on_basis": "as on filing date",
-    "as_on_eff": "2026-09-03",
-    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b4776695-0df3-4c51-8512-bf8dc6c9dc24.pdf",
-    "doc_title": "Reg. 34 (1) Annual Report.",
-    "n_same": 2,
-    "n_near": 2
-   },
-   "year_ago": {
-    "value_cr": 2762.89,
-    "as_on": null,
-    "quote": "nd 12-13% of EBITDA. 39 01-11 12-65 67-195 CORPORATE OVERVIEW STATUTORY REPORT FINANCIAL STATEMENT Statutory Report ORDER BOOK POSITION Your Company has robust order book of Rs 2762.89 Crores as at end of financial year 2025. The Company continues its strategy to maintain optimum margin and enhanced profitability and at present, its complete order book is fr",
-    "filed": "2025-09-08",
-    "as_on_basis": "quarter before filing",
-    "as_on_eff": "2025-06-30",
-    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0db39fd2-5419-4f74-a6be-931e70adf304.pdf",
-    "doc_title": "Reg. 34 (1) Annual Report.",
-    "n_same": 1,
-    "n_near": 1
-   },
-   "yoy_pct": 35.8,
-   "check": false,
-   "alt_keys": [],
-   "isin": "INE324L01013"
   },
   {
    "scrip": "NSE:VINYAS",
@@ -4732,7 +4711,7 @@
   },
   {
    "scrip": "544471",
-   "name": null,
+   "name": "Takyon Networks Ltd",
    "nse": null,
    "latest": {
     "value_cr": 46.65,
@@ -4759,7 +4738,9 @@
     "n_near": 1
    },
    "yoy_pct": -16.7,
-   "check": false
+   "check": false,
+   "alt_keys": [],
+   "isin": "INE14OX01013"
   },
   {
    "scrip": "543974",
@@ -5392,40 +5373,37 @@
    "isin": "INE389H01022"
   },
   {
-   "scrip": "NSE:ALUWIND",
-   "name": "ALUWIND",
-   "nse": "ALUWIND",
+   "scrip": "533284",
+   "name": "R P P Infra Projects Ltd",
+   "nse": "RPPINFRA",
    "latest": {
-    "value_cr": 315.0,
+    "value_cr": 2.0,
     "as_on": null,
-    "quote": "inancial management. Earnings per share (EPS) grew by 122.75% YoY to ₹2.03, reaffirming our focus on sustainable value creation for shareholders. With a robust order book of approximately ₹31,500 lakhs and recent project wins from premium clients across marquee infrastructure and institutional projects, we are well- positioned to maintain our growth momentum",
-    "filed": "2025-11-14",
+    "quote": "rds the incurred expenditure to the Public Works and Sports Development Department. The estimated net impact of the company’s Profitability is Approx ₹2 Crores Order book overview Nos Awarded value (INR) Project Type 26 2837.30 crores Infrastructure 4 113.79 crores Buildings 7 459.02 crores Water management 37 3410.11 crores Total Segment wise breakup of Ord",
+    "filed": "2026-12-02",
     "as_on_basis": "quarter before filing",
-    "as_on_eff": "2025-09-30",
-    "doc": "https://nsearchives.nseindia.com/corporate/ALUWIND_14112025172230_Press_Release.pdf",
-    "doc_title": "Press Release",
+    "as_on_eff": "2026-09-30",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/52467d9c-116b-461e-a1b7-ed169d4a637f.pdf",
+    "doc_title": "R P P Infra Projects Ltd - 533284 - Investor Presentation Investor Presentation for the quarter and half year ended September 30, 2026 Company Update General",
     "n_same": 1,
     "n_near": 1
    },
-   "year_ago": null
-  },
-  {
-   "scrip": "544499",
-   "name": "Career Point Edutech Ltd",
-   "nse": "CPEDU",
-   "latest": {
-    "value_cr": 256.0,
-    "as_on": "2026-08-12",
-    "quote": "year, driven by improved productivity and stronger partner performance. b) Robust pipeline of Semi-Government/Government-sponsored test prep projects. Current order book valued at approximately 256 crore. The projects are expected to be exccuted during the current financial year, providing strong visibility for revenue growth. + University & formal-education",
-    "filed": "2026-08-12",
+   "year_ago": {
+    "value_cr": 3874.0,
+    "as_on": "2025-11-13",
+    "quote": "nd we currently expecting two road works worth ₹106 crores by end of the month or by next month. Our current order book as on date consists of 43 projects with outstanding order value of ₹3874 crores worth of work remaining to be executed as on date. Order book overview Project Type Awarded value (INR) Nos Infrastructure 3133.80 crores 28 Buildings 362.85 cr",
+    "filed": "2025-11-13",
     "as_on_basis": "as on filing date",
-    "as_on_eff": "2026-08-12",
-    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c46c9d05-8a18-4698-808e-37df9cc83415.pdf",
+    "as_on_eff": "2025-11-13",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/06538733-5383-44c2-9ff2-bf8656b27e92.pdf",
     "doc_title": "Announcement under Regulation 30 (LODR)-Investor Presentation",
     "n_same": 1,
     "n_near": 1
    },
-   "year_ago": null
+   "yoy_pct": -99.9,
+   "check": true,
+   "alt_keys": [],
+   "isin": "INE324L01013"
   },
   {
    "scrip": "NSE:MANAV",
@@ -5464,18 +5442,54 @@
    "year_ago": null
   },
   {
-   "scrip": "NSE:SELLOWRAP",
-   "name": "SELLOWRAP",
-   "nse": "SELLOWRAP",
+   "scrip": "NSE:GREENLEAF",
+   "name": "GREENLEAF",
+   "nse": "GREENLEAF",
    "latest": {
-    "value_cr": 366.0,
+    "value_cr": 122.0,
+    "as_on": "2026-11-26",
+    "quote": "s the current order book of company as of October ‘26? And how much of it is expected to executed during the remaining financial year? Kalpesh Goti Our current order book as on 30th September 2026 is about INR 122 crores, and out of this, around 50% is planned for execution in H2 FY27 and balance will be in FY28 & 29. Rudra Butka So, out of INR 122 crore, 50",
+    "filed": "2026-11-26",
+    "as_on_basis": "as on filing date",
+    "as_on_eff": "2026-11-26",
+    "doc": "https://nsearchives.nseindia.in/corporate/GREENLEAF_26112026125809_Transcript-_H1FY27_Earnings_Conference_Call.pdf",
+    "doc_title": "Analysts/Institutional Investor Meet/Con. Call Updates Greenleaf Envirotech Limited has informed the Exchange about Transcript",
+    "n_same": 1,
+    "n_near": 1
+   },
+   "year_ago": null
+  },
+  {
+   "scrip": "NSE:SADHAV",
+   "name": "SADHAV",
+   "nse": "SADHAV",
+   "latest": {
+    "value_cr": 365.0,
     "as_on": null,
-    "quote": "ing in line with normal industry practice. What matters more to us is the underlying demand environment, which remains strong. We closed the quarter with a new order book of approximately 366 Crore, execut- able over the next 18 to 24 months, and we expect sales momentum to build further into Q2. We are also continuing to invest for the future. Our expansion",
-    "filed": "2026-08-12",
+    "quote": "n-year to <60.43 crore. During 02 FY27, the Company recorded revenue of 229.21 crore, with EBITDA margin improving to 29% from 25% in the previous quarter. Our order book of approximately 365 crore provides a strong foundation for business visibility and future growth. On the business front, we secured a 120-day offshore pipeline support charter from Lamprel",
+    "filed": "2026-11-05",
     "as_on_basis": "quarter before filing",
-    "as_on_eff": "2026-06-30",
-    "doc": "https://nsearchives.nseindia.com/corporate/SELLOWRAPINC_12082026173459_Disclosure_Press_Release_Unaudited_Financials_30062026.pdf",
-    "doc_title": "Press Release",
+    "as_on_eff": "2026-09-30",
+    "doc": "https://nsearchives.nseindia.com/corporate/SADHAV_05112026120913_Reg_30_Press_Release_Sept_2026.pdf",
+    "doc_title": "Press Release Sadhav Shipping Limited has informed the Exchange regarding a press release dated 5th November, 2026, titled \"Audited Standalone and Consolidated ",
+    "n_same": 1,
+    "n_near": 1
+   },
+   "year_ago": null
+  },
+  {
+   "scrip": "544565",
+   "name": null,
+   "nse": null,
+   "latest": {
+    "value_cr": 325.15,
+    "as_on": null,
+    "quote": "crore); debt-to-equity of 0.37x • Dues to micro and small enterprises reduced to ₹2.63 crore from ₹9.94 crore VALPLAST TECHNOLOGIES LIMITED www.valplastech.com Order Book: ₹325.15 Crore of Outstanding Quantified Orders Based on the Company’s list of ongoing projects (with work executed reported through September 30, 2026), the outstanding quantified order va",
+    "filed": "2026-11-14",
+    "as_on_basis": "quarter before filing",
+    "as_on_eff": "2026-09-30",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7725087-87eb-4d2e-80c4-2af6b77e5be6.pdf",
+    "doc_title": "Valplast Technologies Ltd - 544565 - Announcement under Regulation 30 (LODR)-Press Release / Media Release Valplast Techonologies - H1 FY27 Press release Compan",
     "n_same": 1,
     "n_near": 1
    },
@@ -5494,6 +5508,24 @@
     "as_on_eff": "2026-09-30",
     "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/52fbfa33-7884-4c34-bd5e-6cc310aba659.pdf",
     "doc_title": "GRE Renew Enertech Ltd - 544682 - Announcement under Regulation 30 (LODR)-Earnings Call Transcript Regulation 30 of SEBI (Listing Obligations and Disclosure Req",
+    "n_same": 1,
+    "n_near": 1
+   },
+   "year_ago": null
+  },
+  {
+   "scrip": "544313",
+   "name": null,
+   "nse": null,
+   "latest": {
+    "value_cr": 118.26,
+    "as_on": "2025-03-31",
+    "quote": "metro University, Noida Order Book (Ongoing Projects) Construction of Bus Terminal and Workshop Building at Ramnagar Dist. Nainital 9 As on Mar 2025 Company’s Order Book of ₹11,825.66 lakhs (ongoing projects), represents its focused approach towards building a specialized service portfolio and their ability to successfully bid and win projects Total Contract",
+    "filed": "2025-12-02",
+    "as_on_basis": "stated",
+    "as_on_eff": "2025-03-31",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6c976b90-31bd-4e63-a40c-3b5d44375500.pdf",
+    "doc_title": "Investor Presentation",
     "n_same": 1,
     "n_near": 1
    },
@@ -6050,16 +6082,16 @@
    "name": "Man Industries (India) Ltd-$",
    "nse": "MANINDS",
    "latest": {
-    "value_cr": 3600.0,
+    "value_cr": 4500.0,
     "as_on": null,
-    "quote": "result have been reviewed by the Audit Committee and approved by the Board of Directors at its meeting held on August 11, 2026. 2 The Consolidation outstanding·order book position at is approx. Rs. 3,600 crores to be executed in 6 to 12 months. 3 Depreciation and amortisation includes amortisation of leaseholds rights of Rs. 1,068.81 Lakhs & new step-down su",
-    "filed": "2026-08-11",
+    "quote": "as received new orders for approx. Rs.1200 Crores (Rupees Twelve Hundred Crores only). These orders are expected to be delivered within 6 - 9 months. The total unexecuted order book stands at approximately Rs.4500 Crores (Rupees Four Thousand Five Hundred Crores only). These orders reflects the robust business environment and showcases the trust of the custo",
+    "filed": "2026-12-02",
     "as_on_basis": "quarter before filing",
-    "as_on_eff": "2026-06-30",
-    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/11aa7444-5c57-47ac-af42-d91219a96091.pdf",
-    "doc_title": "Unaudited Financial Results (Standalone And Consolidated) Of The Company For The Quarter Ended June 30, 2026.",
-    "n_same": 2,
-    "n_near": 2
+    "as_on_eff": "2026-09-30",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/11435ead-dac3-4ff7-bf37-3543096f91b3.pdf",
+    "doc_title": "Man Industries (India) Ltd-$ - 513269 - Announcement under Regulation 30 (LODR) - Bagging/receiving of order(s) or contract(s) We are pleased to inform you that",
+    "n_same": 1,
+    "n_near": 1
    },
    "year_ago": null,
    "alt_keys": [],
@@ -6772,6 +6804,26 @@
    "isin": "INE0S3D01016"
   },
   {
+   "scrip": "NSE:ALUWIND",
+   "name": "ALUWIND",
+   "nse": "ALUWIND",
+   "latest": {
+    "value_cr": 315.0,
+    "as_on": null,
+    "quote": "inancial management. Earnings per share (EPS) grew by 122.75% YoY to ₹2.03, reaffirming our focus on sustainable value creation for shareholders. With a robust order book of approximately ₹31,500 lakhs and recent project wins from premium clients across marquee infrastructure and institutional projects, we are well- positioned to maintain our growth momentum",
+    "filed": "2025-11-14",
+    "as_on_basis": "quarter before filing",
+    "as_on_eff": "2025-09-30",
+    "doc": "https://nsearchives.nseindia.com/corporate/ALUWIND_14112025172230_Press_Release.pdf",
+    "doc_title": "Press Release",
+    "n_same": 1,
+    "n_near": 1
+   },
+   "year_ago": null,
+   "alt_keys": [],
+   "isin": "INE0STM01017"
+  },
+  {
    "scrip": "NSE:CANARYS",
    "name": "CANARYS",
    "nse": "CANARYS",
@@ -7404,6 +7456,26 @@
    "isin": "INE239D01028"
   },
   {
+   "scrip": "544499",
+   "name": "Career Point Edutech Ltd",
+   "nse": "CPEDU",
+   "latest": {
+    "value_cr": 256.0,
+    "as_on": "2026-08-12",
+    "quote": "year, driven by improved productivity and stronger partner performance. b) Robust pipeline of Semi-Government/Government-sponsored test prep projects. Current order book valued at approximately 256 crore. The projects are expected to be exccuted during the current financial year, providing strong visibility for revenue growth. + University & formal-education",
+    "filed": "2026-08-12",
+    "as_on_basis": "as on filing date",
+    "as_on_eff": "2026-08-12",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c46c9d05-8a18-4698-808e-37df9cc83415.pdf",
+    "doc_title": "Announcement under Regulation 30 (LODR)-Investor Presentation",
+    "n_same": 1,
+    "n_near": 1
+   },
+   "year_ago": null,
+   "alt_keys": [],
+   "isin": "INE0P6P01016"
+  },
+  {
    "scrip": "544744",
    "name": "Powerica Ltd",
    "nse": "POWERICA",
@@ -7708,16 +7780,16 @@
    "name": "Diamond Power Infrastructure L",
    "nse": "DIACABS",
    "latest": {
-    "value_cr": 3735.0,
+    "value_cr": 7564.0,
     "as_on": null,
-    "quote": "ter, a half year that has already out-earned all of last year, a balance sheet that has gone from negative net worth to a positive cash flow, a INR3,735 crores order book position and a capacity enhancement program that moves up step by step, voltage class by voltage class. I can only sum it up by saying Diamond Power is a five-decade-year-old company and it",
-    "filed": "2026-11-07",
+    "quote": "frastructure Limited, said: “This MOU reflects the confidence AESL has placed in Diamond Power as a regular supplier to its transmission projects. It takes our outstanding orders to about Rs 7,564 crore, gives us three-year visibility in conductors and strengthens our position in the country’s transmission build-out. With our integrated rod mills and recentl",
+    "filed": "2026-12-02",
     "as_on_basis": "quarter before filing",
     "as_on_eff": "2026-09-30",
-    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/51aecd7c-2c36-4af5-a259-f518963e23a4.pdf",
-    "doc_title": "Diamond Power Infrastructure Ltd-$ - 522163 - Announcement under Regulation 30 (LODR)-Earnings Call Transcript Transcript of Earnings Call held on November 4, 2",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d75410fa-27dd-4dc8-a603-ab586e8a24c6.pdf",
+    "doc_title": "Diamond Power Infrastructure Ltd-$ - 522163 - Announcement under Regulation 30 (LODR) - Bagging/receiving of order(s) or contract(s) Receipt of order from Adani",
     "n_same": 1,
-    "n_near": 1
+    "n_near": 2
    },
    "year_ago": null,
    "alt_keys": [
@@ -8052,46 +8124,6 @@
     "NSE:TATAPOWER"
    ],
    "isin": "INE245A01021"
-  },
-  {
-   "scrip": "NSE:GREENLEAF",
-   "name": "GREENLEAF",
-   "nse": "GREENLEAF",
-   "latest": {
-    "value_cr": 122.0,
-    "as_on": "2026-11-26",
-    "quote": "s the current order book of company as of October ‘26? And how much of it is expected to executed during the remaining financial year? Kalpesh Goti Our current order book as on 30th September 2026 is about INR 122 crores, and out of this, around 50% is planned for execution in H2 FY27 and balance will be in FY28 & 29. Rudra Butka So, out of INR 122 crore, 50",
-    "filed": "2026-11-26",
-    "as_on_basis": "as on filing date",
-    "as_on_eff": "2026-11-26",
-    "doc": "https://nsearchives.nseindia.in/corporate/GREENLEAF_26112026125809_Transcript-_H1FY27_Earnings_Conference_Call.pdf",
-    "doc_title": "Analysts/Institutional Investor Meet/Con. Call Updates Greenleaf Envirotech Limited has informed the Exchange about Transcript",
-    "n_same": 1,
-    "n_near": 1
-   },
-   "year_ago": null,
-   "alt_keys": [],
-   "isin": "INE0PLX01017"
-  },
-  {
-   "scrip": "NSE:SADHAV",
-   "name": "SADHAV",
-   "nse": "SADHAV",
-   "latest": {
-    "value_cr": 365.0,
-    "as_on": null,
-    "quote": "n-year to <60.43 crore. During 02 FY27, the Company recorded revenue of 229.21 crore, with EBITDA margin improving to 29% from 25% in the previous quarter. Our order book of approximately 365 crore provides a strong foundation for business visibility and future growth. On the business front, we secured a 120-day offshore pipeline support charter from Lamprel",
-    "filed": "2026-11-05",
-    "as_on_basis": "quarter before filing",
-    "as_on_eff": "2026-09-30",
-    "doc": "https://nsearchives.nseindia.com/corporate/SADHAV_05112026120913_Reg_30_Press_Release_Sept_2026.pdf",
-    "doc_title": "Press Release Sadhav Shipping Limited has informed the Exchange regarding a press release dated 5th November, 2026, titled \"Audited Standalone and Consolidated ",
-    "n_same": 1,
-    "n_near": 1
-   },
-   "year_ago": null,
-   "alt_keys": [],
-   "isin": "INE0K5H01010"
   },
   {
    "scrip": "NSE:ABHAPOWER",
@@ -8694,26 +8726,6 @@
     "NSE:OMNI"
    ],
    "isin": "INE0UH301010"
-  },
-  {
-   "scrip": "544565",
-   "name": "Valplast Technologies Ltd",
-   "nse": null,
-   "latest": {
-    "value_cr": 325.15,
-    "as_on": null,
-    "quote": "crore); debt-to-equity of 0.37x • Dues to micro and small enterprises reduced to ₹2.63 crore from ₹9.94 crore VALPLAST TECHNOLOGIES LIMITED www.valplastech.com Order Book: ₹325.15 Crore of Outstanding Quantified Orders Based on the Company’s list of ongoing projects (with work executed reported through September 30, 2026), the outstanding quantified order va",
-    "filed": "2026-11-14",
-    "as_on_basis": "quarter before filing",
-    "as_on_eff": "2026-09-30",
-    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7725087-87eb-4d2e-80c4-2af6b77e5be6.pdf",
-    "doc_title": "Valplast Technologies Ltd - 544565 - Announcement under Regulation 30 (LODR)-Press Release / Media Release Valplast Techonologies - H1 FY27 Press release Compan",
-    "n_same": 1,
-    "n_near": 1
-   },
-   "year_ago": null,
-   "alt_keys": [],
-   "isin": "INE0QP701017"
   },
   {
    "scrip": "500265",
@@ -9488,6 +9500,26 @@
    "year_ago": null,
    "alt_keys": [],
    "isin": "INE0R6Z01013"
+  },
+  {
+   "scrip": "544390",
+   "name": "Siemens Energy India Ltd",
+   "nse": null,
+   "latest": {
+    "value_cr": 20000.0,
+    "as_on": null,
+    "quote": "ll explore more in detail on the numbers in a while, but I just wanted to now highlight some key achievements that we had in the last fiscal year: • We reached order backlog of Rs. 200 billion, that was a growth of 25%. This is a major milestone to us, to have such a backlog that is more or less two years of revenue. This paves the way forward for successful",
+    "filed": "2026-12-02",
+    "as_on_basis": "quarter before filing",
+    "as_on_eff": "2026-09-30",
+    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/14042c15-7652-4024-92f2-b8fb0f090c9e.pdf",
+    "doc_title": "Siemens Energy India Ltd - 544390 - Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Outcome Please refer the attached file. Company Update Ana",
+    "n_same": 1,
+    "n_near": 1
+   },
+   "year_ago": null,
+   "alt_keys": [],
+   "isin": "INE1NPP01017"
   },
   {
    "scrip": "500493",
@@ -10952,6 +10984,26 @@
    "isin": "INE0TNW01017"
   },
   {
+   "scrip": "NSE:SELLOWRAP",
+   "name": "SELLOWRAP",
+   "nse": "SELLOWRAP",
+   "latest": {
+    "value_cr": 366.0,
+    "as_on": null,
+    "quote": "ing in line with normal industry practice. What matters more to us is the underlying demand environment, which remains strong. We closed the quarter with a new order book of approximately 366 Crore, execut- able over the next 18 to 24 months, and we expect sales momentum to build further into Q2. We are also continuing to invest for the future. Our expansion",
+    "filed": "2026-08-12",
+    "as_on_basis": "quarter before filing",
+    "as_on_eff": "2026-06-30",
+    "doc": "https://nsearchives.nseindia.com/corporate/SELLOWRAPINC_12082026173459_Disclosure_Press_Release_Unaudited_Financials_30062026.pdf",
+    "doc_title": "Press Release",
+    "n_same": 1,
+    "n_near": 1
+   },
+   "year_ago": null,
+   "alt_keys": [],
+   "isin": "INE0IJF01013"
+  },
+  {
    "scrip": "NSE:SHERA",
    "name": "SHERA",
    "nse": "SHERA",
@@ -11690,26 +11742,6 @@
    "year_ago": null,
    "alt_keys": [],
    "isin": "INE0WKY01013"
-  },
-  {
-   "scrip": "544313",
-   "name": "Nacdac Infrastructure Ltd",
-   "nse": null,
-   "latest": {
-    "value_cr": 118.26,
-    "as_on": "2025-03-31",
-    "quote": "metro University, Noida Order Book (Ongoing Projects) Construction of Bus Terminal and Workshop Building at Ramnagar Dist. Nainital 9 As on Mar 2025 Company’s Order Book of ₹11,825.66 lakhs (ongoing projects), represents its focused approach towards building a specialized service portfolio and their ability to successfully bid and win projects Total Contract",
-    "filed": "2025-12-02",
-    "as_on_basis": "stated",
-    "as_on_eff": "2025-03-31",
-    "doc": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6c976b90-31bd-4e63-a40c-3b5d44375500.pdf",
-    "doc_title": "Investor Presentation",
-    "n_same": 1,
-    "n_near": 1
-   },
-   "year_ago": null,
-   "alt_keys": [],
-   "isin": "INE0LB101011"
   },
   {
    "scrip": "544823",
