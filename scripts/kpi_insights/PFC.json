@@ -86,6 +86,13 @@
    "title": "Update on Annual Report for the Financial Year 2023-24",
    "read": "2026-10-29",
    "by": "gemini:gemini-3-flash-preview"
+  },
+  "a4c142eb-7284-4121-80c4-679e010b963c.pdf": {
+   "kind": "ar",
+   "date": "2022-08-30",
+   "title": "36th Annual Report 2021-22",
+   "read": "2026-12-02",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -103,7 +110,10 @@
     "20250331": 0.38,
     "20260331": 0.13
    },
-   "q": {},
+   "q": {
+    "20210331": 2.45,
+    "20220331": 2.76
+   },
    "src": {
     "y:20190331": [
      "cb1ff757-358b-41f6-8172-372160a46bb2.pdf",
@@ -152,6 +162,18 @@
      196,
      "Net NPA Ratio (%)",
      "0.13"
+    ],
+    "q:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     200,
+     "Net NPA to Net Loans",
+     "2.76"
+    ],
+    "q:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     200,
+     "Net NPA to Net Loans",
+     "2.45"
     ]
    },
    "restated": [
@@ -181,7 +203,10 @@
     "20240331": 3.34,
     "20250331": 1.94
    },
-   "q": {},
+   "q": {
+    "20210331": 5.99,
+    "20220331": 6.58
+   },
    "src": {
     "y:20190331": [
      "cb1ff757-358b-41f6-8172-372160a46bb2.pdf",
@@ -224,6 +249,18 @@
      20,
      "Gross NPA Ratio",
      "1.94"
+    ],
+    "q:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     200,
+     "Gross NPA to Gross Loans",
+     "6.58"
+    ],
+    "q:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     200,
+     "Gross NPA to Gross Loans",
+     "5.99"
     ]
    },
    "latest": {
@@ -236,6 +273,7 @@
    "unit": "Rs crore",
    "kind": "flow",
    "y": {
+    "20220331": 51242.0,
     "20230331": 85756.0,
     "20240331": 127656.0,
     "20250331": 168265.0
@@ -274,6 +312,12 @@
      45,
      "Disbursements during the FY 2022-23",
      "85,756"
+    ],
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Disbursements amounted to `51,242 crore during the same period.",
+     "51,242"
     ]
    },
    "latest": {
@@ -286,6 +330,7 @@
    "unit": "Rs crore",
    "kind": "level",
    "y": {
+    "20210331": 370771.0,
     "20220331": 373135.0,
     "20230331": 422498.0,
     "20240331": 481462.0
@@ -314,9 +359,9 @@
      "4,22,498"
     ],
     "y:20220331": [
-     "31f42454-e336-4349-8ed8-7b79cb31e069.pdf",
-     45,
-     "Loan assets book as at March 31, 2022",
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Gross Loan Assets",
      "3,73,135"
     ],
     "y:20240331": [
@@ -324,10 +369,17 @@
      47,
      "Gross Loan Assets",
      "4,81,462"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Gross Loan Assets",
+     "3,70,771"
     ]
    },
    "latest": {
-    "y:20230331": "2024-08-07"
+    "y:20230331": "2024-08-07",
+    "y:20220331": "2023-08-21"
    }
   },
   {
@@ -367,6 +419,123 @@
      "CRAR %",
      "24.37"
     ]
+   }
+  },
+  {
+   "name": "Private Sector Disbursements",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 9251.0,
+    "20220331": 8947.0,
+    "20230331": 22430.0,
+    "20240331": 23993.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
+     47,
+     "Private sector",
+     "23,993"
+    ],
+    "y:20230331": [
+     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
+     47,
+     "Private sector",
+     "22,430"
+    ],
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Private Sector",
+     "8,947"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Private Sector",
+     "9,251"
+    ]
+   }
+  },
+  {
+   "name": "Stage III Assets",
+   "unit": "Rs crore",
+   "kind": "level",
+   "y": {
+    "20210331": 21150.0,
+    "20220331": 20915.0,
+    "20230331": 16502.0,
+    "20240331": 16073.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
+     47,
+     "Stage III Assets",
+     "16,073"
+    ],
+    "y:20230331": [
+     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
+     47,
+     "Stage III Assets",
+     "16502"
+    ],
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Stage III Assets",
+     "20,915"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Stage III Assets",
+     "21,150"
+    ]
+   }
+  },
+  {
+   "name": "Total Loans Sanctioned",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 166370.0,
+    "20220331": 51616.0,
+    "20230331": 231625.0,
+    "20240331": 282269.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "31f42454-e336-4349-8ed8-7b79cb31e069.pdf",
+     45,
+     "Total Loans Sanctioned during the FY 2022-23",
+     "2,31,625"
+    ],
+    "y:20240331": [
+     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
+     47,
+     "Total",
+     "2,82,269"
+    ],
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Total",
+     "51,616"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Total",
+     "1,66,370"
+    ]
+   },
+   "latest": {
+    "y:20230331": "2024-08-07"
    }
   },
   {
@@ -506,6 +675,54 @@
    }
   },
   {
+   "name": "Central Sector Disbursements",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 3912.0,
+    "20220331": 10.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Central Sector",
+     "10"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Central Sector",
+     "3,912"
+    ]
+   }
+  },
+  {
+   "name": "Central Sector Sanctions",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 9172.0,
+    "20220331": 63.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Central Sector",
+     "63"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Central Sector",
+     "9,172"
+    ]
+   }
+  },
+  {
    "name": "Conventional Generation Loan Assets",
    "unit": "Rs crore",
    "kind": "level",
@@ -626,6 +843,30 @@
    }
   },
   {
+   "name": "Gross Stage III as % of Gross Loan Assets",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20210331": 5.7,
+    "20220331": 5.61
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Gross Stage III as % of Gross Loan Assets",
+     "5.61"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Gross Stage III as % of Gross Loan Assets",
+     "5.70"
+    ]
+   }
+  },
+  {
    "name": "Infra & Logistics Loan Assets",
    "unit": "Rs crore",
    "kind": "level",
@@ -646,6 +887,54 @@
      26,
      "Infra & Logistics (Scheme Wise loan asset composition)",
      "12,534"
+    ]
+   }
+  },
+  {
+   "name": "Joint Sector Disbursements",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 2123.0,
+    "20220331": 773.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Joint Sector",
+     "773"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Joint Sector",
+     "2,123"
+    ]
+   }
+  },
+  {
+   "name": "Joint Sector Sanctions",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 8907.0,
+    "20220331": 6743.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Joint Sector",
+     "6,743"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Joint Sector",
+     "8,907"
     ]
    }
   },
@@ -674,26 +963,51 @@
    }
   },
   {
-   "name": "Private Sector Disbursements",
-   "unit": "Rs crore",
-   "kind": "flow",
+   "name": "Net Stage III as % of Gross Loan Assets",
+   "unit": "%",
+   "kind": "level",
    "y": {
-    "20230331": 22430.0,
-    "20240331": 23993.0
+    "20210331": 2.09,
+    "20220331": 1.76
    },
    "q": {},
    "src": {
-    "y:20240331": [
-     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
-     47,
-     "Private sector",
-     "23,993"
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Net Stage III as % of Gross Loan Assets",
+     "1.76"
     ],
-    "y:20230331": [
-     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
-     47,
-     "Private sector",
-     "22,430"
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Net Stage III as % of Gross Loan Assets",
+     "2.09"
+    ]
+   }
+  },
+  {
+   "name": "Outstanding Borrowings",
+   "unit": "Rs crore",
+   "kind": "level",
+   "y": {
+    "20220331": 320128.0
+   },
+   "q": {
+    "20250331": 465763.0
+   },
+   "src": {
+    "q:20250331": [
+     "cb1ff757-358b-41f6-8172-372160a46bb2.pdf",
+     28,
+     "Outstanding Borrowings",
+     "4,65,763"
+    ],
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "The outstanding borrowing as on FY 2021-22",
+     "3,20,128"
     ]
    }
   },
@@ -722,54 +1036,99 @@
    }
   },
   {
-   "name": "Stage III Assets",
+   "name": "Private Sector Sanctions",
    "unit": "Rs crore",
-   "kind": "level",
+   "kind": "flow",
    "y": {
-    "20230331": 16502.0,
-    "20240331": 16073.0
+    "20210331": 33121.0,
+    "20220331": 8613.0
    },
    "q": {},
    "src": {
-    "y:20240331": [
-     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
-     47,
-     "Stage III Assets",
-     "16,073"
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Private Sector",
+     "8,613"
     ],
-    "y:20230331": [
-     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
-     47,
-     "Stage III Assets",
-     "16502"
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Private Sector",
+     "33,121"
     ]
    }
   },
   {
-   "name": "Total Loans Sanctioned",
+   "name": "Provision on Stage III Assets",
    "unit": "Rs crore",
-   "kind": "flow",
+   "kind": "level",
    "y": {
-    "20230331": 231625.0,
-    "20240331": 282269.0
+    "20210331": 13416.0,
+    "20220331": 14344.0
    },
    "q": {},
    "src": {
-    "y:20230331": [
-     "31f42454-e336-4349-8ed8-7b79cb31e069.pdf",
-     45,
-     "Total Loans Sanctioned during the FY 2022-23",
-     "2,31,625"
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Provision on Stage III Assets",
+     "14,344"
     ],
-    "y:20240331": [
-     "4fc0c922-c8f0-4bd5-94da-4ec4e5230fce.pdf",
-     47,
-     "Total",
-     "2,82,269"
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "Provision on Stage III Assets",
+     "13,416"
     ]
+   }
+  },
+  {
+   "name": "State Sector Disbursements",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 73016.0,
+    "20220331": 41512.0
    },
-   "latest": {
-    "y:20230331": "2024-08-07"
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "State Sector",
+     "41,512"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "State Sector",
+     "73,016"
+    ]
+   }
+  },
+  {
+   "name": "State Sector Sanctions",
+   "unit": "Rs crore",
+   "kind": "flow",
+   "y": {
+    "20210331": 115170.0,
+    "20220331": 36197.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "State Sector",
+     "36,197"
+    ],
+    "y:20210331": [
+     "a4c142eb-7284-4121-80c4-679e010b963c.pdf",
+     67,
+     "State Sector",
+     "1,15,170"
+    ]
    }
   },
   {
@@ -882,23 +1241,6 @@
      56,
      "attrition during the period from April 01, 2023 to March 31, 2024",
      "0.75"
-    ]
-   }
-  },
-  {
-   "name": "Outstanding Borrowings",
-   "unit": "Rs crore",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20250331": 465763.0
-   },
-   "src": {
-    "q:20250331": [
-     "cb1ff757-358b-41f6-8172-372160a46bb2.pdf",
-     28,
-     "Outstanding Borrowings",
-     "4,65,763"
     ]
    }
   },
@@ -1205,5 +1547,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-06",
  "catalog_ver": 5,
- "updated": "2026-10-29"
+ "updated": "2026-12-02"
 }
