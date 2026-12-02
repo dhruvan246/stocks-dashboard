@@ -1,0 +1,182 @@
+{
+ "sym": "ROSSTECH",
+ "fy_end_month": 3,
+ "docs": {
+  "ae1e8aea-7cb1-4cc7-b783-d14d689ed458.pdf": {
+   "kind": "pr",
+   "date": "2025-02-07",
+   "title": "Q3 FY25 Press Release",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "222126ca-8a8f-493e-9072-14256d67ba3b.pdf": {
+   "kind": "pr",
+   "date": "2024-12-11",
+   "title": "Press release Dec 2024",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "ced843cc-f117-4335-8fd1-6b7f54503481.pdf": {
+   "kind": "ip",
+   "date": "2025-08-14",
+   "title": "Q1 FY26 Investor Presentation",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "cb51dc01-5a10-476e-9520-c21e98676ece.pdf": {
+   "kind": "ip",
+   "date": "2025-05-28",
+   "title": "Q4 FY25 Investor Presentation",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "5dcc6a19-4b15-4172-b7b3-66a5e31561dd.pdf": {
+   "kind": "ip",
+   "date": "2026-11-06",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "77d3cb8e-d33a-48bb-9890-c79b8079b37f.pdf": {
+   "kind": "ip",
+   "date": "2025-11-11",
+   "title": "Q2 FY26 Investor Presentation",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "a3808d47-a3bb-47d2-aedc-1806aef355a0.pdf": {
+   "kind": "ip",
+   "date": "2026-02-03",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "8ab8a3c8-f527-4434-90e6-09362cdcd434.pdf": {
+   "kind": "ip",
+   "date": "2026-07-28",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  },
+  "ca4892ec-4f33-4244-98c0-c4b20c1cafe2.pdf": {
+   "kind": "ip",
+   "date": "2026-05-11",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-03",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Order Book",
+   "unit": "INR Cr",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20241231": 750.0,
+    "20260630": 800.0,
+    "20260930": 900.0
+   },
+   "src": {
+    "q:20241231": [
+     "ae1e8aea-7cb1-4cc7-b783-d14d689ed458.pdf",
+     2,
+     "total open order book to Rs 750 Cr (doc period)",
+     "750"
+    ],
+    "q:20260930": [
+     "5dcc6a19-4b15-4172-b7b3-66a5e31561dd.pdf",
+     14,
+     "Order book of Rs 900 Cr as on 30 September 2026",
+     "900"
+    ],
+    "q:20260630": [
+     "8ab8a3c8-f527-4434-90e6-09362cdcd434.pdf",
+     13,
+     "Rs 800 Cr order book as on 30 June 2026",
+     "800"
+    ]
+   }
+  },
+  {
+   "name": "Bids Submitted",
+   "unit": "INR Cr",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260630": 350.0
+   },
+   "src": {
+    "q:20260630": [
+     "8ab8a3c8-f527-4434-90e6-09362cdcd434.pdf",
+     6,
+     "Rs 350 crore of bids submitted during the quarter (doc period)",
+     "350"
+    ]
+   }
+  },
+  {
+   "name": "Order Inflow",
+   "unit": "INR Cr",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260630": 240.0
+   },
+   "src": {
+    "q:20260630": [
+     "8ab8a3c8-f527-4434-90e6-09362cdcd434.pdf",
+     6,
+     "Rs 240 crore of new purchase orders received during the quarter (doc period)",
+     "240"
+    ]
+   }
+  },
+  {
+   "name": "Overall Site Quality Score",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260630": 99.75
+   },
+   "src": {
+    "q:20260630": [
+     "8ab8a3c8-f527-4434-90e6-09362cdcd434.pdf",
+     7,
+     "During Q1 FY27 ... overall site quality score of 99.75%",
+     "99.75"
+    ]
+   }
+  },
+  {
+   "name": "Strategic Agreements Value",
+   "unit": "INR Cr",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20241231": 2800.0
+   },
+   "src": {
+    "q:20241231": [
+     "ae1e8aea-7cb1-4cc7-b783-d14d689ed458.pdf",
+     2,
+     "strategic agreements to Rs 2800 Cr (doc period)",
+     "2800"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260630",
+     3000.0,
+     null,
+     "drop_q",
+     "WRONG_ROW: page says Rs 3,000 Cr strategic \"opportunities\", not strategic agreements",
+     "2026-12-03"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-03"
+}
