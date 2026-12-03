@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-03",
+ "asof": "2026-12-03",
+ "run_started": "2026-12-03 19:37 IST",
+ "run_finished": "2026-12-03 20:29 IST",
+ "mode": "scheduled cloud routine",
+ "universe": 1201,
+ "govt_lane": "DID NOT RUN - a failure, not a zero. govt.py was run and every one of its four PIB fetches was refused at the agent proxy (measured 19:38 IST: 'Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)' for www.pib.gov.in/allRel.aspx). It left docs/ideas/govt.json untouched, as designed. govt_history.json's unread queue is now EIGHT dates long - 26, 27, 28, 29, 30 November and 1, 2, 3 December - and the last day PIB was actually read is 2026-11-25. The committed govt.json is the ideas-feeds Action's build of 2026-11-27 18:57 IST (38 releases scanned, 0 kept, 0 unmapped, dropped: 30 no decision verb / 5 too small / 2 backgrounder / 1 noise). Whether any decision above the Rs 1,000 cr outlay floor was announced on those eight days is UNKNOWN. The only component that can reach PIB is the ideas-feeds GitHub Action, and it has now failed to land a commit for four consecutive trading days - see data_problems, this is the run's headline finding.",
+ "commodity_lane": "NOTHING PUBLISHED, and not because the signals are weak but because not one of them rests on a price bearing a current date. All five builders were run here; four were refused outright at the proxy. spot.py fetched 0 commodities (westmetall.com and markets.businessinsider.com both 403) and left spot.json/spot_series.json unchanged, so the global spot panel still carries spot_date 2026-11-27 - FOUR trading days old (30-Nov, 1, 2, 3-Dec missing), past the three-day line the routine's own instructions set. minsteel.py could not list steel.gov.in (403) and kept the committed Mumbai series, which still ends with the JUNE 2026 report. wpi.py could not reach eaindustry.nic.in (403), so the WPI panel still ends 2026-04 - SEVEN months stale. trade.py could not reach tradestat.commerce.gov.in (403), so the HS trade panel still ends 2026-09. india_spot.py ran with 9 of its 12 sources FAILED, every one a proxy 403 (metalbook, ibja, rubber, chinimandi sugar, ppac fuel, guidechem, cai, spices, tradingeconomics); only the three needing no blocked host worked - nmdc 2 rows and moil 1 row off BSE, minsteel 3 rows off the committed file. It appended ZERO history rows: the newest dated Indian print in india_spot_history.csv is still 2026-11-27. india_history.json.gz WAS rebuilt (276 series, 82,378 dated points), so the page's click-through charts are intact - it did NOT print 'NOT rebuilt'. signals.py then rebuilt from the committed panels at 19:47 IST: 53 groups, 42 at strength >= 1.5 up or <= -2.0 down, led by WPI Crude Petroleum 3m +85.6% (10.70), WPI Silver 12m +152.4% (10.16) and HS 3902 polypropylene import unit price 3m +196.2% (10.00). The crude row is a worked example of why none of this was publishable: its 'up' strength comes from a WPI reading seven months old, while the fresher spot leg in the SAME row shows Brent -16.7% over a month and sits at the 25th percentile of its 52-week range. No `high_since` verdict was quoted anywhere in this run, and no window across an NMDC royalty/DMF basis change was quoted. One thing measured rather than assumed: NMDC has NOT stopped filing and the reader is not broken - BSE's own list for scrip 526371 from 01-Sep to 03-Dec returns ROWCNT 25 rows containing exactly ONE price letter, 'Prices Of Iron Ore W.E.F. 09.09.2026', so the administered price has genuinely been held for nearly three months at lump Rs 5,400/t and fines Rs 4,500/t (basis: excludes royalty, DMF and NMET).",
+ "filing_lane": "SEVEN candidates at score >= 4 on a 524-filing BSE day, read complete (BSE's own ROWCNT 524, not capped, read 19:47 IST). Three carried a filing; all three were opened; NONE published. Four were pure price moves and were watch-listed, not researched, per the playbook. The scan's SELFTEST deserves a note because it failed twice before it passed: the first two scan runs printed 'SELFTEST FAIL - OCCL 30-Sep-2026 anti-dumping duty raise, generic subject: got []'. The cause was not BSE and not the parser - PyMuPDF was missing when the first run started (pip had installed it into python3.13's site-packages while python3 here is 3.11), orderbook.pdf_text CACHES an empty string on failure, and the poisoned cache entry then made every later run fail the same test. Deleting the one empty file in scripts/ideas/_cache/ob_text/ and re-running gave 'scan SELFTEST PASS', and the committed scan file is from that clean run. Worth carrying into the runbook: a text cache that stores failures as empty strings turns a transient missing dependency into a permanent wrong answer.",
+ "orderbook_lane": "NOTHING PUBLISHED and NO NEW CANDIDATE EXISTED. orderbook_signals.json carried the 02-Dec build, so orderbook.py --refresh was run here; it finished at 20:04 IST having read 5 days of whole-market lists and 666 documents and added ZERO new readings, leaving 477 signal rows. Every NSE leg failed (proxy 403 on the 29-Nov, 30-Nov, 1, 2, 3-Dec equity and SME day lists), so nothing NSE-only could be discovered today. The yoy_pct >= 50 set is 51 rows, unchanged, and all 51 are already in orderbook_jumps.json - matched on key, BSE code, NSE symbol and ISIN - so step 4a had no unpublished candidate and step 4a-ii had no row to check. No row changed verdict, and none was due for re-check because no company filed a newer order book.",
+ "orderbook_jumps_table": "NO ROW ADDED, ledger stays at 62 rows, NO PENDING BACKLOG: all 51 signal rows with yoy_pct >= 50 were already present, re-checked against the file rebuilt at 20:04 IST this run rather than against yesterday's copy. ob_tracker.py was then run and re-priced the whole table: 43 rows tracked, 0 carried forward stale, built 2026-12-03 20:18 IST.",
+ "orderwins_lane": "NOTHING PUBLISHED, but ONE new flag arrived and was checked, and it is a MISREAD at both ends. order_wins.py was re-run here (its NSE legs failed with the same proxy 403s, so today's additions are BSE-sourced only): 5 days of day lists, 21 order-win letters read, 21 wins added, signals rebuilt at 20:07 IST - 131 companies with wins since their last stated order book, 22 at >= 0.5x, up from 19. The one not already in orderwins_verified.json was THE TATA POWER COMPANY (BSE 500400), flagged at ratio 0.601. Both documents were opened and the verdict is NOT A FLAG, now recorded as row 44. (a) The base 'order book' of Rs 639 cr as on 30-Jun-2026 is a SEGMENT figure: the 27-Jul-2026 press release - which had to be read from AttachHis because the AttachLive copy the ledger stores now returns BSE's 'The Page you are looking for has been moved' error page - carries it under Renewables, in the bullet 'Rooftop Business expands its addressable market with complete solar solutions (Solar plus Battery). The order book stands at Rs 639 crore.' The ledger's own other reading for this company is the comparable Rs 1,116 cr of 11-Nov-2025, also explicitly 'Rooftop solar ... Order book stands at Rs 1,116 crore' - so that segment book FELL 43% over the year. Tata Power's company-wide backlog is stated in neither release. (b) The Rs 384 cr 'win' of 03-Dec-2026 is not a one-time order value: it is a Letter of Award from SJVN Limited for pumped-storage service from a 330 MW / 2,640 MWh plant for 40 years, and the filing's 'Broad consideration' line reads 'Annual Fixed Charge of ~Rs 1.164 crore/MW/Year ... Total Annual Fixed Charge for 330 MW Capacity - ~Rs 384 crores' - a RECURRING ANNUAL charge, on an LOA whose PSPA SJVN will sign only after the Power Sale Agreement is signed with the buying entities. Adding an annual tariff to a rooftop-segment order book is not a like-for-like sum. Tata Power's market cap is also far above the Rs 200-7,500 cr window, so the row could not have become a card on any reading.",
+ "candidates_considered": [
+  {
+   "ticker": "BLUECLOUDS",
+   "scrip": "539607",
+   "mcap_cr": 1431.7,
+   "score": 7,
+   "signals": "ORDER + DISCLOSE + VOL 6.7x, +1.0% today, median turnover Rs 83.9 lakh",
+   "verdict": "REJECTED on the playbook's own rule - the order has NO NUMBER. Filing opened and read in full: a GeM supply order dated 01-Dec-2026 from 'A State Government agency' (name withheld for confidentiality) for three AI platforms - Social Media Intelligence, Dark Web Search and Threat Intelligence, Digital Evidence Management - with installation in 10 days from supply. Against 'Size of the order' the company wrote 'The commercial value of the order is confidential and is not being disclosed. It will be furnished to the Exchanges if required.' With no value there is no sizing against a trailing year of sales, which is the one order test the 2026-09-22 study (runbook 144c) found predictive. The company also states it was the L1 bidder, i.e. this is a bid outcome, not incremental disclosed revenue."
+  },
+  {
+   "ticker": "NIBE",
+   "scrip": "535136",
+   "mcap_cr": 1863.9,
+   "score": 4,
+   "signals": "ORDER (misclassified), -0.2% today",
+   "verdict": "REJECTED - the filing is a DENIAL, not an order. It is a Reg 30(11) rumour verification answering a Moneycontrol article of 02-Dec-2026 headlined 'NIBE shares jump 8% on report of indigenous 700-km air-launched missile development for IAF'. The company's own words: 'no such negotiations or discussions have taken place with any Government authority, agency or other entity regarding the development of the reported indigenous 700-km air-launched missile' and 'The Company has not undertaken any such project'. The scan's ORDER tag comes from the words in the quoted headline, not from anything the company won."
+  },
+  {
+   "ticker": "KWICK",
+   "scrip": "544895",
+   "mcap_cr": 247.9,
+   "score": 4,
+   "signals": "ORDER, +5.0% today, median turnover Rs 292.3 lakh",
+   "verdict": "RESEARCHED, NOT PUBLISHED - see researched[]. A real order with a real number, but ~3% of a trailing year's sales."
+  },
+  {
+   "ticker": "MOMSBELIEF",
+   "scrip": "544906",
+   "mcap_cr": 664.8,
+   "score": 4,
+   "signals": "VOL 7.5x + BREAKOUT, +9.4% today, median turnover Rs 35.5 lakh",
+   "verdict": "WATCH-LISTED, not researched - pure price move, no filing in the day's classified set."
+  },
+  {
+   "ticker": "KELENRG",
+   "scrip": "506528",
+   "mcap_cr": 1928.7,
+   "score": 4,
+   "signals": "VOL 4.6x + BREAKOUT, +4.7% today, median turnover Rs 90.3 lakh",
+   "verdict": "WATCH-LISTED, not researched - pure price move, no filing in the day's classified set."
+  },
+  {
+   "ticker": "ARFIN",
+   "scrip": "539151",
+   "mcap_cr": 1838.2,
+   "score": 4,
+   "signals": "VOL 3.6x + BREAKOUT, +7.5% today, median turnover Rs 41.5 lakh",
+   "verdict": "WATCH-LISTED, not researched - pure price move, no filing in the day's classified set."
+  },
+  {
+   "ticker": "SONA",
+   "scrip": "544938",
+   "mcap_cr": 784.8,
+   "score": 4,
+   "signals": "VOL 3.6x + BREAKOUT, +2.4% today, median turnover Rs 30.9 lakh",
+   "verdict": "WATCH-LISTED, not researched - pure price move, no filing in the day's classified set."
+  }
+ ],
+ "signals_considered": "42 groups at strength >= 1.5 up or <= -2.0 down were read with their sources, and all 42 were rejected on currency, not on size. The groups that had an unpublished small cap in the band at all were: sulphuric acid (DMCC 598 cr) on WPI Sulphuric Acid 1m +20.9%; zinc and lead (NILE 356 cr) on WPI Zinc Concentrate 12m +65.8%; dye intermediates (AKSHARCHEM 264 cr, SHREEPUSHK 1,527 cr - BODALCHEM and BHAGERIA are already cards) on the HS 29222160 h-acid export unit price 1m +42.9%; caustic soda (LORDSCHLO 375, PUNJABCHEM 1,043, DCW 1,398, DENORA 338, TGVSL 1,281) on WPI Caustic Soda 1m +9.6%; tea (MCLEODRUSS 424, JAYSREETEA 229, ANDREWYU 1,103) on WPI Tea 1m +9.3%; paper (ANDHRAPAP 1,267, SESHAPAPER 1,300) on the HS 4707 import unit price 3m +46.2%; and sugar (DHAMPURSUG 1,250) on spot sugar 1w +11.8%. Every one of those '1m' and '1w' moves is historical, not current: the WPI rows are the April 2026 index, the trade rows are September 2026 customs data, and the sugar spot print is dated 2026-11-27. The playbook also says to treat a lone 1-month trade jump as noise, which disposes of the h-acid and paper rows on their own terms. Nothing was published and no name was added to commodity_map.json, because adding a name requires reading an exposure document against a move that is actually happening.",
+ "govt_considered": [],
+ "researched": [
+  {
+   "ticker": "KWICK",
+   "name": "Kwick Forensic Solutions Ltd",
+   "scrip": "544895",
+   "mcap_cr": 247.9,
+   "lane": "filing",
+   "published": false,
+   "verdict": "NOT PUBLISHED - the order is ~3% of a trailing year's sales and the business is short-cycle, so a single order of this size is ordinary course rather than a trigger.",
+   "evidence": "Trigger read in full: 03-Dec-2026 Reg 30 filing, THREE orders from the Director General of Police, Mumbai, Maharashtra, 'valued together at INR 3.46 crores (including GST)' - Rs 2.57 cr cyber hardware, Rs 0.40 cr and Rs 0.49 cr cyber software - each to be executed within 60 days, i.e. by 31-Jan-2027. Sizing against sales, which is the test runbook 144c found predictive: from the half-year results filed 13-Nov-2026 (Rs in lakhs), H1 FY27 revenue Rs 4,373.88 lakh = Rs 43.74 cr, H1 FY26 Rs 4,057.14 lakh = Rs 40.57 cr, FY26 audited Rs 10,571.28 lakh = Rs 105.71 cr; so TTM revenue = 105.71 + 43.74 - 40.57 = Rs 108.88 cr. The order is 3.2% of that including GST, about 2.7% excluding it - the under-10%-of-sales bucket, which reached 2x within two years 21.4% of the time against 35.7% for the 25-50% bucket. It is also not a rare filer: three order announcements in four weeks (05-Nov, 27-Nov, 03-Dec), though the company only listed on 03-Sep-2026 so a two-year count cannot be formed. Growth does not carry it either: H1 FY27 revenue +7.8% YoY (well under the 30% the playbook wants), PAT Rs 610.78 lakh vs Rs 473.46 lakh = +29.0%, EBITDA Rs 793.12 lakh vs Rs 678.17 lakh = +17.0%. The decisive structural fact came from the company's own 16-Nov-2026 investor presentation: 'Total Order Book / POs in Hand Rs 994.18' lakh = Rs 9.94 cr including GST, against Rs 103.34 lakh-crore... (stated as 'Total Tenders Participated Rs 10,333.59' lakh = Rs 103.34 cr). A Rs 9.94 cr book on Rs 108.88 cr of TTM sales is 0.09x - this is a short-cycle supply business whose order book is not the driver, so order filings of a few crore are the normal texture of the business, not news. Price context, not a reason either way: last close Rs 115.65, 1m -33.0%, 3m -26.6%, 52-week range Rs 107.45-236.15, median 60-day turnover Rs 284.5 lakh. Market cap Rs 247.9 cr is inside the band where 5x runs happen, which is why it was researched rather than dismissed. Announcements read_status: complete (25 filings over 240 days), so the filing list is not a truncated read.",
+   "sources": [
+    {
+     "title": "Intimation of Receipt of Order - three orders from DGP Mumbai, Rs 3.46 cr incl GST, 03-Dec-2026",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/5b963b64-b884-4a5b-bb7f-33e338d91a15.pdf"
+    },
+    {
+     "title": "Unaudited financial results for the half year ended 30-Sep-2026, filed 13-Nov-2026",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4e825720-b4f8-46ab-bd7d-99417b03fa5b.pdf"
+    },
+    {
+     "title": "Investor Presentation, filed 16-Nov-2026 (order book Rs 994.18 lakh; segment revenue bifurcation)",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9d579452-788f-49b1-bc94-dd3711b5f867.pdf"
+    },
+    {
+     "title": "Investor Presentation for Bharat Connect Conference, filed 30-Sep-2026 (FY26 segment shares)",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4e7a525d-36ad-47cc-82ca-23adea2c95ab.pdf"
+    }
+   ]
+  },
+  {
+   "ticker": "TATAPOWER",
+   "name": "The Tata Power Company Ltd",
+   "scrip": "500400",
+   "mcap_cr": null,
+   "lane": "orderwins",
+   "published": false,
+   "verdict": "NOT A FLAG - checked only because step 4a-iii requires every new flagged row to be verified; outside the Rs 200-7,500 cr band so it could never be a card. Both ends of the flag are misreads; full reasoning in orderbook_lane/orderwins_lane above and in orderwins_verified.json row 44.",
+   "evidence": "Base Rs 639 cr is the ROOFTOP SOLAR segment order book, not the company-wide total (27-Jul-2026 press release, Renewables bullet, read from AttachHis). The comparable earlier reading in our own ledger, Rs 1,116 cr at 11-Nov-2025, is also explicitly rooftop solar, so that segment book fell 43% year on year. The Rs 384 cr 'win' is the TOTAL ANNUAL FIXED CHARGE of a 40-year pumped-storage Letter of Award from SJVN (330 MW / 2,640 MWh, ~Rs 1.164 cr/MW/year, 24.61% annual cycle loss), not a one-time order value, and the PSPA is unsigned pending SJVN's Power Sale Agreement with buyers.",
+   "sources": [
+    {
+     "title": "Tata Power press release filed 27-Jul-2026 (rooftop order book Rs 639 cr)",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/bb9a9c29-5d5c-40ac-85e4-3bf60a3e61ad.pdf"
+    },
+    {
+     "title": "Reg 30 disclosure, Letter of Award from SJVN for 330 MW / 2,640 MWh pumped storage, 03-Dec-2026",
+     "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/49e445be-fd95-46c1-9b24-b502b2dec1ae.pdf"
+    }
+   ]
+  }
+ ],
+ "x_checked": [
+  {
+   "name": "Kwick Forensic Solutions Ltd",
+   "x": "PARTLY BLOCKED. WebSearch over x.com/twitter.com works from this sandbox and returned one on-topic post (@Akash17971, x.com/Akash17971/status/2105273976901812317) describing the company across physical forensics, cyber forensics, DNA, mobile forensic vans and recurring services, and stating 'Cyber & Digital Forensics: 33% of FY26 revenue'. Reading the post body by id is NOT possible here: cdn.syndication.twimg.com is refused at the agent proxy (connect_rejected, HTTP 403), so the post text is only as the search result rendered it and no quotation is taken from it. NEW VERIFIED POINT: the 33% figure IS confirmed against a primary document - the investor presentation filed with BSE on 30-Sep-2026 prints 'Cyber & Digital Forensics (33%)' with the note 'Revenue contribution percentages are based on the Company's total revenue and reflect the relative share of each business segment in FY26' (and Forensic Science & Physical Evidence Solutions at 37%). No post was found referring to today's DGP Mumbai order; search indexing lags a day or two, so a same-day post may simply not have surfaced - this is 'not found', not 'nothing exists'. No claim found that contradicts the filings.",
+   "valuepickr": "COULD NOT RUN - forum.valuepickr.com is unreachable from this sandbox: curl returns HTTP 000 through the proxy and WebFetch returns 'getaddrinfo ENOTFOUND forum.valuepickr.com', i.e. the host is outside this session's network allowlist. No ValuePickr thread was searched and none can be reported as absent."
+  },
+  {
+   "name": "The Tata Power Company Ltd",
+   "x": "NOT SWEPT. The row was opened only to discharge step 4a-iii's verification duty on a company outside the ideas band, and it was disqualified on its own two source documents before any research began; no card was contemplated, so no social sweep was run. Stated here rather than left blank so that 'not checked' is distinguishable from 'nothing found'.",
+   "valuepickr": "NOT SWEPT - same reason; and forum.valuepickr.com is in any case blocked from this sandbox (see above)."
+  }
+ ],
+ "published": [],
+ "note": "Zero ideas published. Lane one could not run at all (PIB blocked, eight days now unread). Lane two had no price bearing a current date to work from. Lane three put three filings on the table and each failed on its own document - one order with its value withheld, one rumour denial misread as an order, one real order worth ~3% of a year's sales. The order-book and order-wins lanes produced no new candidate and no pending backlog, and the single new order-wins flag turned out to be a segment order book compared against a recurring annual tariff. The updates sweep was the day's substantive work: 83 of 96 cards re-read against BSE and 15 updates written from documents opened in this run, including a Rs 74 cr windmill-tower order at DEE Development, a court attachment on the land under a live Veegaland project, the completion of Zelio's Rs 168 cr preferential issue, SEBI's Rule 19(2)(b) relaxation clearing the way for Tieramet to list, and a 4 MW captive-power Consent to Operate at Vraj. The run's headline is infrastructural, not an idea: the ideas-feeds GitHub Action has been killed by its own 90-minute job timeout on four consecutive trading days, so the feeds this routine is told to read as 'today's' are up to four trading days old, and nothing this sandbox cannot itself reach has been refreshed since 27 November.",
+ "data_problems": [
+  "HEADLINE - THE IDEAS-FEEDS ACTION HAS NOT LANDED A COMMIT FOR FOUR TRADING DAYS, AND TODAY'S RUN WILL DIE THE SAME WAY. Measured from the GitHub API this run: workflow 'Daily Ideas feeds' (id 366304303) runs 46428277549 (30-Nov), 46656203462 (01-Dec) and 46891362384 (02-Dec) all ended 'cancelled', and run 47115595413 (created 2026-12-03T13:25:46Z) was still 'in_progress' at the end of this routine, stuck on the same step. Root cause, read off the job's step list: step 23 'Filings queue for every idea (no filing may be missed)' - scripts/ideas/updates.py - is the step that gets cancelled, 90 minutes 21 seconds after the job starts (02-Dec: started 13:25:49Z, cancelled 14:56:10Z), which is exactly the job's `timeout-minutes: 90`. Steps 1-22 all succeed; steps 24 'Record status and guard every output', 25 and 26 'Commit the feeds' are therefore never reached, so EVERYTHING the run built is thrown away. The consequences are the other entries in this list: feeds_status.json still reads 'built 2026-11-27 19:47 IST', the global spot panel is four trading days stale, govt.json is seven days stale with eight unread PIB days behind it, and updates_queue.json is from 27-Nov. This is a repeat of a known failure: the workflow's own comment at timeout-minutes records that the limit was raised from 45 to 90 on 2026-10-26 after the scorecard and order-book ledger pushed the job past 45 and 'every run was killed before Commit the feeds, so govt.json and the other feeds froze'. The job has now outgrown 90 minutes too, and updates.py is the step that did it - it sweeps 96 cards, and the card count only grows. THIS RUN DID NOT FIX IT: the fix lives in .github/workflows/ideas-feeds.yml and/or scripts/ideas/updates.py, and this routine's prompt forbids touching anything outside docs/ideas/ and forbids editing scripts/ideas/*.py. Two candidate fixes for the owner to choose between: raise timeout-minutes, or move step 23 into its own job (or shard it) so that a slow filings queue can no longer cost the day every other feed.",
+  "updates.py CANNOT COMPLETE FROM THIS SANDBOX EITHER, AND WOULD HAVE WRITTEN NOTHING IF IT HAD. It was started and killed after ~9 minutes, by which point it had finished 2 of 96 cards: each card burns three attempts with 2/4/6-second back-offs across every NSE feed, which is minutes per card. More to the point, NSE is genuinely unreachable here - www.nseindia.com returns a 301 to www.nseindia.in and that host is refused at the proxy (connect_rejected, HTTP 403), and urllib gets 'Tunnel connection failed: 403 Forbidden' directly - so NSE_CALLS['ok'] would have been 0 and updates.py would have exited 3 at the end and left updates_queue.json untouched by design. The committed queue is from 2026-11-27 19:47 IST, NOT today, so SAID LOUDLY: THE SWEEP AS THE ROUTINE DEFINES IT IS INCOMPLETE. What was done instead, so the sweep was not simply skipped: a BSE-only queue was built in the scratchpad by calling updates.py's OWN bse_items() and bse_ca_items() readers over all 96 cards (no script in scripts/ideas/ was modified). It completed with status 'complete' and zero problems for all 83 cards that have a six-digit BSE scrip, found 26 new substantive filings, and those are the 15 updates written today. WHAT IS STILL MISSING, and it is a real gap, not a footnote: (a) the 13 NSE-only cards were not swept at all and their updates_checked was deliberately LEFT at its old date rather than stamped today - PRESSTONIC, KORE, FONEBOX, UTSSAV, GPECO, VIVIANA, ORIANA, MARINE, PARTH, SUPREMEPWR, PRIMECAB, UHTL, FRESHARA; (b) for the other 83, NSE's separate feeds (board meetings, SAST Reg 29, PIT insider trades, shareholding patterns, integrated results, annual reports, credit ratings) were not read, which is precisely the gap the Viviana 06-Oct case was about; (c) the SECOND READER did not run, so second_reader_misses and second_reader_problems are UNKNOWN for today rather than zero; (d) updates.py's SELFTEST did not get to print, so no PASS is claimed.",
+  "MSAFE's 03-Dec-2026 SAST Reg 29(2) disclosure is a 3-page scan with NO TEXT LAYER (0 characters extracted with PyMuPDF). Reg 29(2) is filed when a 5%-plus holder's stake moves by 2 percentage points or more, so the acquirer, the direction and the resulting holding are all material and all UNREAD. Recorded on the card as unknown pending a readable copy, with no number guessed; it should be re-read next run.",
+  "SUGS LLOYD's 02-Dec-2026 PIT Reg 7(2)(b) Form C is also a scan. The filing's covering letter states in words that it concerns 'the purchase of equity shares' by promoter Santosh Kumar Shah, so the DIRECTION is sourced, but the Form C table's column headings do not extract and the only holding figures that read are 1,92,500 and 1,97,500. The update therefore records unquantified promoter buying and explicitly declines to state a share count.",
+  "The BSE attachment URL stored in order_book.json for Tata Power's 27-Jul-2026 press release (AttachLive/bb9a9c29-...pdf) now returns BSE's 'The Page you are looking for has been moved' HTML error page, served as a 2-page 8 KB PDF with 959 characters of navigation text. The same id on AttachHis returns the real 6-page release (620 KB). Any reader that scores a stored AttachLive URL without checking for this error page will silently read a navigation menu as a filing; the AttachHis fallback in orderbook.pdf_text handles it only when the AttachLive fetch FAILS, not when it succeeds with an error page.",
+  "scan.py's SELFTEST failed on the first two runs of this session and the cause is a cache defect worth fixing: orderbook.pdf_text writes its result to scripts/ideas/_cache/ob_text/ unconditionally, including the empty string it returns when `import fitz` fails. PyMuPDF was absent when the first scan started (the prompt's `pip install --quiet pymupdf` installed into /usr/local/lib/python3.13/site-packages while python3 here is 3.11 - `python3 -m pip install` is the form that works), so the OCCL selftest PDF was cached as empty and every subsequent run read that empty file and failed the test identically, with PyMuPDF now present. Deleting the single zero-byte file in that directory and re-running produced 'scan SELFTEST PASS', and the committed scan/2026-12-03.json comes from that clean run. A failed extraction should not be cached as a successful empty one.",
+  "Blocked at the agent proxy from this sandbox, every one measured in this run, not assumed: www.pib.gov.in, www.nseindia.com/.in, westmetall.com, markets.businessinsider.com, eaindustry.nic.in, tradestat.commerce.gov.in, steel.gov.in, www.metalbook.com, ibjarates.com, rubberboard.gov.in, www.chinimandi.com, ppac.gov.in, www.guidechem.com, caionline.in, www.indianspices.com, tradingeconomics.com, cdn.syndication.twimg.com, forum.valuepickr.com. Reachable: api.bseindia.com and www.bseindia.com (the step-0 probe printed 200), and WebSearch. So BSE was never the problem today - everything that reads BSE worked, and everything that does not read BSE did not."
+ ]
+}
