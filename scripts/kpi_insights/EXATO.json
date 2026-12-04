@@ -1,0 +1,124 @@
+{
+ "sym": "EXATO",
+ "fy_end_month": 3,
+ "docs": {
+  "6873c00e-8574-4bd4-bcdf-6836a4351c14.pdf": {
+   "kind": "ip",
+   "date": "2026-09-03",
+   "title": "FY26 / Q1 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "7774247f-7248-4727-8d6a-0b8004505871.pdf": {
+   "kind": "ip",
+   "date": "2026-02-20",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "91ebe3d0-fc79-4588-b633-4e61cd564943.pdf": {
+   "kind": "ip",
+   "date": "2026-08-19",
+   "title": "Q1 FY27 Investor Presentation cover",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "b79505ba-dc9e-4e2c-8d1f-8df6b1ea0594.pdf": {
+   "kind": "ip",
+   "date": "2026-06-02",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "ee420375-cd76-4b2a-a387-a6bea9c9ddd5.pdf": {
+   "kind": "ip",
+   "date": "2026-11-19",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Export Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20260331": 23.5
+   },
+   "q": {
+    "20260331": 13.64
+   },
+   "src": {
+    "q:20260331": [
+     "b79505ba-dc9e-4e2c-8d1f-8df6b1ea0594.pdf",
+     23,
+     "Exports (REVENUE BIFURCATION - Q4FY26)",
+     "13.64"
+    ],
+    "y:20260331": [
+     "b79505ba-dc9e-4e2c-8d1f-8df6b1ea0594.pdf",
+     24,
+     "Exports (REVENUE BIFURCATION - FY26)",
+     "23.50"
+    ]
+   }
+  },
+  {
+   "name": "Order Book Pending Execution",
+   "unit": "INR Cr",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 329.56
+   },
+   "src": {
+    "q:20251231": [
+     "7774247f-7248-4727-8d6a-0b8004505871.pdf",
+     22,
+     "remains in the pipeline (As of 31st December 2025)",
+     "329.56"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260331",
+     379.0,
+     null,
+     "drop_q",
+     "READER FLAG: dated only by page heading (doc period)",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Total Order Book",
+   "unit": "INR Cr",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 521.5
+   },
+   "src": {
+    "q:20251231": [
+     "7774247f-7248-4727-8d6a-0b8004505871.pdf",
+     22,
+     "order book totaling (As of 31st December 2025)",
+     "521.50"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260331",
+     600.0,
+     null,
+     "drop_q",
+     "READER FLAG: dated only by page heading (doc period)",
+     "2026-12-05"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-05"
+}

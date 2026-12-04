@@ -1,0 +1,379 @@
+{
+ "sym": "PARKHOSPS",
+ "fy_end_month": 3,
+ "docs": {
+  "85920ba2-0310-4e9e-8d94-f36bcd975074.pdf": {
+   "kind": "ip",
+   "date": "2026-01-28",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf": {
+   "kind": "ip",
+   "date": "2026-01-28",
+   "title": "Q3 FY26 Investor Presentation (revised)",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf": {
+   "kind": "ip",
+   "date": "2026-05-12",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "376f4166-1055-497f-992b-8d27f24a8a32.pdf": {
+   "kind": "ip",
+   "date": "2026-08-03",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "4a668b04-b63a-47f4-8e4f-8ddc424515eb.pdf": {
+   "kind": "ip",
+   "date": "2026-11-13",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Bed Capacity",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20240331": 2900.0,
+    "20250331": 3000.0,
+    "20260331": 3610.0
+   },
+   "q": {
+    "20241231": 3000.0,
+    "20250331": 3000.0,
+    "20250930": 3250.0,
+    "20251231": 3250.0,
+    "20260331": 3610.0,
+    "20260930": 4290.0
+   },
+   "src": {
+    "q:20241231": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "Bed Capacity (9M FY25 column)",
+     "3,000"
+    ],
+    "y:20250331": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "Bed Capacity",
+     "3,000"
+    ],
+    "q:20250930": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "Bed Capacity",
+     "3,250"
+    ],
+    "q:20251231": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "Bed Capacity",
+     "3250"
+    ],
+    "y:20240331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Bed Capacity",
+     "2,900"
+    ],
+    "y:20260331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Bed Capacity",
+     "3,610"
+    ],
+    "q:20250331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Bed Capacity",
+     "3,000"
+    ],
+    "q:20260331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Bed Capacity",
+     "3,610"
+    ],
+    "q:20260930": [
+     "4a668b04-b63a-47f4-8e4f-8ddc424515eb.pdf",
+     7,
+     "Bed Capacity",
+     "4,290"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20250630",
+     3000.0,
+     null,
+     "drop_q",
+     "PAIRING: 3,000/3,610/3,960 series printed apart from Bed title; beds vs revenue (3,988..) only by elimination/arithmetic",
+     "2026-12-05"
+    ],
+    [
+     "q:20260630",
+     3960.0,
+     null,
+     "drop_q",
+     "PAIRING: 3,960 matched to Bed Capacity only by elimination/arithmetic (+32%)",
+     "2026-12-05"
+    ],
+    [
+     "y:20230331",
+     2550.0,
+     null,
+     "drop_y",
+     "PAIRING: 2,550.. series and titles printed apart (No. of beds / In Patient); matched by order/size",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Bed Occupancy",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 59.8,
+    "20250331": 61.6,
+    "20260331": 64.1
+   },
+   "q": {
+    "20250331": 59.4,
+    "20251231": 63.1,
+    "20260331": 62.5,
+    "20260930": 55.8
+   },
+   "src": {
+    "y:20240331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Occupancy %",
+     "59.8"
+    ],
+    "y:20250331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Occupancy %",
+     "61.6"
+    ],
+    "y:20260331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Occupancy %",
+     "64.1"
+    ],
+    "q:20250331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Occupancy %",
+     "59.4"
+    ],
+    "q:20251231": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Occupancy %",
+     "63.1"
+    ],
+    "q:20260331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     7,
+     "Occupancy %",
+     "62.5"
+    ],
+    "q:20260930": [
+     "4a668b04-b63a-47f4-8e4f-8ddc424515eb.pdf",
+     7,
+     "Occupancy %",
+     "55.8"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20250630",
+     67.8,
+     null,
+     "drop_q",
+     "PAIRING: 67.8% line belongs to the unlabelled 3,000 chart; occupancy only by elimination",
+     "2026-12-05"
+    ],
+    [
+     "q:20260630",
+     55.6,
+     null,
+     "drop_q",
+     "PAIRING: 55.6% line matched to Occupancy only by elimination",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "IPD Patient Volume",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20250331": 81311.0
+   },
+   "q": {
+    "20250930": 23620.0,
+    "20251231": 23645.0
+   },
+   "src": {
+    "y:20250331": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "IPD Volumes",
+     "81,311"
+    ],
+    "q:20250930": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "IPD Volumes",
+     "23,620"
+    ],
+    "q:20251231": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "IPD Volumes",
+     "23,645"
+    ]
+   }
+  },
+  {
+   "name": "OPD Patient Volume",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20250331": 637852.0
+   },
+   "q": {
+    "20250930": 200895.0,
+    "20251231": 197582.0
+   },
+   "src": {
+    "y:20250331": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "OPD Volumes",
+     "6,37,852"
+    ],
+    "q:20250930": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "OPD Volumes",
+     "2,00,895"
+    ],
+    "q:20251231": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     8,
+     "OPD Volumes",
+     "1,97,582"
+    ]
+   }
+  },
+  {
+   "name": "Super Speciality Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250630": 57.3,
+    "20260630": 61.7
+   },
+   "src": {
+    "q:20250630": [
+     "376f4166-1055-497f-992b-8d27f24a8a32.pdf",
+     12,
+     "Super Speciality Mix",
+     "57.3"
+    ],
+    "q:20260630": [
+     "376f4166-1055-497f-992b-8d27f24a8a32.pdf",
+     12,
+     "Super Speciality Mix",
+     "61.7"
+    ]
+   }
+  },
+  {
+   "name": "Doctors",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260331": 968.0
+   },
+   "src": {
+    "q:20260331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     15,
+     "Doctors (doc period)",
+     "968"
+    ]
+   }
+  },
+  {
+   "name": "ICU Beds",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 870.0
+   },
+   "src": {
+    "q:20250930": [
+     "9a123bb2-201c-4cc8-859c-9836d068cd86.pdf",
+     12,
+     "3,250 bed capacity (including 870 ICU beds), footnote 3: As of September 30, 202",
+     "870"
+    ]
+   }
+  },
+  {
+   "name": "Nurses",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260331": 2215.0
+   },
+   "src": {
+    "q:20260331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     15,
+     "Nurses (doc period)",
+     "2,215"
+    ]
+   }
+  },
+  {
+   "name": "Total Workforce (on-roll)",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260331": 6223.0
+   },
+   "src": {
+    "q:20260331": [
+     "4580c8c3-1ff4-4020-8a65-cadb3460e5ef.pdf",
+     15,
+     "Total Workforce (On Roll Employees - as of 31.03.26)",
+     "6,223"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-05"
+}
