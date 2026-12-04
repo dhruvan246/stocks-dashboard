@@ -1,0 +1,346 @@
+{
+ "sym": "GKENERGY",
+ "fy_end_month": 3,
+ "docs": {
+  "f81e3c77-1436-4221-93a7-3bb0be0648d3.pdf": {
+   "kind": "ip",
+   "date": "2025-10-14",
+   "title": "Q1 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "ca2f8493-b6f3-43fa-bdc4-5b281308e570.pdf": {
+   "kind": "ip",
+   "date": "2025-11-17",
+   "title": "Q2 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "18d89680-32c8-4e76-a645-6287c88d6b68.pdf": {
+   "kind": "ip",
+   "date": "2026-02-16",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "3a05fafb-374f-48e0-89f0-e16a4b455759.pdf": {
+   "kind": "ip",
+   "date": "2026-05-13",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "1fb068b8-6d69-4fb5-a2d7-702282b772a1.pdf": {
+   "kind": "ip",
+   "date": "2026-08-07",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "12816e3d-8a45-467f-81d5-c7487f0ef070.pdf": {
+   "kind": "ip",
+   "date": "2026-10-29",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Systems Installed",
+   "unit": "count",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250630": 10827.0,
+    "20250930": 13675.0,
+    "20251231": 19053.0,
+    "20260331": 17018.0,
+    "20260630": 24118.0,
+    "20260930": 19391.0
+   },
+   "src": {
+    "q:20260331": [
+     "3a05fafb-374f-48e0-89f0-e16a4b455759.pdf",
+     9,
+     "Systems Installed",
+     "17,018"
+    ],
+    "q:20251231": [
+     "3a05fafb-374f-48e0-89f0-e16a4b455759.pdf",
+     9,
+     "Systems Installed",
+     "19,053"
+    ],
+    "q:20260630": [
+     "1fb068b8-6d69-4fb5-a2d7-702282b772a1.pdf",
+     11,
+     "Systems Installed",
+     "24,118"
+    ],
+    "q:20250630": [
+     "1fb068b8-6d69-4fb5-a2d7-702282b772a1.pdf",
+     11,
+     "Systems Installed",
+     "10,827"
+    ],
+    "q:20260930": [
+     "12816e3d-8a45-467f-81d5-c7487f0ef070.pdf",
+     13,
+     "Systems Installed",
+     "19,391"
+    ],
+    "q:20250930": [
+     "12816e3d-8a45-467f-81d5-c7487f0ef070.pdf",
+     13,
+     "Systems Installed",
+     "13,675"
+    ]
+   },
+   "latest": {
+    "q:20260331": "2026-08-07",
+    "q:20260630": "2026-10-29"
+   },
+   "fixed": [
+    [
+     "q:20250331",
+     14797.0,
+     null,
+     "drop_q",
+     "READER FLAG: 45,655 vs solar pump systems 45,544 for same year",
+     "2026-12-04"
+    ],
+    [
+     "y:20200331",
+     45655.0,
+     null,
+     "drop_y",
+     "WRONG_PERIOD: p11 45,655 is FY 2025 column, key says y:20200331",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Solar Pump Systems Installed",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20230331": 10787.0,
+    "20240331": 16293.0,
+    "20250331": 45544.0
+   },
+   "q": {
+    "20240630": 5425.0,
+    "20250630": 10827.0
+   },
+   "src": {
+    "y:20250331": [
+     "f81e3c77-1436-4221-93a7-3bb0be0648d3.pdf",
+     5,
+     "Installed 45,544 pumps in FY 25",
+     "45,544"
+    ],
+    "q:20240630": [
+     "f81e3c77-1436-4221-93a7-3bb0be0648d3.pdf",
+     9,
+     "No. of solar pumps installed",
+     "5,425"
+    ],
+    "q:20250630": [
+     "f81e3c77-1436-4221-93a7-3bb0be0648d3.pdf",
+     9,
+     "No. of solar pumps installed",
+     "10,827"
+    ],
+    "y:20230331": [
+     "ca2f8493-b6f3-43fa-bdc4-5b281308e570.pdf",
+     5,
+     "Number of Pumps",
+     "10,787"
+    ],
+    "y:20240331": [
+     "ca2f8493-b6f3-43fa-bdc4-5b281308e570.pdf",
+     5,
+     "Number of Pumps",
+     "16,293"
+    ]
+   },
+   "latest": {
+    "y:20250331": "2026-02-16",
+    "y:20230331": "2026-02-16",
+    "y:20240331": "2026-02-16",
+    "q:20250930": "2026-02-16"
+   },
+   "fixed": [
+    [
+     "q:20241231",
+     14496.0,
+     null,
+     "drop_q",
+     "PAIRING: p23 values 14,496/18,909 but labels read Q3 FY26, Q3 FY25; order set only by growth % / other deck",
+     "2026-12-04"
+    ],
+    [
+     "q:20251231",
+     18909.0,
+     null,
+     "drop_q",
+     "PAIRING: p23 labels Q3 FY26 then Q3 FY25 against 14,496, 18,909; pairing only by arithmetic",
+     "2026-12-04"
+    ],
+    [
+     "q:20240930",
+     10826.0,
+     null,
+     "drop_q",
+     "PAIRING: p16 values 10,826/13,675 but labels read Q2FY26, Q2FY25; order set only by growth % / other deck",
+     "2026-12-04"
+    ],
+    [
+     "q:20250930",
+     13675.0,
+     null,
+     "drop_q",
+     "PAIRING: p16 labels Q2FY26 then Q2FY25 against 10,826, 13,675; pairing only by arithmetic",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Renewable Capacity Installed",
+   "unit": "MW",
+   "kind": "flow",
+   "y": {
+    "20260331": 276.0
+   },
+   "q": {
+    "20260630": 109.0,
+    "20260930": 84.0
+   },
+   "src": {
+    "q:20260630": [
+     "1fb068b8-6d69-4fb5-a2d7-702282b772a1.pdf",
+     4,
+     "MW Installed",
+     "109"
+    ],
+    "q:20260930": [
+     "12816e3d-8a45-467f-81d5-c7487f0ef070.pdf",
+     6,
+     "MW Installed",
+     "84"
+    ],
+    "y:20260331": [
+     "12816e3d-8a45-467f-81d5-c7487f0ef070.pdf",
+     5,
+     "Commissioned in FY26",
+     "276"
+    ]
+   },
+   "latest": {
+    "y:20200331": "2026-08-07"
+   },
+   "fixed": [
+    [
+     "y:20200331",
+     276.0,
+     null,
+     "drop_y",
+     "WRONG_PERIOD: p5 276 MW is 'during FY 2026', key says y:20200331",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Order Book",
+   "unit": "INR Cr",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 863.98,
+    "20251231": 803.24
+   },
+   "src": {
+    "q:20250930": [
+     "ca2f8493-b6f3-43fa-bdc4-5b281308e570.pdf",
+     4,
+     "Order Book as at 30th September 2025",
+     "863.98"
+    ],
+    "q:20251231": [
+     "18d89680-32c8-4e76-a645-6287c88d6b68.pdf",
+     4,
+     "Order Book as at 31 December 2025",
+     "803.24"
+    ]
+   }
+  },
+  {
+   "name": "Rooftop Order Book Capacity",
+   "unit": "MW",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 4.04,
+    "20251231": 3.55
+   },
+   "src": {
+    "q:20250930": [
+     "ca2f8493-b6f3-43fa-bdc4-5b281308e570.pdf",
+     4,
+     "rooftop order book (MW) as at 30th September 2025",
+     "4.04"
+    ],
+    "q:20251231": [
+     "18d89680-32c8-4e76-a645-6287c88d6b68.pdf",
+     4,
+     "rooftop order book (MW) as at 31 December 2025",
+     "3.55"
+    ]
+   }
+  },
+  {
+   "name": "Solar Pump Order Book (pumps)",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 36444.0,
+    "20251231": 33067.0
+   },
+   "src": {
+    "q:20250930": [
+     "ca2f8493-b6f3-43fa-bdc4-5b281308e570.pdf",
+     4,
+     "Solar powered pump systems order book (pumps) as at 30th September 2025",
+     "36,444"
+    ],
+    "q:20251231": [
+     "18d89680-32c8-4e76-a645-6287c88d6b68.pdf",
+     4,
+     "Solar powered pump systems order book (pumps) as at 31 December 2025",
+     "33,067"
+    ]
+   }
+  },
+  {
+   "name": "Cumulative Renewable Capacity Installed",
+   "unit": "MW",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 726.0
+   },
+   "src": {
+    "q:20260630": [
+     "1fb068b8-6d69-4fb5-a2d7-702282b772a1.pdf",
+     3,
+     "Capacity Installed (As on June 30, 2026)",
+     "726"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-04"
+}

@@ -1,0 +1,363 @@
+{
+ "sym": "SAATVIKGL",
+ "fy_end_month": 3,
+ "docs": {
+  "5df27f98-16da-4f39-819a-c0ceab090c1f.pdf": {
+   "kind": "ip",
+   "date": "2025-10-09",
+   "title": "Q1 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "d9b4e18b-8948-47c8-bb44-11727aaf058a.pdf": {
+   "kind": "ip",
+   "date": "2025-11-06",
+   "title": "Q2 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "6ba50812-af97-4a4b-9fcc-d63110ba65e2.pdf": {
+   "kind": "ip",
+   "date": "2026-02-04",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "92c5732a-59e9-42b8-929a-f30172285eb3.pdf": {
+   "kind": "ip",
+   "date": "2026-05-20",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "8c65c20c-884e-4aa3-b232-ffa86e152904.pdf": {
+   "kind": "ip",
+   "date": "2026-08-14",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "dcb62600-7d69-4e31-a3b2-cb9fcfcc5a8f.pdf": {
+   "kind": "ip",
+   "date": "2026-11-05",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Module Production",
+   "unit": "MW",
+   "kind": "flow",
+   "y": {
+    "20230331": 249.0,
+    "20240331": 501.0,
+    "20250331": 1459.0,
+    "20260331": 3162.0
+   },
+   "q": {
+    "20240930": 314.0,
+    "20241231": 361.0,
+    "20250930": 792.0,
+    "20251231": 759.0,
+    "20260331": 935.0,
+    "20260930": 658.0
+   },
+   "src": {
+    "q:20240930": [
+     "d9b4e18b-8948-47c8-bb44-11727aaf058a.pdf",
+     20,
+     "Production (in MW)",
+     "314"
+    ],
+    "q:20250930": [
+     "d9b4e18b-8948-47c8-bb44-11727aaf058a.pdf",
+     20,
+     "Production (in MW)",
+     "792"
+    ],
+    "q:20241231": [
+     "6ba50812-af97-4a4b-9fcc-d63110ba65e2.pdf",
+     13,
+     "Production (in MW)",
+     "361"
+    ],
+    "q:20251231": [
+     "6ba50812-af97-4a4b-9fcc-d63110ba65e2.pdf",
+     13,
+     "Production (in MW)",
+     "759"
+    ],
+    "y:20230331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Production (MW) FY 22-23",
+     "249"
+    ],
+    "y:20240331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Production (MW) FY 23-24",
+     "501"
+    ],
+    "y:20250331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Production (MW) FY 24-25",
+     "1,459"
+    ],
+    "y:20260331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Production (MW) FY 25-26",
+     "3,162"
+    ],
+    "q:20260331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     6,
+     "Total production during the quarter (Q4 FY26)",
+     "935"
+    ],
+    "q:20260930": [
+     "dcb62600-7d69-4e31-a3b2-cb9fcfcc5a8f.pdf",
+     17,
+     "Module Production Q2 FY27",
+     "658"
+    ]
+   },
+   "latest": {
+    "q:20250930": "2026-11-05"
+   },
+   "fixed": [
+    [
+     "q:20250630",
+     685.0,
+     null,
+     "drop_q",
+     "READER FLAG: paired by chart layout only",
+     "2026-12-04"
+    ],
+    [
+     "q:20260630",
+     408.0,
+     null,
+     "drop_q",
+     "PAIRING: p18 pairs 685/408 and 579/334 not tied to Production vs Sales on page; only by H1 arithmetic",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Module Sales Volume",
+   "unit": "MW",
+   "kind": "flow",
+   "y": {
+    "20230331": 243.0,
+    "20240331": 459.0,
+    "20250331": 1389.0,
+    "20260331": 3138.0
+   },
+   "q": {
+    "20260331": 1050.0,
+    "20260930": 640.0
+   },
+   "src": {
+    "y:20230331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Sales (MW) FY 22-23",
+     "243"
+    ],
+    "y:20240331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Sales (MW) FY 23-24",
+     "459"
+    ],
+    "y:20250331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Sales (MW) FY 24-25",
+     "1,389"
+    ],
+    "y:20260331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     16,
+     "Sales (MW) FY 25-26",
+     "3,138"
+    ],
+    "q:20260331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     6,
+     "Total sales during the quarter (Q4 FY26)",
+     "1,050"
+    ],
+    "q:20260930": [
+     "dcb62600-7d69-4e31-a3b2-cb9fcfcc5a8f.pdf",
+     17,
+     "Module Sales Q2 FY27",
+     "640"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20250630",
+     579.0,
+     null,
+     "drop_q",
+     "READER FLAG: paired by chart layout only",
+     "2026-12-04"
+    ],
+    [
+     "q:20260630",
+     334.0,
+     null,
+     "drop_q",
+     "PAIRING: p18 334 vs 408 series identity (Sales vs Production) not shown on page",
+     "2026-12-04"
+    ],
+    [
+     "q:20250930",
+     538.0,
+     null,
+     "drop_q",
+     "PAIRING: p25 header order Sales, Production but first pair is 792/658 (production); 538 tied to Sales only by elimination",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Confirmed Order Book (Solar PV Modules)",
+   "unit": "GW",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250630": 4.05,
+    "20250930": 4.68,
+    "20251231": 5.05,
+    "20260331": 5.89,
+    "20260930": 6.68
+   },
+   "src": {
+    "q:20250630": [
+     "5df27f98-16da-4f39-819a-c0ceab090c1f.pdf",
+     23,
+     "Current Order Book of Solar PV Modules (As on June 25)",
+     "4.05"
+    ],
+    "q:20250930": [
+     "d9b4e18b-8948-47c8-bb44-11727aaf058a.pdf",
+     20,
+     "Strong Order book (As on 30th Sep 2025)",
+     "4.68"
+    ],
+    "q:20251231": [
+     "6ba50812-af97-4a4b-9fcc-d63110ba65e2.pdf",
+     13,
+     "Strong Order book (As on Dec 2025)",
+     "5.05"
+    ],
+    "q:20260331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     19,
+     "Strong Order Book As on Mar 2026 - Confirmed order book",
+     "5.89"
+    ],
+    "q:20260930": [
+     "dcb62600-7d69-4e31-a3b2-cb9fcfcc5a8f.pdf",
+     16,
+     "closed the first half with a confirmed order book",
+     "6.68"
+    ]
+   }
+  },
+  {
+   "name": "Module Manufacturing Capacity",
+   "unit": "GW",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 4.8,
+    "20251231": 4.8
+   },
+   "src": {
+    "q:20250930": [
+     "d9b4e18b-8948-47c8-bb44-11727aaf058a.pdf",
+     26,
+     "Current module capacity as on Sept 30, 2025",
+     "4.8"
+    ],
+    "q:20251231": [
+     "6ba50812-af97-4a4b-9fcc-d63110ba65e2.pdf",
+     20,
+     "Current module capacity as on Dec 31, 2025",
+     "4.8"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260331",
+     4.8,
+     null,
+     "drop_q",
+     "READER FLAG: dated only by page as-on line, less certain",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Effective Capacity Utilization",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20260331": 84.07
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "92c5732a-59e9-42b8-929a-f30172285eb3.pdf",
+     19,
+     "Effective Capacity Utilization FY26 average",
+     "84.07"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20240930",
+     87.56,
+     null,
+     "drop_q",
+     "READER FLAG: paired by chart layout only",
+     "2026-12-04"
+    ],
+    [
+     "q:20250930",
+     83.1,
+     null,
+     "drop_q",
+     "READER FLAG: paired by chart layout only",
+     "2026-12-04"
+    ],
+    [
+     "q:20241231",
+     82.66,
+     null,
+     "drop_q",
+     "PAIRING: p13 six utilization %s (82.66,81.00,75.9,81.88,110,164) mixed with growth %s; no column tie",
+     "2026-12-04"
+    ],
+    [
+     "q:20251231",
+     81.0,
+     null,
+     "drop_q",
+     "PAIRING: p13 81.00% cannot be tied to Q3FY26 from the jumbled % list",
+     "2026-12-04"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-04"
+}
