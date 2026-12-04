@@ -1,0 +1,306 @@
+{
+ "sym": "BALPHARMA",
+ "fy_end_month": 3,
+ "docs": {
+  "33a2de1f-7216-4511-8419-86a185bf3928.pdf": {
+   "kind": "pr",
+   "date": "2021-07-01",
+   "title": "FY21 press release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "36f4118b-eab4-4876-93f9-fcf3721c65a4.pdf": {
+   "kind": "pr",
+   "date": "2021-08-10",
+   "title": "Q1 FY22 press release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "06e067f3-9dd3-4454-baf4-a5b703c008c9.pdf": {
+   "kind": "pr",
+   "date": "2022-08-12",
+   "title": "Q1 FY23 press release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "d36cbf38-c162-4ab0-8aa6-ef2998f1be41.pdf": {
+   "kind": "pr",
+   "date": "2022-02-11",
+   "title": "Q3 & 9M FY22 press release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "a564c797-d646-4ce9-8f23-5f267ae67309.pdf": {
+   "kind": "pr",
+   "date": "2022-05-31",
+   "title": "Q4 & FY22 press release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "df94d915-88b3-4a36-b618-498c2be93920.pdf": {
+   "kind": "pr",
+   "date": "2022-11-16",
+   "title": "Q2 & H1 FY23 press release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "25d93a79-e12d-405b-bc0f-b6b1e2a02d68.pdf": {
+   "kind": "ip",
+   "date": "2023-02-08",
+   "title": "Q3 & 9M FY23 press release and investor presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "4561806c-b55c-4560-aaec-2d919e9d735e.pdf": {
+   "kind": "ip",
+   "date": "2022-09-07",
+   "title": "Q1 FY23 Investor Presentation (revised)",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "a9ffac35-8f79-45a2-b88b-9a88e106e075.pdf": {
+   "kind": "ip",
+   "date": "2022-09-06",
+   "title": "Q1 FY23 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "API Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20210331": 53.0,
+    "20220331": 57.0
+   },
+   "q": {
+    "20210930": 54.89,
+    "20211231": 59.29,
+    "20220630": 44.0,
+    "20220930": 49.83,
+    "20221231": 52.16
+   },
+   "src": {
+    "q:20220630": [
+     "06e067f3-9dd3-4454-baf4-a5b703c008c9.pdf",
+     3,
+     "share of API in total revenue",
+     "44"
+    ],
+    "y:20220331": [
+     "a564c797-d646-4ce9-8f23-5f267ae67309.pdf",
+     2,
+     "Share of API in total revenue",
+     "57"
+    ],
+    "y:20210331": [
+     "a564c797-d646-4ce9-8f23-5f267ae67309.pdf",
+     2,
+     "Share of API in total revenue",
+     "53"
+    ],
+    "q:20220930": [
+     "df94d915-88b3-4a36-b618-498c2be93920.pdf",
+     3,
+     "share of API in total revenue",
+     "49.83"
+    ],
+    "q:20210930": [
+     "df94d915-88b3-4a36-b618-498c2be93920.pdf",
+     3,
+     "share of API in total revenue",
+     "54.89"
+    ],
+    "q:20221231": [
+     "25d93a79-e12d-405b-bc0f-b6b1e2a02d68.pdf",
+     3,
+     "share of API in total revenue",
+     "52.16"
+    ],
+    "q:20211231": [
+     "25d93a79-e12d-405b-bc0f-b6b1e2a02d68.pdf",
+     3,
+     "share of API in total revenue",
+     "59.29"
+    ]
+   },
+   "latest": {
+    "y:20210331": "2022-09-07",
+    "y:20220331": "2022-09-07",
+    "y:20200331": "2022-09-07"
+   },
+   "fixed": [
+    [
+     "q:20200630",
+     49.0,
+     null,
+     "drop_q",
+     "READER FLAG: consolidated basis while other quarters mix standalone/consolidated (basis break)",
+     "2026-12-05"
+    ],
+    [
+     "y:20200331",
+     43.0,
+     null,
+     "drop_y",
+     "PAIRING: stacked API/Formulations chart: series identity only by legend order",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Formulations Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20210630": 37.0,
+    "20210930": 45.11,
+    "20211231": 40.71,
+    "20220630": 56.0,
+    "20220930": 50.17,
+    "20221231": 47.84
+   },
+   "src": {
+    "q:20220630": [
+     "06e067f3-9dd3-4454-baf4-a5b703c008c9.pdf",
+     3,
+     "share of formulations in total revenue",
+     "56"
+    ],
+    "q:20210630": [
+     "06e067f3-9dd3-4454-baf4-a5b703c008c9.pdf",
+     3,
+     "share of formulations in total revenue",
+     "37"
+    ],
+    "q:20220930": [
+     "df94d915-88b3-4a36-b618-498c2be93920.pdf",
+     3,
+     "share of formulations in total revenue",
+     "50.17"
+    ],
+    "q:20210930": [
+     "df94d915-88b3-4a36-b618-498c2be93920.pdf",
+     3,
+     "share of formulations in total revenue",
+     "45.11"
+    ],
+    "q:20221231": [
+     "25d93a79-e12d-405b-bc0f-b6b1e2a02d68.pdf",
+     3,
+     "share of formulations in total revenue",
+     "47.84"
+    ],
+    "q:20211231": [
+     "25d93a79-e12d-405b-bc0f-b6b1e2a02d68.pdf",
+     3,
+     "share of formulations in total revenue",
+     "40.71"
+    ]
+   },
+   "latest": {
+    "y:20200331": "2022-09-07",
+    "y:20210331": "2022-09-07",
+    "y:20220331": "2022-09-07"
+   },
+   "fixed": [
+    [
+     "y:20200331",
+     57.0,
+     null,
+     "drop_y",
+     "PAIRING: stacked API/Formulations chart: series identity only by legend order",
+     "2026-12-05"
+    ],
+    [
+     "y:20210331",
+     47.0,
+     null,
+     "drop_y",
+     "PAIRING: stacked API/Formulations chart: series identity only by legend order",
+     "2026-12-05"
+    ],
+    [
+     "y:20220331",
+     43.0,
+     null,
+     "drop_y",
+     "PAIRING: stacked API/Formulations chart: series identity only by legend order",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "API Order Book",
+   "unit": "INR Mn",
+   "kind": "level",
+   "y": {
+    "20220331": 300.0
+   },
+   "q": {
+    "20211231": 300.0,
+    "20220630": 370.0
+   },
+   "src": {
+    "q:20220630": [
+     "06e067f3-9dd3-4454-baf4-a5b703c008c9.pdf",
+     3,
+     "total Order book for APIs as on Q1FY23",
+     "370"
+    ],
+    "q:20211231": [
+     "d36cbf38-c162-4ab0-8aa6-ef2998f1be41.pdf",
+     3,
+     "Total Order book for API's as on 9MFY22",
+     "300"
+    ],
+    "y:20220331": [
+     "a564c797-d646-4ce9-8f23-5f267ae67309.pdf",
+     3,
+     "Total Order book for API's as on FY22",
+     "300"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20210630",
+     350.0,
+     null,
+     "drop_q",
+     "READER FLAG: sentence undated; dated only by page header",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Formulations (FDF) Order Book",
+   "unit": "INR Mn",
+   "kind": "level",
+   "y": {
+    "20220331": 400.0
+   },
+   "q": {
+    "20211231": 340.0
+   },
+   "src": {
+    "q:20211231": [
+     "d36cbf38-c162-4ab0-8aa6-ef2998f1be41.pdf",
+     3,
+     "Order book for FDF as on 9MFY22",
+     "340"
+    ],
+    "y:20220331": [
+     "a564c797-d646-4ce9-8f23-5f267ae67309.pdf",
+     3,
+     "Order book for FDF as on FY22",
+     "400"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-05"
+}
