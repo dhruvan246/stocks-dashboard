@@ -1,0 +1,346 @@
+{
+ "sym": "TCC",
+ "fy_end_month": 3,
+ "docs": {
+  "62e6a0ff-6da2-4e44-b4f0-636d1549ce5d.pdf": {
+   "kind": "ip",
+   "date": "2026-02-13",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf": {
+   "kind": "ip",
+   "date": "2026-05-23",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "6188906c-33c8-47c9-9439-a38e27d0a643.pdf": {
+   "kind": "ip",
+   "date": "2026-07-31",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "ff2461f7-8a53-40e3-a14a-ca54aafdb458.pdf": {
+   "kind": "ip",
+   "date": "2026-11-04",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Pepperfry NPS",
+   "unit": "score",
+   "kind": "flow",
+   "y": {
+    "20260331": 66.0
+   },
+   "q": {
+    "20250630": 64.6,
+    "20260331": 69.0,
+    "20260630": 66.4,
+    "20260930": 68.0
+   },
+   "src": {
+    "y:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "NPS",
+     "66"
+    ],
+    "q:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "NPS",
+     "69"
+    ],
+    "q:20260630": [
+     "6188906c-33c8-47c9-9439-a38e27d0a643.pdf",
+     14,
+     "NPS",
+     "66.4"
+    ],
+    "q:20250630": [
+     "ff2461f7-8a53-40e3-a14a-ca54aafdb458.pdf",
+     10,
+     "NPS",
+     "64.6"
+    ],
+    "q:20260930": [
+     "ff2461f7-8a53-40e3-a14a-ca54aafdb458.pdf",
+     10,
+     "NPS",
+     "68.0"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-07-31",
+    "q:20260630": "2026-11-04"
+   }
+  },
+  {
+   "name": "Pepperfry Organic Traffic Share",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20260331": 8.8
+   },
+   "q": {
+    "20260331": 9.9,
+    "20260630": 11.1
+   },
+   "src": {
+    "y:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Organic Traffic %",
+     "8.8"
+    ],
+    "q:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Organic Traffic %",
+     "9.9"
+    ],
+    "q:20260630": [
+     "6188906c-33c8-47c9-9439-a38e27d0a643.pdf",
+     14,
+     "Organic traffic",
+     "11.1"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-07-31"
+   }
+  },
+  {
+   "name": "Pepperfry Repeat Buyers Share of Orders",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250630": 69.05,
+    "20260630": 65.5,
+    "20260930": 68.36
+   },
+   "src": {
+    "q:20250630": [
+     "ff2461f7-8a53-40e3-a14a-ca54aafdb458.pdf",
+     10,
+     "Repeat Buyers",
+     "69.05"
+    ],
+    "q:20260630": [
+     "ff2461f7-8a53-40e3-a14a-ca54aafdb458.pdf",
+     10,
+     "Repeat Buyers",
+     "65.50"
+    ],
+    "q:20260930": [
+     "ff2461f7-8a53-40e3-a14a-ca54aafdb458.pdf",
+     10,
+     "Repeat Buyers",
+     "68.36"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260331",
+     64.1,
+     null,
+     "drop_q",
+     "READER FLAG: decks conflict (67.2 vs 39.8)",
+     "2026-12-05"
+    ],
+    [
+     "y:20260331",
+     67.2,
+     null,
+     "drop_y",
+     "READER FLAG: decks conflict (67.2 vs 39.8)",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Pepperfry Sellers Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 928.0
+   },
+   "q": {
+    "20260331": 703.0,
+    "20260630": 753.0
+   },
+   "src": {
+    "y:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Sellers Count",
+     "928"
+    ],
+    "q:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Sellers Count",
+     "703"
+    ],
+    "q:20260630": [
+     "6188906c-33c8-47c9-9439-a38e27d0a643.pdf",
+     14,
+     "Sellers count",
+     "753"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-07-31"
+   }
+  },
+  {
+   "name": "Pepperfry Footfalls",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20260331": 81917.0
+   },
+   "q": {
+    "20260331": 19560.0
+   },
+   "src": {
+    "y:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Footfalls",
+     "81,917"
+    ],
+    "q:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Footfalls",
+     "19,560"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-07-31"
+   },
+   "fixed": [
+    [
+     "q:20260630",
+     19858.0,
+     null,
+     "drop_q",
+     "PAIRING: 11 labels then 22 values (last pairs visibly jumbled, repeat buyers 39.8%); 19,858 = Q1 FY27 footfalls only by row order",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Pepperfry House Brand Contribution",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20260331": 39.8
+   },
+   "q": {
+    "20260331": 39.4
+   },
+   "src": {
+    "y:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "House Brand Contribution [Private Labels]",
+     "39.8"
+    ],
+    "q:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "House Brand Contribution [Private Labels]",
+     "39.4"
+    ]
+   }
+  },
+  {
+   "name": "Pepperfry Quantity Sold",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20260331": 574582.0
+   },
+   "q": {
+    "20260331": 142996.0
+   },
+   "src": {
+    "y:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Quantity Sold",
+     "5,74,582"
+    ],
+    "q:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Quantity Sold",
+     "1,42,996"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-07-31"
+   },
+   "fixed": [
+    [
+     "q:20260630",
+     145200.0,
+     null,
+     "drop_q",
+     "PAIRING: 1,45,200 tied to Quantity sold Q1 FY27 only by row order in jumbled label/value list",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Pepperfry Sessions",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20260331": 91867259.0
+   },
+   "q": {
+    "20260331": 18777206.0
+   },
+   "src": {
+    "y:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Sessions",
+     "9,18,67,259"
+    ],
+    "q:20260331": [
+     "3754006f-70a6-4617-a8fd-3f0125e4484b.pdf",
+     35,
+     "Sessions",
+     "1,87,77,206"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-07-31"
+   },
+   "fixed": [
+    [
+     "q:20260630",
+     18270206.0,
+     null,
+     "drop_q",
+     "PAIRING: 1,82,70,206 tied to Sessions Q1 FY27 only by row order in jumbled label/value list",
+     "2026-12-05"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-05"
+}
