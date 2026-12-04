@@ -1,0 +1,312 @@
+{
+ "sym": "ARSSBL",
+ "fy_end_month": 3,
+ "docs": {
+  "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf": {
+   "kind": "ip",
+   "date": "2026-04-14",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf": {
+   "kind": "ip",
+   "date": "2026-01-14",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  },
+  "559bc860-d55c-4083-af70-14a84f43421c.pdf": {
+   "kind": "ip",
+   "date": "2025-10-19",
+   "title": "Q2 FY26 Investor Presentation",
+   "read": "2026-12-04",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Assets under Custody",
+   "unit": "Rs. Mn",
+   "kind": "level",
+   "y": {
+    "20240331": 538845.0,
+    "20250331": 813685.0
+   },
+   "q": {
+    "20241231": 716214.0,
+    "20250930": 1019607.0,
+    "20251231": 1057727.0,
+    "20260331": 944155.3
+   },
+   "src": {
+    "y:20240331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     8,
+     "AUC FY24",
+     "5,38,845"
+    ],
+    "y:20250331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     8,
+     "AUC FY25",
+     "8,13,685"
+    ],
+    "q:20260331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     5,
+     "Assets under Custody (Snapshot as of March 31, 2026)",
+     "9,44,155.3"
+    ],
+    "q:20241231": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     8,
+     "AUC Q3FY25",
+     "7,16,214"
+    ],
+    "q:20250930": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     8,
+     "AUC Q2FY26",
+     "10,19,607"
+    ],
+    "q:20251231": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     8,
+     "AUC Q3FY26",
+     "10,57,727"
+    ]
+   }
+  },
+  {
+   "name": "MTF Book",
+   "unit": "Rs. Mn",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20241231": 8429.0,
+    "20250331": 6855.0,
+    "20250630": 8614.0,
+    "20250930": 10845.0,
+    "20260331": 11019.3
+   },
+   "src": {
+    "q:20250331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     11,
+     "Margin Trade Book Q4FY25",
+     "6,855"
+    ],
+    "q:20250630": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     11,
+     "Margin Trade Book Q1FY26",
+     "8,614"
+    ],
+    "q:20250930": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     11,
+     "Margin Trade Book Q2FY26",
+     "10,845"
+    ],
+    "q:20260331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     5,
+     "MTF Book (Snapshot as of March 31, 2026)",
+     "11,019.3"
+    ],
+    "q:20241231": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     11,
+     "Margin Trade Book Q3FY25",
+     "8,429"
+    ]
+   },
+   "latest": {
+    "q:20250930": "2026-04-14"
+   },
+   "fixed": [
+    [
+     "q:20251231",
+     12316.7,
+     null,
+     "drop_q",
+     "PAIRING: snapshot tiles jumbled (value-label order breaks at Total Revenue); 12,316.7 vs MTF Book not fixed on page",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Authorized Persons",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250630": 1203.0,
+    "20250930": 1250.0,
+    "20251231": 1243.0,
+    "20260331": 1085.0
+   },
+   "src": {
+    "q:20260331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     10,
+     "1,085 Authorized Persons (As of Mar 31, 2026)",
+     "1,085"
+    ],
+    "q:20251231": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     10,
+     "Network of 1,243 Authorized Persons (As of Dec 31, 2025)",
+     "1,243"
+    ],
+    "q:20250630": [
+     "559bc860-d55c-4083-af70-14a84f43421c.pdf",
+     10,
+     "#of Auth. Persons Q1FY26",
+     "1,203"
+    ],
+    "q:20250930": [
+     "559bc860-d55c-4083-af70-14a84f43421c.pdf",
+     10,
+     "#of Auth. Persons Q2FY26",
+     "1,250"
+    ]
+   }
+  },
+  {
+   "name": "Branch Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 97.0,
+    "20260331": 98.0
+   },
+   "src": {
+    "q:20260331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     10,
+     "Network of 98 branches (As of Mar 31, 2026)",
+     "98"
+    ],
+    "q:20251231": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     10,
+     "Network of 97 branches (As of Dec 31, 2025)",
+     "97"
+    ]
+   }
+  },
+  {
+   "name": "Total Clients",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 992531.0,
+    "20260331": 999186.0
+   },
+   "src": {
+    "q:20260331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     5,
+     "Total Clients (Snapshot as of March 31, 2026)",
+     "9,99,186"
+    ],
+    "q:20251231": [
+     "c7ae11df-5689-4fdd-a918-cca71313f7bc.pdf",
+     5,
+     "# of Total Clients (Q3FY26 Performance Snapshot)",
+     "992,531"
+    ]
+   }
+  },
+  {
+   "name": "Active Clients (Total)",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 149849.0
+   },
+   "src": {
+    "q:20250930": [
+     "559bc860-d55c-4083-af70-14a84f43421c.pdf",
+     5,
+     "# of Active Clients (Q2FY26 Performance Snapshot)",
+     "149,849"
+    ]
+   },
+   "latest": {
+    "q:20250930": "2026-01-14"
+   },
+   "fixed": [
+    [
+     "q:20251231",
+     158601.0,
+     null,
+     "drop_q",
+     "PAIRING: Total vs Active clients chart; 1,58,601 tied to Active (not Total) only by legend/size",
+     "2026-12-04"
+    ]
+   ]
+  },
+  {
+   "name": "Assets under Distribution",
+   "unit": "Rs. Mn",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260331": 77876.2
+   },
+   "src": {
+    "q:20260331": [
+     "520a02df-27bd-4fc6-8f59-a184e33ccf33.pdf",
+     5,
+     "Assets under Distribution (Snapshot as of March 31, 2026)",
+     "77,876.2"
+    ]
+   },
+   "latest": {
+    "q:20251231": "2026-04-14"
+   },
+   "fixed": [
+    [
+     "q:20250331",
+     64598.0,
+     null,
+     "drop_q",
+     "PAIRING: AUD chart values 64,598/83,688/77,876 have no own period axis; periods borrowed from MF/PMS chart",
+     "2026-12-04"
+    ],
+    [
+     "q:20251231",
+     83688.0,
+     null,
+     "drop_q",
+     "PAIRING: AUD values 63,357/77,364/83,688 have no own period axis; periods borrowed from other charts",
+     "2026-12-04"
+    ],
+    [
+     "q:20241231",
+     63357.0,
+     null,
+     "drop_q",
+     "PAIRING: AUD series has no own period axis; 63,357 tied to Q3FY25 by borrowed axis",
+     "2026-12-04"
+    ],
+    [
+     "q:20250930",
+     77364.0,
+     null,
+     "drop_q",
+     "PAIRING: AUD series has no own period axis; 77,364 tied to Q2FY26 by borrowed axis",
+     "2026-12-04"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-04"
+}
