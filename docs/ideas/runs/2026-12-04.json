@@ -1,0 +1,354 @@
+{
+ "date": "2026-12-04",
+ "asof": "2026-12-04",
+ "run_started": "2026-12-04 19:36 IST",
+ "run_finished": "2026-12-04 20:45 IST",
+ "mode": "scheduled cloud routine",
+ "universe": 1208,
+ "candidates_considered": [
+  {
+   "ticker": "GTV",
+   "scrip": "539479",
+   "mcap_cr": 229.7,
+   "score": 6,
+   "signals": "ORDER + VOL 7.2x, +4.4% today, median turnover Rs 30.1 lakh",
+   "verdict": "RESEARCHED, NOT PUBLISHED - a real order, the right size against sales, and a RELATED PARTY on the company's own admission. See researched[]."
+  },
+  {
+   "ticker": "GKENERGY",
+   "scrip": "544525",
+   "mcap_cr": 1909.3,
+   "score": 6,
+   "signals": "ORDER + VOL 4.1x, +0.1% today",
+   "verdict": "ALREADY PUBLISHED (card 2026-10-29) - researched for sizing and logged as an UPDATE, not a new idea. Rs 117.96 cr incl GST = 5.6% of a trailing year's sales and the ninth order-win filing in two years (the serial-bidder bucket: 2x 17.3%, 5x never). Neutral."
+  },
+  {
+   "ticker": "BRGIL",
+   "scrip": "544335",
+   "mcap_cr": 520.1,
+   "score": 6,
+   "signals": "ORDER + BREAKOUT, -0.4% today",
+   "verdict": "ALREADY PUBLISHED (card 2026-11-05) - logged as an UPDATE. The NHAI headline is an Annual Potential Collection of Rs 35.19 cr but the tenure is 90 days and the stated total contract collection is Rs 9.25 cr = 0.9% of a trailing year's sales. Neutral."
+  },
+  {
+   "ticker": "SUSAN",
+   "scrip": "544793",
+   "mcap_cr": 391.9,
+   "score": 4,
+   "signals": "ORDER, -2.5% today, median turnover Rs 205.9 lakh",
+   "verdict": "ALREADY PUBLISHED (card 2026-11-19) - researched in full and logged as a GOOD update. Rs 49.54 cr incl GST of HT cables, +24.4% on the 18-Nov order book and its first order-win filing in the two-year window. See researched[]."
+  },
+  {
+   "ticker": "ARMANFIN",
+   "scrip": "532014",
+   "mcap_cr": 1609.2,
+   "score": 4,
+   "signals": "DISCLOSE x2 + DEAL, -0.6% today",
+   "verdict": "SKIPPED on the playbook's own list - the filings are two analyst/investor-meet intimations, a SAST Reg 29(2) disclosure and three Reg 57(1) NCD interest-payment certificates. Investor-meet intimations carry no number and SAST/insider filings are never opened."
+  },
+  {
+   "ticker": "ARFIN",
+   "scrip": "539151",
+   "mcap_cr": 1915.8,
+   "score": 4,
+   "signals": "VOL 3.6x + BREAKOUT, +4.2% today, median turnover Rs 43.4 lakh",
+   "verdict": "WATCH-LISTED, NOT RESEARCHED - a pure price/volume move with no filing on the day in either the 608-row BSE list or the NSE feed. The playbook watch-lists these rather than researching them, and the 2026-09-22 study is explicit that a volume explosion on its own is an alarm bell, not evidence (81% of 5x runs had one and so did 78% of the names that went nowhere)."
+  },
+  {
+   "ticker": "KOPRAN",
+   "scrip": "524280",
+   "mcap_cr": 1458.5,
+   "score": 4,
+   "signals": "VOL 3.2x + BREAKOUT, +3.6% today, median turnover Rs 82.7 lakh",
+   "verdict": "WATCH-LISTED, NOT RESEARCHED - price and volume only, no filing on the day."
+  },
+  {
+   "ticker": "SHELLZ",
+   "scrip": "544770",
+   "mcap_cr": 238.3,
+   "score": 4,
+   "signals": "VOL 3.0x + BREAKOUT, +5.3% today, median turnover Rs 48.3 lakh",
+   "verdict": "WATCH-LISTED, NOT RESEARCHED - price and volume only, no filing on the day."
+  },
+  {
+   "ticker": "TEMBO",
+   "scrip": "538562",
+   "mcap_cr": 940.7,
+   "score": 4,
+   "signals": "DEAL x2, -1.0% today",
+   "verdict": "SKIPPED - both filings are SEBI (SAST) Reg 31(1)/31(2) encumbrance disclosures, which scan.py's own rule never opens and which the triage list excludes."
+  },
+  {
+   "ticker": "EMMFORCE",
+   "scrip": "544031",
+   "mcap_cr": 281.1,
+   "score": 4,
+   "signals": "DISCLOSE x2 + RESULT, -2.9% today, median turnover Rs 25.6 lakh",
+   "verdict": "NOT RESEARCHED - the day's filings are a board outcome approving a Scheme of Amalgamation, the scheme document, an investor presentation and an analyst-meet intimation. A scheme of arrangement with no stated consideration, exchange ratio or revenue effect in the heading is a corporate action, not an operational trigger with a number; the playbook's triage skips it. Flagged for a later look if the scheme's valuation report is filed."
+  },
+  {
+   "ticker": "QUADFUTURE",
+   "scrip": "544281",
+   "mcap_cr": 1602.6,
+   "score": 4,
+   "signals": "DEAL x2, -0.6% today, median turnover Rs 91.8 lakh",
+   "verdict": "SKIPPED - the filings are SAST Reg 10(5) prior-intimation disclosures for an acquisition under Reg 10(1)(a), i.e. inter-se promoter transfers. Takeover-code filings are never opened."
+  },
+  {
+   "ticker": "DIAMINESQ",
+   "scrip": "500120",
+   "mcap_cr": 212.1,
+   "score": "not a scan candidate (no price/volume signal; the filing classified as a general Reg 30 disclosure)",
+   "signals": "two Reg 30 filings, 15:57 and 17:40 IST; close Rs 210.90 after an intraday high of Rs 230.00; turnover Rs 1.71 lakh",
+   "verdict": "PUBLISHED. Found by reading all 177 universe filings in the 608-row BSE day list by hand, not by the scan score - the subsidy approval carries no order, capex or rating keyword. Government of Andhra Pradesh approved a Rs 147.42 cr capital subsidy (30% of eligible fixed capital investment) on a Rs 595.66 cr Specialty Amines plant at Kakinada SEZ for a company whose market cap is Rs 212.1 cr. See researched[]."
+  }
+ ],
+ "signals_considered": "ALL 53 GROUPS READ, NOTHING PUBLISHED, AND THE REASON IS CURRENCY, NOT SIZE - for the second run in a row. signals.py was rebuilt here twice (19:47 and after the second india_spot pass) and the panels behind it are these: spot_date 2026-11-27 19:08 IST (FIVE trading days old - 30-Nov, 1, 2, 3 and 4-Dec missing, well past the three-trading-day line this routine's instructions set), wpi_month 2026-04 (the WPI index is seven months behind), trade_month 2026-09 (September customs data), india_built today but with EVERY source except nmdc and minsteel reporting FAILED - previous rows kept. The strongest groups are therefore word-for-word the ones the 27-Nov Actions build produced: WPI Crude Petroleum 3m +85.6% (strength 10.7), WPI Silver 12m +152.4% (10.16), HS 3902 polypropylene import unit price 3m +196.2% (10.0), HS 381800 silicon wafers 3m +575.3% (10.0), HS 284180 sodium tungstate export unit price smoothed yoy +449.4% (10.0), HS 27011910 coking coal export unit price 3m +107.1% (7.14), WPI Sulphuric Acid 1m +20.9% (6.97), WPI Alkyl Benzene 1m +18.1% (6.03), UK gas 1y +173.6% (5.79), containerised freight 1y +154.4% (5.15), WPI Carbon Black 1m +13.3% (4.43), WPI Zinc Concentrate 12m +65.8% (4.39), HS 29222160 h-acid export unit price 1m +42.9% (4.29). Not one of those rests on a price bearing a date in December 2026. The two sources that ARE readable from here both read BSE and both were re-read with today's curl shim: NMDC's iron-ore letters (no new revision - the series still ends at the last committed letter) and MOIL's monthly manganese-ore index (no new letter on BSE). Adding a company to commodity_map.json requires reading an exposure document against a move that is actually happening, so no name was added. The playbook's own rule - treat a lone 1-month trade jump as noise - independently disposes of the h-acid and polypropylene rows.",
+ "govt_considered": [],
+ "researched": [
+  {
+   "ticker": "DIAMINESQ",
+   "name": "Diamines & Chemicals Ltd",
+   "scrip": "500120",
+   "mcap_cr": 212.1,
+   "lane": "filing",
+   "published": true,
+   "verdict": "PUBLISHED, confidence LOW - the trigger is a hard dated government order with a four-filing trail behind it, but the funding of the project is undisclosed and the stock trades Rs 30,000 a day.",
+   "evidence": "Both of today's filings read in full (15:57 revision and 17:40 revision of it): the Industries & Commerce (P&I) Department, Government of Andhra Pradesh has approved a capital subsidy of Rs 147.42 cr, stated as 30% of Eligible Fixed Capital Investment (so eligible investment = Rs 491.4 cr), for a Specialty Amines and Chemicals plant at Kakinada SEZ built by wholly owned subsidiary DACL Fine Chem Ltd, under 'Early Bird incentives ... with an investment of Rs 595.66 crore', validity per AP Industrial Development Policy (4.0) 2024-29, subject to unspecified conditions. Three earlier filings were opened to establish that this is a project and not a press release: 29-Jun-2026 binding term sheet with Kakinada SEZ Limited for ~50 acres of freehold land at Auro Industrial Park (Rs 28 cr tranche 1 + Rs 12 cr tranche 2, valid to 30-Jun-2027, DEFINITIVE AGREEMENT STILL TO BE EXECUTED); 28-Sep-2026 transfer of senior management to the subsidiary from 1-Oct-2026; 15-Oct-2026 APPCB Consent to Establish order 469/APPCB/CTE/RO-KKD/HO/2026 at Thondandi, Kakinada district. Scale against the company: market cap Rs 212.1 cr, so the subsidy alone is 69% of it and the project 2.8x it. Against the business: the FY26 annual report states the nature of industry as ethylene amines at Vadodara, sales volume 1,162.40 MT in FY26 against 1,792.05 MT in FY25 (-35.1%) with revenue Rs 38.46 cr against Rs 71.39 cr, and a standalone net loss of Rs 11.11 cr against a Rs 4.49 cr profit; the decline is attributed to 'adverse geopolitical developments'. TTM revenue to Sep-2026 is Rs 41.14 cr and TTM PAT is -Rs 6.44 cr. Q2 FY27 alone was Rs 9.84 cr of revenue and a Rs 1.70 cr loss, worse than Q1's Rs 14.37 cr and +Rs 0.27 cr, so the recovery is not linear. THE DECISIVE UNKNOWN IS FUNDING: Rs 595.66 cr less the Rs 147.42 cr subsidy (a reimbursement against investment made, not cash up front) leaves ~Rs 448 cr against 31-Mar-2026 net worth of Rs 163.59 cr, cash of Rs 0.16 cr, other bank balances of Rs 32.58 cr and current borrowings of Rs 8.19 cr with no non-current borrowings - 2.7x net worth, and no rights issue, QIP, preferential issue or term loan for this project is announced in any filing read here. The plant's capacity in MT, its product slate and its commissioning date are stated nowhere, so no revenue model for it was built and none is implied on the card. Liquidity is the other hard limit: median 60-day turnover Rs 0.3 lakh (about Rs 30,000) against the playbook's Rs 25 lakh floor, and the Rs 212 cr market cap sits below the Rs 300 cr floor of the band where the three-year study found 5x runs. Today the stock opened Rs 211.90, touched Rs 230.00 (+9.0%) and closed Rs 210.90 - its 52-week low - on Rs 1.71 lakh across 288 trades. Red flags read and recorded: dividend cut to nil in FY26 after a long payout record; FY26 carried an expected-credit-loss provision on Trading Division receivables and an inventory revaluation to NRV; the annual report carries the Schedule V statement used when managerial remuneration is paid without adequate profits; promoter holding rose 55.34% -> 57.57% over four quarters through a preferential warrant conversion (2,69,402 shares, trading approval 12-Jun-2026) whose issue price was not read."
+  },
+  {
+   "ticker": "SUSAN",
+   "name": "Susan Electricals India Ltd",
+   "scrip": "544793",
+   "mcap_cr": 391.9,
+   "lane": "filing",
+   "published": "already published 2026-11-19; logged as an update",
+   "verdict": "UPDATE, tone GOOD - the order is real, it is in the right product, and it is the company's only order-win filing in the two-year window; but at 10.4% of a trailing year's sales ex-GST it is in the under-25% bucket, so the striking figure is the cumulative nine-week inflow, not this order.",
+   "evidence": "Filing read in full (4-Dec-2026 13:31 IST): purchase order for supply of HT Cables from 'a listed power transmission and distribution EPC company' (customer withheld), Rs 49,54,23,000 inclusive of GST, execution 'as per the purchase order', not a related-party transaction. Sizing from documents read this run: order book stated at Rs 203 cr incl GST on 18-Nov-2026 (business update filed 19-Nov) -> today's order is +24.4% on it; order book Rs 147 cr at 30-Sep-2026 and Rs 142.39 cr at 30-Jun-2026 (Q2 press release and Q1 press release); new orders Rs 148.90 cr between 1-Oct and 18-Nov of which Rs 85 cr HT/MVCC, so Rs 198.44 cr of new orders in nine weeks = 49% of a trailing year's sales. Trailing-year revenue Rs 401.75 cr = FY26 Rs 269.36 cr (investor presentation: 'Revenue grew nearly 2.6x from Rs 10,348.21 lakh in FY24 to Rs 26,935.66 lakh in FY26') + H1 FY27 Rs 202.06 cr - H1 FY26 Rs 69.67 cr (earnings press release 2-Nov-2026: revenue +190.01%, operating profit Rs 23.78 cr +160.04% at an 11.77% margin vs 13.13%, PAT Rs 13.15 cr +190.59%). H1 FY27 PAT cross-checks exactly to BSE's detailed results (Q1 Rs 6.39 cr + Q2 Rs 6.76 cr = Rs 13.15 cr). Product mix H1 FY27 from the same release: winding wire 29.10%, LT cables and conductors 47.83%, HT cables and MVCC 19.36% (from 0.75% a year earlier), others 3.71%. Capacity from the Q2 FY27 call transcript (5-Nov, filed 7-Nov): cables 7,500 -> 11,000 km already done, 16,000 km targeted with commercial production from March 2027; winding wire 3,307 -> 4,200 t done, 5,500 t planned; the CCV line, 'mandatory for most HT cable projects', was due to commission within 10 days of 2-Nov. Rarity measured, not assumed: a two-year sweep of BSE scrip 544793 in this run returns 55 filings of which exactly one - today's - is an order win; the caveat is that the company only listed on 18-Jun-2026, so the window covers about six months of listed life, and it discloses order flow through business updates rather than individual letters. Promoter capital: 7,40,000 warrants to Mrs Mahak Jain at Rs 262 (Rs 19.39 cr, 25% on allotment), ABOVE the Rs 192.75 market close, taking the promoter group 66.97% -> 68.13% on conversion, for Rs 10 cr capex + Rs 5 cr working capital + Rs 4.39 cr general corporate. Against it: the secretarial auditor resigned 21-Sep-2026 (stated reason pre-occupation; the company says no concerns were raised); management named receivables collection a top priority on the Q2 call and said receivables have grown with revenue; the Q1 call transcript misstated segment revenue shares as EBITDA margins and the company corrected it on the Q2 call; EBITDA margin is 11.77% and the company says 11.5-12% is the sustainable band; and the Q1 plan (7,500 -> 12,000 km from February 2027) was superseded by the Q2 plan (11,000 -> 16,000 km from March 2027), i.e. raised in size and pushed a month."
+  },
+  {
+   "ticker": "GTV",
+   "name": "GTV Engineering Ltd",
+   "scrip": "539479",
+   "mcap_cr": 229.7,
+   "lane": "filing",
+   "published": false,
+   "verdict": "NOT PUBLISHED - the order is the right size against sales (41.8% of a trailing year), but the company itself discloses that it is a RELATED-PARTY transaction with a common director, and the counterparty is an unlisted single-project hydro SPV. An order whose payer sits on your own board is not independent evidence of demand.",
+   "evidence": "Filing read in full (4-Dec-2026 12:59 IST): a contract from Roura Non-Conventional Energy Private Limited (RNEPL) for manufacturing, testing and supply of the Hydro-Mechanical Package - complete penstock components and gates - for the 20 MW Roura-II Hydroelectric Project in Kinnaur, Himachal Pradesh. Stated value Rs 48.68 cr excluding GST, completion by 30 October 2027. The annexure answers question 8 'Whether Promoter / Promoters Group / Group Companies have Interest in that Entity' with 'Yes (Mr. Gaurav Agrawal is a Director in GTV and RNEPL)' and question 9 'Whether the same would fall within related party transactions' with 'Yes (The transaction is in the ordinary course of business and is proposed to be taken on arm's-length basis)'. Sizing: TTM revenue to 30-Sep-2026 is Rs 116.34 cr (FY26 Rs 101.52 cr - Q1 FY26 Rs 16.50 cr - Q2 FY26 Rs 24.50 cr + Q1 FY27 Rs 29.64 cr + Q2 FY27 Rs 26.18 cr, BSE detailed results), so the order is 41.8% of a trailing year's sales - squarely the 25-50% bucket in which the 2026-09-22 study found 35.7% of filers reached 2x within two years. Rarity: a two-year BSE sweep in this run finds 158 filings including SEVEN order-type filings - six between 19-May-2025 and 29-Aug-2025 and then today, after a fifteen-month gap. Six priors puts it between the study's first-filer bucket (2x 30.4%) and its eight-plus serial-bidder bucket (2x 17.3%, 5x never). Other facts: BSE header EPS Rs 3.07, PE 4.91, PB 1.97, ROE 40.05%; promoter holding 57.88% through Jun-2026 then 61.15% at Sep-2026; bonus 2:1 and a 5:1 split in Jul-2025 and another bonus 2:1 on 7-Oct-2026; close Rs 15.07, +4.4% today on 7.2x median volume, but 1m -16.4%, 3m -32.3%, 1y -23.9% and -77.4% across the 65-day scan window on an adjusted basis; median 60-day turnover Rs 21.2 lakh, BELOW the playbook's Rs 25 lakh floor (today's Rs 30.1 lakh is the spike, not the norm). Why that combination fails the bar: the whole value of an order filing as evidence is that an arm's-length buyer has committed money, and here the buyer shares a director with the seller, so the order tells us about intra-group intent rather than about the market. It is also a single-project SPV, so execution depends on RNEPL's own funding of a 20 MW hydro scheme, which is not disclosed. An X search returned an unverified third-party post that GTV earlier acquired 35.31% of Chirchind Hydro Power Private Limited for Rs 23.52 crore through a share swap, making it a subsidiary - not matched to a filing in this run and therefore recorded as an unverified lead, but if correct it is a pattern of GTV taking positions in the hydro SPVs it then supplies, which is the thing to read the related-party notes for."
+  },
+  {
+   "ticker": "GKENERGY",
+   "name": "GK Energy Ltd",
+   "scrip": "544525",
+   "mcap_cr": 1909.3,
+   "lane": "filing",
+   "published": "already published 2026-10-29; logged as an update",
+   "verdict": "UPDATE, tone NEUTRAL - routine order flow on an empanelment the company already holds, 5.6% of a trailing year's sales, and its ninth order-win filing in two years.",
+   "evidence": "Today's filing read in full: MSEDCL Letter of Award for 5,000 off-grid DC solar PV water pumping systems of 5 HP for the whole of Maharashtra under Magel Tyala Saur Krushi Pump Yojana, Rs 117.96 cr inclusive of GST, 60-day execution, implying Rs 2.36 lakh per 5 HP pump. Two earlier filings were opened to place it: 23-Oct-2026 MSEDCL LoA for 14,000 of the same pumps at Rs 330.29 cr incl GST, and 26-Aug-2026 a Letter of Empanelment from 'a leading State Government-owned power distribution utility' at Rs 454.50 cr incl GST. So today's is the smallest of the three. TTM revenue to 30-Sep-2026 is Rs 1,786.61 cr from BSE's detailed results, so Rs 117.96 cr incl GST (about Rs 99.97 cr ex-GST) is 5.6% of a trailing year - the under-10% bucket, 2x within two years 21.4% of the time. The two-year BSE sweep returns nine order-win filings (11-Dec-2025, 24-Dec-2025, 6-May-2026, 2-Jul-2026, 5-Jul-2026, 26-Aug-2026, 21-Sep-2026, 23-Oct-2026 and today), i.e. eight priors: the serial-bidder bucket, 2x 17.3% and 5x never in three years of data. Close Rs 94.14, +0.1%. An X search corroborated the scheme's scale and the company's repeated participation in it (an amendment Letter of Empanelment for a further 10,000 pumps, and Shakti Pumps and Oswal Pumps holding parallel MSEDCL awards) - directionally consistent with the filings but not matched to one, so recorded as unverified."
+  },
+  {
+   "ticker": "BRGIL",
+   "name": "B.R.Goyal Infrastructure Ltd",
+   "scrip": "544335",
+   "mcap_cr": 520.1,
+   "lane": "filing",
+   "published": "already published 2026-11-05; logged as an update",
+   "verdict": "UPDATE, tone NEUTRAL - the headline number is an annual run-rate on a 90-day contract; the company's own stated contract collection is Rs 9.25 cr, 0.9% of a trailing year's sales.",
+   "evidence": "Filing read in full (4-Dec-2026 16:58 IST): Letter of Acceptance from NHAI to act as user-fee collection agency, via e-tender, for the Paraghat Toll Plaza in Chhattisgarh. Annual Potential Collection Rs 35.19 cr (FY 2026-27) at an accepted daily remittance of Rs 10,27,575 for a tenure of 90 days, with a total contract collection of approximately Rs 9.25 cr for that tenure. Against the Rs 1,027.90 cr of trailing-year revenue established on the card, Rs 9.25 cr is 0.9%. It is also a different business from the EPC order book the card rests on - an agency contract earning a spread on traffic over a fixed daily remittance, with no order-book value worth adding to the Rs 1,755.06 cr stated at 30-Sep-2026. Close Rs 218.30, -0.4%."
+  }
+ ],
+ "published": [
+  "2026-12-04-DIAMINESQ"
+ ],
+ "note": "ONE idea published, from a filing the scan could not see. The day's three lanes, honestly: lane one DID NOT RUN - every PIB fetch was refused at this sandbox's egress proxy and govt.json is now EIGHT days stale with NINE unread PIB days queued behind it (26-Nov to 4-Dec), so what the government announced today is unknown, not nothing. Lane two had no price bearing a December date: all 53 groups were read with their sources and rejected on currency, and the global spot panel is five trading days old. Lane three did the work - and it only did it because api.bseindia.com's Akamai edge began answering 403 to python-urllib today while serving curl 200 on the identical honest headers, which left scan.py reading the NSE fallback (68 universe rows, 23 classified, 4 candidates) until a session-local sitecustomize shim routed api.bseindia.com through curl; the re-run then read 608 of BSE's reported 610 filings for the day, classified 80 in the universe and produced 11 candidates. All 177 universe filings in that list were then read by hand, which is how the published idea was found: Diamines & Chemicals' Rs 147.42 cr Andhra Pradesh capital subsidy carries no order, capex or rating keyword and scored nothing. Of the 11 scan candidates, three carried orders and all three were opened; two of those are existing cards and became updates; the fourth order-category filing of the day, Zuari Agro Chemicals', turned out to be two Registrar of Companies adjudication ORDERS imposing penalties, not an order win. GTV Engineering was the one new name with the right order-to-sales ratio and it failed on its own annexure: the awarding company shares a director with it. The order-book lane, the confirmed-jumps table and the order-wins lane all produced NO new candidate and NO pending backlog - every one of the 51 signal rows at >= 50% yoy is already in orderbook_jumps.json and all 22 order-wins flags at >= 0.5x are already in orderwins_verified.json. The updates sweep is the day's other substantive work and it is INCOMPLETE as the routine defines it: updates.py cannot run from here because NSE is unreachable, so a BSE-only queue was built by hand for the 83 cards that have a BSE scrip (complete reads, 0 capped, 21 new filings, 11 of them worth an update) and the 13 NSE-Emerge cards were NOT swept at all and keep their old updates_checked dates.",
+ "data_problems": [
+  "HEADLINE 1 - api.bseindia.com NOW 403s PYTHON-URLLIB WHILE SERVING CURL, AND IT SILENTLY HALVED THE DAY'S FILING LANE. Measured in this run, not inferred: six consecutive urllib requests to api.bseindia.com (ComHeadernew, ListofScripData, AnnSubCategoryGetData) all returned HTTP 403 with Akamai's 'Access Denied' body (Akamai-GRN 0.f0263e17..., Reference #18.f0263e17...), while curl with scripts/bse_headers.py's identical honest header set returned 200 on every one of them, repeatedly, on the same proxy and the same egress IP. www.bseindia.com answers 200 to BOTH clients, so the filing PDFs and the bhavcopy were never affected. This is BSE's edge fingerprinting the client, not the sandbox allowlist and not rate limiting - a 403 arrived on the first try with no preceding traffic, and curl succeeded one second later. CONSEQUENCE, before it was worked around: universe.py kept its 3-Dec build (market caps a day old) and scan.py fell through to the NSE fallback, reporting 337 announcements of which 68 were universe rows, 23 classified and 4 candidates. AFTER the workaround: universe 1,208 names rebuilt from today's scrip master, 608 of BSE's reported 610 announcements read, 80 classified in the universe, 11 candidates - and the published idea came from a filing that the NSE-fallback scan never saw. THE WORKAROUND IS SESSION-LOCAL AND NOTHING IN THE REPO WAS CHANGED: a sitecustomize.py placed in a scratchpad directory and reached via PYTHONPATH wraps urllib.request.OpenerDirector.open and, for api.bseindia.com GETs only, shells out to curl with bse_headers' own headers (no browser impersonation, no Chrome UA, no sec-ch-ua, no Sec-Fetch-*). This routine's prompt forbids editing scripts/ideas/*.py and the fix belongs in scripts/bse_headers.py or scripts/ideas/bse.py, so it is left to the owner. THE LIKELY CAUSE IS WORTH THE OWNER'S TIME: urllib always sends 'Accept-Encoding: identity' and adds its own 'Connection: close' to the keep-alive header bse_headers sets, so the request carries two conflicting Connection values and no compression - and bse_headers' own docstring records that curl without --compressed used to be the thing BSE refused. Tested from curl in this run: identity, gzip and keep-alive all returned 200, so no single header reproduces it from curl and the difference is in how urllib assembles the request (header order, the duplicate Connection, HTTP/1.1 vs curl's HTTP/2). If this persists, every BSE-reading job in the repo that uses urllib is exposed, not just the ideas pipeline.",
+  "HEADLINE 2 - THE IDEAS-FEEDS ACTION HAS NOW FAILED TO LAND A COMMIT FOR FIVE TRADING DAYS, AND TODAY'S RUN DIED THE SAME WAY. Measured from the GitHub API in this run: workflow runs 46428277549 (30-Nov), 46656203462 (01-Dec), 46891362384 (02-Dec) and 47115595413 (03-Dec) all ended 'cancelled' exactly 90 minutes after start, which is the job's timeout-minutes: 90; run 47343649806 (created 2026-12-04T13:25:38Z) was watched to its end in this run and was CANCELLED at 2026-12-04T14:56:01Z, i.e. 20:26 IST, exactly 90 minutes 21 seconds after its job started - the fifth consecutive cancelled run (30-Nov, 1, 2, 3 and 4-Dec). Yesterday's run log identified the step - step 23, 'Filings queue for every idea', i.e. scripts/ideas/updates.py - and nothing has changed. Steps 24-26, which record feeds_status.json and commit, are never reached, so EVERYTHING the runner builds is thrown away. The committed feeds_status.json still reads 'built 2026-11-27 19:47 IST'. This is the second time this workflow has outgrown its timeout: the YAML's own comment records the raise from 45 to 90 minutes on 2026-10-26 for the same reason. It is also the direct cause of the stale commodity panels in this log. THIS RUN DID NOT FIX IT and could not: the fix lives in .github/workflows/ideas-feeds.yml or scripts/ideas/updates.py and this routine's prompt forbids touching either. Two options for the owner: raise timeout-minutes again, or - better, because updates.py sweeps 96 cards and the card count only grows - move that step into its own job or shard it, so a slow filings queue stops costing the day every other feed.",
+  "THE UPDATES SWEEP IS INCOMPLETE AS THE ROUTINE DEFINES IT, SAID LOUDLY. updates.py was started with --selftest and killed after about four minutes: it never printed a line, and NSE is genuinely unreachable from here - www.nseindia.com answers 301 to www.nseindia.in, which the egress proxy refuses (connect_rejected, HTTP 403, eleven such failures logged while the command ran). The committed updates_queue.json is from 2026-11-27 19:47 IST, NOT today, because the Action that builds it has not landed a commit since then (see HEADLINE 2). So neither the per-company NSE feeds nor the second reader that re-reads seven days of whole-market feeds ran, and second_reader_misses and second_reader_problems cannot be reported for today - not zero, UNKNOWN. What was done instead, so the sweep was not simply skipped: a BSE-only queue was built in the scratchpad by reading BSE's per-scrip announcement list for each card from its own updates_checked date to today, through the curl shim. Result: 83 of the 97 cards swept, every read complete against BSE's own ROWCNT (0 capped, 0 failed), 21 new filings found, 11 of them opened and written up as updates. The 13 cards with no BSE scrip - PRESSTONIC, KORE, FONEBOX, UTSSAV, GPECO, VIVIANA, ORIANA, MARINE, PARTH, SUPREMEPWR, PRIMECAB, UHTL, FRESHARA - are NSE Emerge or NSE-only and could not be swept at all; their updates_checked was deliberately left at its old value rather than stamped today, so the gap is visible on the page instead of hidden.",
+  "MSAFE's SAST Reg 29(2) disclosure of 3-Dec-2026 is STILL an image-only scan - re-downloaded and re-parsed in this run, 3 pages, 1 character extracted with PyMuPDF. Reg 29(2) fires when a 5%-plus holder's stake moves 2 percentage points or more, so the acquirer, the direction and the resulting holding are all material and all unread. Recorded on the card as unknown with no number guessed. It should be re-read next run, or taken from NSE's copy or the 31-Dec-2026 shareholding pattern.",
+  "Diamines & Chemicals' H1 FY27 results PDF (filed 28-Oct-2026) is an OCR-grade scan: the statement extracts as garbled text ('V Profit before tax /Ill-IV\\' (169.58'). Every figure used on the card was therefore taken from the FY26 annual report or from BSE's detailed-results API, with the scan used only for cross-reference. Two discrepancies worth recording: the OCR reads FY26 PAT as Rs 1,113.37 lakh where the annual report states Rs 1,111.37 lakh, and BSE's detailed-results API returns -Rs 12.52 cr for FY26 under its PAT field, which is in fact the PROFIT BEFORE TAX line - the Rs 1.41 cr difference is the deferred-tax credit. A reader taking FY26 'PAT' from the API would overstate the loss by 13%.",
+  "The BSE AttachLive URL for Fischer Medical Ventures' 4-Dec-2026 credit-rating filing (e332479c-bab7-47cc-bfef-d440fd94727b) returns BSE's 'The Page you are looking for has been moved' navigation page, served as a 2-page PDF with 958 characters of menu text and HTTP 200 - and AttachHis 404s for the same id, so the document is currently unavailable from either path. This is the same trap recorded in yesterday's log for Tata Power: an error page served as a successful 200 will be read as a filing by anything that does not check for it. A size check is not enough (the error PDF is 8 KB); the fetch loop used in this run greps the bytes for 'has been moved' before accepting a document, and that is what caught it. The rating action itself is therefore UNREAD.",
+  "Blocked at this sandbox's egress proxy, every one measured in this run rather than assumed: www.pib.gov.in (all four govt.py fetches), www.nseindia.com / www.nseindia.in, westmetall.com, markets.businessinsider.com, eaindustry.nic.in, tradestat.commerce.gov.in, steel.gov.in, www.metalbook.com, ibjarates.com, rubberboard.gov.in, www.chinimandi.com, ppac.gov.in, www.guidechem.com, caionline.in, www.indianspices.com, tradingeconomics.com, cdn.syndication.twimg.com, forum.valuepickr.com, threadreaderapp.com. Reachable: api.bseindia.com (curl only - see HEADLINE 1), www.bseindia.com (both clients), and WebSearch. Note the asymmetry against the Action: feeds_status.json's last successful probe (27-Nov) shows pib.gov.in, ibjarates.com, rubberboard.gov.in, chinimandi.com, ppac.gov.in, steel.gov.in, tradingeconomics.com, guidechem.com, caionline.in, indianspices.com and eaindustry.nic.in ALL answering 200 from a GitHub runner. So these hosts are not down - they are refused to this sandbox, and the only machine that can read them is the one whose workflow has been timing out for five trading days.",
+  "india_spot.py was run twice (once before the curl shim, once after). Both passes report: metalbook, ibja, rubber, sugar, fuel, guidechem, cai, spices and te all FAILED with previous rows kept; minsteel ok 3 rows from the committed file; nmdc 'ok, 2 rows' and moil 'ok, 1 rows' - DEGRADED on the first pass (all three BSE windows failed) and genuinely re-read on the second, with no new NMDC or MOIL letter found. 0 history rows appended either time. india_history.json.gz WAS rebuilt: 276 series, 82,378 dated points. spot.py fetched 0 commodities and left spot.json and spot_series.json untouched; minsteel.py could not list steel.gov.in and kept docs/ideas/minsteel_mumbai.json; wpi.py left wpi.json.gz untouched; trade.py --latest left docs/ideas/trade/** untouched.",
+  "BSE's announcement list for today could not be read to completion by either client. The curl read at 19:33 IST took 608 distinct rows across 13 pages against a stated ROWCNT of 608; the scan's own read at 19:46 IST took 608 of a then-stated 610, and orderbook.py's read at about 20:10 IST took 613 of 616. The gap is filings landing during the read, which BSE puts at the top of page 1 after the read has passed it - the documented behaviour, flagged as announcements_capped: true in scan/2026-12-04.json, and the counts are a floor. Nothing was cached from a capped read."
+ ],
+ "x_checked": [
+  {
+   "name": "Diamines & Chemicals Ltd",
+   "x": "SEARCHED, NOTHING FOUND ON THE COMPANY. WebSearch over x.com and twitter.com for 'Diamines and Chemicals DIAMINESQ DACL Fine Chem Kakinada capital subsidy' returned ten results and NOT ONE mentions the company - expected for a Rs 212 cr name whose median turnover is Rs 30,000 a day. What came back was location context: @AndhraNexus that Kakinada SEZ (Auro Industrial City) is 'fully EC-cleared', 5,600 acres with a 1,650-acre port area, and @ncbn (the AP Chief Minister) on AM Green's 1.5 MTPA green-ammonia project there. Neither is a fact about Diamines and neither was matched to a primary document, so both are recorded on the card under 'Claims on X not verified'. NEW VERIFIED POINTS FROM X: NONE. Post bodies could not be read at all: cdn.syndication.twimg.com is refused at the egress proxy (connect_rejected, HTTP 403, measured twice), so only the search engine's rendering was available and nothing is quoted beyond it. Search indexing lags a day or two, so a post made today about the subsidy may simply not have surfaced.",
+   "valuepickr": "NO THREAD FOUND, BY A SEARCH THAT COULD NOT USE THE FORUM'S OWN INDEX. forum.valuepickr.com is refused at the egress proxy (HTTP 000, connection rejected, measured in this run), so search.json could not be called. A WebSearch restricted to forum.valuepickr.com for the company returned threads on Marine Electricals, Transformer & Rectifier India and India Nippon Electricals and none on Diamines. Absence here is weak evidence and is recorded as such on the card."
+  },
+  {
+   "name": "Susan Electricals India Ltd",
+   "x": "SEARCHED, TWO ON-TOPIC POSTS FOUND, ONE DATAPOINT MATCHED TO A FILING. WebSearch over x.com/twitter.com for 'Susan Electricals India SUSAN order book HT cables MVCC': @nid_rockz (Shreenidhi P), x.com/nid_rockz/status/2067651541746774410, a listing-day post describing the company as adding about 60% capacity 'to 12,000 km per annum' with existing land having scope for further expansion, and quoting a 46% listing premium over a Rs 127 issue price; and @FinTaxCoach, x.com/FinTaxCoach/status/2093172217450536999, a thread on four midcap cable names' Q1 FY27 management guidance. NEW VERIFIED POINT: the '60% capacity increase to 12,000 km per annum' MATCHES the company's own Q1 FY27 press release filed BSE 14-Jul-2026, which states the expansion 'will add 4,500 Km p.a. of capacity, increasing installed capacity from 7,500 Km to 12,000 Km p.a., representing a 60% increase' - so the post is accurate, and it is also now SUPERSEDED: the Q2 call of 5-Nov-2026 states 11,000 km already achieved and 16,000 km targeted from March 2027. NOT VERIFIED: the Rs 127 issue price and the 46% listing premium, neither checked against the BSE listing notice in this run. Post bodies unreadable - cdn.syndication.twimg.com refused at the proxy - so nothing is quoted beyond the search rendering.",
+   "valuepickr": "NO DEDICATED THREAD FOUND. forum.valuepickr.com refused at the proxy, so a WebSearch restricted to that domain was used instead; it returned no thread on Susan Electricals (hits were Marine Electricals, Transformer & Rectifier and India Nippon Electricals). The card's existing valuepickr section was not rewritten."
+  },
+  {
+   "name": "GTV Engineering Ltd",
+   "x": "SEARCHED, ONE RELEVANT POST, NOT VERIFIED. WebSearch over x.com/twitter.com for 'GTV Engineering penstock hydro mechanical order Roura' found nothing on today's order. It did return @_Investor_Feed_, x.com/_Investor_Feed_/status/2036015051392631076, stating that GTV Engineering acquired a 35.31% stake in Chirchind Hydro Power Private Limited through a share swap for Rs 23.52 crore, making CHPPL a subsidiary, and describing CHPPL as operating in small-hydro generation and heavy steel fabrication. NOT MATCHED to any filing in this run, and the account carries its own accuracy disclaimer, so it is recorded as an unverified lead only - but it is the right lead to chase, because if GTV takes equity in the hydro SPVs it then supplies, today's related-party order is a pattern rather than a one-off, and the related-party notes in the annual report are where that would show. NEW VERIFIED POINTS FROM X: NONE. Post bodies unreadable (cdn.syndication.twimg.com refused at the proxy).",
+   "valuepickr": "NOT FOUND. forum.valuepickr.com refused at the proxy; no WebSearch was run against the domain for this name because the name was rejected before the sweep completed. Recorded as NOT CHECKED rather than 'nothing found'."
+  },
+  {
+   "name": "GK Energy Ltd",
+   "x": "SEARCHED, SEVERAL ON-TOPIC POSTS, NONE MATCHED TO A FILING BEYOND WHAT THE FILINGS ALREADY SAY. WebSearch for 'GK Energy GKENERGY solar pump order Maharashtra Magel Tyala' returned @Vivek_Ruparel on an amendment Letter of Empanelment from MSEDCL for a further 10,000 pumps of 3, 5 and 7.5 HP (the result's rendering puts it at about Rs 254.30 cr, or Rs 276.93 cr including GST, 60-day execution), @DhawalDoshi5 listing GK Energy at Rs 366.63 cr for 13,239 pumps alongside Oswal Pumps and Shakti Pumps under the same MSEDCL programme, and @tenderkart on an MSEDCL request for selection worth Rs 2,421 cr under Magel Tyala / PM-KUSUM B. Directionally this corroborates exactly the point the update makes - that the company draws down tranche after tranche on a standing empanelment - but NO figure from X was matched to a filing, because the specific documents those posts describe were not among the three (26-Aug, 23-Oct, 4-Dec) opened in this run. All of it is recorded as unverified. Post bodies unreadable (proxy refusal).",
+   "valuepickr": "NOT CHECKED. forum.valuepickr.com is refused at the proxy and no domain-restricted WebSearch was run for this name. Recorded as NOT CHECKED, not as 'nothing found'."
+  },
+  {
+   "name": "B.R.Goyal Infrastructure Ltd",
+   "x": "NOT SEARCHED THIS RUN. The name is an existing card and the day's filing was dismissed on its own arithmetic (0.9% of a trailing year's sales) before a social sweep would have added anything. Recorded as NOT CHECKED rather than 'nothing found'.",
+   "valuepickr": "NOT CHECKED THIS RUN, same reason."
+  }
+ ],
+ "updates_sweep": {
+  "method": "updates.py could not run (NSE unreachable from this sandbox) and the committed updates_queue.json is from 2026-11-27, so a BSE-only queue was built by hand through the curl shim: BSE's per-scrip announcement list for each card from its own updates_checked date to 2026-12-04.",
+  "cards_swept": 83,
+  "cards_not_swept": 13,
+  "queue_status": "all 83 reads complete against BSE's own ROWCNT; 0 capped, 0 failed",
+  "new_filings_found": 21,
+  "updates_written": 11,
+  "second_reader_misses": "UNKNOWN - the second reader is part of updates.py and did not run",
+  "second_reader_problems": "UNKNOWN - same reason",
+  "per_idea": [
+   {
+    "ticker": "SUSAN",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "good",
+    "guidance": "unchanged - no new call or presentation since the Q2 FY27 transcript of 7-Nov-2026"
+   },
+   {
+    "ticker": "GKENERGY",
+    "filings_read": 3,
+    "updates_added": 1,
+    "tone": "neutral",
+    "guidance": "unchanged - no new call since the Q2/H1 FY27 call of 29-Oct-2026; the two postal-ballot filings of today are routine"
+   },
+   {
+    "ticker": "BRGIL",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "neutral",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "BHAGYANGR",
+    "filings_read": 2,
+    "updates_added": 1,
+    "tone": "good",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "ZELIO",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "neutral",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "DEEDEV",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "good",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "EIEL",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "good",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "ORGANICREC",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "neutral",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "NEETUYOSHI",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "neutral",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "SHTL",
+    "filings_read": 2,
+    "updates_added": 1,
+    "tone": "neutral",
+    "guidance": "unchanged"
+   },
+   {
+    "ticker": "MSAFE",
+    "filings_read": 1,
+    "updates_added": 1,
+    "tone": "neutral",
+    "guidance": "unchanged - the filing is unreadable, see data_problems"
+   },
+   {
+    "ticker": "SHREEREF",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - analyst/investor-meet intimation only, no number"
+   },
+   {
+    "ticker": "TRISHAKT",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - newspaper publication, routine"
+   },
+   {
+    "ticker": "RECODE",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - analyst/investor-meet intimation only"
+   },
+   {
+    "ticker": "VEEGALAND",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - newspaper publication, routine"
+   },
+   {
+    "ticker": "ADMACH",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - intimation of participation in a corporate summit, routine"
+   },
+   {
+    "ticker": "EIMCOELECO",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - newspaper publication, routine"
+   }
+  ],
+  "not_swept": [
+   "PRESSTONIC",
+   "KORE",
+   "FONEBOX",
+   "UTSSAV",
+   "GPECO",
+   "VIVIANA",
+   "ORIANA",
+   "MARINE",
+   "PARTH",
+   "SUPREMEPWR",
+   "PRIMECAB",
+   "UHTL",
+   "FRESHARA"
+  ]
+ },
+ "orderbook_lane": "NOTHING PUBLISHED AND NO NEW CANDIDATE EXISTED. orderbook.py --refresh was run here through the curl shim and finished at 20:13 IST: 5 days of whole-market lists, 843 documents read, ONE new reading added (BEML, whose yoy_pct went from null to +30.9% - below the 50% line and therefore not a candidate), leaving 477 signal rows. Every NSE leg failed with proxy 403s on the 30-Nov, 1, 2, 3 and 4-Dec equity and SME day lists, so nothing NSE-only could be discovered today. The yoy_pct >= 50 set is 51 rows and ALL 51 are already in orderbook_jumps.json - matched on key, BSE code, NSE symbol and ISIN against the ledger rebuilt in this run, not against yesterday's copy - so step 4a had no unpublished candidate and orderbook_verified.json gained no row.",
+ "orderbook_jumps_table": "NO ROW ADDED, ledger stays at 62 rows, NO PENDING BACKLOG. All 51 signal rows with yoy_pct >= 50 were already present and none of the companies behind them filed a newer order book in the window read, which is the ledger's own re-check trigger. ob_tracker.py was then run to re-price the table.",
+ "orderwins_lane": "NOTHING PUBLISHED AND NO NEW FLAG. order_wins.py was re-run here (its NSE legs failed with the same proxy 403s, so today's additions are BSE-sourced only): 5 days of day lists, 16 order-win letters read, 16 wins added, signals rebuilt at 20:15 IST - 132 companies with wins since their last stated order book, 22 at >= 0.5x, unchanged in count from yesterday's 22. All 22 are already in orderwins_verified.json (44 rows), so there was nothing new to confirm against the letters. Worth noting for tomorrow: Susan Electricals' own position on this measure is Rs 49.54 cr of wins against the Rs 203 cr order book it stated on 18-Nov-2026 = 0.244x, well below the 0.5x flag, so today's order reaches the page through the filing lane rather than this one.",
+ "govt_lane": "DID NOT RUN - a failure, not a zero, and now nine days deep. govt.py was run at 19:40 IST and every one of its PIB fetches was refused at the agent proxy ('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)' for www.pib.gov.in/allRel.aspx). It left docs/ideas/govt.json untouched, as designed, and printed its unread queue: 2026-12-04, 12-03, 12-02, 12-01, 11-30, 11-29, 11-28, 11-27 and 11-26 - NINE dates, so the last day PIB was actually read is 2026-11-25. The committed govt.json is the ideas-feeds Action's build of 2026-11-27 18:57 IST (38 releases scanned, 5 opened, 0 kept, 0 unmapped), and govt_history.json now holds 36 days read with 45 releases kept. govt_considered is therefore EMPTY: not because nothing cleared the bar, but because nothing was read. The fix is not in this sandbox - a GitHub runner reached pib.gov.in with a 200 as recently as the 27-Nov probe; what is broken is the workflow that runs there (see data_problems HEADLINE 2).",
+ "commodity_lane": "NOTHING PUBLISHED, and for the same reason as yesterday: not one strong signal rests on a price bearing a current date. All five builders were run from here and four were refused outright at the proxy. spot.py fetched 0 commodities (westmetall.com and markets.businessinsider.com both 403) and left spot.json and spot_series.json unchanged, so the global panel still carries spot_date 2026-11-27 19:08 IST - FIVE trading days old. minsteel.py could not list steel.gov.in and kept the committed Mumbai series, whose latest month is unchanged. wpi.py could not reach eaindustry.nic.in and left wpi.json.gz at wpi_month 2026-04. trade.py --latest could not reach tradestat.commerce.gov.in and left the HS panel at trade_month 2026-09. india_spot.py ran twice and every one of its nine network sources failed both times (metalbook, ibja, rubber, sugar, fuel, guidechem, cai, spices, te - all 'previous rows kept'); only the two BSE-sourced series were genuinely re-read on the second pass through the curl shim, and NEITHER had a new letter: NMDC filed no iron-ore revision and MOIL no monthly letter. 0 history rows were appended; india_history.json.gz was rebuilt (276 series, 82,378 dated points), so the charts are intact even though no price moved. signals.py then produced 53 groups, read in full - see signals_considered. The honest one-line summary: the commodity lane has had no fresh Indian price since 27-Nov-2026 and the reason is a GitHub workflow that has not landed a commit in five trading days, not a market in which nothing happened.",
+ "filing_lane": "ELEVEN candidates at score >= 4 on a 608-filing BSE day, and the published idea was not one of them. The scan's own account: read at 19:46 IST, 608 rows of BSE's reported 610 (announcements_capped: true - filings landing during the read go to the top of page 1 behind the reader, so the counts are a floor), universe 1,208, 80 classified in the universe, 11 candidates. Four filings carried BSE's order category and all four were opened: Susan Electricals (Rs 49.54 cr HT cables - an existing card, now a GOOD update), GK Energy (Rs 117.96 cr MSEDCL pumps - existing card, NEUTRAL update), B.R. Goyal (NHAI toll agency, Rs 9.25 cr of contract collection - existing card, NEUTRAL update) and Zuari Agro Chemicals, whose 'Award_of_Order_Receipt_of_Order' filing turned out to be TWO Registrar of Companies ADJUDICATION ORDERS under Section 454 of the Companies Act imposing penalties of Rs 2 lakh and Rs 3 lakh on the company and Rs 50,000 each on seven present and former KMPs - a regulatory penalty mis-shelved as an order win, immaterial in amount, and a reminder that BSE's own subcategory is not a classification. GTV Engineering was the one NEW name whose order sized correctly against sales and it was rejected on its own annexure (related party, common director). Krystal Integrated Services' railway OBHS contract (Rs 17.29 cr incl GST over two years) was opened and dismissed on size. Because the scan score cannot see a filing that carries no order/capex/rating keyword, all 177 universe filings in the 608-row list were then read by hand - and that is where the day's idea came from: Diamines & Chemicals' Rs 147.42 cr Andhra Pradesh capital subsidy, filed twice (15:57 and a 17:40 revision) under the generic heading 'Revised Disclosure Regarding Government Of Andhra Pradesh', score 0. Three more hand-found filings were opened and rejected: Venus Remedies' selection for PRIP-MedTech financial assistance for VRP-034 (a real government scheme but the filing states NO amount - 'milestone-linked support' only - so there is nothing to size); JTL Defence's Rs 24.58 cr rights issue at Rs 311.40 (a fund raise, skipped under the triage rule); and Om Infra's approved sale of its entire 100% holding in wholly owned subsidiary High Terrace Realty Private Limited TO ITS OWN PROMOTER GROUP, with no consideration stated in what was read - not an operational trigger, and a related-party disposal worth watching for the price when it is disclosed. Shree Ajit Pulp and Paper's CARE A-/A2+ rating assignment was read: an assignment with no revenue expectation stated, too thin to act on. Fischer Medical Ventures' rating filing could not be read at all (see data_problems)."
+}
