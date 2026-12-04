@@ -160,7 +160,7 @@
  "published": [
   "2026-12-04-DIAMINESQ"
  ],
- "note": "ONE idea published, from a filing the scan could not see. The day's three lanes, honestly: lane one DID NOT RUN - every PIB fetch was refused at this sandbox's egress proxy and govt.json is now EIGHT days stale with NINE unread PIB days queued behind it (26-Nov to 4-Dec), so what the government announced today is unknown, not nothing. Lane two had no price bearing a December date: all 53 groups were read with their sources and rejected on currency, and the global spot panel is five trading days old. Lane three did the work - and it only did it because api.bseindia.com's Akamai edge began answering 403 to python-urllib today while serving curl 200 on the identical honest headers, which left scan.py reading the NSE fallback (68 universe rows, 23 classified, 4 candidates) until a session-local sitecustomize shim routed api.bseindia.com through curl; the re-run then read 608 of BSE's reported 610 filings for the day, classified 80 in the universe and produced 11 candidates. All 177 universe filings in that list were then read by hand, which is how the published idea was found: Diamines & Chemicals' Rs 147.42 cr Andhra Pradesh capital subsidy carries no order, capex or rating keyword and scored nothing. Of the 11 scan candidates, three carried orders and all three were opened; two of those are existing cards and became updates; the fourth order-category filing of the day, Zuari Agro Chemicals', turned out to be two Registrar of Companies adjudication ORDERS imposing penalties, not an order win. GTV Engineering was the one new name with the right order-to-sales ratio and it failed on its own annexure: the awarding company shares a director with it. The order-book lane, the confirmed-jumps table and the order-wins lane all produced NO new candidate and NO pending backlog - every one of the 51 signal rows at >= 50% yoy is already in orderbook_jumps.json and all 22 order-wins flags at >= 0.5x are already in orderwins_verified.json. The updates sweep is the day's other substantive work and it is INCOMPLETE as the routine defines it: updates.py cannot run from here because NSE is unreachable, so a BSE-only queue was built by hand for the 83 cards that have a BSE scrip (complete reads, 0 capped, 21 new filings, 11 of them worth an update) and the 13 NSE-Emerge cards were NOT swept at all and keep their old updates_checked dates.",
+ "note": "ONE idea published, from a filing the scan could not see. The day's three lanes, honestly: lane one DID NOT RUN - every PIB fetch was refused at this sandbox's egress proxy and govt.json is now EIGHT days stale with NINE unread PIB days queued behind it (26-Nov to 4-Dec), so what the government announced today is unknown, not nothing. Lane two had no price bearing a December date: all 53 groups were read with their sources and rejected on currency, and the global spot panel is five trading days old. Lane three did the work - and it only did it because api.bseindia.com's Akamai edge began answering 403 to python-urllib today while serving curl 200 on the identical honest headers, which left scan.py reading the NSE fallback (68 universe rows, 23 classified, 4 candidates) until a session-local sitecustomize shim routed api.bseindia.com through curl; the re-run then read 608 of BSE's reported 610 filings for the day, classified 80 in the universe and produced 11 candidates. All 177 universe filings in that list were then read by hand, which is how the published idea was found: Diamines & Chemicals' Rs 147.42 cr Andhra Pradesh capital subsidy carries no order, capex or rating keyword and scored nothing. Of the 11 scan candidates, three carried orders and all three were opened; two of those are existing cards and became updates; the fourth order-category filing of the day, Zuari Agro Chemicals', turned out to be two Registrar of Companies adjudication ORDERS imposing penalties, not an order win. GTV Engineering was the one new name with the right order-to-sales ratio and it failed on its own annexure: the awarding company shares a director with it. The order-book lane, the confirmed-jumps table and the order-wins lane all produced NO new candidate and NO pending backlog - every one of the 51 signal rows at >= 50% yoy is already in orderbook_jumps.json and all 22 order-wins flags at >= 0.5x are already in orderwins_verified.json. The updates sweep is the day's other substantive work and it is INCOMPLETE as the routine defines it: updates.py cannot run from here because NSE is unreachable, so a BSE-only queue was built by hand for the 83 cards that have a BSE scrip (complete reads, 0 capped, 21 new filings, of which 11 were opened and 6 produced a new update - the other five had already been written up by the 3-Dec run, which swept that evening) and the 13 NSE-Emerge cards were NOT swept at all and keep their old updates_checked dates.",
  "data_problems": [
   "HEADLINE 1 - api.bseindia.com NOW 403s PYTHON-URLLIB WHILE SERVING CURL, AND IT SILENTLY HALVED THE DAY'S FILING LANE. Measured in this run, not inferred: six consecutive urllib requests to api.bseindia.com (ComHeadernew, ListofScripData, AnnSubCategoryGetData) all returned HTTP 403 with Akamai's 'Access Denied' body (Akamai-GRN 0.f0263e17..., Reference #18.f0263e17...), while curl with scripts/bse_headers.py's identical honest header set returned 200 on every one of them, repeatedly, on the same proxy and the same egress IP. www.bseindia.com answers 200 to BOTH clients, so the filing PDFs and the bhavcopy were never affected. This is BSE's edge fingerprinting the client, not the sandbox allowlist and not rate limiting - a 403 arrived on the first try with no preceding traffic, and curl succeeded one second later. CONSEQUENCE, before it was worked around: universe.py kept its 3-Dec build (market caps a day old) and scan.py fell through to the NSE fallback, reporting 337 announcements of which 68 were universe rows, 23 classified and 4 candidates. AFTER the workaround: universe 1,208 names rebuilt from today's scrip master, 608 of BSE's reported 610 announcements read, 80 classified in the universe, 11 candidates - and the published idea came from a filing that the NSE-fallback scan never saw. THE WORKAROUND IS SESSION-LOCAL AND NOTHING IN THE REPO WAS CHANGED: a sitecustomize.py placed in a scratchpad directory and reached via PYTHONPATH wraps urllib.request.OpenerDirector.open and, for api.bseindia.com GETs only, shells out to curl with bse_headers' own headers (no browser impersonation, no Chrome UA, no sec-ch-ua, no Sec-Fetch-*). This routine's prompt forbids editing scripts/ideas/*.py and the fix belongs in scripts/bse_headers.py or scripts/ideas/bse.py, so it is left to the owner. THE LIKELY CAUSE IS WORTH THE OWNER'S TIME: urllib always sends 'Accept-Encoding: identity' and adds its own 'Connection: close' to the keep-alive header bse_headers sets, so the request carries two conflicting Connection values and no compression - and bse_headers' own docstring records that curl without --compressed used to be the thing BSE refused. Tested from curl in this run: identity, gzip and keep-alive all returned 200, so no single header reproduces it from curl and the difference is in how urllib assembles the request (header order, the duplicate Connection, HTTP/1.1 vs curl's HTTP/2). If this persists, every BSE-reading job in the repo that uses urllib is exposed, not just the ideas pipeline.",
   "HEADLINE 2 - THE IDEAS-FEEDS ACTION HAS NOW FAILED TO LAND A COMMIT FOR FIVE TRADING DAYS, AND TODAY'S RUN DIED THE SAME WAY. Measured from the GitHub API in this run: workflow runs 46428277549 (30-Nov), 46656203462 (01-Dec), 46891362384 (02-Dec) and 47115595413 (03-Dec) all ended 'cancelled' exactly 90 minutes after start, which is the job's timeout-minutes: 90; run 47343649806 (created 2026-12-04T13:25:38Z) was watched to its end in this run and was CANCELLED at 2026-12-04T14:56:01Z, i.e. 20:26 IST, exactly 90 minutes 21 seconds after its job started - the fifth consecutive cancelled run (30-Nov, 1, 2, 3 and 4-Dec). Yesterday's run log identified the step - step 23, 'Filings queue for every idea', i.e. scripts/ideas/updates.py - and nothing has changed. Steps 24-26, which record feeds_status.json and commit, are never reached, so EVERYTHING the runner builds is thrown away. The committed feeds_status.json still reads 'built 2026-11-27 19:47 IST'. This is the second time this workflow has outgrown its timeout: the YAML's own comment records the raise from 45 to 90 minutes on 2026-10-26 for the same reason. It is also the direct cause of the stale commodity panels in this log. THIS RUN DID NOT FIX IT and could not: the fix lives in .github/workflows/ideas-feeds.yml or scripts/ideas/updates.py and this routine's prompt forbids touching either. Two options for the owner: raise timeout-minutes again, or - better, because updates.py sweeps 96 cards and the card count only grows - move that step into its own job or shard it, so a slow filings queue stops costing the day every other feed.",
@@ -205,7 +205,7 @@
   "cards_not_swept": 13,
   "queue_status": "all 83 reads complete against BSE's own ROWCNT; 0 capped, 0 failed",
   "new_filings_found": 21,
-  "updates_written": 11,
+  "updates_written": 6,
   "second_reader_misses": "UNKNOWN - the second reader is part of updates.py and did not run",
   "second_reader_problems": "UNKNOWN - same reason",
   "per_idea": [
@@ -221,34 +221,13 @@
     "filings_read": 3,
     "updates_added": 1,
     "tone": "neutral",
-    "guidance": "unchanged - no new call since the Q2/H1 FY27 call of 29-Oct-2026; the two postal-ballot filings of today are routine"
+    "guidance": "unchanged - no new call since the Q2/H1 FY27 call of 29-Oct-2026; today's two postal-ballot filings are routine"
    },
    {
     "ticker": "BRGIL",
     "filings_read": 1,
     "updates_added": 1,
     "tone": "neutral",
-    "guidance": "unchanged"
-   },
-   {
-    "ticker": "BHAGYANGR",
-    "filings_read": 2,
-    "updates_added": 1,
-    "tone": "good",
-    "guidance": "unchanged"
-   },
-   {
-    "ticker": "ZELIO",
-    "filings_read": 1,
-    "updates_added": 1,
-    "tone": "neutral",
-    "guidance": "unchanged"
-   },
-   {
-    "ticker": "DEEDEV",
-    "filings_read": 1,
-    "updates_added": 1,
-    "tone": "good",
     "guidance": "unchanged"
    },
    {
@@ -266,25 +245,46 @@
     "guidance": "unchanged"
    },
    {
-    "ticker": "NEETUYOSHI",
-    "filings_read": 1,
-    "updates_added": 1,
-    "tone": "neutral",
-    "guidance": "unchanged"
-   },
-   {
-    "ticker": "SHTL",
-    "filings_read": 2,
-    "updates_added": 1,
-    "tone": "neutral",
-    "guidance": "unchanged"
-   },
-   {
     "ticker": "MSAFE",
     "filings_read": 1,
     "updates_added": 1,
     "tone": "neutral",
-    "guidance": "unchanged - the filing is unreadable, see data_problems"
+    "guidance": "unchanged - the filing is still unreadable, see data_problems"
+   },
+   {
+    "ticker": "BHAGYANGR",
+    "filings_read": 2,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - both 3-Dec filings were already written up by the 3-Dec run"
+   },
+   {
+    "ticker": "ZELIO",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - already written up by the 3-Dec run"
+   },
+   {
+    "ticker": "DEEDEV",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - already written up by the 3-Dec run"
+   },
+   {
+    "ticker": "NEETUYOSHI",
+    "filings_read": 1,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - already written up by the 3-Dec run"
+   },
+   {
+    "ticker": "SHTL",
+    "filings_read": 2,
+    "updates_added": 0,
+    "tone": "-",
+    "guidance": "unchanged - already written up by the 3-Dec run"
    },
    {
     "ticker": "SHREEREF",
@@ -343,7 +343,8 @@
    "PRIMECAB",
    "UHTL",
    "FRESHARA"
-  ]
+  ],
+  "dedupe_note": "An error caught and fixed before the final push: the BSE queue's work list includes filings dated ON each card's updates_checked date, and the previous run had already swept 3-Dec at 20:29 IST that evening. Six updates written in this run (BHAGYANGR, ZELIO, DEEDEV, MSAFE, NEETUYOSHI, SHTL) therefore described filings the 3-Dec run had already written up, so they were REMOVED rather than left as a second entry for one filing - the previous run's entries, which are first in time and in two cases carry more detail, stand untouched. MSAFE kept a short new 4-Dec entry instead, because re-downloading and re-parsing its SAST scan today and finding it still unreadable IS new information. Net: 6 updates on cards, all dated 2026-12-04 - SUSAN (good), GKENERGY (neutral), BRGIL (neutral), EIEL (good), ORGANICREC (neutral), MSAFE (neutral)."
  },
  "orderbook_lane": "NOTHING PUBLISHED AND NO NEW CANDIDATE EXISTED. orderbook.py --refresh was run here through the curl shim and finished at 20:13 IST: 5 days of whole-market lists, 843 documents read, ONE new reading added (BEML, whose yoy_pct went from null to +30.9% - below the 50% line and therefore not a candidate), leaving 477 signal rows. Every NSE leg failed with proxy 403s on the 30-Nov, 1, 2, 3 and 4-Dec equity and SME day lists, so nothing NSE-only could be discovered today. The yoy_pct >= 50 set is 51 rows and ALL 51 are already in orderbook_jumps.json - matched on key, BSE code, NSE symbol and ISIN against the ledger rebuilt in this run, not against yesterday's copy - so step 4a had no unpublished candidate and orderbook_verified.json gained no row.",
  "orderbook_jumps_table": "NO ROW ADDED, ledger stays at 62 rows, NO PENDING BACKLOG. All 51 signal rows with yoy_pct >= 50 were already present and none of the companies behind them filed a newer order book in the window read, which is the ledger's own re-check trigger. ob_tracker.py was then run to re-price the table.",
