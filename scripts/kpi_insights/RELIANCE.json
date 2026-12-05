@@ -267,6 +267,13 @@
    "title": "Q3 FY20 Results Media Release",
    "read": "2026-10-04",
    "by": "claude-session"
+  },
+  "5003250320.pdf": {
+   "kind": "ar",
+   "date": "2020-06-23",
+   "title": "Integrated Annual Report 2019-20",
+   "read": "2026-12-05",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -520,7 +527,10 @@
      "Undated on its own page (NODATE): tail A nationwide physical and digital platform serving consumers, merchants and brands Registered Customers 3",
      "2026-10-31"
     ]
-   ]
+   ],
+   "latest": {
+    "y:20200331": "2020-06-23"
+   }
   },
   {
    "name": "KG D6 Gas Production (RIL share)",
@@ -2416,9 +2426,9 @@
      "29.7"
     ],
     "y:20200331": [
-     "03315a76-1ec7-4a50-bfad-8521e14fe26a.pdf",
+     "5003250320.pdf",
      25,
-     "of retail space (doc period)",
+     "MILLION SQ. FT of retail space (doc period)",
      "28.7"
     ],
     "q:20191231": [
@@ -5344,6 +5354,30 @@
    }
   },
   {
+   "name": "Refinery Sales",
+   "unit": "MMT",
+   "kind": "flow",
+   "y": {
+    "20190331": 71.7,
+    "20200331": 72.6
+   },
+   "q": {},
+   "src": {
+    "y:20190331": [
+     "5003250320.pdf",
+     43,
+     "REFINERY SALES",
+     "71.7"
+    ],
+    "y:20200331": [
+     "5003250320.pdf",
+     43,
+     "REFINERY SALES",
+     "72.6"
+    ]
+   }
+  },
+  {
    "name": "Refinery Sales Volume",
    "unit": "MMT",
    "kind": "flow",
@@ -5426,6 +5460,23 @@
    }
   },
   {
+   "name": "Aviation Fuel Network Locations",
+   "unit": "locations",
+   "kind": "level",
+   "y": {
+    "20200331": 30.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5003250320.pdf",
+     43,
+     "locations as against 30 at the end of FY 2019-20",
+     "30"
+    ]
+   }
+  },
+  {
    "name": "Bulk Diesel Market Share",
    "unit": "%",
    "kind": "level",
@@ -5468,6 +5519,23 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Consumer Electronics Stores Opened",
+   "unit": "stores",
+   "kind": "flow",
+   "y": {
+    "20200331": 605.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5003250320.pdf",
+     25,
+     "opened 605 stores during FY 2019-20",
+     "605"
+    ]
+   }
   },
   {
    "name": "Domestic Product Marketing Volume",
@@ -5995,10 +6063,61 @@
      "1.59"
     ]
    }
+  },
+  {
+   "name": "Warehouses and Distribution Centers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20200331": 328.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5003250320.pdf",
+     25,
+     "Warehouses and DCs (doc period)",
+     "328"
+    ]
+   }
+  },
+  {
+   "name": "Warehousing Space",
+   "unit": "Million cu ft",
+   "kind": "level",
+   "y": {
+    "20200331": 310.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5003250320.pdf",
+     25,
+     "MILLION CU. FT of warehousing space (doc period)",
+     "310"
+    ]
+   }
+  },
+  {
+   "name": "resQ Service Centers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20200331": 171.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5003250320.pdf",
+     25,
+     "resQ service centers (doc period)",
+     "171"
+    ]
+   }
   }
  ],
  "held": [],
- "updated": "2026-10-31",
+ "updated": "2026-12-05",
  "catalog": [
   {
    "kind": "ip",
