@@ -1,0 +1,241 @@
+{
+ "sym": "VMSTMT",
+ "fy_end_month": 3,
+ "docs": {
+  "199d5f43-b72e-4150-aaf7-3ef9844bcc1f.pdf": {
+   "kind": "ip",
+   "date": "2026-08-18",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf": {
+   "kind": "ip",
+   "date": "2026-02-17",
+   "title": "Q3 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "1321e4e6-2040-48e6-bddc-a453e2a1c294.pdf": {
+   "kind": "pr",
+   "date": "2026-08-13",
+   "title": "Q1 FY27 Results Press Release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "38ac172a-0d23-48e9-958a-8f495d518a64.pdf": {
+   "kind": "pr",
+   "date": "2026-02-13",
+   "title": "Q3 FY26 Results Press Release",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "TMT Bars Capacity Utilization",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20230331": 80.9,
+    "20240331": 80.16,
+    "20250331": 63.03,
+    "20260331": 71.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf",
+     13,
+     "TMT Bars Utilization (%)",
+     "80.16"
+    ],
+    "y:20250331": [
+     "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf",
+     13,
+     "TMT Bars Utilization (%)",
+     "63.03"
+    ],
+    "y:20260331": [
+     "199d5f43-b72e-4150-aaf7-3ef9844bcc1f.pdf",
+     13,
+     "TMT Bars Utilization (%)",
+     "71.00"
+    ],
+    "y:20230331": [
+     "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf",
+     13,
+     "TMT Bars Utilization (%)",
+     "80.90"
+    ]
+   },
+   "latest": {
+    "y:20240331": "2026-08-18",
+    "y:20250331": "2026-08-18"
+   }
+  },
+  {
+   "name": "TMT Bars Production",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {
+    "20230331": 161807.0,
+    "20240331": 160321.0,
+    "20250331": 126065.0,
+    "20260331": 141611.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf",
+     13,
+     "TMT Bars Actual Production",
+     "1,60,321"
+    ],
+    "y:20250331": [
+     "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf",
+     13,
+     "TMT Bars Actual Production",
+     "1,26,065"
+    ],
+    "y:20260331": [
+     "199d5f43-b72e-4150-aaf7-3ef9844bcc1f.pdf",
+     13,
+     "TMT Bars Actual Production",
+     "1,41,611"
+    ],
+    "y:20230331": [
+     "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf",
+     13,
+     "TMT Bars Actual Production",
+     "1,61,807"
+    ]
+   },
+   "latest": {
+    "y:20240331": "2026-08-18",
+    "y:20250331": "2026-08-18"
+   }
+  },
+  {
+   "name": "Dealer Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 227.0,
+    "20260630": 227.0
+   },
+   "src": {
+    "q:20260630": [
+     "1321e4e6-2040-48e6-bddc-a453e2a1c294.pdf",
+     2,
+     "dealers (doc period)",
+     "227"
+    ],
+    "q:20251231": [
+     "bf9af082-3fab-4afe-a6e7-98c003e671ad.pdf",
+     5,
+     "dealers as of Dec, 2025",
+     "227"
+    ]
+   },
+   "latest": {
+    "q:20260630": "2026-08-18"
+   }
+  },
+  {
+   "name": "Distributor Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 3.0,
+    "20260630": 3.0
+   },
+   "src": {
+    "q:20260630": [
+     "1321e4e6-2040-48e6-bddc-a453e2a1c294.pdf",
+     2,
+     "distributors (doc period)",
+     "3"
+    ],
+    "q:20251231": [
+     "38ac172a-0d23-48e9-958a-8f495d518a64.pdf",
+     2,
+     "distributors (doc period)",
+     "3"
+    ]
+   },
+   "latest": {
+    "q:20260630": "2026-08-18",
+    "q:20251231": "2026-02-17"
+   }
+  },
+  {
+   "name": "Billets (CCM) Production",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {
+    "20260331": 148708.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "199d5f43-b72e-4150-aaf7-3ef9844bcc1f.pdf",
+     13,
+     "Billets (CCM) Actual Production",
+     "1,48,708"
+    ]
+   },
+   "latest": {
+    "y:20250331": "2026-08-18"
+   },
+   "fixed": [
+    [
+     "y:20250331",
+     50337.0,
+     null,
+     "drop_y",
+     "READER FLAG: partial year (6 months) in a full-year slot",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Billets Installed Capacity",
+   "unit": "MT",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 216000.0
+   },
+   "src": {
+    "q:20260630": [
+     "1321e4e6-2040-48e6-bddc-a453e2a1c294.pdf",
+     2,
+     "Integrated manufacturing capacity Billets (doc period)",
+     "2,16,000"
+    ]
+   }
+  },
+  {
+   "name": "TMT Bars Installed Capacity",
+   "unit": "MT",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 200000.0
+   },
+   "src": {
+    "q:20260630": [
+     "1321e4e6-2040-48e6-bddc-a453e2a1c294.pdf",
+     2,
+     "Integrated manufacturing capacity TMT Bars (doc period)",
+     "2,00,000"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-05"
+}

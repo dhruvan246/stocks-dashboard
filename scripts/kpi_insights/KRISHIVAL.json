@@ -1,0 +1,242 @@
+{
+ "sym": "KRISHIVAL",
+ "fy_end_month": 3,
+ "docs": {
+  "642ed20e-8362-4ea4-a557-eca000398c0e.pdf": {
+   "kind": "pr",
+   "date": "2026-02-11",
+   "title": "Cover letter",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "9408f59c-23ab-4e5e-b9e3-47e0be66fdb1.pdf": {
+   "kind": "pr",
+   "date": "2025-08-13",
+   "title": "Investor presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "99e697fb-38ce-49e8-a2ff-978b396d3af6.pdf": {
+   "kind": "pr",
+   "date": "2025-11-11",
+   "title": "Investor presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "20894091-b9ca-47e3-8b65-764c975a551a.pdf": {
+   "kind": "ip",
+   "date": "2025-11-17",
+   "title": "Investor presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "a5c58648-003e-4184-aad0-b337e1a230c3.pdf": {
+   "kind": "ip",
+   "date": "2026-05-04",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "9c25b2f0-1826-4a46-887f-db1dc83d8979.pdf": {
+   "kind": "ip",
+   "date": "2026-08-11",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "51740e12-b442-47e8-8ca9-d5a069517cdc.pdf": {
+   "kind": "ip",
+   "date": "2026-11-04",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Ice Cream Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20250331": 14.0,
+    "20260331": 31.0
+   },
+   "q": {
+    "20250331": 26.0,
+    "20260331": 41.0
+   },
+   "src": {
+    "q:20250331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     25,
+     "Ice cream contribution to revenue",
+     "26"
+    ],
+    "q:20260331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     25,
+     "Ice cream contribution to revenue",
+     "41"
+    ],
+    "y:20250331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     25,
+     "Ice cream contribution to revenue",
+     "14"
+    ],
+    "y:20260331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     25,
+     "Ice cream contribution to revenue",
+     "31"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-11-04"
+   },
+   "fixed": [
+    [
+     "q:20260630",
+     58.0,
+     null,
+     "drop_q",
+     "READER FLAG: segment named only via another deck's caption + arithmetic",
+     "2026-12-05"
+    ],
+    [
+     "q:20260930",
+     26.0,
+     null,
+     "drop_q",
+     "PAIRING: page shows 26% of Total Revenue but never names the segment; ice cream only from another deck",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Deep Freezer Network",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20250331": 3732.0,
+    "20260331": 15490.0
+   },
+   "q": {},
+   "src": {
+    "y:20250331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     31,
+     "Deep freezer network (FY26: 3,732 -> 15,490)",
+     "3,732"
+    ],
+    "y:20260331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     31,
+     "Deep freezer network (FY26: 3,732 -> 15,490)",
+     "15,490"
+    ]
+   },
+   "latest": {
+    "y:20250331": "2026-11-04",
+    "y:20260331": "2026-11-04"
+   }
+  },
+  {
+   "name": "Cups and Sundaes Sold",
+   "unit": "cr units",
+   "kind": "flow",
+   "y": {
+    "20260331": 1.78
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     17,
+     "Cups and sundaes sold in FY 2026",
+     "1.78"
+    ]
+   }
+  },
+  {
+   "name": "Deep Freezers Added",
+   "unit": "count",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260930": 1472.0
+   },
+   "src": {
+    "q:20260930": [
+     "51740e12-b442-47e8-8ca9-d5a069517cdc.pdf",
+     13,
+     "Deep freezers added in Q2FY27",
+     "1,472"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260630",
+     1780.0,
+     null,
+     "drop_q",
+     "UNDATED: \"1,780 freezers added in Q1\" with no year on page; FY27 only in a target line",
+     "2026-12-05"
+    ]
+   ]
+  },
+  {
+   "name": "Distributors Added",
+   "unit": "count",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260930": 85.0
+   },
+   "src": {
+    "q:20260930": [
+     "51740e12-b442-47e8-8ca9-d5a069517cdc.pdf",
+     13,
+     "Distributors added in Q2FY27",
+     "85"
+    ]
+   }
+  },
+  {
+   "name": "Ice Cream Cones Sold",
+   "unit": "cr units",
+   "kind": "flow",
+   "y": {
+    "20260331": 4.74
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     17,
+     "Cones sold in FY 2026",
+     "4.74"
+    ]
+   }
+  },
+  {
+   "name": "Kulfibars / Chocobars Sold",
+   "unit": "cr units",
+   "kind": "flow",
+   "y": {
+    "20260331": 3.53
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "a5c58648-003e-4184-aad0-b337e1a230c3.pdf",
+     17,
+     "Kulfibars / chocobars sold in FY 2026",
+     "3.53"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-05"
+}
