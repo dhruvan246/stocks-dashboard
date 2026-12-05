@@ -1,0 +1,180 @@
+{
+ "sym": "CMRGREEN",
+ "fy_end_month": 3,
+ "docs": {
+  "fcb60270-df46-4911-b751-74e1c244f807.pdf": {
+   "kind": "ip",
+   "date": "2026-07-02",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf": {
+   "kind": "ip",
+   "date": "2026-07-02",
+   "title": "Q4 FY26 Investor Presentation (revised)",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  },
+  "df9e54ad-2a18-481b-b072-568d34fede5c.pdf": {
+   "kind": "ip",
+   "date": "2026-08-10",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-05",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Quality Rejection Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 0.07,
+    "20250331": 0.07,
+    "20260331": 0.07
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf",
+     20,
+     "Minimal rejections on account of quality",
+     "0.07"
+    ],
+    "y:20250331": [
+     "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf",
+     20,
+     "Minimal rejections on account of quality",
+     "0.07"
+    ],
+    "y:20260331": [
+     "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf",
+     20,
+     "Minimal rejections on account of quality",
+     "0.07"
+    ]
+   }
+  },
+  {
+   "name": "Repeat Customer Revenue Share",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 96.04,
+    "20250331": 97.4,
+    "20260331": 97.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf",
+     18,
+     "Repeat Revenue % (Excluding Export incentive)",
+     "96.04"
+    ],
+    "y:20250331": [
+     "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf",
+     18,
+     "Repeat Revenue % (Excluding Export incentive)",
+     "97.40"
+    ],
+    "y:20260331": [
+     "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf",
+     18,
+     "Repeat Revenue % (Excluding Export incentive)",
+     "97.00"
+    ]
+   }
+  },
+  {
+   "name": "Raw Material Procurement Share - Outside India",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 80.0,
+    "20260331": 74.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "df9e54ad-2a18-481b-b072-568d34fede5c.pdf",
+     16,
+     "Outside India (FY24)",
+     "80"
+    ],
+    "y:20260331": [
+     "df9e54ad-2a18-481b-b072-568d34fede5c.pdf",
+     16,
+     "Outside India (FY26)",
+     "74"
+    ]
+   }
+  },
+  {
+   "name": "Installed Recycling Capacity",
+   "unit": "MTPA",
+   "kind": "level",
+   "y": {
+    "20260331": 615150.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "0c44ac1a-6ab9-411f-996b-f7f0a368cef1.pdf",
+     20,
+     "Installed capacity (As of March 31, 2026)",
+     "6,15,150"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-08-10"
+   }
+  },
+  {
+   "name": "Sales Volume",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260630": 112336.0
+   },
+   "src": {
+    "q:20260630": [
+     "df9e54ad-2a18-481b-b072-568d34fede5c.pdf",
+     10,
+     "Sales Volume (in Metric Ton)",
+     "1,12,336"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20240331",
+     317238.0,
+     null,
+     "drop_y",
+     "PAIRING: unlabelled 3,17,238 tied to total volume only by arithmetic (Al+Non-Al)",
+     "2026-12-05"
+    ],
+    [
+     "y:20250331",
+     328910.0,
+     null,
+     "drop_y",
+     "PAIRING: unlabelled 3,28,910 tied to total volume only by arithmetic",
+     "2026-12-05"
+    ],
+    [
+     "y:20260331",
+     409292.0,
+     null,
+     "drop_y",
+     "PAIRING: unlabelled 4,09,292 tied to total volume only by arithmetic",
+     "2026-12-05"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-05"
+}
