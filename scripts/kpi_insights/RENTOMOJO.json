@@ -1,0 +1,398 @@
+{
+ "sym": "RENTOMOJO",
+ "fy_end_month": 3,
+ "docs": {
+  "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf": {
+   "kind": "ip",
+   "date": "2026-10-06",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf": {
+   "kind": "ip",
+   "date": "2026-11-11",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Average Occupancy Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 86.4,
+    "20250331": 82.8,
+    "20260331": 83.3
+   },
+   "q": {
+    "20250930": 85.3,
+    "20260930": 85.9
+   },
+   "src": {
+    "y:20240331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     15,
+     "Average Occupancy FY24",
+     "86.4"
+    ],
+    "y:20250331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     15,
+     "Average Occupancy FY25",
+     "82.8"
+    ],
+    "y:20260331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     15,
+     "Average Occupancy FY26",
+     "83.3"
+    ],
+    "q:20250930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     11,
+     "Average Occupancy Rate Q2FY26",
+     "85.3"
+    ],
+    "q:20260930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     11,
+     "Average Occupancy Rate Q2FY27",
+     "85.9"
+    ]
+   },
+   "latest": {
+    "q:20260630": "2026-11-11"
+   },
+   "fixed": [
+    [
+     "q:20250630",
+     83.3,
+     null,
+     "drop_q",
+     "PAIRING: 3 occupancy/ARPI series under titles listed apart; Average Occupancy tied by order/arithmetic",
+     "2026-12-06"
+    ],
+    [
+     "q:20260331",
+     86.2,
+     null,
+     "drop_q",
+     "PAIRING: two occupancy % series; Average vs Period End tied only by order/arithmetic",
+     "2026-12-06"
+    ],
+    [
+     "q:20260630",
+     85.7,
+     null,
+     "drop_q",
+     "PAIRING: two occupancy % series; Average vs Period End tied only by order/arithmetic",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Purchase Displaced",
+   "unit": "INR Mn",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250630": 2729.0,
+    "20250930": 2785.0,
+    "20260331": 3084.0,
+    "20260930": 4469.0
+   },
+   "src": {
+    "q:20250630": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     10,
+     "Purchase Displaced Q1FY26",
+     "2,729"
+    ],
+    "q:20260331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     10,
+     "Purchase Displaced Q4FY26",
+     "3,084"
+    ],
+    "q:20250930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     11,
+     "Purchase Displaced Q2FY26",
+     "2,785"
+    ],
+    "q:20260930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     11,
+     "Purchase Displaced Q2FY27",
+     "4,469"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260630",
+     4136.84,
+     null,
+     "drop_q",
+     "UNDATED: Key Highlights page prints no period; dated only by Q1 FY27 deck title",
+     "2026-12-06"
+    ],
+    [
+     "y:20240331",
+     5676.0,
+     null,
+     "drop_y",
+     "PAIRING: Purchase Displaced series tied only by title order",
+     "2026-12-06"
+    ],
+    [
+     "y:20250331",
+     7684.0,
+     null,
+     "drop_y",
+     "PAIRING: Purchase Displaced series tied only by title order",
+     "2026-12-06"
+    ],
+    [
+     "y:20260331",
+     11583.0,
+     null,
+     "drop_y",
+     "PAIRING: Purchase Displaced series tied only by title order",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Android App Store Rating",
+   "unit": "rating",
+   "kind": "level",
+   "y": {
+    "20240331": 4.3,
+    "20250331": 4.4,
+    "20260331": 4.6
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     19,
+     "Android Application Store Rating FY24",
+     "4.3"
+    ],
+    "y:20250331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     19,
+     "Android Application Store Rating FY25",
+     "4.4"
+    ],
+    "y:20260331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     19,
+     "Android Application Store Rating FY26",
+     "4.6"
+    ]
+   }
+  },
+  {
+   "name": "Repeat Order Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20240331": 47.31,
+    "20250331": 46.55,
+    "20260331": 50.41
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     20,
+     "Repeat rate FY24",
+     "47.31"
+    ],
+    "y:20250331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     20,
+     "Repeat rate FY25",
+     "46.55"
+    ],
+    "y:20260331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     20,
+     "Repeat rate FY26",
+     "50.41"
+    ]
+   }
+  },
+  {
+   "name": "Experience Stores",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 89.0,
+    "20260930": 96.0
+   },
+   "src": {
+    "q:20260630": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     22,
+     "89 stores across 14 cities (as on period ended 30 June 2026)",
+     "89"
+    ],
+    "q:20260930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     20,
+     "96 stores across 14 cities (as on period ended 30 September 2026)",
+     "96"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20240331",
+     15.0,
+     null,
+     "drop_y",
+     "PAIRING: Experience Stores series tied only by title order",
+     "2026-12-06"
+    ],
+    [
+     "y:20250331",
+     45.0,
+     null,
+     "drop_y",
+     "PAIRING: Experience Stores series tied only by title order",
+     "2026-12-06"
+    ],
+    [
+     "y:20260331",
+     82.0,
+     null,
+     "drop_y",
+     "PAIRING: Experience Stores series tied only by title order",
+     "2026-12-06"
+    ],
+    [
+     "q:20250930",
+     67.0,
+     null,
+     "drop_q",
+     "PAIRING: 67/96 tied to 'Experience Stores' only by title order among 9 unlabelled H1 groups",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Items per User",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 2.8,
+    "20260930": 2.8
+   },
+   "src": {
+    "q:20250930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     11,
+     "Items per User Q2FY26",
+     "2.8"
+    ],
+    "q:20260930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     11,
+     "Items per User Q2FY27",
+     "2.8"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20250630",
+     2.7,
+     null,
+     "drop_q",
+     "PAIRING: 2.7/2.8/2.8 tied to Items per User only by title order/size",
+     "2026-12-06"
+    ],
+    [
+     "q:20260630",
+     2.8,
+     null,
+     "drop_q",
+     "PAIRING: 2.8 tied to Items per User only by title order/size",
+     "2026-12-06"
+    ],
+    [
+     "y:20240331",
+     2.61,
+     null,
+     "drop_y",
+     "PAIRING: Items per User series tied only by title order/size",
+     "2026-12-06"
+    ],
+    [
+     "y:20250331",
+     2.67,
+     null,
+     "drop_y",
+     "PAIRING: Items per User series tied only by title order/size",
+     "2026-12-06"
+    ],
+    [
+     "y:20260331",
+     2.83,
+     null,
+     "drop_y",
+     "PAIRING: Items per User series tied only by title order/size",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Organic Traffic Contribution",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20250331": 67.3,
+    "20260331": 61.4
+   },
+   "q": {},
+   "src": {
+    "y:20250331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     19,
+     "High Organic Traffic Contribution FY25",
+     "67.3"
+    ],
+    "y:20260331": [
+     "73cd576f-1f42-4f07-ad5d-55f1789c52cc.pdf",
+     19,
+     "High Organic Traffic Contribution FY26",
+     "61.4"
+    ]
+   }
+  },
+  {
+   "name": "Warehouses",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 24.0
+   },
+   "src": {
+    "q:20260930": [
+     "fccbc24f-b4f9-4161-a14c-b85b25965d1d.pdf",
+     20,
+     "24 warehouses servicing 33 major cities (as on period ended 30 September 2026)",
+     "24"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-06"
+}

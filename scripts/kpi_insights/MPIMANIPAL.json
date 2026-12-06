@@ -1,0 +1,172 @@
+{
+ "sym": "MPIMANIPAL",
+ "fy_end_month": 3,
+ "docs": {
+  "af5bd018-7226-4a6b-ac05-5f9ee0e99ad9.pdf": {
+   "kind": "ip",
+   "date": "2026-11-04",
+   "title": "Q2 FY27 investor presentation cover letter",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "c4205908-b985-422e-809b-cc82edc700d4.pdf": {
+   "kind": "ip",
+   "date": "2026-10-03",
+   "title": "Q1 FY27 Earnings Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "International Business Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20230331": 1.1,
+    "20240331": 1.4,
+    "20250331": 4.3,
+    "20260331": 7.2
+   },
+   "q": {
+    "20250630": 3.9,
+    "20260630": 15.3
+   },
+   "src": {
+    "y:20230331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     11,
+     "% of revenue from operations FY23",
+     "1.1"
+    ],
+    "y:20240331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     11,
+     "% of revenue from operations FY24",
+     "1.4"
+    ],
+    "y:20250331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     11,
+     "% of revenue from operations FY25",
+     "4.3"
+    ],
+    "y:20260331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     11,
+     "% of revenue from operations FY26",
+     "7.2"
+    ],
+    "q:20250630": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     11,
+     "% of revenue from operations Q1 FY26",
+     "3.9"
+    ],
+    "q:20260630": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     11,
+     "% of revenue from operations Q1 FY27",
+     "15.3"
+    ]
+   }
+  },
+  {
+   "name": "Chip-based Payment Cards Billed",
+   "unit": "Mn",
+   "kind": "flow",
+   "y": {
+    "20260331": 86.2
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     6,
+     "chip-based payment cards billed (For Fiscal 2026)",
+     "86.20"
+    ]
+   }
+  },
+  {
+   "name": "Customers Served",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 344.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     15,
+     "Customer Franchise FY26 Customers served",
+     "344"
+    ]
+   }
+  },
+  {
+   "name": "Emerging Businesses Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260630": 37.0
+   },
+   "src": {
+    "q:20260630": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     19,
+     "EMERGING Q1 FY27 37% of revenue",
+     "37"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20250630",
+     24.0,
+     null,
+     "drop_q",
+     "PAIRING: '24% -> 37% Emerging share' tied to Q1 FY26 only by arrow/arithmetic (69/283)",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Market Share in Credit Card Issuance",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20260331": 36.4
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     6,
+     "Market Share Credit Card Issuance (as of March 31, 2026)",
+     "36.4"
+    ]
+   }
+  },
+  {
+   "name": "Market Share in Debit Card Issuance",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20260331": 30.9
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "c4205908-b985-422e-809b-cc82edc700d4.pdf",
+     6,
+     "Market Share Debit Card Issuance (as of March 31, 2026)",
+     "30.9"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-06"
+}
