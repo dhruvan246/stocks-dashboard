@@ -1,0 +1,269 @@
+{
+ "sym": "PODDARHOUS",
+ "fy_end_month": 3,
+ "docs": {
+  "8e3a4557-5863-4245-b85b-e6235715bee9.pdf": {
+   "kind": "pr",
+   "date": "2020-02-12",
+   "title": "Newspaper ad: Q3 FY20 results",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "2401e018-1c4a-4bd5-8328-ba97038f5601.pdf": {
+   "kind": "ip",
+   "date": "2020-03-19",
+   "title": "Investor presentation Q3 FY20",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "5f71d447-65e6-42be-aefc-182b228b4c40.pdf": {
+   "kind": "ip",
+   "date": "2020-07-07",
+   "title": "Investor presentation Q4 FY20",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "be21a105-aa8b-495a-8545-a3e01bcdbc0f.pdf": {
+   "kind": "ip",
+   "date": "2021-06-17",
+   "title": "Investor presentation Q4 FY21",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "dff1f3e9-06b9-41cf-bb04-120a0c7c4320.pdf": {
+   "kind": "ip",
+   "date": "2021-08-18",
+   "title": "Investor presentation Q1 FY22",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "85e2d4fd-eeb2-40ed-92c0-af6215bef5a2.pdf": {
+   "kind": "ip",
+   "date": "2021-11-24",
+   "title": "Investor presentation Q2 FY22",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "18c77883-8254-4921-9c7e-721ea96e0be2.pdf": {
+   "kind": "ip",
+   "date": "2022-02-24",
+   "title": "Investor presentation Q3 FY22",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "c01b9e61-7d5f-483a-a32e-c18d083e81a8.pdf": {
+   "kind": "ip",
+   "date": "2022-06-21",
+   "title": "Investor presentation Q4 FY22",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Gross Sales Bookings - Units",
+   "unit": "units",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20210630": 92.0,
+    "20210930": 170.0,
+    "20211231": 70.0,
+    "20220331": 95.0
+   },
+   "src": {
+    "q:20210630": [
+     "dff1f3e9-06b9-41cf-bb04-120a0c7c4320.pdf",
+     5,
+     "Booked Gross units during the quarter",
+     "92"
+    ],
+    "q:20210930": [
+     "85e2d4fd-eeb2-40ed-92c0-af6215bef5a2.pdf",
+     6,
+     "Gross Sales - No. of Units (Sept 21)",
+     "170"
+    ],
+    "q:20211231": [
+     "18c77883-8254-4921-9c7e-721ea96e0be2.pdf",
+     5,
+     "Gross booking units in Q3",
+     "70"
+    ],
+    "q:20220331": [
+     "c01b9e61-7d5f-483a-a32e-c18d083e81a8.pdf",
+     5,
+     "Gross booking units in Q4",
+     "95"
+    ]
+   }
+  },
+  {
+   "name": "Registered Sales - Units",
+   "unit": "units",
+   "kind": "flow",
+   "y": {
+    "20210331": 213.0
+   },
+   "q": {
+    "20210630": 63.0,
+    "20210930": 106.0
+   },
+   "src": {
+    "y:20210331": [
+     "be21a105-aa8b-495a-8545-a3e01bcdbc0f.pdf",
+     14,
+     "Registered 213 units across all projects",
+     "213"
+    ],
+    "q:20210630": [
+     "dff1f3e9-06b9-41cf-bb04-120a0c7c4320.pdf",
+     5,
+     "Registered units during the quarter",
+     "63"
+    ],
+    "q:20210930": [
+     "85e2d4fd-eeb2-40ed-92c0-af6215bef5a2.pdf",
+     6,
+     "Registered Sales - No. of Units (Sept 21)",
+     "106"
+    ]
+   }
+  },
+  {
+   "name": "Pre-sales Units - Spraha Diamond",
+   "unit": "units",
+   "kind": "flow",
+   "y": {
+    "20200331": 43.0
+   },
+   "q": {
+    "20200331": 8.0
+   },
+   "src": {
+    "y:20200331": [
+     "5f71d447-65e6-42be-aefc-182b228b4c40.pdf",
+     15,
+     "Highlights for the Year Ended 31 March 2020 - NO. OF UNITS (Spraha Diamond)",
+     "43"
+    ],
+    "q:20200331": [
+     "5f71d447-65e6-42be-aefc-182b228b4c40.pdf",
+     26,
+     "Poddar Spraha Diamond - Units (Q4)",
+     "8"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20210331",
+     12.0,
+     null,
+     "drop_y",
+     "PAIRING: page says only 'March 21'; whether table is FY21 or Q4 not shown on page",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Pre-sales Bookings - Units (Total)",
+   "unit": "units",
+   "kind": "flow",
+   "y": {
+    "20210331": 120.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "be21a105-aa8b-495a-8545-a3e01bcdbc0f.pdf",
+     14,
+     "New sales of 120 units during the year",
+     "120"
+    ]
+   }
+  },
+  {
+   "name": "Pre-sales Units - Poddar Riviera",
+   "unit": "units",
+   "kind": "flow",
+   "y": {
+    "20200331": 354.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5f71d447-65e6-42be-aefc-182b228b4c40.pdf",
+     15,
+     "Highlights for the Year Ended 31 March 2020 - NO. OF UNITS (Poddar Riviera)",
+     "354"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20210331",
+     79.0,
+     null,
+     "drop_y",
+     "PAIRING: page says only 'March 21'; year vs quarter span not shown on page",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Pre-sales Units - Poddar Wondercity",
+   "unit": "units",
+   "kind": "flow",
+   "y": {
+    "20200331": 390.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5f71d447-65e6-42be-aefc-182b228b4c40.pdf",
+     15,
+     "Highlights for the Year Ended 31 March 2020 - NO. OF UNITS (Poddar Wondercity)",
+     "390"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20210331",
+     10.0,
+     null,
+     "drop_y",
+     "PAIRING: page says only 'March 21'; year vs quarter span not shown on page",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Pre-sales Units - Samruddhi Evergreens",
+   "unit": "units",
+   "kind": "flow",
+   "y": {
+    "20200331": 28.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "5f71d447-65e6-42be-aefc-182b228b4c40.pdf",
+     15,
+     "Highlights for the Year Ended 31 March 2020 - NO. OF UNITS (Samruddhi Evergreens",
+     "28"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20210331",
+     19.0,
+     null,
+     "drop_y",
+     "PAIRING: page says only 'March 21'; year vs quarter span not shown on page",
+     "2026-12-06"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-06"
+}
