@@ -1,0 +1,225 @@
+{
+ "sym": "LCL",
+ "fy_end_month": 3,
+ "docs": {
+  "af951b2d-536e-4c5c-abae-2e422425b40a.pdf": {
+   "kind": "ip",
+   "date": "2026-08-19",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "8c6a9f68-0221-4a32-9281-cc8de4f6f32f.pdf": {
+   "kind": "ip",
+   "date": "2026-11-05",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Order Book",
+   "unit": "INR Mn",
+   "kind": "level",
+   "y": {
+    "20240331": 7692.0,
+    "20250331": 8285.0,
+    "20260331": 13585.0
+   },
+   "q": {
+    "20250630": 9097.0,
+    "20250930": 10307.0,
+    "20260630": 17782.0
+   },
+   "src": {
+    "y:20240331": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     28,
+     "Pending Order book at end of period (INR Million)",
+     "7,692"
+    ],
+    "y:20250331": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     28,
+     "Pending Order book at end of period (INR Million)",
+     "8,285"
+    ],
+    "y:20260331": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     28,
+     "Pending Order book at end of period (INR Million)",
+     "13,585"
+    ],
+    "q:20250630": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     34,
+     "Pending Order book at end of period (INR Million)",
+     "9,097"
+    ],
+    "q:20260630": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     34,
+     "Pending Order book at end of period (INR Million)",
+     "17,782"
+    ],
+    "q:20250930": [
+     "8c6a9f68-0221-4a32-9281-cc8de4f6f32f.pdf",
+     8,
+     "Order Book (INR Mn)",
+     "10,307"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260930",
+     19936.0,
+     null,
+     "drop_q",
+     "PAIRING: four chart titles bunched at top; order-book series tied to its title only by order/category elimination",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Overseas Share of Revenue",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250930": 51.0,
+    "20260930": 37.0
+   },
+   "src": {
+    "q:20250930": [
+     "8c6a9f68-0221-4a32-9281-cc8de4f6f32f.pdf",
+     8,
+     "Region-wise Sales Distribution - Overseas",
+     "51"
+    ],
+    "q:20260930": [
+     "8c6a9f68-0221-4a32-9281-cc8de4f6f32f.pdf",
+     8,
+     "Region-wise Sales Distribution - Overseas",
+     "37"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20260331",
+     42.2,
+     null,
+     "drop_y",
+     "READER FLAG: chart colour key swapped; series identified only by matching another sentence",
+     "2026-12-06"
+    ],
+    [
+     "y:20250331",
+     58.2,
+     null,
+     "drop_y",
+     "READER FLAG: chart colour key swapped; series identified only by matching another sentence",
+     "2026-12-06"
+    ],
+    [
+     "y:20240331",
+     49.5,
+     null,
+     "drop_y",
+     "READER FLAG: chart colour key swapped; series identified only by matching another sentence",
+     "2026-12-06"
+    ],
+    [
+     "q:20260630",
+     41.0,
+     null,
+     "drop_q",
+     "PAIRING: Q1 FY27 41% in Domestic/Overseas chart; overseas series only by legend order",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Annual Installed Capacity - Circular Looms",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 13800.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     7,
+     "Annual Installed Capacity (FY26) Circular Looms",
+     "13,800"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-11-05"
+   }
+  },
+  {
+   "name": "Annual Installed Capacity - Tape Winders",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 108000.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     7,
+     "Annual Installed Capacity (FY26) Tape Winders",
+     "108,000"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-11-05"
+   }
+  },
+  {
+   "name": "Annual Installed Capacity - Tapelines",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 240.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     7,
+     "Annual Installed Capacity (FY26) Tapelines",
+     "240"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-11-05"
+   }
+  },
+  {
+   "name": "R&D Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260331": 251.0
+   },
+   "src": {
+    "q:20260331": [
+     "af951b2d-536e-4c5c-abae-2e422425b40a.pdf",
+     21,
+     "R&D employees (As at March 31, 2026)",
+     "251"
+    ]
+   },
+   "latest": {
+    "q:20260331": "2026-11-05"
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-06"
+}

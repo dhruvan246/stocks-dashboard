@@ -1,0 +1,112 @@
+{
+ "sym": "XTRANET",
+ "fy_end_month": 3,
+ "docs": {
+  "acef5305-a45a-45e0-91bb-d90ba11215e5.pdf": {
+   "kind": "ip",
+   "date": "2026-11-04",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "c724e8cd-706a-4b4b-9c80-e15a623aa0d0.pdf": {
+   "kind": "ip",
+   "date": "2026-08-22",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Order Book",
+   "unit": "INR Mn",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 3730.0,
+    "20260930": 3900.0
+   },
+   "src": {
+    "q:20260930": [
+     "acef5305-a45a-45e0-91bb-d90ba11215e5.pdf",
+     16,
+     "Order Book As On 30-09-2026 OrderValue",
+     "3,900"
+    ],
+    "q:20260630": [
+     "c724e8cd-706a-4b4b-9c80-e15a623aa0d0.pdf",
+     16,
+     "Order Book As On 30-06-2026 OrderValue",
+     "3,730"
+    ]
+   }
+  },
+  {
+   "name": "Projects in Order Book",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 55.0,
+    "20260930": 38.0
+   },
+   "src": {
+    "q:20260930": [
+     "acef5305-a45a-45e0-91bb-d90ba11215e5.pdf",
+     16,
+     "TotalProject (Order Book As On 30-09-2026)",
+     "38"
+    ],
+    "q:20260630": [
+     "c724e8cd-706a-4b4b-9c80-e15a623aa0d0.pdf",
+     16,
+     "TotalProject (Order Book As On 30-06-2026)",
+     "55"
+    ]
+   }
+  },
+  {
+   "name": "Contractual Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 370.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "c724e8cd-706a-4b4b-9c80-e15a623aa0d0.pdf",
+     3,
+     "Contractual Employees (doc period)",
+     "370"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-11-04"
+   }
+  },
+  {
+   "name": "Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 504.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "c724e8cd-706a-4b4b-9c80-e15a623aa0d0.pdf",
+     3,
+     "Permanent Employees (doc period)",
+     "504"
+    ]
+   },
+   "latest": {
+    "y:20260331": "2026-11-04"
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-06"
+}

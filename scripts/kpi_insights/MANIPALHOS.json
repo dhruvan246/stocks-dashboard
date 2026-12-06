@@ -1,0 +1,229 @@
+{
+ "sym": "MANIPALHOS",
+ "fy_end_month": 3,
+ "docs": {
+  "45674301-f507-4057-8016-d4c60e08b7c9.pdf": {
+   "kind": "ip",
+   "date": "2026-08-20",
+   "title": "Q1 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "48dd6044-f86b-4154-a4b0-3a4d5de9aba7.pdf": {
+   "kind": "ip",
+   "date": "2026-11-13",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Occupancy",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250630": 62.1,
+    "20250930": 68.5,
+    "20260331": 64.9,
+    "20260630": 65.0,
+    "20260930": 70.1
+   },
+   "src": {
+    "q:20260630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     3,
+     "Occupancy %",
+     "65.0"
+    ],
+    "q:20250630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     3,
+     "Occupancy %",
+     "62.1"
+    ],
+    "q:20260331": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     3,
+     "Occupancy %",
+     "64.9"
+    ],
+    "q:20260930": [
+     "48dd6044-f86b-4154-a4b0-3a4d5de9aba7.pdf",
+     3,
+     "Occupancy %",
+     "70.1"
+    ],
+    "q:20250930": [
+     "48dd6044-f86b-4154-a4b0-3a4d5de9aba7.pdf",
+     3,
+     "Occupancy %",
+     "68.5"
+    ]
+   },
+   "latest": {
+    "q:20260630": "2026-11-13"
+   }
+  },
+  {
+   "name": "Outpatient Volumes",
+   "unit": "000s",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250630": 1228.0,
+    "20250930": 1368.0,
+    "20260331": 1488.0,
+    "20260630": 1547.0,
+    "20260930": 1740.0
+   },
+   "src": {
+    "q:20250630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     15,
+     "OP Volumes (in 000s)",
+     "1,228"
+    ],
+    "q:20260331": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     15,
+     "OP Volumes (in 000s)",
+     "1,488"
+    ],
+    "q:20260630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     15,
+     "OP Volumes (in 000s)",
+     "1,547"
+    ],
+    "q:20250930": [
+     "48dd6044-f86b-4154-a4b0-3a4d5de9aba7.pdf",
+     12,
+     "OP Volumes (in 000s)",
+     "1,368"
+    ],
+    "q:20260930": [
+     "48dd6044-f86b-4154-a4b0-3a4d5de9aba7.pdf",
+     12,
+     "OP Volumes (in 000s)",
+     "1,740"
+    ]
+   },
+   "latest": {
+    "q:20260630": "2026-11-13"
+   }
+  },
+  {
+   "name": "CONGO-R Specialties Mix",
+   "unit": "%",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20250630": 64.7,
+    "20260630": 65.4
+   },
+   "src": {
+    "q:20250630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     16,
+     "Q1FY26 CONGO-R Mix",
+     "64.7"
+    ],
+    "q:20260630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     16,
+     "Q1FY27 CONGO-R Mix",
+     "65.4"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260930",
+     63.1,
+     null,
+     "drop_q",
+     "UNDATED: heading-only date (strict, same rule as B1): Executive Summary page, metrics vs Q2FY26 and footnotes 'Q2FY27 includes...'; 'CONGO-R Mix: 63.1%'",
+     "2026-12-06"
+    ]
+   ]
+  },
+  {
+   "name": "Licensed Beds",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 13140.0,
+    "20260930": 13440.0
+   },
+   "src": {
+    "q:20260630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     10,
+     "Licensed Beds (As of Jun 30, 2026)",
+     "13,140"
+    ],
+    "q:20260930": [
+     "48dd6044-f86b-4154-a4b0-3a4d5de9aba7.pdf",
+     8,
+     "Pan India Hospital Network: 13,440 Licensed Beds (Network as of Sep 30, 2026)",
+     "13,440"
+    ]
+   }
+  },
+  {
+   "name": "Hospitals in Network",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260630": 49.0
+   },
+   "src": {
+    "q:20260630": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     10,
+     "Hospitals (As of Jun 30, 2026)",
+     "49"
+    ]
+   }
+  },
+  {
+   "name": "NABH Accredited Hospitals",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260331": 41.0
+   },
+   "src": {
+    "q:20260331": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     10,
+     "NABH Accredited / Certified Hospitals (As of March 31, 2026)",
+     "41"
+    ]
+   }
+  },
+  {
+   "name": "NABL Accredited Hospital Labs",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260331": 24.0
+   },
+   "src": {
+    "q:20260331": [
+     "45674301-f507-4057-8016-d4c60e08b7c9.pdf",
+     10,
+     "NABL Accredited Hospital Labs (As of March 31, 2026)",
+     "24"
+    ]
+   }
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-06"
+}
