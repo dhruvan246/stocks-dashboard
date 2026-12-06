@@ -1,0 +1,83 @@
+{
+ "sym": "JTLDEFENCE",
+ "fy_end_month": 3,
+ "docs": {
+  "726b2f51-a11c-400b-9bbf-e85604ab215b.pdf": {
+   "kind": "ip",
+   "date": "2026-05-06",
+   "title": "Q4 FY26 Investor Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "e2aa3cd9-49d0-4670-9379-8ceaf03045a4.pdf": {
+   "kind": "ip",
+   "date": "2026-07-30",
+   "title": "Q1 FY27 Earnings Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  },
+  "f65df71b-a13d-4556-b862-733b98ac12a8.pdf": {
+   "kind": "ip",
+   "date": "2026-11-02",
+   "title": "Q2 and H1 FY27 Earnings Presentation",
+   "read": "2026-12-06",
+   "by": "claude-session"
+  }
+ },
+ "metrics": [
+  {
+   "name": "Production Volume",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260331": 206.0
+   },
+   "src": {
+    "q:20260331": [
+     "726b2f51-a11c-400b-9bbf-e85604ab215b.pdf",
+     11,
+     "Production Volume (doc period)",
+     "206"
+    ]
+   }
+  },
+  {
+   "name": "Sales Volume",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260331": 164.0
+   },
+   "src": {
+    "q:20260331": [
+     "726b2f51-a11c-400b-9bbf-e85604ab215b.pdf",
+     11,
+     "Sales Volume (doc period)",
+     "164"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20260930",
+     356.0,
+     null,
+     "drop_q",
+     "READER FLAG: printed as 'Revenue Volume'; same basis not stated",
+     "2026-12-06"
+    ],
+    [
+     "q:20260630",
+     300.0,
+     null,
+     "drop_q",
+     "READER FLAG: printed as 'Revenue Volume'; same basis not stated",
+     "2026-12-06"
+    ]
+   ]
+  }
+ ],
+ "held": [],
+ "updated": "2026-12-06"
+}
