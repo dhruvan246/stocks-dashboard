@@ -218,6 +218,27 @@
    "title": "Q2 FY24 Investor Presentation",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf": {
+   "kind": "ar",
+   "date": "2022-05-17",
+   "title": "Integrated Annual Report of Solar Industries India Limited for the financial year 2021-22",
+   "read": "2026-12-06",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "984a7c6d-6adc-4f9d-b21b-e8abd98352f5.pdf": {
+   "kind": "res",
+   "date": "2022-05-31",
+   "title": "Disclosure of Related Party Transactions for the half year ended March 31, 2022",
+   "read": "2026-12-06",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "d6c09323-eca1-49b7-9cd2-a09b05965c06.pdf": {
+   "kind": "res",
+   "date": "2022-11-16",
+   "title": "Disclosure of Related Party Transactions for the half year ended September 30, 2022",
+   "read": "2026-12-06",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -2327,6 +2348,37 @@
    }
   },
   {
+   "name": "Total Workforce",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 6404.0,
+    "20240331": 10457.0,
+    "20250331": 11245.0
+   },
+   "q": {},
+   "src": {
+    "y:20250331": [
+     "574cb030-a990-41ca-9030-f4d798365dc1.pdf",
+     14,
+     "Total workforce",
+     "11,245"
+    ],
+    "y:20240331": [
+     "632517e1-ee56-4663-b158-f4d02380bc13.pdf",
+     12,
+     "Total employees (doc period)",
+     "10,457"
+    ],
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     132,
+     "Total Employees (C+D) (doc period)",
+     "6404"
+    ]
+   }
+  },
+  {
    "name": "Dealer/Distributor Count",
    "unit": "count",
    "kind": "level",
@@ -2375,6 +2427,30 @@
    }
   },
   {
+   "name": "High Consequence Work-Related Injuries - Workers",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20210331": 1.0,
+    "20220331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "High consequence work-related injury or ill-health (excluding fatalities) Worker",
+     "1"
+    ],
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "High consequence work-related injury or ill-health (excluding fatalities) Worker",
+     "0"
+    ]
+   }
+  },
+  {
    "name": "Initiating Systems Revenue Share",
    "unit": "%",
    "kind": "level",
@@ -2395,6 +2471,78 @@
      55,
      "Product-Wise Revenue Mix — Initiating Systems FY 2024-25",
      "11"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR) - Employees",
+   "unit": "per one million-person h",
+   "kind": "flow",
+   "y": {
+    "20210331": 0.0,
+    "20220331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) Em",
+     "0"
+    ],
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) Em",
+     "0"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR) - Workers",
+   "unit": "per one million-person h",
+   "kind": "flow",
+   "y": {
+    "20210331": 21.09,
+    "20220331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) Wo",
+     "21.09"
+    ],
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) Wo",
+     "0"
+    ]
+   }
+  },
+  {
+   "name": "Number of Fatalities - Workers",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20210331": 2.0,
+    "20220331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "No. of fatalities Workers",
+     "2"
+    ],
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     52,
+     "No. of fatalities Workers",
+     "0"
     ]
    }
   },
@@ -2471,30 +2619,6 @@
    }
   },
   {
-   "name": "Total Workforce",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20240331": 10457.0,
-    "20250331": 11245.0
-   },
-   "q": {},
-   "src": {
-    "y:20250331": [
-     "574cb030-a990-41ca-9030-f4d798365dc1.pdf",
-     14,
-     "Total workforce",
-     "11,245"
-    ],
-    "y:20240331": [
-     "632517e1-ee56-4663-b158-f4d02380bc13.pdf",
-     12,
-     "Total employees (doc period)",
-     "10,457"
-    ]
-   }
-  },
-  {
    "name": "Trading House Supplier Count",
    "unit": "count",
    "kind": "level",
@@ -2519,6 +2643,40 @@
    }
   },
   {
+   "name": "Differently Abled Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 9.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     132,
+     "Total Employees (G+H) (doc period)",
+     "9"
+    ]
+   }
+  },
+  {
+   "name": "Female Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 1015.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     132,
+     "Female (doc period)",
+     "1015"
+    ]
+   }
+  },
+  {
    "name": "Installed Solar Plant Capacity",
    "unit": "MW",
    "kind": "level",
@@ -2532,6 +2690,23 @@
      38,
      "Installed Solar Plant capacity (doc period)",
      "5.12"
+    ]
+   }
+  },
+  {
+   "name": "Male Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 5389.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     132,
+     "Male (doc period)",
+     "5389"
     ]
    }
   },
@@ -2561,9 +2736,49 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Training Hours",
+   "unit": "hours",
+   "kind": "flow",
+   "y": {
+    "20220331": 90548.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+     132,
+     "Solar imparted 90548 hours of training in its workplace. (doc period)",
+     "90548"
+    ]
+   }
   }
  ],
- "held": [],
+ "held": [
+  {
+   "doc": "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+   "metric": "Corporate Social Responsibility Expenditure",
+   "unit": "H Crores",
+   "period": "March 31, 2021",
+   "value": 6.61,
+   "as_printed": "6.61",
+   "page": 271,
+   "label": "Corporate social responsibility expenditure",
+   "why": "period_type FY but the label reads as a quarter: 'March 31, 2021'"
+  },
+  {
+   "doc": "05b765c4-62a3-4a92-9a87-b8a90c885020.pdf",
+   "metric": "Corporate Social Responsibility Expenditure",
+   "unit": "H Crores",
+   "period": "March 31, 2022",
+   "value": 7.37,
+   "as_printed": "7.37",
+   "page": 271,
+   "label": "Corporate social responsibility expenditure",
+   "why": "period_type FY but the label reads as a quarter: 'March 31, 2022'"
+  }
+ ],
  "catalog": [
   {
    "kind": "ip",
@@ -2938,5 +3153,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-06",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-06"
 }

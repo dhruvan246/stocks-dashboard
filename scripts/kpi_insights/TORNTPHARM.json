@@ -240,9 +240,180 @@
    "title": "Analyst presentation (revenue summary)",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "24864a9e-76b2-4c86-9292-d93b653b6b6c.pdf": {
+   "kind": "ar",
+   "date": "2022-07-04",
+   "title": "Integrated Annual Report 2021-22",
+   "read": "2026-12-06",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "6fe845d6-918b-4ab8-9efd-36588666eeed.pdf": {
+   "kind": "ar",
+   "date": "2023-07-14",
+   "title": "Integrated Annual Report 2022-23",
+   "read": "2026-12-06",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "73450500420.pdf": {
+   "kind": "ar",
+   "date": "2022-07-04",
+   "title": "Annual Report FY22",
+   "read": "2026-12-06",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf": {
+   "kind": "ar",
+   "date": "2024-06-29",
+   "title": "Integrated Annual Report 2023-24",
+   "read": "2026-12-06",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
+  {
+   "name": "ANDA Filings (US)",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20190331": 20.0,
+    "20200331": 12.0,
+    "20210331": 12.0,
+    "20220331": 5.0,
+    "20260331": 2.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
+     54,
+     "The Company filed 2 ANDAs during the year",
+     "2"
+    ],
+    "y:20190331": [
+     "73450500420.pdf",
+     33,
+     "ANDAs in 2018-19",
+     "20"
+    ],
+    "y:20200331": [
+     "73450500420.pdf",
+     33,
+     "in 2019-20",
+     "12"
+    ],
+    "y:20210331": [
+     "73450500420.pdf",
+     33,
+     "in 2020-21",
+     "12"
+    ],
+    "y:20220331": [
+     "73450500420.pdf",
+     33,
+     "in 2021-22",
+     "5"
+    ]
+   }
+  },
+  {
+   "name": "Total Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20210331": 11917.0,
+    "20220331": 12310.0,
+    "20230331": 12991.0,
+    "20240331": 14351.0,
+    "20260331": 16735.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
+     85,
+     "Total Employees (D+E)",
+     "16,735"
+    ],
+    "y:20220331": [
+     "73450500420.pdf",
+     153,
+     "Total employees / workers in respective category - Employees Total",
+     "12,310"
+    ],
+    "y:20210331": [
+     "73450500420.pdf",
+     153,
+     "Total employees / workers in respective category - Employees Total",
+     "11,917"
+    ],
+    "y:20230331": [
+     "6fe845d6-918b-4ab8-9efd-36588666eeed.pdf",
+     85,
+     "Employees Total",
+     "12,991"
+    ],
+    "y:20240331": [
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
+     85,
+     "Employees Total",
+     "14,351"
+    ]
+   },
+   "latest": {
+    "y:20220331": "2023-07-14",
+    "y:20230331": "2024-06-29"
+   }
+  },
+  {
+   "name": "Total Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20210331": 2420.0,
+    "20220331": 2408.0,
+    "20230331": 2512.0,
+    "20240331": 2920.0,
+    "20260331": 3606.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
+     85,
+     "Total Workers (F+G)",
+     "3,606"
+    ],
+    "y:20220331": [
+     "73450500420.pdf",
+     153,
+     "Total employees / workers in respective category - Workers Total",
+     "2,408"
+    ],
+    "y:20210331": [
+     "73450500420.pdf",
+     153,
+     "Total employees / workers in respective category - Workers Total",
+     "2,420"
+    ],
+    "y:20230331": [
+     "6fe845d6-918b-4ab8-9efd-36588666eeed.pdf",
+     85,
+     "Workers Total",
+     "2,512"
+    ],
+    "y:20240331": [
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
+     85,
+     "Workers Total",
+     "2,920"
+    ]
+   },
+   "latest": {
+    "y:20220331": "2023-07-14",
+    "y:20230331": "2024-06-29"
+   }
+  },
   {
    "name": "Purchases from Top 10 Trading Houses (% of Trading House Purchases)",
    "unit": "%",
@@ -268,17 +439,20 @@
      "51"
     ],
     "y:20240331": [
-     "72f4c6a4-acaf-4542-9ee0-563a58f66ed3.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Purchases from top 10 trading houses as % of total purchases from trading houses",
      "69"
     ],
     "y:20230331": [
-     "a2e96c1d-c976-4b5b-9ff6-f552db6bdfc8.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Purchases from top 10 trading houses as % of total purchases from trading houses",
      "70"
     ]
+   },
+   "latest": {
+    "y:20240331": "2025-07-04"
    }
   },
   {
@@ -306,17 +480,20 @@
      "17"
     ],
     "y:20240331": [
-     "72f4c6a4-acaf-4542-9ee0-563a58f66ed3.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Purchases from trading houses as % of total Purchases",
      "9"
     ],
     "y:20230331": [
-     "a2e96c1d-c976-4b5b-9ff6-f552db6bdfc8.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Purchases from trading houses as % of total Purchases",
      "9"
     ]
+   },
+   "latest": {
+    "y:20240331": "2025-07-04"
    }
   },
   {
@@ -344,17 +521,20 @@
      "74"
     ],
     "y:20240331": [
-     "72f4c6a4-acaf-4542-9ee0-563a58f66ed3.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Sales to dealers / distributors as % of total sales",
      "74"
     ],
     "y:20230331": [
-     "a2e96c1d-c976-4b5b-9ff6-f552db6bdfc8.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Sales to dealers / distributors as % of total sales",
      "72"
     ]
+   },
+   "latest": {
+    "y:20240331": "2025-07-04"
    }
   },
   {
@@ -382,17 +562,20 @@
      "9"
     ],
     "y:20240331": [
-     "72f4c6a4-acaf-4542-9ee0-563a58f66ed3.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Sales to top 10 dealers / distributors as % of total sales to dealers / distribu",
      "9"
     ],
     "y:20230331": [
-     "a2e96c1d-c976-4b5b-9ff6-f552db6bdfc8.pdf",
+     "bf33b4fb-38ba-401a-85c7-58c0a36fed92.pdf",
      82,
      "Sales to top 10 dealers / distributors as % of total sales to dealers / distribu",
      "9"
     ]
+   },
+   "latest": {
+    "y:20240331": "2025-07-04"
    }
   },
   {
@@ -445,6 +628,54 @@
    }
   },
   {
+   "name": "Germany Generics Market Share",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20220331": 6.6,
+    "20260331": 4.9
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
+     54,
+     "market share of 4.9% (IQVIA MAT March 2026) in the German generics market",
+     "4.9"
+    ],
+    "y:20220331": [
+     "73450500420.pdf",
+     34,
+     "MARKET SHARE (doc period)",
+     "6.6"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR)",
+   "unit": "per one million-person h",
+   "kind": "flow",
+   "y": {
+    "20210331": 0.12,
+    "20220331": 0.1
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73450500420.pdf",
+     155,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) Em",
+     "0.10"
+    ],
+    "y:20210331": [
+     "73450500420.pdf",
+     155,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) Em",
+     "0.12"
+    ]
+   }
+  },
+  {
    "name": "Products Under ANVISA Review (Brazil)",
    "unit": "count",
    "kind": "level",
@@ -466,6 +697,54 @@
      54,
      "the Company has 58 products under approval at ANVISA (doc period)",
      "58"
+    ]
+   }
+  },
+  {
+   "name": "US ANDA Approvals Pipeline",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 57.0,
+    "20260331": 16.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
+     54,
+     "The US pipeline consists of 16 ANDA approvals (doc period)",
+     "16"
+    ],
+    "y:20220331": [
+     "73450500420.pdf",
+     129,
+     "pipeline consists of pending approvals",
+     "57"
+    ]
+   }
+  },
+  {
+   "name": "US Products Under Development Pipeline",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 37.0,
+    "20260331": 21.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
+     54,
+     "21 products under development to be filed over the next 3 years (doc period)",
+     "21"
+    ],
+    "y:20220331": [
+     "73450500420.pdf",
+     129,
+     "products under development to be filed over the next 3 years",
+     "37"
     ]
    }
   },
@@ -494,23 +773,6 @@
    }
   },
   {
-   "name": "ANDA Filings (US)",
-   "unit": "count",
-   "kind": "flow",
-   "y": {
-    "20260331": 2.0
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
-     54,
-     "The Company filed 2 ANDAs during the year",
-     "2"
-    ]
-   }
-  },
-  {
    "name": "Brazil Medical Representatives",
    "unit": "count",
    "kind": "level",
@@ -528,23 +790,6 @@
    }
   },
   {
-   "name": "Germany Generics Market Share",
-   "unit": "%",
-   "kind": "level",
-   "y": {
-    "20260331": 4.9
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
-     54,
-     "market share of 4.9% (IQVIA MAT March 2026) in the German generics market",
-     "4.9"
-    ]
-   }
-  },
-  {
    "name": "Medical Representatives (Brazil)",
    "unit": "count",
    "kind": "level",
@@ -558,74 +803,6 @@
      54,
      "As of 31st March 2026, the total number of medical representatives stood at arou",
      "320"
-    ]
-   }
-  },
-  {
-   "name": "Total Employees",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20260331": 16735.0
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
-     85,
-     "Total Employees (D+E)",
-     "16,735"
-    ]
-   }
-  },
-  {
-   "name": "Total Workers",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20260331": 3606.0
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
-     85,
-     "Total Workers (F+G)",
-     "3,606"
-    ]
-   }
-  },
-  {
-   "name": "US ANDA Approvals Pipeline",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20260331": 16.0
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
-     54,
-     "The US pipeline consists of 16 ANDA approvals (doc period)",
-     "16"
-    ]
-   }
-  },
-  {
-   "name": "US Products Under Development Pipeline",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20260331": 21.0
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "ff8314b3-63f3-4741-871f-83b50a44e1d9.pdf",
-     54,
-     "21 products under development to be filed over the next 3 years (doc period)",
-     "21"
     ]
    }
   }
@@ -1077,5 +1254,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-06",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-06"
 }
