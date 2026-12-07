@@ -204,6 +204,27 @@
    "title": "Annual Investor Meet August 2022",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "002f9b84-cf63-4c35-bbe8-e19ee9a68b3a.pdf": {
+   "kind": "ar",
+   "date": "2022-07-11",
+   "title": "Annual Report 2021-22",
+   "read": "2026-12-07",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "73625500530.pdf": {
+   "kind": "ar",
+   "date": "2022-07-11",
+   "title": "Annual Report FY22",
+   "read": "2026-12-07",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "7f0a502e-6b70-411f-bcdf-154aa11954a2.pdf": {
+   "kind": "res",
+   "date": "2022-11-23",
+   "title": "Disclosure of Related Party Transactions for the half year ended September 30, 2022",
+   "read": "2026-12-07",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -212,6 +233,7 @@
    "unit": "count",
    "kind": "level",
    "y": {
+    "20220331": 5456.0,
     "20240331": 3516.0,
     "20250331": 3608.0,
     "20260331": 3565.0
@@ -235,6 +257,75 @@
      252,
      "Employees Total (D)",
      "3516"
+    ],
+    "y:20220331": [
+     "73625500530.pdf",
+     97,
+     "Total (Category of Employees) (doc period)",
+     "5,456"
+    ]
+   }
+  },
+  {
+   "name": "Other than Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 6604.0,
+    "20230331": 83.0,
+    "20240331": 391.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
+     104,
+     "Other than Permanent Employees, FY 2023-2024",
+     "391"
+    ],
+    "y:20230331": [
+     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
+     104,
+     "Other than Permanent Employees, FY 2022-2023",
+     "83"
+    ],
+    "y:20220331": [
+     "73625500530.pdf",
+     97,
+     "total number of employees hired on temporary/ contractual/ casual basis (doc per",
+     "6604"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 3041.0,
+    "20240331": 3125.0
+   },
+   "q": {
+    "20220331": 6041.0
+   },
+   "src": {
+    "y:20240331": [
+     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
+     100,
+     "Total Permanent Employees, FY 2023-24",
+     "3125"
+    ],
+    "y:20230331": [
+     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
+     100,
+     "Total Permanent Employees, FY 2022-23",
+     "3,041"
+    ],
+    "q:20220331": [
+     "73625500530.pdf",
+     92,
+     "The number of permanent employees on the rolls of the Company",
+     "6,041"
     ]
    }
   },
@@ -318,30 +409,6 @@
    }
   },
   {
-   "name": "Other than Permanent Employees",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20230331": 83.0,
-    "20240331": 391.0
-   },
-   "q": {},
-   "src": {
-    "y:20240331": [
-     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
-     104,
-     "Other than Permanent Employees, FY 2023-2024",
-     "391"
-    ],
-    "y:20230331": [
-     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
-     104,
-     "Other than Permanent Employees, FY 2022-2023",
-     "83"
-    ]
-   }
-  },
-  {
    "name": "Other than Permanent Workers",
    "unit": "count",
    "kind": "level",
@@ -362,30 +429,6 @@
      104,
      "Other than Permanent Workers, FY 2022-2023",
      "1,533"
-    ]
-   }
-  },
-  {
-   "name": "Permanent Employees",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20230331": 3041.0,
-    "20240331": 3125.0
-   },
-   "q": {},
-   "src": {
-    "y:20240331": [
-     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
-     100,
-     "Total Permanent Employees, FY 2023-24",
-     "3125"
-    ],
-    "y:20230331": [
-     "072e76ef-9e25-4ecd-8120-1d4cb8a7a26e.pdf",
-     100,
-     "Total Permanent Employees, FY 2022-23",
-     "3,041"
     ]
    }
   },
@@ -462,6 +505,74 @@
    }
   },
   {
+   "name": "Manufacturing Plant Area",
+   "unit": "acres",
+   "kind": "level",
+   "y": {
+    "20220331": 98.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73625500530.pdf",
+     77,
+     "the entire plant facility is spread over an area of 98 acres (Bidadi Plant) (doc",
+     "98"
+    ]
+   }
+  },
+  {
+   "name": "Miyawaki Tree Plantation Area",
+   "unit": "sq. mts.",
+   "kind": "level",
+   "y": {
+    "20220331": 700.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73625500530.pdf",
+     78,
+     "Miyawaki based tree plantation has been done in 700 sq. mts. (Nashik Plant) (doc",
+     "700"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Employees with Disabilities",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 6.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73625500530.pdf",
+     97,
+     "number of permanent employees with disabilities (doc period)",
+     "6"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Women Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 376.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73625500530.pdf",
+     97,
+     "number of permanent women employees (doc period)",
+     "376"
+    ]
+   }
+  },
+  {
    "name": "Power Tools Retail Points",
    "unit": "count",
    "kind": "level",
@@ -475,6 +586,74 @@
      8,
      "reaching 25,000 retail points (doc period)",
      "25,000"
+    ]
+   }
+  },
+  {
+   "name": "Sexual Harassment Complaints Filed",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20220331": 2.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73625500530.pdf",
+     97,
+     "Sexual Harassment (No. of complaints filed during the Financial Year)",
+     "2"
+    ]
+   }
+  },
+  {
+   "name": "Shares Transferred to IEPF",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20220331": 3250.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "002f9b84-cf63-4c35-bbe8-e19ee9a68b3a.pdf",
+     108,
+     "Company has transferred 3250 shares to IEPF during the year (doc period)",
+     "3250"
+    ]
+   }
+  },
+  {
+   "name": "Solar Energy Generation Capacity",
+   "unit": "MWp",
+   "kind": "level",
+   "y": {
+    "20220331": 13.6
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73625500530.pdf",
+     78,
+     "The Plant has an overall capacity of 13.6 MWp of solar energy generation (Nashik",
+     "13.6"
+    ]
+   }
+  },
+  {
+   "name": "Temporary Manpower Share",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20220331": 40.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73625500530.pdf",
+     77,
+     "With its current 40% temporary manpower (Bidadi Plant) (doc period)",
+     "40"
     ]
    }
   }
@@ -899,5 +1078,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-06",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-07"
 }

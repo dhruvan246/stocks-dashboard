@@ -141,9 +141,86 @@
    "title": "Press Release - Kameng HEP units commissioned (Feb 2020)",
    "read": "2026-10-10",
    "by": "claude-session"
+  },
+  "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf": {
+   "kind": "res",
+   "date": "2022-11-11",
+   "title": "Unaudited Financial Results for the Quarter and Half Year Ended 30th September 2022",
+   "read": "2026-12-07",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf": {
+   "kind": "ar",
+   "date": "2023-07-31",
+   "title": "BHEL Annual Report for FY 2022-23",
+   "read": "2026-12-07",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "f47a285a-4778-42fe-804a-bbb5f1914a0e.pdf": {
+   "kind": "res",
+   "date": "2023-02-10",
+   "title": "Unaudited Standalone and Consolidated Financial Results for Q3 & 9M FY23",
+   "read": "2026-12-07",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
+  {
+   "name": "Order Book Outstanding - Total",
+   "unit": "₹Crore",
+   "kind": "level",
+   "y": {
+    "20220331": 90084.0,
+    "20240331": 131598.0,
+    "20250331": 196328.0,
+    "20260331": 239057.0
+   },
+   "q": {
+    "20230331": 91336.0
+   },
+   "src": {
+    "y:20240331": [
+     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
+     22,
+     "Order Book outstanding",
+     "1,31,598"
+    ],
+    "y:20250331": [
+     "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
+     24,
+     "Order Book Outstanding, Total (2024-25)",
+     "1,96,328"
+    ],
+    "y:20260331": [
+     "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
+     24,
+     "Order Book Outstanding, Total (2025-26)",
+     "2,39,057"
+    ],
+    "y:20220331": [
+     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
+     22,
+     "ORDER BOOK OUTSTANDING chart",
+     "90084"
+    ],
+    "q:20230331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     8,
+     "total outstanding order book as on 31st March 2023",
+     "91,336"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20230331",
+     91336.0,
+     null,
+     "drop_y",
+     "Qualified print in src label: ended the year with a total order book of over Rs.91,336 Crore (excluding taxes)",
+     "2026-10-31"
+    ]
+   ]
+  },
   {
    "name": "Order Receipt (Inflow) - Power Sector",
    "unit": "₹Crore",
@@ -232,55 +309,165 @@
      "ORDER RECEIVED chart",
      "20379"
     ]
+   },
+   "latest": {
+    "y:20230331": "2023-07-31"
    }
   },
   {
-   "name": "Order Book Outstanding - Total",
-   "unit": "₹Crore",
+   "name": "Bad Debts to Accounts Receivable Ratio",
+   "unit": "ratio",
    "kind": "level",
    "y": {
-    "20220331": 90084.0,
-    "20240331": 131598.0,
-    "20250331": 196328.0,
-    "20260331": 239057.0
+    "20220331": 0.012
+   },
+   "q": {
+    "20210930": 0.002,
+    "20220630": 0.0005,
+    "20220930": 0.001
+   },
+   "src": {
+    "q:20220930": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(i) Bad debts to accounts receivable ratio",
+     "0.001"
+    ],
+    "q:20220630": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(i) Bad debts to accounts receivable ratio",
+     "0.0005"
+    ],
+    "q:20210930": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(i) Bad debts to accounts receivable ratio",
+     "0.002"
+    ],
+    "y:20220331": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(i) Bad debts to accounts receivable ratio",
+     "0.012"
+    ]
+   }
+  },
+  {
+   "name": "Inventory Turnover Ratio",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {
+    "20220331": 2.93
+   },
+   "q": {
+    "20210930": 2.39,
+    "20220630": 3.15,
+    "20220930": 3.12
+   },
+   "src": {
+    "q:20220930": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(g) Inventory turnover ratio'",
+     "3.12"
+    ],
+    "q:20220630": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(g) Inventory turnover ratio'",
+     "3.15"
+    ],
+    "q:20210930": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(g) Inventory turnover ratio'",
+     "2.39"
+    ],
+    "y:20220331": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(g) Inventory turnover ratio'",
+     "2.93"
+    ]
+   }
+  },
+  {
+   "name": "Order Receipt (Inflow) - Industry Sector",
+   "unit": "₹Crore",
+   "kind": "flow",
+   "y": {
+    "20230331": 9537.0,
+    "20240331": 22265.0,
+    "20250331": 11186.0,
+    "20260331": 16660.0
    },
    "q": {},
    "src": {
     "y:20240331": [
-     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
-     22,
-     "Order Book outstanding",
-     "1,31,598"
+     "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
+     24,
+     "Order Receipt, Industry Sector incl Export (2023-24)",
+     "22,265"
     ],
     "y:20250331": [
      "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
      24,
-     "Order Book Outstanding, Total (2024-25)",
-     "1,96,328"
+     "Order Receipt, Industry Sector incl Export (2024-25)",
+     "11,186"
     ],
     "y:20260331": [
      "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
      24,
-     "Order Book Outstanding, Total (2025-26)",
-     "2,39,057"
+     "Order Receipt, Industry Sector incl Export (2025-26)",
+     "16,660"
+    ],
+    "y:20230331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     8,
+     "Industry sector segment order booking",
+     "9,537"
+    ]
+   }
+  },
+  {
+   "name": "Trade Receivables Turnover Ratio",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {
+    "20220331": 3.0
+   },
+   "q": {
+    "20210930": 1.99,
+    "20220630": 3.04,
+    "20220930": 3.16
+   },
+   "src": {
+    "q:20220930": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(h) Trade receivables turnover ratio'",
+     "3.16"
+    ],
+    "q:20220630": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(h) Trade receivables turnover ratio'",
+     "3.04"
+    ],
+    "q:20210930": [
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(h) Trade receivables turnover ratio'",
+     "1.99"
     ],
     "y:20220331": [
-     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
-     22,
-     "ORDER BOOK OUTSTANDING chart",
-     "90084"
+     "5e77524a-076a-484e-ac27-0f7ca71b914b.pdf",
+     5,
+     "(h) Trade receivables turnover ratio'",
+     "3.00"
     ]
-   },
-   "fixed": [
-    [
-     "y:20230331",
-     91336.0,
-     null,
-     "drop_y",
-     "Qualified print in src label: ended the year with a total order book of over Rs.91,336 Crore (excluding taxes)",
-     "2026-10-31"
-    ]
-   ]
+   }
   },
   {
    "name": "Domestic Capacity Addition",
@@ -376,33 +563,33 @@
    }
   },
   {
-   "name": "Order Receipt (Inflow) - Industry Sector",
-   "unit": "₹Crore",
-   "kind": "flow",
+   "name": "Total Employees",
+   "unit": "count",
+   "kind": "level",
    "y": {
-    "20240331": 22265.0,
-    "20250331": 11186.0,
-    "20260331": 16660.0
+    "20220331": 30758.0,
+    "20230331": 45174.0,
+    "20240331": 46034.0
    },
    "q": {},
    "src": {
     "y:20240331": [
-     "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
-     24,
-     "Order Receipt, Industry Sector incl Export (2023-24)",
-     "22,265"
+     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
+     124,
+     "Total Employees",
+     "46034"
     ],
-    "y:20250331": [
-     "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
-     24,
-     "Order Receipt, Industry Sector incl Export (2024-25)",
-     "11,186"
+    "y:20230331": [
+     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
+     124,
+     "Total Employees",
+     "45174"
     ],
-    "y:20260331": [
-     "04116f8e-fa1a-4abc-9e5f-f3c8be2db99f.pdf",
-     24,
-     "Order Receipt, Industry Sector incl Export (2025-26)",
-     "16,660"
+    "y:20220331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     71,
+     "No. of Employees",
+     "30,758"
     ]
    }
   },
@@ -503,26 +690,53 @@
    }
   },
   {
-   "name": "Total Employees",
-   "unit": "count",
-   "kind": "level",
+   "name": "Realisation from Current Year Billing",
+   "unit": "%",
+   "kind": "flow",
    "y": {
-    "20230331": 45174.0,
-    "20240331": 46034.0
+    "20190331": 59.0,
+    "20230331": 86.0
    },
    "q": {},
    "src": {
-    "y:20240331": [
-     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
-     124,
-     "Total Employees",
-     "46034"
-    ],
     "y:20230331": [
-     "c24318ed-7bfa-490a-b9f9-26a2e0357d0a.pdf",
-     124,
-     "Total Employees",
-     "45174"
+     "11b61e45-9864-47d2-9789-ade5525e24da.pdf",
+     1,
+     "realisation from current year billing going up from 59% to 86% (doc period)",
+     "86"
+    ],
+    "y:20190331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     8,
+     "current year billing",
+     "59"
+    ]
+   },
+   "latest": {
+    "y:20230331": "2023-07-31"
+   }
+  },
+  {
+   "name": "Trade Receivables (No. of Days)",
+   "unit": "days",
+   "kind": "level",
+   "y": {
+    "20220331": 107.0,
+    "20230331": 102.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     35,
+     "Trade Receivables in terms of number of days of Revenue from Operations",
+     "102"
+    ],
+    "y:20220331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     35,
+     "Trade Receivables in terms of number of days of Revenue from Operations",
+     "107"
     ]
    }
   },
@@ -531,17 +745,26 @@
    "unit": "GW",
    "kind": "level",
    "y": {
-    "20230331": 195.0
+    "20230331": 12.0
    },
    "q": {},
    "src": {
     "y:20230331": [
-     "11b61e45-9864-47d2-9789-ade5525e24da.pdf",
-     1,
-     "global installed power generating capacity has gone up to 195 GW (doc period)",
-     "195"
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     68,
+     "supplied and installed ... of power-plant equipment internationally (doc period)",
+     "12"
     ]
-   }
+   },
+   "restated": [
+    [
+     "y:20230331",
+     "11b61e45-9864-47d2-9789-ade5525e24da.pdf",
+     195.0,
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     12.0
+    ]
+   ]
   },
   {
    "name": "BHEL Market Share - Coal & Lignite Utility Generation",
@@ -557,6 +780,23 @@
      36,
      "58.1% (752.05 BUs) of the country's total generation ... contributed by BHEL sup",
      "58.1"
+    ]
+   }
+  },
+  {
+   "name": "Erection Tonnage at Project Sites",
+   "unit": "lakh MT",
+   "kind": "flow",
+   "y": {
+    "20230331": 5.41
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     34,
+     "erection tonnage at project sites (doc period)",
+     "5.41"
     ]
    }
   },
@@ -629,19 +869,53 @@
    }
   },
   {
-   "name": "Realisation from Current Year Billing",
-   "unit": "%",
+   "name": "Solar Capacity Commissioned and Synchronised",
+   "unit": "MW",
    "kind": "flow",
    "y": {
-    "20230331": 86.0
+    "20230331": 95.0
    },
    "q": {},
    "src": {
     "y:20230331": [
-     "11b61e45-9864-47d2-9789-ade5525e24da.pdf",
-     1,
-     "realisation from current year billing going up from 59% to 86% (doc period)",
-     "86"
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     65,
+     "commissioned and synchronized ... of Solar capacity",
+     "95"
+    ]
+   }
+  },
+  {
+   "name": "Solar PV Cell Manufacturing Capacity",
+   "unit": "MW/annum",
+   "kind": "level",
+   "y": {
+    "20230331": 105.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     65,
+     "indigenous manufacturing assets of solar PV cells (doc period)",
+     "105"
+    ]
+   }
+  },
+  {
+   "name": "Solar PV Module Manufacturing Capacity",
+   "unit": "MW/annum",
+   "kind": "level",
+   "y": {
+    "20230331": 226.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "b6e66b29-cb68-48f7-9a6a-d309a42dd11c.pdf",
+     65,
+     "PV modules (doc period)",
+     "226"
     ]
    }
   },
@@ -1037,5 +1311,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-06",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-07"
 }
