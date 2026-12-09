@@ -346,7 +346,7 @@
     { g: 'Funds', items: [
       ['./mutual-funds.html',                        ic('wallet'), 'Mutual Funds'],
       ['./backtest.html',                            ic('calc'), 'MF Backtest'],
-      ['https://dhruvan246.github.io/fno-dashboard/',  ic('target'), 'F&O']
+      ['./fno-dashboard.html',  ic('target'), 'F&O Dashboard']
     ] },
     { g: 'Tools', items: [
       ['./options-backtest.html',  ic('coins'), 'Options Backtest'],
