@@ -1844,7 +1844,7 @@ body{background:var(--bg)}
     }).catch(function(){ ACCT_BUSY=false; });
   }
   var FASTPOLL=setInterval(refreshAcctFast,4000);
-  var POLL=setInterval(function(){ if(document.hidden) return; fetchQuotes(); fetchIndices(); if(ACCT.connected){ renderAcct(true); if(VIEW==='orders') renderOrders(true); } },30000);   // safety net: never let the account go stale if the 4s loop stalls
+  var POLL=setInterval(function(){ if(document.hidden) return; fetchQuotes(); fetchIndices(); if(ACCT.connected){ renderAcct(true); if(VIEW==='orders') renderOrders(true); } },5000);   // safety net: never let the account go stale if the 4s loop stalls
   document.addEventListener('visibilitychange',function(){ if(!document.hidden){ fetchQuotes(); fetchIndices(); refreshAcctFast(); if(VIEW!=='account') renderAcct(true); if(VIEW==='orders') renderOrders(true); } });
 })();
 </script>

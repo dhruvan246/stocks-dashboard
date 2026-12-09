@@ -138,7 +138,7 @@ async function liveDeals(){
     renderCards(); render();
   } catch (e) { /* keep baked feed */ }
 }
-setInterval(() => { if (!document.hidden) liveDeals(); }, 600000);
+setInterval(() => { if (!document.hidden) liveDeals(); }, 60000);
 
 function setView(v){ view = v; shown = 250;
   $('vDeals').classList.toggle('on', v==='deals'); $('vStocks').classList.toggle('on', v==='stocks'); render(); }

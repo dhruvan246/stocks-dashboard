@@ -1624,7 +1624,7 @@ function boot() {
     if (!D.length || VIEW !== 'chart' || !w || (Math.abs(w - LASTW) < 2 && Math.abs(h - LASTH) < 2)) return;
     safe(drawChart);
   }).observe($('chartWrap'));
-  setInterval(function () { if (!document.hidden && marketOpen()) { poll(); pollOthers(); } }, 45000);
+  setInterval(function () { if (!document.hidden && marketOpen()) { poll(); pollOthers(); } }, 5000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && marketOpen()) { poll(); pollOthers(); } });
   select(k0, true);
 }

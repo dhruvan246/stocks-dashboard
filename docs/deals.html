@@ -177,7 +177,7 @@ async function liveDeals(){
     asof(); renderCards(); render();
   } catch (e) { /* keep baked feed */ }
 }
-setInterval(() => { if (!document.hidden) liveDeals(); }, 600000);
+setInterval(() => { if (!document.hidden) liveDeals(); }, 60000);
 
 function setView(v){ view = v; SELDEAL=null; render(); }
 

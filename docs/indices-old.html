@@ -235,7 +235,7 @@ async function liveTopUp(){
     if(REW==null){ buildCards(); render(); }
   }catch(e){ /* CDN hiccup — keep the baked numbers silently */ }
 }
-setInterval(()=>{ if(!document.hidden&&marketOpenIST()) liveTopUp(); },60000);
+setInterval(()=>{ if(!document.hidden&&marketOpenIST()) liveTopUp(); },5000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&marketOpenIST()) liveTopUp(); });
 
 function buildCards(){

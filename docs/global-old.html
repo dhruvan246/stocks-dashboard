@@ -452,7 +452,7 @@
     $('#status').classList.add('hidden'); $('#content').classList.remove('hidden');
     buildControls(); renderHero(); renderSessions(); render();
     setInterval(renderSessions, 60000);
-    liveTopUp(); setInterval(liveTopUp, 60000);
+    liveTopUp(); setInterval(liveTopUp, 5000);
     document.addEventListener('visibilitychange', function(){ if(!document.hidden) liveTopUp(); });
   }).catch(function(e){
     $('#status').textContent='Could not load global markets data. '+e;

@@ -328,7 +328,8 @@ async function liveSubs(){
   subNote = 'Live subscription' + (t ? ' as of ' + t[1] + ' IST' : ''); asof();
   refresh(true);
 }
-setInterval(() => { if (!document.hidden){ liveSubs(); liveListed(); } }, 180000);
+setInterval(() => { if (!document.hidden) liveSubs(); }, 60000);   // NSE subscription feed: Worker refreshes it once a minute
+  setInterval(() => { if (!document.hidden) liveListed(); }, 5000);   // listed-IPO prices (Yahoo): every 5 s
 
 /* ---- live CURRENT PRICE for listed names via the Worker (?symbols=SYM -> Yahoo's
    NSE feed). Freshly-listed mainboard stocks aren't in the baked price universe

@@ -458,6 +458,27 @@ async function load(){
   buildHeat();
   buildRotation(idx);
   $('status').classList.add('hidden'); $('content').classList.remove('hidden');
+  // 5-second live top-up (2026-12-09): while the tab is visible and NSE is in session, refresh
+  // today's Nifty 50 and India VIX points, the pulse strip and those two tiles. Series derived from
+  // Nifty at load time (ratios, drawdown) keep the value read when the page opened until the next reload.
+  setInterval(async () => {
+    if (document.hidden) return;
+    const ist = new Date(Date.now()+330*60000), d = ist.getUTCDay(), mins = ist.getUTCHours()*60+ist.getUTCMinutes();
+    if (d < 1 || d > 5 || mins < 9*60 || mins > 15*60+35) return;
+    let q; try { q = (await (await fetch('https://stocksworld-quotes.dhruvan2510.workers.dev/?symbols=^NSEI,^INDIAVIX',{cache:'no-store'})).json()).data; } catch (e) { return; }
+    if (!q) return;
+    const today = ist.toISOString().slice(0,10);
+    const changed = [];
+    [['nifty','^NSEI'],['vix','^INDIAVIX']].forEach(([key, sym]) => {
+      const c = S[key], v = q[sym] && q[sym].ltp; if (!c || !c.arr || !(v > 0)) return;
+      const last = c.arr[c.arr.length-1];
+      if (last && last[0] === today) { if (last[1] !== v) { last[1] = v; changed.push(key); } }
+      else { c.arr.push([today, v]); changed.push(key); }
+    });
+    if (!changed.length) return;
+    try { buildPulse(); } catch (e) {}
+    changed.forEach(k => { try { if (drawn.has(k)) drawTile(k); } catch (e) {} });
+  }, 5000);
 }
 
 /* ================= SHARED TOOLTIP ================= */

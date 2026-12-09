@@ -531,7 +531,7 @@
     API = api; css();
     if (EL !== el) { EL = el; el.addEventListener('click', onClick); }
     render(); await pull(); await loadHolidays(); await refresh(); READY = true;
-    clearInterval(TIMER); TIMER = setInterval(() => { if (!document.hidden && EL && EL.offsetParent !== null && !RUN) refresh(); }, 20000);
+    clearInterval(TIMER); TIMER = setInterval(() => { if (!document.hidden && EL && EL.offsetParent !== null && !RUN) refresh(); }, 5000);
   }
   window.mountFno = mount;
   window.fnoAuto = { status: autoStatus, run: autoRun, log: autoLog, flush: () => push() };

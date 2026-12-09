@@ -516,7 +516,7 @@
   // MARKET STRIP (v5) — one thin line above the header on every page: the last
   // close and 1-day move of the main Indian and world markets, read from the
   // committed ./global.json (CI-refreshed, ~23 KB; the same file the Global
-  // Markets page renders), then topped up every 60 s with the latest quotes from our
+  // Markets page renders), then topped up every 5 s with the latest quotes from our
   // quotes Worker (2026-11-25, user: strip showed yesterday's Nifty). The label says
   // which one is on screen: "Last close" (file), "● Live HH:MM" (Worker, IST) or "NSE closed" (Worker quotes, Indian session over; see nseOpen()). It scrolls away
   // with the page (the header below it is the sticky part). No file → no strip.
@@ -577,7 +577,7 @@
         return true;
       };
       // liveTape(): top up last price + 1-day change from our own quotes Worker (?quotes= =
-      // verbatim Yahoo symbols, the same route global.html uses). Every 60 s while the tab is
+      // verbatim Yahoo symbols, the same route global.html uses). Every 5 s while the tab is
       // visible. Any failure keeps what is on screen (last closes, labelled so). The change is
       // computed against the Worker's own prevClose, never against the baked file.
       var WORKER = 'https://stocksworld-quotes.dhruvan2510.workers.dev';
@@ -620,7 +620,7 @@
         Object.keys(j.groups || {}).forEach(function (k) { (j.groups[k] || []).forEach(function (x) { by[x.id] = x; }); });
         (j.fx || []).forEach(function (x) { by[x.id] = x; });
         if (!paint()) { gone(); return; }
-        liveTape(); setInterval(liveTape, 60000);
+        liveTape(); setInterval(liveTape, 5000);
         nseState(); setInterval(nseState, 120000);
         document.addEventListener('visibilitychange', function () { if (!document.hidden) { liveTape(); nseState(); } });
       }).catch(gone);

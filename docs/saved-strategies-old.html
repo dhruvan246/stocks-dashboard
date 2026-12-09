@@ -1201,11 +1201,12 @@ function startLive() {
   stopLive();
   if (!localStorage.getItem('live_worker_url')) return;
   goLive(true);                                              // always fetch once on modal open
-  if (!marketOpen()) return;                                 // 60s refresh only during market hours
+  if (!marketOpen()) return;                                 // 5 s refresh only during market hours
   LIVE_TIMER = setInterval(() => {
     if (!CUR || !marketOpen()) { stopLive(); if (CUR) refreshPicks(); return; }
+    if (document.hidden) return;                             // paused while the tab is hidden
     goLive(true);
-  }, 60000);
+  }, 5000);
 }
 /* When Go Live is on (and we're viewing "today"), recompute the screen metrics — Chg%, %52wHi,
    %52wLo, RSI — off the LIVE price instead of the last daily close. The loaded price history is

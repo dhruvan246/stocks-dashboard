@@ -470,7 +470,7 @@
     timer = setInterval(function () {
       if (document.hidden) return;              // pause when tab not visible
       pollOnce(false);
-    }, 45000);
+    }, 5000);
   }
   Promise.all(cards.map(loadStatic)).then(function () {
     pollOnce(true);      // one live fetch on load (shows last traded price even when closed)
@@ -570,7 +570,7 @@
   // the 1-day move is made LIVE via the quotes Worker: one ?quotes= call batches all
   // ten VERBATIM Yahoo symbols (incl. futures GC=F / FX INR=X) and returns ltp +
   // prevClose, so the headline number and its direction are current — not a day-old
-  // snapshot. Refreshes every 60 s while the tab is visible. Live value on hover.
+  // snapshot. Refreshes every 5 s while the tab is visible. Live value on hover.
   var G_PICK = [
     { id: 'spx',    y: '^GSPC',    lbl: 'S&P 500' },
     { id: 'ndq',    y: '^IXIC',    lbl: 'Nasdaq' },
@@ -660,7 +660,7 @@
       paintGlobal(null);                    // committed values + sparklines (never blank)
       function go() { liveGlobal().then(paintGlobal).catch(function () { /* keep last good paint */ }); }
       go();                                 // live top-up now …
-      setInterval(function () { if (!document.hidden) go(); }, 60000);   // … and every 60 s while visible
+      setInterval(function () { if (!document.hidden) go(); }, 5000);   // … and every 5 s while visible
       document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
     });
   }, 250);

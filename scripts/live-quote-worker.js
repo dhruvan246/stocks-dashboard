@@ -13,11 +13,11 @@
  *        Index symbols work too (no .NS appended): ?symbols=^NSEI,^CRSLDX,^NSEBANK,^INDIAVIX
  *   GET ?chart=^NSEI               -> verbatim Yahoo intraday chart JSON (1m/1d) for ONE
  *        symbol — used by the home-page ticker (price + prevClose + sparkline series).
- *        Whitelisted passthrough (only the Yahoo chart endpoint), cached 30 s per symbol.
+ *        Whitelisted passthrough (only the Yahoo chart endpoint), cached 4 s per symbol.
  *   GET ?quotes=^GSPC,GC=F,BTC-USD -> live quotes for VERBATIM Yahoo symbols (no .NS
  *        appended — supports futures GC=F, FX EURUSD=X, crypto BTC-USD, any index).
  *        Same response shape as ?symbols=. Used by the Global Markets page.
- *        Cached 30 s per symbol set. Cap 40 symbols per call.
+ *        Cached 4 s per symbol set. Cap 40 symbols per call.
  *   GET ?announcements=1           -> today+yesterday NSE corporate announcements
  *        {"asOf":<ms>,"source":"nse","rows":[[symbol,company,"YYYY-MM-DD HH:MM:SS",
  *          subject,caption,file],...]}   (same row shape as docs/announcements.json;
@@ -60,8 +60,8 @@ const NSE_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH
 const PDF_PREFIX = 'https://nsearchives.nseindia.com/corporate/';
 const MON = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
 let ANN_CACHE = { ts: 0, body: null };         // per-isolate cache, 90 s
-const CHART_CACHE = new Map();                 // sym -> { ts, text }, 30 s
-const QUOTE_CACHE = new Map();                 // symbol-set -> { ts, text }, 30 s
+const CHART_CACHE = new Map();                 // sym -> { ts, text }, 4 s (pages refresh every 5 s, 2026-12-09)
+const QUOTE_CACHE = new Map();                 // symbol-set -> { ts, text }, 4 s (pages refresh every 5 s, 2026-12-09)
 const NSE_CACHE = new Map();                   // nse-key -> { ts, text }, 60 s
 let GIFT_CACHE = { ts: 0, text: null };        // ?gift=1 quote envelope, 30 s
 let GIFT_GRAPH = { ts: 0, series: null };      // downsampled intraday graph, 5 min
@@ -162,7 +162,7 @@ async function yahooQuotes(csv) {
   const key = syms.join(',');
   const now = Date.now();
   const hit = QUOTE_CACHE.get(key);
-  if (hit && now - hit.ts < 30_000) return new Response(hit.text, { headers: { ...CORS, 'content-type': 'application/json' } });
+  if (hit && now - hit.ts < 4_000) return new Response(hit.text, { headers: { ...CORS, 'content-type': 'application/json' } });
 
   const data = {};
   await Promise.all(syms.map(async sym => {
@@ -196,7 +196,7 @@ async function chartPassthrough(sym) {
   if (!/^[\^]?[A-Z0-9.\-&]{1,20}$/.test(sym)) return json({ error: 'bad symbol' }, 400);
   const now = Date.now();
   const hit = CHART_CACHE.get(sym);
-  if (hit && now - hit.ts < 30_000) return new Response(hit.text, { headers: { ...CORS, 'content-type': 'application/json' } });
+  if (hit && now - hit.ts < 4_000) return new Response(hit.text, { headers: { ...CORS, 'content-type': 'application/json' } });
   const r = await fetch(
     `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1m&range=1d`,
     { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' } }

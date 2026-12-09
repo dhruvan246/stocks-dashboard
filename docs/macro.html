@@ -406,6 +406,26 @@ async function load(){
   ORDER.length=0; TILE_ORDER.forEach(k=>{ if(S[k]) ORDER.push(k); });
   MACRO=macro; IDX=idx; LIVEON=liveOn;
   boot();
+  // 5-second live top-up (2026-12-09): while the tab is visible and NSE is in session, refresh
+  // today's Nifty 50 and India VIX points and re-render. Series derived from Nifty at load time
+  // (ratios, drawdown) keep the value read when the page opened until the next reload.
+  setInterval(async () => {
+    if (document.hidden) return;
+    const ist = new Date(Date.now()+330*60000), d = ist.getUTCDay(), mins = ist.getUTCHours()*60+ist.getUTCMinutes();
+    if (d < 1 || d > 5 || mins < 9*60 || mins > 15*60+35) return;
+    let q; try { q = (await (await fetch('https://stocksworld-quotes.dhruvan2510.workers.dev/?symbols=^NSEI,^INDIAVIX',{cache:'no-store'})).json()).data; } catch (e) { return; }
+    if (!q) return;
+    const today = ist.toISOString().slice(0,10);
+    let changed = false;
+    const put = (key, sym) => {
+      const c = S[key], v = q[sym] && q[sym].ltp; if (!c || !c.arr || !(v > 0)) return;
+      const last = c.arr[c.arr.length-1];
+      if (last && last[0] === today) { if (last[1] !== v) { last[1] = v; changed = true; } }
+      else { c.arr.push([today, v]); changed = true; }
+    };
+    put('nifty', '^NSEI'); put('vix', '^INDIAVIX');
+    if (changed) { LIVEON = true; try { renderList(); renderDetail(); } catch (e) {} }
+  }, 5000);
 }
 
 /* ================= ported arithmetic: change chip, regime, weekly movers, quarters, rotation ================= */

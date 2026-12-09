@@ -828,7 +828,7 @@
     await liveFetch(rows, '#ob-live');
     drawOBT(); drawOW();
   };
-  setInterval(() => { if (!document.hidden && VIEW === 'ob' && boMarketOpen()) obFetchLive(); }, 60000);
+  setInterval(() => { if (!document.hidden && VIEW === 'ob' && boMarketOpen()) obFetchLive(); }, 5000);
   let OBT = null, OBTK = 'filed', OBTD = -1;
   const drawOBT = () => {
     const R = ((OBT && OBT.rows) || []).map(r => ({ r, name: r.name || r.nse || r.key, ago: r.year_ago_value_cr, now: r.latest_value_cr, yoy: r.true_yoy_pct, filed: r.trigger_filed,
@@ -942,7 +942,7 @@
     await liveFetch([...(BO.broke || []), ...(BO.near || [])], '#bo-live');
     drawBO();
   };
-  setInterval(() => { if (!document.hidden && VIEW === 'bo' && boMarketOpen()) boFetchLive(); }, 60000);
+  setInterval(() => { if (!document.hidden && VIEW === 'bo' && boMarketOpen()) boFetchLive(); }, 5000);
   const drawBO = () => {
     if (!BO) return;
     const val = (r, k) => k === 'name' ? (r.name || r.sym) : k === 'today' ? (boLivePct(r) ?? r.day_chg_pct) : r[k];

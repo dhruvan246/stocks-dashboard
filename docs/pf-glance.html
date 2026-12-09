@@ -193,7 +193,7 @@ vsw.addEventListener('click', e=>{ e.stopPropagation(); const b=e.target.closest
   location.href=location.pathname.replace(/\.html$/,'-old.html')+location.search+location.hash; });
 document.body.addEventListener('click', load);
 load();
-setInterval(()=>{ if(!document.hidden && marketOpen()) load(); }, 30000);
+setInterval(()=>{ if(!document.hidden && marketOpen()) load(); }, 5000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) load(); });
 </script>
 </body>

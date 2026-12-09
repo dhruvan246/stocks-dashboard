@@ -267,7 +267,7 @@
     chartBar(); K.fitGrid($('grid'));
     swWatch.load().then(() => { render(); fetchLive(); });
     document.addEventListener('sw-watch-change', () => { render(); fetchLive(); });
-    setInterval(() => { if (!document.hidden && marketOpenIST()) fetchLive(); }, 60000);
+    setInterval(() => { if (!document.hidden && marketOpenIST()) fetchLive(); }, 5000);
 
     $('wlAddBtn').addEventListener('click', add);
     $('wlAdd').addEventListener('keydown', ev => { if (ev.key === 'Enter') add(); });

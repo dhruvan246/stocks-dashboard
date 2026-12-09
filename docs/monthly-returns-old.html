@@ -778,6 +778,18 @@ async function load(){
   wireTip();
   setView(view);
   addAllSeries();
+  // 5-second live top-up (2026-12-09): re-read the niftyindices CDN feed while the tab is visible
+  // and re-render, so MTD / trailing cells keep moving through the session.
+  setInterval(async () => {
+    if (document.hidden) return;
+    try { LIVEJ = await (await fetch('https://liveindexsa.niftyindices.com/jsonfiles/LiveIndicesWatch.json?cb=' + Date.now(), {cache:'no-store'})).json(); }
+    catch (e) { return; }
+    const tv = applyLive(); if (!tv) return;
+    const a = asofYM(), t = /(\d{1,2}:\d{2})/.exec(tv);
+    $('updated').innerHTML = '· data till ' + a.d + ' ' + MONC[a.m-1] + ' ' + a.y +
+      ' · <span class="os-dot on"></span>LIVE MTD levels' + (t ? ' as of ' + t[1] + ' IST' : '') + '.';
+    try { render(); } catch (e) {}
+  }, 5000);
 }
 function flipFY(){
   $('tCY').classList.toggle('on', !fy); $('tFY').classList.toggle('on', fy);

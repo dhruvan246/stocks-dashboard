@@ -879,7 +879,7 @@ function wire(){
     if(a0&&/^\d{4}-\d{2}-\d{2}$/.test(a0)&&offOf(a0)<P.NOW) await setRew(offOf(a0)); else await refresh();
     loadHist(); liveTopUp();
     if(!L0) liveP.then(L=>{ if(!L){ P.liveFail=1; if(REW==null){ noteLine(); if(S.view==='tracker') renderStocks(true); } if(marketOpenIST()) setTimeout(()=>liveTick(4),15000); return; } if(applyLive(L)&&REW==null){ if(S.autoG&&S.mode==='sectors'&&!S.stk){ F().g=null; S.autoG=false; refresh(); } else if(S.autoK&&S.mode==='movers'){ S.stk=null; S.autoK=false; refresh(); } else refresh(true); } else setAsof(); });
-    setInterval(()=>{ if(!document.hidden&&(marketOpenIST()||(liveStale()&&!P.live))){ liveTopUp(); liveTick(4); } },60000);
+    setInterval(()=>{ if(!document.hidden&&(marketOpenIST()||(liveStale()&&!P.live))){ liveTopUp(); liveTick(4); } },5000);
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&marketOpenIST()){ liveTopUp(); liveTick(4); } });
   }catch(e){ $('status').textContent='Failed to load market data: '+(e&&e.message||e); console.error(e); }
 })();

@@ -909,7 +909,7 @@
     await liveFetch(rows, 'ob');
     if (VIEW === 'ob' && OBSUB !== 'all') drawOBview();
   };
-  setInterval(() => { if (!document.hidden && VIEW === 'ob' && boMarketOpen()) obFetchLive(); }, 60000);
+  setInterval(() => { if (!document.hidden && VIEW === 'ob' && boMarketOpen()) obFetchLive(); }, 5000);
   const loadOB = () => {
     if (OB || obLoading) return;
     const obtP = grab('./ideas/orderbook_tracker.json').then(j => { OBT = j; drawOBview(); });
@@ -973,7 +973,7 @@
     await liveFetch([...(BO.broke || []), ...(BO.near || [])], 'bo');
     drawBO();
   };
-  setInterval(() => { if (!document.hidden && VIEW === 'bo' && boMarketOpen()) boFetchLive(); }, 60000);
+  setInterval(() => { if (!document.hidden && VIEW === 'bo' && boMarketOpen()) boFetchLive(); }, 5000);
   const loadBO = () => {
     if (BO || boLoading) return;
     boLoading = grab('./ideas/breakout_watch.json').then(j => { BO = j || { broke: [], near: [] }; drawBO(); if (j) boFetchLive(); });

@@ -369,7 +369,7 @@ async function liveFiiDii(){
     renderCards(); renderNetChart(); renderCumChart(); renderTable();
   }catch(e){ /* keep baked feed */ }
 }
-setInterval(()=>{ if(!document.hidden) liveFiiDii(); },600000);
+setInterval(()=>{ if(!document.hidden) liveFiiDii(); },60000);
 
 /* ---------------- CASH ---------------- */
 function renderCards(){

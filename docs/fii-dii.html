@@ -210,7 +210,7 @@ async function liveFiiDii(){
     else asof();
   }catch(e){ /* keep baked feed */ }
 }
-setInterval(()=>{ if(!document.hidden) liveFiiDii(); },600000);
+setInterval(()=>{ if(!document.hidden) liveFiiDii(); },60000);
 function asof(){
   $('asof').innerHTML=(LIVE?'<span class="os-dot on"></span><span title="NSE publishes the day\'s provisional numbers about 6pm IST">Live · today ('+LIVE+') provisional numbers included</span> · ':'')+esc(UPDATED);
 }
