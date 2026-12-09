@@ -349,6 +349,8 @@
       ['./fno-dashboard.html',  ic('target'), 'F&O Dashboard']
     ] },
     { g: 'Tools', items: [
+      ['./screener-builder.html',  ic('search'), 'Stock Screener'],
+      ['./screener-10-from-top.html', ic('trend'), '10% From Top'],
       ['./options-backtest.html',  ic('coins'), 'Options Backtest'],
       ['./saved-strategies.html',  ic('star'), 'Saved Strategies'],
       ['./all-picks.html',         ic('layers'), 'All Picks'],
