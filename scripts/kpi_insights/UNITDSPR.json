@@ -162,6 +162,27 @@
    "title": "Press Release - 'Raising the Bar' Rs 75 Cr bar-revival programme (Jun 24, 2020)",
    "read": "2026-10-11",
    "by": "claude-session"
+  },
+  "9064fb67-099a-4c9b-95e4-a108d9a2e7c1.pdf": {
+   "kind": "ar",
+   "date": "2023-07-07",
+   "title": "Corrigendum To The BRSR Section Of Annual Report For Financial Year 2022-23",
+   "read": "2026-12-11",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf": {
+   "kind": "ar",
+   "date": "2023-07-05",
+   "title": "Annual Report FY23",
+   "read": "2026-12-11",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "e4bd6d74-1c5b-4f52-b714-a89a84c61ebd.pdf": {
+   "kind": "res",
+   "date": "2022-11-04",
+   "title": "Disclosure of Related Party Transactions for the half year ended 30th September 2022",
+   "read": "2026-12-11",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -901,6 +922,7 @@
    "unit": "%",
    "kind": "flow",
    "y": {
+    "20220331": 46.0,
     "20230331": 34.0,
     "20240331": 18.0,
     "20250331": 17.0
@@ -920,11 +942,20 @@
      "18"
     ],
     "y:20230331": [
-     "5a3fca91-db50-4b8f-b441-b923f2fa20a5.pdf",
-     59,
-     "Vs 34% in the previous year (total volumes)",
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     37,
+     "Popular segment represented",
      "34"
+    ],
+    "y:20220331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     37,
+     "Popular segment represented (previous year)",
+     "46"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-05"
    }
   },
   {
@@ -932,6 +963,7 @@
    "unit": "%",
    "kind": "flow",
    "y": {
+    "20220331": 54.0,
     "20230331": 66.0,
     "20240331": 82.0,
     "20250331": 83.0
@@ -951,11 +983,20 @@
      "82"
     ],
     "y:20230331": [
-     "5a3fca91-db50-4b8f-b441-b923f2fa20a5.pdf",
-     59,
-     "Vs 66% in the previous year (total volumes)",
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     37,
+     "Prestige & Above segment represented",
      "66"
+    ],
+    "y:20220331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     37,
+     "Prestige & Above segment represented (previous year)",
+     "54"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-05"
    }
   },
   {
@@ -988,6 +1029,47 @@
      "1472"
     ]
    }
+  },
+  {
+   "name": "Total Sales Volume",
+   "unit": "Million Cases",
+   "kind": "flow",
+   "y": {
+    "20230331": 72.5,
+    "20240331": 61.4,
+    "20250331": 64.0
+   },
+   "q": {},
+   "src": {
+    "y:20250331": [
+     "0412136e-1b49-4b6e-867b-7b4a833881f6.pdf",
+     115,
+     "we recorded sales volumes of 64 million cases",
+     "64"
+    ],
+    "y:20240331": [
+     "5a3fca91-db50-4b8f-b441-b923f2fa20a5.pdf",
+     59,
+     "your Company's sales volume was 61.4 million cases",
+     "61.4"
+    ],
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     37,
+     "sales volume",
+     "72.5"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20260331",
+     65.0,
+     null,
+     "drop_y",
+     "Qualified print in src label: achieved sales volumes of approximately 65 million cases",
+     "2026-10-31"
+    ]
+   ]
   },
   {
    "name": "Total Workers (BRSR)",
@@ -1094,40 +1176,6 @@
   },
   {
    "name": "Total Sales Volume",
-   "unit": "Million Cases",
-   "kind": "flow",
-   "y": {
-    "20240331": 61.4,
-    "20250331": 64.0
-   },
-   "q": {},
-   "src": {
-    "y:20250331": [
-     "0412136e-1b49-4b6e-867b-7b4a833881f6.pdf",
-     115,
-     "we recorded sales volumes of 64 million cases",
-     "64"
-    ],
-    "y:20240331": [
-     "5a3fca91-db50-4b8f-b441-b923f2fa20a5.pdf",
-     59,
-     "your Company's sales volume was 61.4 million cases",
-     "61.4"
-    ]
-   },
-   "fixed": [
-    [
-     "y:20260331",
-     65.0,
-     null,
-     "drop_y",
-     "Qualified print in src label: achieved sales volumes of approximately 65 million cases",
-     "2026-10-31"
-    ]
-   ]
-  },
-  {
-   "name": "Total Sales Volume",
    "unit": "EUm",
    "kind": "flow",
    "y": {},
@@ -1151,6 +1199,23 @@
    }
   },
   {
+   "name": "Brands selling more than a million cases annually",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 8.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     47,
+     "brands sell more than a million cases annually (doc period)",
+     "8"
+    ]
+   }
+  },
+  {
    "name": "Manufacturing Plants (BRSR, National)",
    "unit": "count",
    "kind": "level",
@@ -1168,6 +1233,40 @@
    }
   },
   {
+   "name": "Manufacturing Units (Owned)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 13.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     118,
+     "owned manufacturing unit",
+     "13"
+    ]
+   }
+  },
+  {
+   "name": "Non-operative Subsidiary Companies",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 8.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     37,
+     "subsidiary companies are non-operative",
+     "8"
+    ]
+   }
+  },
+  {
    "name": "Offices (BRSR, National)",
    "unit": "count",
    "kind": "level",
@@ -1181,6 +1280,91 @@
      159,
      "No. of offices, National (doc period)",
      "20"
+    ]
+   }
+  },
+  {
+   "name": "Subsidiary Companies",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 9.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     37,
+     "subsidiary companies",
+     "9"
+    ]
+   }
+  },
+  {
+   "name": "Total Employees (Other than Permanent)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 411.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     124,
+     "Total Other than Permanent Employees (doc period)",
+     "411"
+    ]
+   }
+  },
+  {
+   "name": "Total Employees (Permanent)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 1391.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     124,
+     "Total Permanent Employees (doc period)",
+     "1,391"
+    ]
+   }
+  },
+  {
+   "name": "Total Workers (Other than Permanent)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 3221.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     124,
+     "Total Other than Permanent Workers (doc period)",
+     "3,221"
+    ]
+   }
+  },
+  {
+   "name": "Total Workers (Permanent)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 1566.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "a9f48c17-7320-41cd-8732-3fa67c480f1e.pdf",
+     124,
+     "Total Permanent Workers (doc period)",
+     "1,566"
     ]
    }
   },
@@ -1649,5 +1833,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-06",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-11"
 }
