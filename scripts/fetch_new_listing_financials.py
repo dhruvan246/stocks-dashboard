@@ -363,6 +363,27 @@ def drop_impossible_years(res):
                     basis.pop(key); break
 
 
+_N500 = None
+
+
+def drop_pre2020(sym, fin):
+    """User rule 2026-09-27: no period ending before 2020-03-31 for a company outside the Nifty 500 on that date
+    (point-in-time: last 'Nifty 500' snapshot of scripts/indices_history.json at or before the period end).
+    Applied last, so a prospectus comparative, an annual report or a hand read (ipo_fin_reads.json) cannot bring one back."""
+    global _N500
+    if _N500 is None:
+        snaps = load(os.path.join(HERE, "indices_history.json"), {}).get("Nifty 500") or []
+        _N500 = sorted((int(x["effectiveDate"].replace("-", "")), set(x["symbols"])) for x in snaps)
+    gone = []
+    for b, per in fin.items():
+        for key in [k for k in per if int(k.split("|")[0]) < 20200331]:
+            end = int(key.split("|")[0])
+            mem = [m for d, m in _N500 if d <= end]
+            if not (mem and sym in mem[-1]): per.pop(key); gone.append(b + " " + key)
+    if gone: print("%s: pre-2020 periods left out (not Nifty 500 then): %s" % (sym, ", ".join(sorted(gone))), flush=True)
+    return gone
+
+
 def stored_revop(sym):
     d = load(os.path.join(DOCS, "fin", sym + ".json"), {})
     return d.get("revop") or {}
@@ -792,6 +813,7 @@ def main():
                         else: new.setdefault(f, v)
             st["differs"] = differs
             if old.get("src"): src = old["src"]                                   # the file's source line stays as it was
+        drop_pre2020(sym, fin)
         n_ann = sum(1 for b in fin.values() for k in b if k.endswith("|12") and (hand is None or b[k].get("rev") is not None))
         if not any(fin.values()):
             st.update(status="pending", why="no document on NSE or SEBI" if not page else "no statement read", held=len(held))

@@ -30736,6 +30736,8 @@ Before publishing, `~/stocks-cache/smeE/eps_check.py` keeps an EPS only when the
 
 Read-only re-scan of the daily job's 149 files (`~/stocks-cache/allfill/smeE_existing_scan.json`): 8,039 cells equal, 35 differ in 11 stocks, and 362 stored columns are ones the strict reader would hold (78 stocks). These have not been page-read and stay UNKNOWN: ARCIL FUSIONCX GREENASIA HEROMOTORS JPL LALITHAA MILKYMIST MPIMANIPAL PRAMODINI SHANKESH ZETWERK.
 
+**Pre-2020 periods outside the Nifty 500 (2026-12-13, user rule 2026-09-27).** `fetch_new_listing_financials.py` now ends every stock with `drop_pre2020()`: a period ending before 2020-03-31 is left out unless the symbol was in the point-in-time Nifty 500 (`scripts/indices_history.json`, last snapshot at or before the period end). It runs after the prospectus read, the annual reports, the hand reads and the hand run's fill-only merge, so none of them can bring one back. Same day: 396 figures in 11 files removed (SWARAJ con 2019 balance sheet and FY19 P&L/cash flow; ATALREAL, DESTINY, KOTYARK, KSOLVES, PARTYPP, SIDDHIKA, SPRL, SUDARSHAN; 11MGEL29 and VCL held only pre-2020 periods, so their files were deleted) and 17 pre-2020 records taken out of `scripts/ipo_fin_reads.json`. None of the 11 was ever a Nifty 500 member.
+
 ## §233 — Market cap ON a past date: per-quarter exact caps for the All Picks rewind (2026-11-03, user: "Yes, use that day's")
 
 **Ask.** All Picks' "All qualifying at rebalance" strip showed a rewound date's cap as that day's price × TODAY's share count.
