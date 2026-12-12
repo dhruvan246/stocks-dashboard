@@ -57,6 +57,13 @@
    "title": "Siemens Energy India Ltd letter to members on Annual Report FY2024-25",
    "read": "2026-10-20",
    "by": "claude-session"
+  },
+  "b498aec5-9f3e-4e87-a416-2af9441395df.pdf": {
+   "kind": "res",
+   "date": "2026-11-25",
+   "title": "Financial Results For The Financial Year Ended September 30, 2026",
+   "read": "2026-12-12",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -65,7 +72,8 @@
    "unit": "INR crore",
    "kind": "flow",
    "y": {
-    "20250930": 13114.0
+    "20250930": 13112.0,
+    "20260930": 14579.0
    },
    "q": {
     "20240630": 1693.0,
@@ -73,7 +81,8 @@
     "20241231": 3225.0,
     "20250630": 3290.0,
     "20250930": 2351.0,
-    "20251231": 3343.0
+    "20251231": 3343.0,
+    "20260930": 4514.0
    },
    "src": {
     "q:20250630": [
@@ -113,19 +122,44 @@
      "2,331"
     ],
     "y:20250930": [
-     "736e2c6f-4731-4464-8b38-896b8e348cb7.pdf",
-     13,
-     "New Orders, Year ended September 25",
-     "13,114"
+     "b498aec5-9f3e-4e87-a416-2af9441395df.pdf",
+     10,
+     "New orders",
+     "13,112"
+    ],
+    "q:20260930": [
+     "b498aec5-9f3e-4e87-a416-2af9441395df.pdf",
+     10,
+     "New orders",
+     "4,514"
+    ],
+    "y:20260930": [
+     "b498aec5-9f3e-4e87-a416-2af9441395df.pdf",
+     10,
+     "New orders",
+     "14,579"
     ]
-   }
+   },
+   "latest": {
+    "q:20250930": "2026-11-25"
+   },
+   "restated": [
+    [
+     "y:20250930",
+     "736e2c6f-4731-4464-8b38-896b8e348cb7.pdf",
+     13114.0,
+     "b498aec5-9f3e-4e87-a416-2af9441395df.pdf",
+     13112.0
+    ]
+   ]
   },
   {
    "name": "Order Backlog",
    "unit": "INR crore",
    "kind": "level",
    "y": {
-    "20250930": 16205.0
+    "20250930": 16206.0,
+    "20260930": 20362.0
    },
    "q": {
     "20250331": 15080.0,
@@ -142,10 +176,10 @@
      "17,599"
     ],
     "y:20250930": [
-     "736e2c6f-4731-4464-8b38-896b8e348cb7.pdf",
-     12,
-     "Order Backlog was at INR 16,205 crore ... Order Backlog as of September 2025",
-     "16,205"
+     "b498aec5-9f3e-4e87-a416-2af9441395df.pdf",
+     10,
+     "Order backlog",
+     "16,206"
     ],
     "q:20260331": [
      "ff75729d-0c96-469f-9261-8c771c19ec86.pdf",
@@ -170,8 +204,23 @@
      7,
      "Order backlog, Quarter ended June '25",
      "16,601"
+    ],
+    "y:20260930": [
+     "b498aec5-9f3e-4e87-a416-2af9441395df.pdf",
+     10,
+     "Order backlog",
+     "20,362"
     ]
-   }
+   },
+   "restated": [
+    [
+     "y:20250930",
+     "736e2c6f-4731-4464-8b38-896b8e348cb7.pdf",
+     16205.0,
+     "b498aec5-9f3e-4e87-a416-2af9441395df.pdf",
+     16206.0
+    ]
+   ]
   },
   {
    "name": "Employees",
@@ -358,6 +407,6 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-06",
  "catalog_ver": 5,
- "updated": "2026-10-31",
+ "updated": "2026-12-12",
  "note_fy": "2026-10-20: rebuilt; year-end from own XBRL DateOfStartOfFinancialYear; backup ~/stocks-cache/kpi-dc/cy/backup + git 24dac6f41"
 }

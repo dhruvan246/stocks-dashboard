@@ -302,6 +302,34 @@
    "title": "Un-audited financial results for the quarter and half year ended September 30, 2020",
    "read": "2026-12-12",
    "by": "gemini:gemini-3-flash-preview"
+  },
+  "16825bbc-e779-483e-9753-2de77c86fc6d.pdf": {
+   "kind": "res",
+   "date": "2020-08-27",
+   "title": "Unaudited Financial Results for the Quarter Ended June 30, 2020",
+   "read": "2026-12-12",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "2c7383a3-7724-45a0-85d2-2697bd3af07c.pdf": {
+   "kind": "ar",
+   "date": "2020-08-04",
+   "title": "Annual Report 2019-20",
+   "read": "2026-12-12",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "69069512573.pdf": {
+   "kind": "ar",
+   "date": "2021-07-21",
+   "title": "Annual Report FY21",
+   "read": "2026-12-12",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "d881677f-dd5d-43e9-b464-286d68e95183.pdf": {
+   "kind": "res",
+   "date": "2020-06-27",
+   "title": "Audited Financial Results for the Quarter and Year ended March 31, 2020",
+   "read": "2026-12-12",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -1111,15 +1139,15 @@
      "540,895"
     ],
     "y:20210331": [
-     "0235a8d3-25b2-4321-b641-cef7e5f06255.pdf",
+     "69069512573.pdf",
      37,
      "sales of shrimp feed",
      "4,73,449"
     ],
     "y:20200331": [
-     "0235a8d3-25b2-4321-b641-cef7e5f06255.pdf",
+     "69069512573.pdf",
      37,
-     "shrimp feed sales in the immediately preceding financial year",
+     "shrimp feed sales",
      "4,84,669"
     ],
     "y:20190331": [
@@ -1989,6 +2017,7 @@
    "unit": "count",
    "kind": "level",
    "y": {
+    "20200331": 1084.0,
     "20220331": 1162.0,
     "20230331": 744.0,
     "20240331": 755.0,
@@ -2026,11 +2055,65 @@
      62,
      "Total employees (D + E) (doc period)",
      "744"
+    ],
+    "y:20200331": [
+     "2c7383a3-7724-45a0-85d2-2697bd3af07c.pdf",
+     62,
+     "Total number of employees",
+     "1084"
     ]
    },
    "latest": {
     "y:20250331": "2026-07-22",
     "y:20240331": "2025-07-19"
+   }
+  },
+  {
+   "name": "Windmill Power Generation",
+   "unit": "Lakh units",
+   "kind": "flow",
+   "y": {
+    "20200331": 48.09,
+    "20210331": 44.73,
+    "20220331": 48.09,
+    "20230331": 47.95,
+    "20240331": 43.34
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "4fd2f19d-b31f-4b2b-a5a6-bfe2d24b213b.pdf",
+     30,
+     "Power generated",
+     "48.09"
+    ],
+    "y:20230331": [
+     "e7205e0c-bb24-4bc8-8430-b4f241169815.pdf",
+     12,
+     "During FY23, these windmills generated",
+     "47.95"
+    ],
+    "y:20240331": [
+     "eedb6807-396d-4d24-be2b-b3639f4b6a1c.pdf",
+     52,
+     "generated",
+     "43.34"
+    ],
+    "y:20200331": [
+     "2c7383a3-7724-45a0-85d2-2697bd3af07c.pdf",
+     6,
+     "generated a fair output of",
+     "48.09"
+    ],
+    "y:20210331": [
+     "69069512573.pdf",
+     37,
+     "Four Windmills... generated",
+     "44.73"
+    ]
+   },
+   "latest": {
+    "y:20220331": "2023-07-17"
    }
   },
   {
@@ -2115,6 +2198,47 @@
    "latest": {
     "y:20250331": "2026-07-22",
     "y:20240331": "2025-07-19"
+   }
+  },
+  {
+   "name": "Permanent Women Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20200331": 23.0,
+    "20220331": 32.0,
+    "20230331": 31.0,
+    "20240331": 30.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73809512573.pdf",
+     71,
+     "number of permanent women employees",
+     "32"
+    ],
+    "y:20230331": [
+     "e7205e0c-bb24-4bc8-8430-b4f241169815.pdf",
+     62,
+     "Permanent Female Employees (doc period)",
+     "31"
+    ],
+    "y:20240331": [
+     "eedb6807-396d-4d24-be2b-b3639f4b6a1c.pdf",
+     92,
+     "Total Permanent Employees Female",
+     "30"
+    ],
+    "y:20200331": [
+     "2c7383a3-7724-45a0-85d2-2697bd3af07c.pdf",
+     62,
+     "number of permanent women employees",
+     "23"
+    ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-12"
    }
   },
   {
@@ -2270,37 +2394,34 @@
    }
   },
   {
-   "name": "Permanent Women Employees",
+   "name": "Permanent Employees with Disabilities",
    "unit": "count",
    "kind": "level",
    "y": {
-    "20220331": 32.0,
-    "20230331": 31.0,
-    "20240331": 30.0
+    "20200331": 2.0,
+    "20220331": 3.0,
+    "20230331": 1.0
    },
    "q": {},
    "src": {
     "y:20220331": [
      "73809512573.pdf",
      71,
-     "number of permanent women employees",
-     "32"
+     "Number of permanent employees with disabilities",
+     "3"
     ],
     "y:20230331": [
      "e7205e0c-bb24-4bc8-8430-b4f241169815.pdf",
      62,
-     "Permanent Female Employees (doc period)",
-     "31"
+     "Differently Abled Permanent Employees (doc period)",
+     "1"
     ],
-    "y:20240331": [
-     "eedb6807-396d-4d24-be2b-b3639f4b6a1c.pdf",
-     92,
-     "Total Permanent Employees Female",
-     "30"
+    "y:20200331": [
+     "2c7383a3-7724-45a0-85d2-2697bd3af07c.pdf",
+     62,
+     "Number of permanent employees with disabilities",
+     "2"
     ]
-   },
-   "latest": {
-    "y:20230331": "2024-07-12"
    }
   },
   {
@@ -2328,7 +2449,7 @@
      "48"
     ],
     "y:20210331": [
-     "0235a8d3-25b2-4321-b641-cef7e5f06255.pdf",
+     "69069512573.pdf",
      56,
      "market share in India in Shrimp feed",
      "48"
@@ -2398,40 +2519,6 @@
    }
   },
   {
-   "name": "Windmill Power Generation",
-   "unit": "Lakh units",
-   "kind": "flow",
-   "y": {
-    "20220331": 48.09,
-    "20230331": 47.95,
-    "20240331": 43.34
-   },
-   "q": {},
-   "src": {
-    "y:20220331": [
-     "4fd2f19d-b31f-4b2b-a5a6-bfe2d24b213b.pdf",
-     30,
-     "Power generated",
-     "48.09"
-    ],
-    "y:20230331": [
-     "e7205e0c-bb24-4bc8-8430-b4f241169815.pdf",
-     12,
-     "During FY23, these windmills generated",
-     "47.95"
-    ],
-    "y:20240331": [
-     "eedb6807-396d-4d24-be2b-b3639f4b6a1c.pdf",
-     52,
-     "generated",
-     "43.34"
-    ]
-   },
-   "latest": {
-    "y:20220331": "2023-07-17"
-   }
-  },
-  {
    "name": "Workers trained on Health and safety",
    "unit": "count",
    "kind": "flow",
@@ -2463,6 +2550,30 @@
    },
    "latest": {
     "y:20230331": "2024-07-12"
+   }
+  },
+  {
+   "name": "Customer Complaints Received",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20200331": 106.0,
+    "20220331": 34.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73809512573.pdf",
+     75,
+     "During the year Company received 34 customer complaints",
+     "34"
+    ],
+    "y:20200331": [
+     "2c7383a3-7724-45a0-85d2-2697bd3af07c.pdf",
+     64,
+     "customer complaints",
+     "106"
+    ]
    }
   },
   {
@@ -2802,30 +2913,6 @@
    }
   },
   {
-   "name": "Permanent Employees with Disabilities",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20220331": 3.0,
-    "20230331": 1.0
-   },
-   "q": {},
-   "src": {
-    "y:20220331": [
-     "73809512573.pdf",
-     71,
-     "Number of permanent employees with disabilities",
-     "3"
-    ],
-    "y:20230331": [
-     "e7205e0c-bb24-4bc8-8430-b4f241169815.pdf",
-     62,
-     "Differently Abled Permanent Employees (doc period)",
-     "1"
-    ]
-   }
-  },
-  {
    "name": "Rural share of total wage cost",
    "unit": "%",
    "kind": "flow",
@@ -3024,23 +3111,6 @@
      71,
      "Casual / Temporary / Contractual Employees",
      "80"
-    ]
-   }
-  },
-  {
-   "name": "Customer Complaints Received",
-   "unit": "count",
-   "kind": "flow",
-   "y": {
-    "20220331": 34.0
-   },
-   "q": {},
-   "src": {
-    "y:20220331": [
-     "73809512573.pdf",
-     75,
-     "During the year Company received 34 customer complaints",
-     "34"
     ]
    }
   },
@@ -3364,6 +3434,23 @@
      16,
      "combined capacity utilization in Q3FY20",
      "72"
+    ]
+   }
+  },
+  {
+   "name": "Temporary or Contractual Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20200331": 160.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "2c7383a3-7724-45a0-85d2-2697bd3af07c.pdf",
+     62,
+     "Total number of employees hired on temporary / contractual / casual basis",
+     "160"
     ]
    }
   },
