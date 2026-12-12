@@ -36239,6 +36239,14 @@
    "fixed": 10.39,
    "why": "OUR ERROR (\u00a70 cell-by-cell): Shree Tirupati Balajee Agro (NSE SME TIRUPATI) outcome TIRUPATI_06112024211520_OUTCOMEFINAL.pdf p13 (Rs lakh), consolidated half Apr-Sep 2024: PBT 868.19, finance 313.92, depreciation 124.49, other income 143.48 -> op 1,163.12, EBIT = op - dep = 1,038.63 = 10.39 cr. Stored 10.40 = the standalone figure (869.66 + 313.92 - 143.48 = 1,040.10). Second: the Mar-2025 outcome TIRUPATI_22052025194453 p15 prints the same Sep-24 consolidated column (868.19 / 124.49).",
    "found": "smeF cell-by-cell read 2026-11-29 (user-approved 2026-11-28: 'yes go ahead with all as recommended'; runbook \u00a7213e)"
+  },
+  {
+   "sym": "AMBALALSA",
+   "qe": "20250630",
+   "basis": "pat_con",
+   "was": 822.35,
+   "fixed": 8.22,
+   "why": "PAT mirror of fund_cell_fix AMBALALSA 20250630 con. OUR ERROR (\u00a70 cell-by-cell, 2026-12-13): Ambalal Sarabhai Enterprises (BSE 500009 / NSE AMBALALSA), consolidated, quarter Apr-Jun 2025. Primary: BSE announcement 2025-08-13 16:37, AttachHis d40b6a06-da33-4c5f-a9d6-77ab0744f8b6.pdf p3 'Statement of Consolidated Unaudited Financial Results for the Quarter Ended June 30, 2025', 'Rs. In Lakhs except per share data', col 30.06.2025: revenue 4,033.88, other income 835.81, finance costs 100.62, D&A 88.10, profit before JV share 795.14, JV (1.76), PBT 793.38, tax (28.97), net profit 822.35, Equity Holders of Parent 822.34, NCI 0.01, EPS 1.07 (822.34 lakh / 766.33 lakh shares). Second: the Sep-25 filing (BSE 2025-11-12 20:58, AttachHis 7df0a727-11a6-4a51-a000-35f1d8d3c6e7.pdf p2, Rs. In Lakhs) prints the same 30.06.2025 column (4,033.88 / 822.35 / owners 822.34; H1 owners 766.33 = 822.34 - 56.01). The store held the lakh figure as crore (822.35); revenue 40.34, op 1.48 (795.14 + 100.62 + 88.10 - 835.81 = 148.05 lakh) and EBIT 0.60 of the same row and the xbrl_extra detail (oi 8.36, pbt 7.95, eps 1.07) are correctly scaled, so this is a single-cell slip, not a filing-wide power of ten (scale_fix would mis-scale the rest). Owners 822.34 lakh = 8.22 cr. The vision overlay already held 8.22."
   }
  ],
  "retracted": [
