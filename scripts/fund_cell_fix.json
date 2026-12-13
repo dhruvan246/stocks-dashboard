@@ -42961,6 +42961,14 @@
    "fixed": 12.94,
    "why": "OUR ERROR (all-stock audit 2026-11-22, \u00a70 cell-by-cell): Ultramarine &amp; Pigments Ltd (BSE 506685, ISIN INE405A01021 in the file; Rs crore). Primary: the company's own BSE results XBRL Main_Ind_As_506685_82202416365.xml, consolidated 3-month column (OneD, 2023-10-01 to 2023-12-31) ending 20231231: profit before tax 17.2700, tax expense 4.3300 -> profit for the period 12.9400 (the file's own arithmetic closes). Second check: the same file's revenue from operations 148.2200 equals our stored revenue 148.22, which pins the company, the quarter and the unit. Stored profit 0.18 is not that line. What the stored figure was: not identified (matches no line read).",
    "found": "all-stock audit 2026-11-22 (every-cell pass, non-N500 BSE-route profit vs own BSE XBRL)"
+  },
+  {
+   "sym": "RLFL",
+   "qe": "20250331",
+   "basis": "std",
+   "was": 2.63,
+   "fixed": 0.01,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, user approved 2026-12-13): Ramchandra Leasing & Finance, now Raama Finance (BSE 538540, CIN L65910GJ1993PLC018912), standalone, quarter Jan-Mar 2025. Primary: the quarter's own filing, BSE 2025-05-16 12:18, AttachHis 2fe965a5-d7b6-48f5-a986-e8315dc296f2.pdf p8-p9, 'Rs. In Lakhs', col 31.03.2025 (Audited): total revenue from operations 3.36 (interest income), other income 0.00, finance costs 0.00, D&A 0.01, PBT 1.20, current tax 0.00, profit for the period 1.20 lakh -> 0.01 cr; year FY25 1.50. Second: the Jun-25 filing (BSE 2025-08-14, AttachHis 1026543a-8cd4-4dcc-9b7f-e5dff42945c0.pdf p4-p5, lakh) prints the Mar-25 comparative 3.36 / PBT 1.20 / profit 1.20. (The Mar-26 filing p8 later prints the comparative as PBT 1.19 / profit 1.09 lakh, also 0.01 cr; the stored row keeps its own filing, \u00a7223.) The stored 2.63 equals the Q4 FY26 profit 262.80 lakh (Mar-26 filing d231f635 p8): a figure from a year later under this quarter's key, not a scale slip. Revenue and op for this quarter are not stored anywhere (no sf_revop row)."
   }
  ],
  "retracted": [
