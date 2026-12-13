@@ -22,7 +22,13 @@ TARGETS = [os.path.join(ROOT, "docs", "sf_revop.json"),
            os.path.join(HERE, "revop_fundamentals.json")]
 SLOT = {"std": 0, "con": 1, "op_std": 2, "op_con": 3, "pat_std": 4, "pat_con": 5,
         "ebit_std": 7, "ebit_con": 8}   # 7/8 added 2026-08-30 (LODHA 20220331 scale row)
-TOL = 0.01
+TOL = 0.01      # `was` guard only: a stored value within a paisa-crore of `was` is the cell the entry was written against
+# "already correct" is EXACT (after a 6-dp round that only removes binary-float noise): the old `abs(cur - fixed) <= 0.01`
+# test called a one-paisa-crore correction (ABHISHEK 20250630 op_std -0.09 -> -0.08) already applied, and because
+# -0.09 - -0.08 is 0.00999... but -0.22 - -0.21 is 0.01000...1 in binary floating point, it skipped one slot of a pair
+# and wrote the other (2026-12-13).
+def _same(a, b):
+    return round(a - b, 6) == 0
 
 
 def main():
@@ -43,10 +49,10 @@ def main():
                 absent += 1
                 continue
             cur = row[slot]
-            if cur is not None and abs(cur - f["fixed"]) <= TOL:
+            if cur is not None and _same(cur, f["fixed"]):
                 already += 1
                 continue
-            if cur is None or abs(cur - f["was"]) > TOL:
+            if cur is None or round(abs(cur - f["was"]), 6) > TOL:
                 moved += 1
                 print("  MOVED-ON %s %s %s: stored %s != was %s — left alone"
                       % (sym, qe, f["basis"], cur, f["was"]))
