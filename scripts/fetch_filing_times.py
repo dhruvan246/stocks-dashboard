@@ -16,7 +16,9 @@ import urllib.request, json, gzip, http.cookiejar, time, sys, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-def _req(u, ref='https://www.bseindia.com/corporates/ann.html'):
+# Referer = BSE's home page, NOT corporates/ann.html: since ~29-Sep-2026 the announcements API answers 403
+# to that old page as Referer while serving the same request with the home page (measured 2026-12-13, runbook §254).
+def _req(u, ref='https://www.bseindia.com/'):
     return urllib.request.Request(u, headers=dict(BH.HEADERS, Referer=ref))   # honest BSE header set (§181)
 
 op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))

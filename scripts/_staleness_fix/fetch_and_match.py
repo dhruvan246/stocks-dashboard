@@ -59,7 +59,9 @@ UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 CLASS_RANK = {'result': 0, 'secondary': 1, 'intimation': 2}
 
 
-def _req(u, ref='https://www.bseindia.com/corporates/ann.html'):
+# Referer = BSE's home page, NOT corporates/ann.html: since ~29-Sep-2026 the announcements API answers 403
+# to that old page as Referer while serving the same request with the home page (measured 2026-12-13, runbook §254).
+def _req(u, ref='https://www.bseindia.com/'):
     if BH.is_bse(u):   # honest BSE header set (§181) -- no browser impersonation
         return urllib.request.Request(u, headers=dict(BH.HEADERS, Referer=ref))
     return urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': '*/*',

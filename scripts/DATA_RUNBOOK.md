@@ -31895,3 +31895,25 @@ filings. Nothing was lost.
 - The same replay with grace 5 h went red at 7.0 h.
 - No marker → red.
 - A history lookup against a bad repo → red.
+
+## §254 — BSE result broadcast times: every request was refused 403 since ~29-Sep-2026; the Referer was the cause (2026-12-13)
+
+**What happened.** The step "Fetch BSE broadcast times for results-page filing days" (`fetch_filing_times.py --result-dates`)
+asks BSE's `AnnSubCategoryGetData` API for each results-page filing day. That step is allowed to fail, with a warning only.
+From about 29 Sep 2026 every request got HTTP 403, so `scripts/result_times_cache.json.gz` stopped growing at
+**20260928** (918 days stored). The 99 days still to fetch were left without a broadcast time, so for those quarters the
+results page fell back to the filing day for the reaction bar (§193). That covers the whole Sep-2026 results season. The
+runs stayed green because of the `|| echo ::warning::`, so the failure went unnoticed.
+
+**Cause, measured 2026-12-13 from this Mac.** Same headers (§181), same URL:
+- `Referer: https://www.bseindia.com/corporates/ann.html` → **403**;
+- `Referer: https://www.bseindia.com/` → **200** with data.
+
+**Fix:**
+- `_req()` in `fetch_filing_times.py` now defaults to the home-page Referer. So does the one-off copy in
+  `scripts/_staleness_fix/fetch_and_match.py`.
+- No other script sends that Referer. `bse_ann_summary_read.py` only stores the page as a display link.
+- Pagination re-checked: 13 Nov 2026 has BSE ROWCNT 665, and we read 645 distinct scrips because one scrip can file twice.
+
+**Lesson.** A step whose failure is only a warning can stay broken for months. When a "failed this run: N" count equals the
+number of days attempted, treat it as a real outage.
