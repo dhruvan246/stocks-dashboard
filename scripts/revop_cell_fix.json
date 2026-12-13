@@ -36271,6 +36271,14 @@
    "was": -0.22,
    "fixed": -0.21,
    "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-13): Abhishek Corporation, now Mahaalaxmi Texpro (BSE 532831, ISIN INE004I01017; NSE ABHISHEK), standalone, quarter Apr-Jun 2025. Primary: BSE announcement 2025-08-14 18:39, AttachHis 28db3808-cabe-4c68-8791-9995c8e77690.pdf p3, '(Rs. In lakhs)', col 30-06-2025: '1 Income From Operations: a) Revenue From Operations (Gross) -, b) Other Operating Income 1.11'; '2 Other Income -'; finance cost -, D&A 12.83, PBT (20.68), PAT (20.68), EPS (0.61). Second: the Sep-25 filing (BSE 2025-11-14 16:21, AttachHis 8b7d8c00-ed92-4e50-b698-0473d5b33f56.pdf p2, in Lakhs) prints the same 30.06.2025 column with 1.11 under Income From Operations and Other Income blank. The 1.11 lakh is operating revenue, not other income: op (\u00a7229a) = -20.68 + 0 + 12.83 - 0 = -7.85 lakh = -0.08 cr (stored -0.09 subtracted 1.11 as other income); EBIT = PBT + finance - other income = -20.68 lakh = -0.21 (stored -0.22). Not a scale issue: a wrong-line pick of other income. User approved 2026-12-13."
+  },
+  {
+   "sym": "ABHISHEK",
+   "qe": "20250630",
+   "basis": "std",
+   "was": 0.0,
+   "fixed": 0.01,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, user asked 2026-12-13): Abhishek Corporation / Mahaalaxmi Texpro (BSE 532831), standalone Jun-25. Own filing BSE 2025-08-14 18:39, AttachHis 28db3808-cabe-4c68-8791-9995c8e77690.pdf p3, Rs lakh: '1 Income From Operations: a) Revenue From Operations (Gross) -, b) Other Operating Income 1.11', '2 Other Income -', 'Total Revenue (1+2) 1.11'. Second: Sep-25 filing 8b7d8c00-ed92-4e50-b698-0473d5b33f56.pdf p2 prints the same column. Our revenue rule is the XBRL RevenueFromOperations convention, which INCLUDES other operating income/revenue (runbook HUHTAMAKI 85a: stored revenue = Total Revenue from Operations incl. 'b) Other Operating Revenue'; Mar-18 example 'revenue 347.99 (incl. other operating income 13.24 - the XBRL RevenueFromOperations convention)'). So revenue = 1.11 lakh = 0.0111 -> 0.01 cr, not 0.0; consistent with op -0.08 / EBIT -0.21 corrected earlier (1cfd409e8e). Not a scale issue."
   }
  ],
  "retracted": [
