@@ -36255,6 +36255,22 @@
    "was": 3166.78,
    "fixed": 31.67,
    "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-13): Sayaji Hotels (BSE 523710 / NSE SAYAJIHOTL), standalone, quarter Jul-Sep 2025. Primary: BSE announcement 2025-11-13 19:06, AttachHis a9b811e8-5735-4e19-8cea-063dfacce4c2.pdf p4 'Statement of Unaudited Standalone Financial Results for the Quarter and Half Year Ended 30th September 2025', '(Rs. in Lakhs, except per share data)', col 30.09.2025: Revenue from Operations 3,166.78, other income 75.34, finance costs 336.94, D&A 638.01, PBT (444.78), PAT (328.74). Second: the Dec-25 filing (BSE 2026-02-10 18:20, AttachHis 2ad741c6-6fa8-49b1-845a-906e9fc5bfb1.pdf p4, Rs. in Lakhs) prints the same 30.09.2025 column 3,166.78; the con statement of the Sep-25 filing p10 prints 3,166.78 too (stored revCon 31.67). The store held the lakh figure as crore in slot 0 only; op 4.55 (-444.78 + 336.94 + 638.01 - 75.34 = 454.83 lakh), PAT -3.29 and EBIT -1.83 of the same row and the xbrl_extra detail are correctly scaled -> single-cell slip, not a filing-wide power of ten. 3,166.78 lakh = 31.67 cr."
+  },
+  {
+   "sym": "ABHISHEK",
+   "qe": "20250630",
+   "basis": "op_std",
+   "was": -0.09,
+   "fixed": -0.08,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-13): Abhishek Corporation, now Mahaalaxmi Texpro (BSE 532831, ISIN INE004I01017; NSE ABHISHEK), standalone, quarter Apr-Jun 2025. Primary: BSE announcement 2025-08-14 18:39, AttachHis 28db3808-cabe-4c68-8791-9995c8e77690.pdf p3, '(Rs. In lakhs)', col 30-06-2025: '1 Income From Operations: a) Revenue From Operations (Gross) -, b) Other Operating Income 1.11'; '2 Other Income -'; finance cost -, D&A 12.83, PBT (20.68), PAT (20.68), EPS (0.61). Second: the Sep-25 filing (BSE 2025-11-14 16:21, AttachHis 8b7d8c00-ed92-4e50-b698-0473d5b33f56.pdf p2, in Lakhs) prints the same 30.06.2025 column with 1.11 under Income From Operations and Other Income blank. The 1.11 lakh is operating revenue, not other income: op (\u00a7229a) = -20.68 + 0 + 12.83 - 0 = -7.85 lakh = -0.08 cr (stored -0.09 subtracted 1.11 as other income); EBIT = PBT + finance - other income = -20.68 lakh = -0.21 (stored -0.22). Not a scale issue: a wrong-line pick of other income. User approved 2026-12-13."
+  },
+  {
+   "sym": "ABHISHEK",
+   "qe": "20250630",
+   "basis": "ebit_std",
+   "was": -0.22,
+   "fixed": -0.21,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-13): Abhishek Corporation, now Mahaalaxmi Texpro (BSE 532831, ISIN INE004I01017; NSE ABHISHEK), standalone, quarter Apr-Jun 2025. Primary: BSE announcement 2025-08-14 18:39, AttachHis 28db3808-cabe-4c68-8791-9995c8e77690.pdf p3, '(Rs. In lakhs)', col 30-06-2025: '1 Income From Operations: a) Revenue From Operations (Gross) -, b) Other Operating Income 1.11'; '2 Other Income -'; finance cost -, D&A 12.83, PBT (20.68), PAT (20.68), EPS (0.61). Second: the Sep-25 filing (BSE 2025-11-14 16:21, AttachHis 8b7d8c00-ed92-4e50-b698-0473d5b33f56.pdf p2, in Lakhs) prints the same 30.06.2025 column with 1.11 under Income From Operations and Other Income blank. The 1.11 lakh is operating revenue, not other income: op (\u00a7229a) = -20.68 + 0 + 12.83 - 0 = -7.85 lakh = -0.08 cr (stored -0.09 subtracted 1.11 as other income); EBIT = PBT + finance - other income = -20.68 lakh = -0.21 (stored -0.22). Not a scale issue: a wrong-line pick of other income. User approved 2026-12-13."
   }
  ],
  "retracted": [
