@@ -156,6 +156,7 @@ def main():
                      "cffi":   ["cffi", "cffi", "worker", "urllib"],
                      "worker": ["worker", "worker", "cffi", "urllib"]}[prefer[0]]
             jb = None
+            errs = {}                               # transport -> last failure on THIS page (outage marker below)
             for attempt, transport in enumerate(plans):
                 if attempt:
                     print("  [%s] page %d retry %d via %s" % (idx, page, attempt, transport))
@@ -176,8 +177,10 @@ def main():
                     break
                 except json.JSONDecodeError:
                     print("  [%s] page %d attempt %d [%s]: NON-JSON body: %r" % (idx, page, attempt + 1, transport, body[:150]))
+                    errs[transport] = "non-JSON body"
                 except Exception as e:
                     print("  [%s] page %d attempt %d [%s] failed: %s" % (idx, page, attempt + 1, transport, e))
+                    errs[transport] = "HTTP %d" % e.code if isinstance(getattr(e, "code", None), int) else str(e)[:120]
             if jb is None:
                 dead = page == 1                    # page 1 dead = the board yielded nothing at all
                 break                               # deeper page dead = keep what we have (window overlaps self-heal)
@@ -194,6 +197,19 @@ def main():
         print("filings [%s] last %d days: +%d (%d pages)" % (idx, WINDOW_DAYS, got, page))
         if idx == "equities" and dead:
             print("FATAL: mainboard filings fetch yielded nothing — failing LOUD (no silent no-op)")
+            # NSE-side outage marker (2026-12-13): the Worker fetches from Cloudflare's edge, which
+            # Akamai passes, and answers 5xx only when NSE itself returned an error or a non-JSON page.
+            # When EVERY transport failed and the Worker's last answer was such a 5xx, NSE was down for
+            # everyone (2026-12-12: ~7 h, six red runs, the next good run re-fetched the whole 120-day
+            # window). The workflow's last step reads this marker and downgrades the red run to a
+            # warning ONLY while the last good fetch is < NSE_OUTAGE_GRACE_H old (scripts/nse_outage_grace.py).
+            werr = errs.get("worker", "")
+            if werr.startswith("HTTP 5"):
+                try:
+                    open(os.environ.get("NSE_OUTAGE_MARKER", "/tmp/nse_outage.txt"), "w").write(
+                        "worker %s; others: %s\n" % (werr, {k: v for k, v in errs.items() if k != "worker"}))
+                except OSError:
+                    pass
             sys.exit(1)                             # red run = visible outage, not a quiet skip
     print("total filings: %d" % len(rows))
 

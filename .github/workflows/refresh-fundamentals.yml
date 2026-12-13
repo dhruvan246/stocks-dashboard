@@ -524,7 +524,10 @@ jobs:
       # Re-raise the XBRL fetch failure LAST, so the bakes/commits above still ran but the run
       # goes red and the outage stays visible (fail-LOUD contract of update_fundamentals.py).
       - name: Surface XBRL fetch failure
+        # 2026-12-13: a SHORT NSE-side outage (Worker got 5xx too, last good fetch < 12 h ago) is a
+        # warning, not a red run — 2026-12-12 NSE served HTML for ~7 h and six runs went red although
+        # the next good run re-fetched the full 120-day window. Blocks / long outages stay red.
         if: ${{ steps.xbrl.outcome == 'failure' }}
-        run: |
-          echo "::error::NSE XBRL fetch failed this run (lockdown?) — season/payload bakes still ran"
-          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/nse_outage_grace.py
