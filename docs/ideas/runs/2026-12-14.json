@@ -1,0 +1,144 @@
+{
+ "date": "2026-12-14",
+ "run_started": "2026-12-14 19:37 IST",
+ "run_finished": "2026-12-14 21:46 IST",
+ "mode": "scheduled cloud routine",
+ "candidates_considered": 13,
+ "signals_considered": 12,
+ "govt_considered": [
+  {
+   "release": "NSIC Strengthens MSME competitiveness through input Material Support Scheme",
+   "ministry": "Ministry of Micro, Small & Medium Enterprises",
+   "prid": 2349309,
+   "outlay_cr": 3309.0,
+   "status": "unmapped",
+   "verdict": "NOT PURSUED, and the reason is partly that it could not be read. govt.py recorded an outlay of Rs 3,309 cr, above the Rs 1,000 cr floor, but with mandate=False (no procurement mandate detected), no mapped sector theme and no mapped company named in the body. On the title and the recorded fields this is NSIC raw-material/input financing support to MSMEs - working capital for small firms, not a tender that becomes a listed supplier's order book - which is the category runbook 144c measured as NOT paying (PM Surya Ghar, a household subsidy, underperformed the market outright). The release BODY could not be read this run: pib.gov.in is blocked at this sandbox's egress proxy and failed via both curl and WebFetch, so this verdict rests on govt.py's recorded fields, not on the full text. No theme_map entry was added - adding names on this basis would be a hunch, which the rule forbids."
+  }
+ ],
+ "researched": [
+  {
+   "name": "East India Drums and Barrels Manufacturing Ltd",
+   "scrip": "523874",
+   "mcap": 309.3,
+   "lane": "filing",
+   "verdict": "PUBLISHED (confidence low)",
+   "reason": "Four Regulation 30 filings on 14-Dec-2026, all opened: 69,000 Grade A 210 L steel drums for the Indian Army on GeM worth Rs 20.59 cr, executable by 11-Dec-2027. Opening the five earlier order letters too (19-Aug Munitions India, 18-Sep ITBP, 19-Sep HPCL Rs 59.02 cr, 23-Oct IOCL Rs 12.69 cr, 19-Nov IOCL Mathura Rs 33.99 cr incl GST) gives Rs 126.54 cr of stated order value in 117 days = 50.0% of the Rs 253.35 cr TTM revenue to Sep-2026, which is the 25-50%-of-sales bucket that reached 2x 35.7% of the time. Published with LOW confidence because the opposing tests are just as measured: 9 order filings in the 240-day window makes it a serial bidder (8+ prior filings reached 5x NEVER), trailing PE 60.5x against comparables at 12.6-19.6x, 2.0% net margin, FY26 revenue DOWN 8.5%, debt/equity 2.26x on a post-CIRP balance sheet, a secretarial-audit qualification management declined to explain, a Rs 45 cr related-party authorisation including a brand licence from a related party, Rs 20.7 lakh/day turnover below the liquidity bar, and the stock +126% in three months closing at its 52-week high."
+  },
+  {
+   "name": "Asian Energy Services Ltd",
+   "scrip": "530355",
+   "mcap": 1543.3,
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Integrated Field Services Agreement with LNG Bharat Private Limited for well intervention in the onshore KG Basin, filed 14-Dec-2026, opened including the annexure. The annexure states an 'Initial estimated Contract value approximately upto INR 80 crs' over 'an initial period of three (3) years'. Against TTM revenue of Rs 594.19 cr to Sep-2026 that is ~4.5% of a trailing year's sales annualised (Rs 26.7 cr/yr) - the under-10%-of-sales bucket, which reached 2x only 21.4% of the time. The value is also an 'upto' estimate, not a firm order. Too small against sales to clear the bar."
+  }
+ ],
+ "watchlisted_not_researched": [
+  {
+   "name": "Admach Systems / Bhatia Communications / ArisInfra Solutions",
+   "reason": "Score 4 on VOL+BREAKOUT only, with no filing on the day to explain the move. The playbook watch-lists pure price moves rather than researching them."
+  },
+  {
+   "name": "DCX Systems Ltd (543650)",
+   "reason": "Purchase orders of about Rs 61.50 cr filed 14-Dec-2026 (Rs 53.55 cr export electronic kits + Rs 7.95 cr cable/wire harness), filing opened. Not researched: DCX is a frequent order filer and the amount is a small share of its revenue base; ranked below EIDB on order-to-sales."
+  },
+  {
+   "name": "Cosmic CRF Ltd (543928)",
+   "reason": "Order of Rs 2.58 cr won by subsidiary N S Engineering Projects - about 0.26% of the Rs 1,007 cr market cap and immaterial against sales."
+  },
+  {
+   "name": "Beezaasan Explotech Ltd (544369)",
+   "reason": "Filing opened: an ASSOCIATE company, Asawara Earthtech Ltd, commissioned a 1,440 MT/annum PETN plant with a PESO licence. Not researched because the filing states neither Beezaasan's shareholding in the associate nor any value, so materiality to Beezaasan cannot be established from it - exactly the 'materiality unverified' case."
+  },
+  {
+   "name": "Trident Lifeline / Regency Fincorp / Shankara Buildpro / Quadrant Future Tek / KELTECH Energies",
+   "reason": "Skipped per the playbook: share and warrant allotments and NCD issues without a stated use of funds, a typographical-error clarification, and SAST/insider-trading disclosures, which are never opened."
+  }
+ ],
+ "published": [
+  "2026-12-14-EIDB"
+ ],
+ "note": "THE DAY'S BIGGEST FINDING IS NOT AN IDEA, IT IS THE PIPELINE. The ideas-feeds GitHub Action had not landed a commit since 2026-11-27: eleven consecutive trading-day runs (30-Nov, 01, 02, 03, 04, 07, 08, 09, 10, 11-Dec and 16/17-Nov earlier) were all CANCELLED at the job's 90-minute timeout, dying in step 23 'Filings queue for every idea' or step 18 'Scorecard' and therefore never reaching step 26 'Commit the feeds'. The builders SUCCEEDED inside those runs - PIB was read, the commodity hosts answered - and the output was thrown away. timeout-minutes was already raised 45 -> 90 on 2026-10-26 for the same reason; with 100 published cards, updates.py's per-company BSE+NSE reads no longer fit. TODAY'S RUN (49296805227) SUCCEEDED, at 19:51 IST, 56 minutes in - so the fix is not urgent-broken, it is marginal, and it will keep failing as cards accumulate. Cannot be fixed from this routine: .github/workflows/ and scripts/ideas/*.py are both outside the paths this prompt permits. Needs the owner.\n\nBecause today's Action landed at 19:51 IST while this routine was mid-run, this run's own builder outputs were DISCARDED in favour of the Action's, which were strictly better: every external host the routine needs is blocked at the sandbox proxy, so the routine's govt/spot/india_spot/wpi/trade runs all degraded to 'previous rows kept', while the Action reached PIB and the commodity hosts. The branch was rebased onto the feeds commit 3a48e65cb3 and only the research artefacts were re-applied. feeds_status.json landing: refused [], rebuilt [], landed 27 - nothing was lost to a race.\n\nLane verdicts. GOVERNMENT: 41 PIB releases scanned, 5 opened, 0 kept, 1 unmapped - the correct answer on a normal day; see govt_considered. COMMODITY: no idea, and the reason is staleness, not quiet markets - global spot is today's (19:18 IST) but wpi_month is 2026-04 and trade_month is 2026-09, so EVERY top signal's headline move (crude WPI 3m +85.6%, silver WPI 12m +152.4%, polyolefins import unit price 3m +196.2%, solar cells +575.3%, tungsten +449.4%, sulphuric acid WPI 1m +20.9%) is computed on data 3 to 8 months old and is not a move that happened recently. The wpi builder has failed from Actions too (steps_failed: ['wpi']). Publishing a price-lane thesis on an 8-month-old index would have been dishonest. FILINGS: 13 candidates, 2 researched, 1 published. ORDER BOOK: one pending jump checked and CORRECTED (Canarys); order-wins lane had zero unverified flagged rows.",
+ "x_checked": [
+  {
+   "name": "East India Drums and Barrels Manufacturing Ltd",
+   "x": "2 posts found by domain-restricted WebSearch over x.com/twitter.com (@_Investor_Feed_ on an IOC order, @stockaajorkal on the Sri Lanka subsidiary); NEITHER mentions today's Army orders. Post BODIES could not be read: cdn.syndication.twimg.com is blocked at this sandbox's proxy (403 host_not_allowed), so both are recorded from search-result text only. New verified points: 1 - the existence of EIDB Ceylon (Private) Limited, confirmed against the 30-Sep-2026 BSE incorporation filing in the dossier list. Unverified and NOT used: the Rs 8.6 cr IOC/45,000-barrel figure and the 80% Ceylon stake.",
+   "valuepickr": "No thread found. forum.valuepickr.com is blocked at this sandbox's proxy (403 host_not_allowed), so search.json and raw/<id> could not be called at all; a domain-restricted WebSearch over forum.valuepickr.com returned no thread for this company (nearest hits are Pyramid Technoplast and an old Gujarat Containers post listing Balmer Lawrie, TPL Plastech and Sicagen). Recorded as 'not found by web search', NOT as 'nothing on ValuePickr' - the forum's own search was unreachable. 0 new verified points."
+  },
+  {
+   "name": "Asian Energy Services Ltd",
+   "x": "Domain-restricted WebSearch over x.com/twitter.com returned no post about the LNG Bharat / KG Basin agreement filed today. Related older posts found: the Oilmax Energy merger-by-absorption scheme and a Q2 FY27 results post. Post bodies unreadable (cdn.syndication.twimg.com blocked, as above). 0 new verified points.",
+   "valuepickr": "Not searched - the name was dropped at the order-to-sales test before the forum sweep, and forum.valuepickr.com is blocked from this sandbox in any case."
+  }
+ ],
+ "updates_sweep": {
+  "queue_built": "2026-12-14 19:51 IST",
+  "queue_source": "docs/ideas/updates_queue.json, built by the ideas-feeds Action (which reaches NSE); the routine's own updates.py run was abandoned - see data_problems",
+  "ideas_in_queue": 100,
+  "ideas_swept": 100,
+  "non_routine_new_filings": 44,
+  "filings_opened": 8,
+  "updates_added": 8,
+  "second_reader_misses": 1,
+  "second_reader_problems": [],
+  "queue_status_not_complete": [
+   "2026-10-26-VEEFIN - SUSPECT: the daily-feed second reader found an NSE 'Press Release' of 2026-12-14 that the per-company read missed"
+  ],
+  "updates_written": [
+   {
+    "id": "2026-09-28-GPECO",
+    "tone": "good",
+    "what": "Rs 76.64 cr / 115.3 MWh BESS purchase order from Oriana Power to the Invergy subsidiary = 18.5% of FY26 revenue"
+   },
+   {
+    "id": "2026-11-06-BODALCHEM",
+    "tone": "neutral",
+    "what": "Infomerics reaffirmed IVR A-/Stable and A2+ on Rs 1,077.53 cr facilities; the Rs 50 cr commercial-paper rating withdrawn under its withdrawal policy"
+   },
+   {
+    "id": "2026-10-22-PPEL",
+    "tone": "bad",
+    "what": "Company Secretary and Compliance Officer resigned, accepted 11-Dec-2026, last day 18-Dec-2026, no successor named"
+   },
+   {
+    "id": "2026-09-28-KORE",
+    "tone": "neutral",
+    "what": "Nine promoter-group members requested re-classification to public - all at 0.00% holding"
+   },
+   {
+    "id": "2026-11-05-HILINFRA",
+    "tone": "neutral",
+    "what": "In-principle approvals from BSE and NSE for the preferential issue of convertible warrants"
+   },
+   {
+    "id": "2026-10-26-VEEFIN",
+    "tone": "good",
+    "what": "Lloyds Bank plc signed to implement Veefin's Asset Distribution Platform; no contract value disclosed in the release"
+   },
+   {
+    "id": "2026-10-07-SHTL",
+    "tone": "bad",
+    "what": "BSE observation under Reg 33 - consolidated H1 results filed in XBRL but not PDF mode for five weeks; results pages in the reply are image-only and were not read"
+   },
+   {
+    "id": "2026-09-28-UTSSAV",
+    "tone": "neutral",
+    "what": "Bonus 1:1, ex/record 16-Dec-2026, from the corporate-action feed (no filing attachment); flagged because call_close Rs 722.10 must be bonus-adjusted or the scorecard will show a spurious ~50% loss"
+   }
+  ],
+  "guidance_lines_changed": "none - no new call, presentation or press release among the 8 filings opened restated management's own revenue, growth or margin guidance on any card. Every card continues to carry a guidance line (0 of 101 missing).",
+  "pending": "36 of the 44 non-routine new filings were NOT opened this run, and are listed here rather than silently dropped: analyst/investor-meet intimations and con-call updates (PARAGMILK, TEXRAIL, NDRAUTO), 'Clarification - Financial Results' exchange queries (UTSSAV, VIVIANA, PARTH), press releases (VEEGALAND, ORGANICREC), generic 'Updates'/'General Updates' rows (OMPOWER, MOREPENLAB, PRIMECAB, FRESHARA, ANTELOPUS, HILINFRA duplicate), ANTELOPUS's additional-director appointment, SUSAN's rent agreement, KPGREEN's EGM outcome, OMPOWER's Reg 7(2) intimation, and the 10 TIERAMET rows (results, transcript, presentation, shareholding and listing documents for a card published 11-Dec, i.e. the card's own source documents arriving). They were ranked below the 8 opened on materiality. Oldest-first order for the next run: KORE 12-Dec is done; start from the TIERAMET results and transcript of 11/12-Dec."
+ },
+ "data_problems": [
+  "ideas-feeds Action: 11 consecutive trading-day runs cancelled at the 90-minute job timeout between 30-Nov and 11-Dec-2026, so no feeds landed between 2026-11-27 and 2026-12-14. The builders ran and their output was discarded before the commit step. Today's run succeeded at 56 minutes. Root cause is the job's total length against timeout-minutes: 90, driven by updates.py over 100 cards. NOT FIXABLE FROM THIS ROUTINE - .github/workflows/ideas-feeds.yml and scripts/ideas/*.py are both outside the paths this prompt allows. Needs the owner.",
+  "Sandbox egress blocked these hosts for the routine's own builder runs (every one returned 403 'no rule or network setting allows this host' at the agent proxy, i.e. the SANDBOX allowlist, not the site): pib.gov.in, westmetall.com, markets.businessinsider.com, steel.gov.in, metalbook.com, ibjarates.com, rubberboard.gov.in, chinimandi.com, ppac.gov.in, guidechem.com, caionline.in, indianspices.com, tradingeconomics.com, eaindustry.nic.in, tradestat.commerce.gov.in, www.nseindia.in, nsearchives.nseindia.in, forum.valuepickr.com, cdn.syndication.twimg.com. Working from the sandbox: api.bseindia.com (200 on the step-0 probe), www.bseindia.com, and nsearchives.nseindia.COM (the .in variant is blocked but the .com variant serves the same PDFs - that substitution is how every NSE attachment on this run was read).",
+  "Routine's own builder runs, all keep-previous as designed: spot 0 of 35 commodities (spot.json and spot_series.json LEFT UNCHANGED); minsteel no report listed (committed file kept); india_spot 9 of 12 sources FAILED with 'previous rows kept' (metalbook, ibja, rubber, sugar, fuel, guidechem, cai, spices, te) and only nmdc/minsteel/moil ran, appending 0 history rows; wpi LEFT UNCHANGED; trade LEFT UNCHANGED; govt UNCHANGED with 15 days left unread. All of these were then superseded by the Action's versions on rebase, so the committed files are the Action's, not these.",
+  "WPI is 8 months stale (wpi_month 2026-04) and the wpi step FAILED from Actions as well (feeds_status steps_failed: ['wpi']), so eaindustry.nic.in is a problem beyond this sandbox. Trade panel is 3 months stale (trade_month 2026-09). Both are more than 3 trading days old and both feed the headline strength of most signals groups - the reason no commodity idea was published today.",
+  "updates.py could not be run to completion by this routine. It was started and ran ~25 minutes before being stopped deliberately: www.nseindia.in is blocked from the sandbox, so it would have exited 3 and left the committed queue anyway, and the Action's queue - built 19:51 IST today WITH NSE access - had landed in the meantime and is strictly better. The sweep therefore used the Action's queue, whose build stamp IS today. Not an incomplete sweep, but it is not the routine's own read either.",
+  "Updates-sweep second reader: 1 miss, NOT fixed. The daily-feed reader found an NSE 'Press Release' for VEEFIN dated 2026-12-14 that the per-company read missed, turning that idea's queue status to SUSPECT. The playbook says a miss is a failure to fix in updates.py, never just a log line - but this prompt forbids editing scripts/ideas/*.py, so it is reported here instead and the filing itself was opened and written up as an update. Needs the owner to add the missing feed.",
+  "BSE served its error page (8,329-byte HTML, not a PDF) for five AttachLive requests at ~20:13 IST after a burst of downloads. Handled per the BSE rule: paused ~70 s, slowed to one request every 4-5 s, and retried - all five then served, from AttachHis rather than AttachLive. No filing was reported as missing on account of it.",
+  "Canarys Automations (NSE:CANARYS) orderbook_signals row is WRONG: it reads the latest order book as Rs 1,000 cr and the jump as +380.1%. The Rs 1,000 cr is an aspirational internal target in a Q&A answer ('that's an internal target that we have kept'), introduced by the analyst, not a stated book. The company's own stated figure on the same call is Rs 497 cr consolidated, 88% recurring, 2-3 year execution, 'about 2.5x our FY26 revenue'. Recorded in orderbook_jumps.json and orderbook_verified.json as CORRECTED with qualifies=false, true_yoy_pct null because the year-ago Rs 208.3 cr is not definitionally comparable (base business only vs consolidated gives +47-51% vs +138.6%).",
+  "The dossier's automatic peer list is useless for East India Drums because BSE classifies it under 'Trading & Distributors': the same-industry screen returned Arvaya Healthcare, Vega Jewellers and Balgopal Commercial. The four comparables on the card (TPL Plastech, Pyramid Technoplast, Sicagen India, Balmer Lawrie) were selected by hand and their PE/PB read individually from BSE's company header.",
+  "The routine's own scan read 447 of BSE's reported 448 announcements at 19:42 IST and was therefore CAPPED; the Action's scan, committed and kept, read 431 of 431 COMPLETE at 19:20 IST. The committed file is the complete-but-earlier read, so the day's latest filings (19:20-19:42 IST) are not in it. EIDB's four Army filings (12:01 IST) are in both, with the same Rs 209.35 close."
+ ]
+}
