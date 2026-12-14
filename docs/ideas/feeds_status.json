@@ -1,7 +1,7 @@
 {
- "built": "2026-11-27 19:47 IST",
+ "built": "2026-12-14 19:51 IST",
  "where": "GitHub Actions (ideas-feeds.yml)",
- "run_url": "https://github.com/dhruvan246/stocks-dashboard/actions/runs/46007022851",
+ "run_url": "https://github.com/dhruvan246/stocks-dashboard/actions/runs/49296805227",
  "hosts": {
   "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1": 200,
   "https://api.bseindia.com/BseIndiaAPI/api/ComHeadernew/w?quotetype=EQ&scripcode=500002&seriesid=": 200,
@@ -17,7 +17,7 @@
   "https://caionline.in/details/cai/spot-rates": 200,
   "https://www.indianspices.com/marketing/price/domestic/current-market-price.html": 200,
   "https://www.westmetall.com/": 302,
-  "https://markets.businessinsider.com/": 200,
+  "https://markets.businessinsider.com/": 301,
   "https://eaindustry.nic.in/": 200,
   "https://tradestat.commerce.gov.in/": 302
  },
@@ -45,7 +45,6 @@
   "https://caionline.in/details/cai/spot-rates",
   "https://eaindustry.nic.in/",
   "https://ibjarates.com/",
-  "https://markets.businessinsider.com/",
   "https://ppac.gov.in/",
   "https://rubberboard.gov.in/public",
   "https://steel.gov.in/monthly-summary?page=0",
@@ -57,6 +56,7 @@
   "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1"
  ],
  "hosts_blocked": [
+  "https://markets.businessinsider.com/",
   "https://tradestat.commerce.gov.in/",
   "https://www.metalbook.com/",
   "https://www.westmetall.com/"
@@ -66,10 +66,10 @@
  ],
  "note": "A step that exited non-zero left its file exactly as it was (every builder keeps-previous, runbook 144e). A host not in hosts_ok is the reason its builder changed nothing.",
  "landing": {
-  "base": "6ab540209",
-  "onto": "0aa37970b",
+  "base": "a0354d924",
+  "onto": "06d5d1f0c",
   "moved_on_origin": [],
-  "landed": 28,
+  "landed": 27,
   "identical": 0,
   "refused": [],
   "rebuilt": []
