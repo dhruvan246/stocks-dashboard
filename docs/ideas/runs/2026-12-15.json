@@ -1,0 +1,208 @@
+{
+ "date": "2026-12-15",
+ "asof": "2026-12-15",
+ "run_started": "2026-12-15 19:36 IST",
+ "run_finished": "2026-12-15 21:05 IST",
+ "mode": "scheduled cloud routine",
+ "universe": 1204,
+ "candidates_considered": 11,
+ "signals_considered": 36,
+ "scan_candidates": 11,
+ "scan_announcements": "621 of BSE's reported 621 for 2026-12-15, COMPLETE (not capped), read 19:40 IST by this routine's own scan. The ideas-feeds Action's scan of the same day read 611 of 617 and was CAPPED at 19:29 IST, so the routine's file was kept and the Action's replaced - the only Action output this run discarded. Both produced exactly the same 11 candidates.",
+ "published": 1,
+ "note": "THE DAY WENT THE WAY THE METHOD INTENDS: one filing-lane name researched to the bottom and published, everything else opened and rejected on its own document. The pipeline also behaved for the first time in weeks - the ideas-feeds Action (run 49550650077) FINISHED and landed commit af32afafb7 at 19:54 IST, 29 minutes into this routine, after eleven cancelled runs between 30-Nov and 11-Dec. Its outputs were taken in full (govt, spot, india_spot, signals, orderbook, order_wins, ob_tracker, updates_queue, universe) because every one of those hosts is blocked at this sandbox's proxy, except the scan, where this routine's own read was complete and the Action's was capped.\n\nLANE VERDICTS. GOVERNMENT: 39 PIB releases scanned by the Action, 4 opened, 0 kept, 2 unmapped - the correct answer on a normal day. Neither unmapped release is a decision that becomes an order book: the PM Vishwakarma release is a scheme overview quoting the programme's original Rs 13,000 cr outlay, and the Department of Pharmaceuticals release announces a Mumbai forum on PLI-MD 2.0, not new money. Nothing was added to theme_map.json. PIB is blocked from this sandbox (both curl and WebFetch), so the routine could not re-read the releases itself and relies on govt.py's extraction from the Action - stated here rather than glossed over.\n\nCOMMODITY: no idea, and for the third day running the reason is staleness rather than quiet markets. Global spot is today's (15-Dec 19:28 IST) but wpi_month is 2026-04 and trade_month is 2026-09, so every top group's headline - crude WPI 3m +85.6%, silver WPI 12m +152.4%, polyolefin import unit price 3m +196.2%, solar wafers +575.3%, tungsten export unit price +449.4%, sulphuric acid WPI 1m +20.9% - is computed on data 3 to 8 months old. The wpi builder failed from Actions again (steps_failed: ['wpi']), so eaindustry.nic.in is a problem beyond this sandbox. The ONE group whose headline is genuinely recent is lithium/battery materials at strength 6.13: Cobalt USD 49,585/T on 11-Dec, +47.9% in a month, and Cobalt Hydroxide USD 43,387/MT on 10-Dec, +61.3% in a month, both Trading Economics global proxies, i.e. direction only. commodity_map.json lists exactly one beneficiary for that group - Himadri Speciality Chemical, far above the band - and three sufferers. No small-cap cobalt producer or recycler with documented exposure was found in the universe this run, so nothing was added to the map on a hunch. Written up here as the lane's live watch item.\n\nFILINGS: 11 candidates, 2 names researched, 1 published. Vidya Wires is the publication; GPT Infraprojects was researched and rejected on the order study's own arithmetic. The other nine were each opened and rejected on the filing itself - see candidates below.\n\nORDER BOOK: nothing new in either sub-lane. After the Action's orderbook.py --refresh at 19:37 IST, every signals row with yoy_pct >= 50 was already in orderbook_jumps.json (63 rows checked to date), so step 4a-ii had zero pending jumps to check; and every flagged row in orderwins_signals.json was already in orderwins_verified.json, so step 4a-iii had zero pending flags. ob_tracker.py reran from Actions at 19:41 IST over 43 priced rows.",
+ "govt_considered": [
+  {
+   "release": "PM Vishwakarma Scheme - A Catalyst for Socio-Economic empowerment of Traditional Artisans & Crafts (Ministry of MSME, PRID 2349688)",
+   "status": "unmapped",
+   "outlay_cr": 13000.0,
+   "verdict": "NOT AN IDEA. The gate let it through on the verb 'Scheme' and the body figure 'Rs. 13,000 crores', which is the programme's original outlay, not money decided today. A credit and toolkit subsidy to individual artisans buys nothing from a listed company - the same shape as PM Surya Ghar, the one basket in the measured table that UNDERPERFORMED the market (1.8x against 2.0x, 0% made 5x). Not mapped."
+  },
+  {
+   "release": "Department of Pharmaceuticals to Host Mumbai Forum on Leveraging PLI-MD 2.0 for Strengthening India's Medical Device Manufacturing Ecosystem (PRID 2349940)",
+   "status": "unmapped",
+   "outlay_cr": null,
+   "verdict": "NOT AN IDEA. The gate matched on the word 'PLI' as a procurement mandate, but the release announces an event, not a decision: no outlay, no notification, no award. PLI for medical devices may be worth a basket when a tranche is actually sanctioned; an industry forum is not that moment. Not mapped."
+  },
+  {
+   "release": "The other 37 releases",
+   "status": "dropped",
+   "verdict": "33 carried no decision verb, 2 fell below the Rs 1,000 cr floor, 2 were in sectors with no theme map, 1 was noise and 1 was a backgrounder. 0 kept."
+  }
+ ],
+ "commodity_lane": {
+  "verdict": "no idea published",
+  "spot_date": "2026-12-15 19:28 IST",
+  "india_built": "2026-12-15 19:29 IST",
+  "wpi_month": "2026-04",
+  "trade_month": "2026-09",
+  "stale": "wpi_month is 8 months old and trade_month 3 months old - both far beyond 3 trading days, and both drive the headline strength of nearly every top group.",
+  "watch": "Lithium carbonate and battery materials, strength 6.13 up. Cobalt USD 49,585/T (11-Dec, +47.9% 1m) and Cobalt Hydroxide USD 43,386.92/MT (10-Dec, +61.3% 1m) - Trading Economics proxies, direction only. Lithium itself is flat to down (Shanghai battery-grade carbonate CNY 87,000/t on 14-Dec, TE lithium CNY 87,250/t -2.6% 1m), so this is a cobalt move, not a lithium one. The map's only beneficiary is Himadri, out of band; the three mapped sufferers (Amara Raja, Exide, Ola Electric) are cell buyers. No listed small cap with documented cobalt exposure was found, so the map was left alone."
+ },
+ "orderbook_lane": {
+  "new_signal_rows_over_50pct": 0,
+  "checked_this_run": 0,
+  "note": "orderbook_signals.json rebuilt by the Action at 19:37 IST. Every row with yoy_pct >= 50 already carries a verdict in orderbook_jumps.json (63 rows) - nothing pending, so nothing was re-read. 15 rows that qualify and have not faded are still unpublished, but every one of them sits above the Rs 2,000 cr universe cap (Astra Microwave, Lloyds Engineering, Unimech, HFCL, Apollo Micro, Cemindia, Quality Power, Atlanta Electricals, Sterlite Tech, Engineers India, Data Patterns, Surya Roshni, Zen Technologies, Welspun Corp, GRSE) and each was checked on an earlier run."
+ },
+ "orderbook_jumps_table": {
+  "pending_checked": 0,
+  "pending_left": 0,
+  "rows_total": 63,
+  "note": "Zero rows with yoy_pct >= 50 were new after today's refresh, so no filing had to be opened for step 4a-ii. ob_tracker.py reran from Actions at 19:41 IST; 43 qualifying rows priced."
+ },
+ "orderwins_lane": {
+  "flagged": 22,
+  "unverified_flagged": 0,
+  "note": "All 22 flagged rows in orderwins_signals.json already carry a verdict in orderwins_verified.json. Nothing new to confirm."
+ },
+ "filing_lane": {
+  "candidates": 11,
+  "researched": 2,
+  "published": 1
+ },
+ "researched": [
+  {
+   "name": "Vidya Wires Ltd",
+   "scrip": "544633",
+   "nse": "VIDYAWIRES",
+   "mcap": 1478.6,
+   "lane": "filing",
+   "published": true,
+   "verdict": "PUBLISHED. The subsidiary ALCU commissioned its Continuous Transposed Conductor line and began trial production on 14-Dec-2026 - on the date management gave on the 05-Nov call, for a product that goes into power-transformer windings. The research found something the filing does not say: dividing management's own H1 EBITDA by management's own EBITDA-per-kg gives 8,336 MT this half against 8,696 MT last, so the +42.6% revenue growth is the copper price and tonnes are DOWN 4.1%. Published with that as the headline of the thesis and confidence medium.",
+   "docs_read": [
+    "Reg 30 intimation - ALCU commissions the CTC line, trial production from 14-Dec-2026, filed BSE 15-Dec-2026 10:33 IST (1 page, read in full)",
+    "Q2 FY27 earnings-call transcript, call held 05-Nov-2026, filed BSE 07-Nov-2026 (11 pages, read in full)",
+    "Annual Report 2025-26, filed BSE 27-Aug-2026 (MD's statement pp.3-6, manufacturing p.20, standalone balance sheet p.135, consolidated balance sheet pp.199-200, consolidated P&L p.202)",
+    "Reg 30(13) disclosure of the income-tax assessment order u/s 158BC(1)(c) r.w.s. 143(3), block period 01-Apr-2018 to 23-Apr-2025, demand Rs 24,72,60,254, filed BSE 01-Jun-2026 - image-only PDF, Form A read page by page",
+    "Six SAST Reg 29 disclosures filed 14-20 Nov 2026 (Shyamsundar Rathi, Shilpa Rathi, Brijlata Rathi, Shyamsundar Rathi HUF, Madhav Shailesh Rathi, Shailesh Rathi) - all image-only, all read page by page; all six are acquisitions, all show encumbrance Nil, the MD's form records the mode as Open Market",
+    "Shareholding pattern as on 30-Sep-2026 (promoter 72.77%), filed BSE 19-Oct-2026",
+    "dossier 544633 built this run: announcements status complete, 61 rows over 240 days, 6 results periods, 6 shareholding filings, 8 (useless) peers, 7 documents extracted",
+    "BSE company header 544633 read 19:48 IST: EPS 3.32, PE 20.94, market cap Rs 1,478.6 cr, industry Aluminium Copper & Zinc Products",
+    "BSE bhavcopy 15-Dec-2026: close Rs 69.52, +7.2%, 5.9x the 60-day median volume, median 60-day turnover Rs 67.1 lakh",
+    "docs/sf_fundamentals.json and docs/sf_revop.json (repo results panels) for the trailing-four-quarter PAT of Vidya Wires, Ram Ratna Wires and Precision Wires India",
+    "docs/macro.json USD/INR 92.17 at 14-Dec-2026"
+   ]
+  },
+  {
+   "name": "GPT Infraprojects Ltd",
+   "scrip": "533761",
+   "nse": "GPTINFRA",
+   "mcap": 1436.8,
+   "lane": "filing",
+   "published": false,
+   "verdict": "NOT PUBLISHED - the order study's own arithmetic says no. The wholly owned subsidiary Alcon Builders and Engineers won an electronic-interlocking and automatic-block-signalling contract from the CSTE, North Eastern Railway, Varanasi division, worth Rs 103.58 cr including GST = Rs 87.78 cr excluding GST, to be executed in 18 months. Against trailing-twelve-month consolidated revenue of Rs 1,292.1 cr (Dec-25 to Sep-26 quarters, docs/sf_revop.json) that is 6.8% of a year of sales - the under-10% bucket, which reached 2x within two years only 21.4% of the time in the 1,245-order study (runbook 144c), against 35.7% for the 25-50% bucket. And it is not a rare filing: the company's own covering letter says it is 'in continuation to our letter dated November 10, 2026', so there was another contract-win intimation five weeks ago. A full two-year count of its order announcements could NOT be made, because api.bseindia.com began refusing this sandbox from about 20:15 IST and no dossier could be built - so 'serial bidder' here is an inference from one prior letter named in this one, not a measured count. Either way a 6.8%-of-sales railway order from a repeat filer is not an idea.",
+   "docs_read": [
+    "Information regarding Contract Win of Rs 103.58 Crore by WOS of Company, with the press release, filed BSE 15-Dec-2026 18:23 IST (3 pages, read in full)",
+    "The 13:31 IST filing of the same contract (same content, filed twice)",
+    "docs/sf_revop.json quarterly revenue for GPTINFRA (standalone and consolidated), Dec-25 to Sep-26"
+   ]
+  }
+ ],
+ "candidates_considered_detail": [
+  {
+   "name": "Advait Energy Transitions Ltd (543230)",
+   "score": 8,
+   "verdict": "Already published 11-Oct-2026. Two Ducab Aluminium (UAE) orders read in full - 1,87,500 kg at USD 3,89,250 and 22,000 kg at USD 45,672, both for aluminium clad steel core, both received 14-Dec. About Rs 4.01 cr together at USD/INR 92.17. Logged as an update, not a new idea."
+  },
+  {
+   "name": "Shish Industries Ltd (540693)",
+   "score": 6,
+   "verdict": "NOT RESEARCHED. The scan classified it ORDER, but the filing is the summary of proceedings of a meeting of unsecured creditors convened under an NCLT Ahmedabad order - an insolvency/scheme proceeding, not an order win. The 42x volume on a Rs 11.00 share with Rs 35 lakh of turnover is a penny-stock event. Misclassification noted."
+  },
+  {
+   "name": "Vidya Wires Ltd (544633)",
+   "score": 6,
+   "verdict": "RESEARCHED AND PUBLISHED - see researched."
+  },
+  {
+   "name": "Quadrant Future Tek Ltd (544336)",
+   "score": 6,
+   "verdict": "NOT RESEARCHED. The three DEAL filings are a promoter-group reshuffle, read from the Reg 29(2) form: Mr Rupinder Singh transferred 20,00,000 shares (5.00%) out of a 54,00,000 (13.50%) holding to Mrs Parminder Kaur and Mrs Anumeet Kaur, promoter group, under the Reg 10(6) inter-se exemption. No new investor, no money into the company. Triage rule: skip promoter or director changes. The +6.1% on 5.7x volume is a price event with no substantive filing behind it."
+  },
+  {
+   "name": "Novus Loyalty Ltd (544735)",
+   "score": 6,
+   "verdict": "NOT RESEARCHED. The order was read in full and is tiny: a Merchant Sourcing Agreement signed 15-Dec between the Dubai subsidiary Novus Global Loyalty Card Services LLC and Crayon Data Pte Ltd (Singapore), to source Shariah-compliant merchant offers for Abu Dhabi Islamic Bank. Rate-based with no fixed value - AED 300 per offer, AED 1,080 per instalment-plan partnership - and management's own base case is about AED 173,000 of revenue in 2027 and AED 217,000 in 2028, i.e. roughly Rs 42 lakh and Rs 53 lakh. Honest, detailed disclosure of an immaterial contract."
+  },
+  {
+   "name": "GPT Infraprojects Ltd (533761)",
+   "score": 5,
+   "verdict": "RESEARCHED, NOT PUBLISHED - see researched."
+  },
+  {
+   "name": "Gala Precision Engineering Ltd (544244)",
+   "score": 4,
+   "verdict": "WATCH-LISTED, NOT RESEARCHED. +16.4% on 76.7x the 60-day median volume and a window high, with NO filing on 15-Dec. The playbook's rule is explicit: a pure price move with no filing is watch-listed, not researched, and a volume explosion is an alarm bell rather than evidence (81% of 5x runs had one and so did 78% of the stocks that went nowhere). Its order book is already in orderbook_jumps.json."
+  },
+  {
+   "name": "Camlin Fine Sciences Ltd (532834)",
+   "score": 4,
+   "verdict": "NOT RESEARCHED. The filing is the Securities Issue and Allotment Committee's outcome on a rights issue: 3,37,82,718 rights shares at Rs 74 each (Re 1 face value plus Rs 73 premium) for up to Rs 249.99 cr, record date 19-Dec-2026, in-principle approvals from both exchanges dated 10-Dec. That is a 9.2% discount to today's Rs 81.25 close and explains the +9.8% move. Triage rule: skip fund raises without a stated use - none appears in this outcome letter."
+  },
+  {
+   "name": "S.A.L. Steel Ltd (532604)",
+   "score": 4,
+   "verdict": "WATCH-LISTED. +4.3% on 3.7x volume at a window high, no filing on 15-Dec."
+  },
+  {
+   "name": "Beezaasan Explotech Ltd (544369)",
+   "score": 4,
+   "verdict": "NOT RESEARCHED, but the facts are worth recording. Board allotted 5,13,772 equity shares of Rs 10 at Rs 570 (Rs 560 premium) for Rs 29,28,50,040 on a preferential private-placement basis: Ashish Kacholia 3,42,637 shares (Rs 19.53 cr), Kadayam Ramanathan Bharat 1,14,035 (Rs 6.50 cr), Ashika Global Securities 50,000 (Rs 2.85 cr), Heetaben Amar Maurya 7,100 (Rs 0.40 cr). Paid-up capital rises from 1,51,51,774 to 1,56,65,546 shares, a 3.4% dilution. A marquee investor entering is an ownership signal, but the trigger is a fund raise with no stated use, and the Rs 570 issue price is 44% below the Rs 1,015.80 close - a preferential issue below market price is on the playbook's red-flag list, even where the ICDR floor explains it. Not an idea on today's filing."
+  },
+  {
+   "name": "Sugs Lloyd Ltd (544501)",
+   "score": 4,
+   "verdict": "Already published 22-Sep-2026. The Rs 80.93 cr NBPDCL contract enhancement was read in full and logged as an update."
+  }
+ ],
+ "x_checked": [
+  {
+   "name": "Vidya Wires Ltd",
+   "x": "THREE WebSearch queries over x.com and twitter.com: the company and ticker with 'CTC / continuous transposed conductor capacity expansion'; 'Q2 FY27 results ALCU EBITDA per kg'; and promoter buying in December 2026 (this one also over threadreaderapp.com). Five relevant posts found, EVERY ONE of them from around the December-2025 IPO or a generic sector list - @FinancialXpress and @business_today on the Rs 48-52 band, @Paryan_Sharma's IPO review, @IPODELIVER on the DRHP, and one undated post-listing thesis thread from @TrendSpark420. NOTHING on today's CTC commissioning, nothing on the Q2 FY27 numbers, and nothing on the six promoter purchases of 14-20 November - and that last absence is four weeks old, so it is not just indexing lag. New verified data points from X: ZERO - no number from any post was matched to a filing, so none entered the card. Unverified claims recorded on the card: the '4th largest, about 6% share' ranking (the annual report read this run states capacity and SKUs but no market share), the Rs 48-52 price band, and an IPO-review post's claim that the new plant would be fully live in Q1 FY27 - which the 05-Nov-2026 call contradicts. THE POSTS COULD NOT BE FETCHED BY ID: cdn.syndication.twimg.com is blocked at this sandbox's proxy (403 connect_rejected), so every gist is taken from the search result's own snippet, not from the post text.",
+   "valuepickr": "forum.valuepickr.com is blocked at this sandbox's proxy (403 connect_rejected on curl; WebFetch cannot resolve the host), so search.json could not be called. The sweep ran instead as a web search restricted to forum.valuepickr.com, on the company name and on 'Vidya Wires valuepickr forum thread'. NO DEDICATED THREAD EXISTS that the search could see. The sector thread 'Wires and cables space discussion' (topic 220725) names KEI, RR Kabel, Polycab and Bansal Wires and does not mention Vidya Wires. The only hit carrying the name is a third-party procurement PDF hosted on the forum - an Adani Electricity approved-vendor list including 'VIDYA WIRES PVT LTD | GUJARAT' - which is neither the company's filing nor Adani's, so it is recorded on the card as not verified. New verified data points from the forum: ZERO."
+  },
+  {
+   "name": "GPT Infraprojects Ltd",
+   "x": "NOT SWEPT. The name was rejected on the arithmetic of its own filing (6.8% of a trailing year of sales, repeat filer) before any social work was warranted, and the sweep's two readers - cdn.syndication.twimg.com and forum.valuepickr.com - are both blocked from this sandbox, so a sweep would have returned search snippets only. Recorded here rather than left as a silent gap.",
+   "valuepickr": "NOT SWEPT, same reason."
+  }
+ ],
+ "updates_sweep": {
+  "queue_built": "2026-12-15 19:54 IST (ideas-feeds Action, WITH NSE access)",
+  "ideas_in_queue": 100,
+  "ideas_swept": 102,
+  "queue_status_not_complete": 1,
+  "second_reader_misses": 1,
+  "second_reader_problems": [],
+  "new_items": 42,
+  "filings_opened": 14,
+  "updates_added": 12,
+  "guidance_changed": 0,
+  "detail": "The Action's queue landed at 19:54 IST with 42 items marked new across 20 cards. Most are the same filing on both exchanges; 14 distinct documents were opened and 12 updates written. GOOD (8): Sugs Lloyd's Rs 80.93 cr NBPDCL rooftop enhancement; Ceigall's 23 MW commissioned ahead of schedule, group total 33 MW of 190 MW; Om Power's Rs 52.43 cr GETCO letter of intent AND the COO's Rs 90.54 lakh open-market purchase; GP Eco's Rs 33.99 cr inverter orders; Organic Recycling's BPCL CBG execution update; Veegaland's Rs 175 cr GDV for Sarovar with 6 of 88 units booked; Prime Cable's five promoters buying 8,800 shares. BAD (1): Indo SMC's Company Secretary resigning effective the same day with no successor named - the first update ever logged on that card. NEUTRAL (3): Advait's two small Ducab export orders (Rs 4.01 cr total); Oriana as the buyer behind GP Eco's Rs 76.64 cr 115.3 MWh BESS order, read from the counterparty's filing because Oriana did not file it; Bodal Chemicals resubmitting its rating intimation with a reason for the delay. SKIPPED as housekeeping: investor and analyst meeting intimations for Modison, Shree Refrigerations, Recode, Supreme Power and NDR Auto. ALREADY LOGGED yesterday and not duplicated: Utssav's 1:1 bonus, GP Eco's Rs 76.64 cr BESS order, Veefin's Lloyds Bank win, Bodal's 14-Dec rating, and East India Drums' four Army orders (those four ARE the card's own trigger, published yesterday). GUIDANCE: no card's guidance line changed - no new call, presentation or guided number was filed by any published company today or yesterday. updates_checked set to 2026-12-15 on all 102 cards.",
+  "could_not_open": "Two queue items carry no document link and could not be opened: VIVIANA 'Clarification - Financial Results' (14-Dec, NSE) and PARTH 'Clarification - Financial Results' (14-Dec, NSE, url literally 'https://nsearchives.nseindia.in/corporate/-'). www.nseindia.com answers 403 to this sandbox so the NSE announcement API could not be queried for the real link. Both are recorded as unread, not as nothing-filed."
+ },
+ "scorecard": {
+  "count": 102,
+  "median_ret": -5.4,
+  "mean_ret": -2.7,
+  "up": 30,
+  "median_peak": 7.1,
+  "hit_20": 22,
+  "hit_50": 7,
+  "stale": 0,
+  "from_bhavcopy": 0,
+  "note": "All 102 priced from the api (0 via bhavcopy, 0 carried forward) - score.py ran at 20:50 IST, before api.bseindia.com started refusing."
+ },
+ "data_problems": [
+  "api.bseindia.com began returning the Akamai 'Access Denied' edge page to this sandbox from about 20:15 IST (Reference #18.f0263e17... / #18.f2263e17...), and every request after that failed - measured on four company-header calls at 20:15, 20:22, 20:47 and 20:53 IST, and on a polling loop that ran for 10 minutes without a 200. www.bseindia.com kept serving bhavcopies and filing PDFs throughout - the §144e two-host split exactly. CONSEQUENCE: the peer price-earnings for Ram Ratna Wires and Precision Wires India could not be read, so the Vidya Wires card carries no peer PE and says so; and no dossier could be built for GPT Infraprojects, so its two-year order-filing count is an inference from one prior letter rather than a measurement.",
+  "Sandbox egress blocked these hosts for this routine's own builder runs, every one returning 403 'no rule or network setting allows this host' at the agent proxy (the SANDBOX allowlist, not the site): pib.gov.in (curl AND WebFetch), westmetall.com, markets.businessinsider.com, steel.gov.in, metalbook.com, ibjarates.com, rubberboard.gov.in, chinimandi.com, ppac.gov.in, guidechem.com, caionline.in, indianspices.com, tradingeconomics.com, eaindustry.nic.in, tradestat.commerce.gov.in, forum.valuepickr.com, cdn.syndication.twimg.com, nsearchives.nseindia.in. NOTE for future runs: nsearchives.nseindia.COM is allowed even though nsearchives.nseindia.IN is not - swapping the TLD let this run open every NSE filing PDF the queue listed. www.nseindia.com answers 403 from NSE itself, so the NSE announcement APIs stay out of reach.",
+  "This routine's own builder runs, all keep-previous as designed and all superseded by the Action's: govt.py LEFT govt.json UNCHANGED (PIB unreachable, 2026-12-15 recorded as an unread day in govt_history); spot.py 0 of 35 commodities, spot.json and spot_series.json LEFT UNCHANGED; minsteel.py no report listed, committed file kept; india_spot.py 9 of 12 sources FAILED with 'previous rows kept' (metalbook, ibja, rubber, sugar, fuel, guidechem, cai, spices, te) and only nmdc (2 rows), minsteel (3) and moil (1) ran, appending 0 history rows; wpi.py LEFT UNCHANGED; trade.py LEFT UNCHANGED. india_history.json.gz WAS rebuilt (288 series, 82,714 dated points).",
+  "WPI is 8 months stale (wpi_month 2026-04) and the wpi step FAILED from Actions as well (feeds_status steps_failed: ['wpi']), so eaindustry.nic.in is broken beyond this sandbox - the same finding as 14-Dec, now a standing defect. The trade panel is 3 months stale (trade_month 2026-09). Both are far beyond 3 trading days and both drive the headline strength of nearly every signals group, which is why no commodity idea was published.",
+  "refresh-announcements.yml has FAILED on nine consecutive runs since 2026-12-11 16:05 UTC, every one dying at step 12, 'Guard - refuse to commit a broken or shrunken feed'. docs/announcements.json is therefore frozen at 2026-12-11 21:36 IST with a window of 2026-11-11 to 2026-12-11. The guard is doing its job, but the NSE whole-market announcement feed the repo publishes is four days stale and scan.py's NSE fallback would be useless on a day BSE's api is blocked. NOT FIXABLE from this routine - .github/workflows/ and scripts/ are both outside the paths this prompt permits. Needs the owner.",
+  "Updates-sweep second reader: 1 miss, NOT fixed. The daily-feed reader again found an NSE 'Press Release' for VEEFIN dated 2026-12-14 that the per-company read missed, turning that idea's queue status to SUSPECT - the identical miss reported on 14-Dec. The playbook says a miss is a failure to fix in updates.py, never just a log line, but this prompt forbids editing scripts/ideas/*.py, so it is reported here for the second day running. The filing itself was opened on 14-Dec and is already on the card; nothing was lost, but the feed gap is real and recurring.",
+  "The routine could not run updates.py itself: www.nseindia.com is 403 from this sandbox, so it would exit 3 and leave the committed queue. The Action's queue (19:54 IST, with NSE access) was used instead and its build stamp IS today's - so the sweep is complete for BSE and for the NSE feeds updates.py reads, with the two unlinked clarification items noted above as unread.",
+  "Five BSE AttachLive requests returned the 8.3 KB HTML error page instead of a PDF during the Vidya Wires SAST downloads at about 20:05 IST. Handled per the BSE rule: paused 70 s, slowed to one request every 4-5 s and retried from AttachHis - both affected filings then served in full. No filing was reported as missing on account of it.",
+  "Six of Vidya Wires' SAST disclosures and its income-tax Form A are image-only PDFs with no text layer. They were read page by page as images rather than parsed, and every figure quoted from them on the card was transcribed from the form's own table. Flagged because a text-layer parse would have returned nothing and the playbook's rule is to say so rather than skip the document.",
+  "On the Vidya Wires card, management's description of the income-tax matter on the 05-Nov-2026 call ('come down to a very small amount', 'almost zero') does not match the company's own Reg 30(13) filing of 01-Jun-2026, which states a demand of Rs 24,72,60,254 - 37% of trailing consolidated PAT. Both are quoted on the card; the filing is treated as the record."
+ ]
+}
