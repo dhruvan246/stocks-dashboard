@@ -204,6 +204,34 @@
    "title": "Q1 FY21 Information Update",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "03d3c6f5-0abe-4aaf-83e1-ba73c9b63c72.pdf": {
+   "kind": "res",
+   "date": "2023-01-19",
+   "title": "Information Update on Unaudited Financial Results Q3 2022-23",
+   "read": "2026-12-15",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "575abfb5-dc38-4495-959b-5bd5a3e2fb81.pdf": {
+   "kind": "ar",
+   "date": "2023-05-27",
+   "title": "Havells India Limited 40th Annual Report 2022-23",
+   "read": "2026-12-15",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "8a7054b4-252f-4ce9-9f58-8882f0ea5801.pdf": {
+   "kind": "ip",
+   "date": "2026-10-22",
+   "title": "Information Update Q2 & H1 FY27",
+   "read": "2026-12-15",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "dbab8007-bade-4a07-b209-c89e68dfea45.pdf": {
+   "kind": "res",
+   "date": "2022-10-19",
+   "title": "Information Update on the Unaudited Financial Results Q2 2022-23",
+   "read": "2026-12-15",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -242,6 +270,192 @@
      139,
      "Number of dealers/distributors to whom sales are made",
      "14,695"
+    ]
+   }
+  },
+  {
+   "name": "Creditor Days",
+   "unit": "days",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20210930": 55.0,
+    "20220630": 57.0,
+    "20220930": 61.0
+   },
+   "src": {
+    "q:20220930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Creditor Days",
+     "61"
+    ],
+    "q:20210930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Creditor Days",
+     "55"
+    ],
+    "q:20220630": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Creditor Days",
+     "57"
+    ]
+   }
+  },
+  {
+   "name": "Debtor Days",
+   "unit": "days",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20210930": 15.0,
+    "20220630": 13.0,
+    "20220930": 14.0
+   },
+   "src": {
+    "q:20220930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Debtor Days",
+     "14"
+    ],
+    "q:20210930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Debtor Days",
+     "15"
+    ],
+    "q:20220630": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Debtor Days",
+     "13"
+    ]
+   }
+  },
+  {
+   "name": "Inventory Days",
+   "unit": "days",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20210930": 77.0,
+    "20220630": 67.0,
+    "20220930": 89.0
+   },
+   "src": {
+    "q:20220930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Inventory Days",
+     "89"
+    ],
+    "q:20210930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Inventory Days",
+     "77"
+    ],
+    "q:20220630": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Inventory Days",
+     "67"
+    ]
+   }
+  },
+  {
+   "name": "Net Working Capital Days",
+   "unit": "days",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20210930": 36.0,
+    "20220630": 23.0,
+    "20220930": 42.0
+   },
+   "src": {
+    "q:20220930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Net working capital days*",
+     "42"
+    ],
+    "q:20210930": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Net working capital days*",
+     "36"
+    ],
+    "q:20220630": [
+     "dbab8007-bade-4a07-b209-c89e68dfea45.pdf",
+     8,
+     "Net working capital days*",
+     "23"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Employees Turnover Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20210331": 10.05,
+    "20220331": 16.65,
+    "20230331": 17.87
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "575abfb5-dc38-4495-959b-5bd5a3e2fb81.pdf",
+     111,
+     "Permanent Employees",
+     "17.87"
+    ],
+    "y:20220331": [
+     "575abfb5-dc38-4495-959b-5bd5a3e2fb81.pdf",
+     111,
+     "Permanent Employees",
+     "16.65"
+    ],
+    "y:20210331": [
+     "575abfb5-dc38-4495-959b-5bd5a3e2fb81.pdf",
+     111,
+     "Permanent Employees",
+     "10.05"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Workers Turnover Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20210331": 6.31,
+    "20220331": 4.05,
+    "20230331": 3.83
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "575abfb5-dc38-4495-959b-5bd5a3e2fb81.pdf",
+     111,
+     "Permanent Workers",
+     "3.83"
+    ],
+    "y:20220331": [
+     "575abfb5-dc38-4495-959b-5bd5a3e2fb81.pdf",
+     111,
+     "Permanent Workers",
+     "4.05"
+    ],
+    "y:20210331": [
+     "575abfb5-dc38-4495-959b-5bd5a3e2fb81.pdf",
+     111,
+     "Permanent Workers",
+     "6.31"
     ]
    }
   },
@@ -914,5 +1128,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-15"
 }

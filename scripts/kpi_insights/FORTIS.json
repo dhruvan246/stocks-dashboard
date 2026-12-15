@@ -162,6 +162,20 @@
    "title": "Q1 FY22 Investor Presentation and Press Release",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf": {
+   "kind": "ip",
+   "date": "2026-12-07",
+   "title": "Announcement under Regulation 30 (LODR)-Investor Presentation",
+   "read": "2026-12-15",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "51f2eabd-73de-4bfd-958c-2321909590a2.pdf": {
+   "kind": "ar",
+   "date": "2023-11-28",
+   "title": "Update on material litigation under Regulation 30 of SEBI LODR",
+   "read": "2026-12-15",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -2754,6 +2768,37 @@
    ]
   },
   {
+   "name": "Average Realization Per Patient (GHIPL)",
+   "unit": "INR lakhs per annum",
+   "kind": "flow",
+   "y": {
+    "20240331": 1.74,
+    "20250331": 1.79,
+    "20260331": 1.9
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "ARPP (INR lakhs per annum)#",
+     "1.74"
+    ],
+    "y:20250331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "ARPP (INR lakhs per annum)#",
+     "1.79"
+    ],
+    "y:20260331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "ARPP (INR lakhs per annum)#",
+     "1.90"
+    ]
+   }
+  },
+  {
    "name": "Healthcare Facilities Count",
    "unit": "count",
    "kind": "level",
@@ -2860,6 +2905,68 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Operational Beds (GHIPL)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20240331": 877.0,
+    "20250331": 873.0,
+    "20260331": 880.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "# of Operational Beds (Avg)",
+     "877"
+    ],
+    "y:20250331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "# of Operational Beds (Avg)",
+     "873"
+    ],
+    "y:20260331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "# of Operational Beds (Avg)",
+     "880"
+    ]
+   }
+  },
+  {
+   "name": "Overall Occupancy (GHIPL)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20240331": 54.0,
+    "20250331": 57.0,
+    "20260331": 52.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "Occupancy %",
+     "54"
+    ],
+    "y:20250331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "Occupancy %",
+     "57"
+    ],
+    "y:20260331": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     16,
+     "Occupancy %",
+     "52"
+    ]
+   }
   },
   {
    "name": "ARPOB",
@@ -3037,6 +3144,210 @@
    }
   },
   {
+   "name": "Operational Beds (FHL) - Bengaluru",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 1017.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Bengaluru (doc period)",
+     "1,017"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (FHL) - Himachal Pradesh",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 81.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Himachal Pradesh (doc period)",
+     "81"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (FHL) - Jaipur",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 275.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Jaipur (doc period)",
+     "275"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (FHL) - Kolkata",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 770.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Kolkata (doc period)",
+     "770"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (FHL) - Mumbai",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 391.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Mumbai (doc period)",
+     "391"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (FHL) - National Capital Region",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 2210.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "National Capital Region (doc period)",
+     "2,210"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (FHL) - Punjab",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 832.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Punjab (doc period)",
+     "832"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (FHL) - Raigarh",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 70.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Raigarh (doc period)",
+     "70"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (GHIPL) - Bengaluru",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 166.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Bengaluru (doc period)",
+     "166"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (GHIPL) - Chennai",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 241.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Chennai (doc period)",
+     "241"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (GHIPL) - Hyderabad",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 271.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Hyderabad (doc period)",
+     "271"
+    ]
+   }
+  },
+  {
+   "name": "Operational Beds (GHIPL) - Mumbai",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 206.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "Mumbai (doc period)",
+     "206"
+    ]
+   }
+  },
+  {
    "name": "Renal Transplants",
    "unit": "count",
    "kind": "flow",
@@ -3050,6 +3361,40 @@
      13,
      "361 Renal Transplants",
      "361"
+    ]
+   }
+  },
+  {
+   "name": "Total Operational Beds (FHL)",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 5646.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "FHL1 (including 506 O&M beds*) (doc period)",
+     "5,646"
+    ]
+   }
+  },
+  {
+   "name": "Total Operational Beds (GHIPL)",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 884.0
+   },
+   "src": {
+    "q:20260930": [
+     "190e4bf1-7adc-4b38-8885-acaf351cbb5b.pdf",
+     13,
+     "GHIPL (doc period)",
+     "884"
     ]
    }
   }
@@ -3447,5 +3792,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-15"
 }
