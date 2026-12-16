@@ -225,6 +225,34 @@
    "title": "Q2 FY24 Investor Presentation",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "73479532504.pdf": {
+   "kind": "ar",
+   "date": "2022-07-05",
+   "title": "Annual Report FY22",
+   "read": "2026-12-16",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "bc0352c2-413f-45c2-997b-fd9d3516d9c4.pdf": {
+   "kind": "ip",
+   "date": "2026-10-30",
+   "title": "Q2 & H1 FY27 Investor Presentation",
+   "read": "2026-12-16",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "c4aa4f27-d1e3-4843-9d28-3d05e35afc58.pdf": {
+   "kind": "ar",
+   "date": "2022-07-05",
+   "title": "Annual Report 2021-22",
+   "read": "2026-12-16",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "fb023421-dc98-4351-a466-9465728b404f.pdf": {
+   "kind": "ar",
+   "date": "2023-07-08",
+   "title": "Annual Report 2022-23",
+   "read": "2026-12-16",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -239,6 +267,7 @@
     "20260331": 1569.0
    },
    "q": {
+    "20220331": 956.0,
     "20230331": 1413.0
    },
    "src": {
@@ -271,6 +300,12 @@
      23,
      "Full time employees as on March 23",
      "1413"
+    ],
+    "q:20220331": [
+     "c4aa4f27-d1e3-4843-9d28-3d05e35afc58.pdf",
+     68,
+     "The total number of employees as on March 31, 2022",
+     "956"
     ]
    },
    "latest": {
@@ -322,6 +357,95 @@
      69,
      "Total Production Volume (MT)",
      "2,40,032.35"
+    ]
+   }
+  },
+  {
+   "name": "Debtor Turnover Cycle",
+   "unit": "days",
+   "kind": "level",
+   "y": {
+    "20220331": 90.0,
+    "20230331": 99.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "fb023421-dc98-4351-a466-9465728b404f.pdf",
+     84,
+     "The debtor turnover cycle",
+     "90"
+    ],
+    "y:20230331": [
+     "fb023421-dc98-4351-a466-9465728b404f.pdf",
+     84,
+     "The debtor turnover cycle",
+     "99"
+    ]
+   }
+  },
+  {
+   "name": "Inventory Cycle",
+   "unit": "days",
+   "kind": "level",
+   "y": {
+    "20220331": 65.0,
+    "20230331": 82.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "fb023421-dc98-4351-a466-9465728b404f.pdf",
+     84,
+     "The inventory cycle",
+     "65"
+    ],
+    "y:20230331": [
+     "fb023421-dc98-4351-a466-9465728b404f.pdf",
+     84,
+     "The inventory cycle",
+     "82"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 172.0,
+    "20230331": 167.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "fb023421-dc98-4351-a466-9465728b404f.pdf",
+     118,
+     "Total Permanent Workers",
+     "172"
+    ],
+    "y:20230331": [
+     "fb023421-dc98-4351-a466-9465728b404f.pdf",
+     118,
+     "Total Permanent Workers",
+     "167"
+    ]
+   }
+  },
+  {
+   "name": "Additional Manufacturing Capacity - CDMO",
+   "unit": "KL",
+   "kind": "flow",
+   "y": {
+    "20230331": 40.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "fb023421-dc98-4351-a466-9465728b404f.pdf",
+     39,
+     "added 40 KL additional capacity",
+     "40"
     ]
    }
   },
@@ -394,6 +518,23 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Customer Satisfaction Index Score",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20220331": 97.27
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "c4aa4f27-d1e3-4843-9d28-3d05e35afc58.pdf",
+     106,
+     "total customer satisfaction index score",
+     "97.27"
+    ]
+   }
   },
   {
    "name": "Geographies",
@@ -940,5 +1081,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-16"
 }
