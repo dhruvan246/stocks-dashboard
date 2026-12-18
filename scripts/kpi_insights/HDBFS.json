@@ -36,6 +36,13 @@
    "title": "Annual Report 2025-26",
    "read": "2026-10-11",
    "by": "gemini:gemini-3.8-flash"
+  },
+  "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf": {
+   "kind": "res",
+   "date": "2026-10-14",
+   "title": "Unaudited Financial Results for the quarter and half year ended September 30, 2026",
+   "read": "2026-12-18",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -55,14 +62,16 @@
     "20250630": 150.59,
     "20250930": 173.93,
     "20251231": 163.34,
-    "20260331": 177.41
+    "20260331": 166.38,
+    "20260630": 159.17,
+    "20260930": 164.22
    },
    "src": {
     "q:20260331": [
-     "e6935aeb-5125-4eee-bdbf-5de90e2e5bdb.pdf",
-     312,
-     "LIQUIDITY COVERAGE RATIO (%)",
-     "177.41"
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Liquidity coverage ratio3",
+     "166.38"
     ],
     "q:20251231": [
      "e6935aeb-5125-4eee-bdbf-5de90e2e5bdb.pdf",
@@ -117,13 +126,34 @@
      312,
      "LIQUIDITY COVERAGE RATIO (%)",
      "173.93"
+    ],
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Liquidity coverage ratio3",
+     "164.22"
+    ],
+    "q:20260630": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Liquidity coverage ratio3",
+     "159.17"
     ]
    },
    "latest": {
     "q:20250331": "2026-04-15",
     "q:20251231": "2026-04-15",
-    "q:20260331": "2026-04-15"
-   }
+    "q:20250930": "2026-10-14"
+   },
+   "restated": [
+    [
+     "q:20260331",
+     "e6935aeb-5125-4eee-bdbf-5de90e2e5bdb.pdf",
+     177.41,
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     166.38
+    ]
+   ]
   },
   {
    "name": "Gross NPA",
@@ -140,7 +170,9 @@
     "20250630": 2.56,
     "20250930": 2.81,
     "20251231": 2.81,
-    "20260331": 2.44
+    "20260331": 2.44,
+    "20260630": 2.34,
+    "20260930": 2.43
    },
    "src": {
     "y:20260331": [
@@ -196,7 +228,242 @@
      13,
      "Gross Stage 3 ... 1.93% as at June 30, 2024",
      "1.93"
+    ],
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Gross Stage 3 ratio",
+     "2.43"
+    ],
+    "q:20260630": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Gross Stage 3 ratio",
+     "2.34"
     ]
+   },
+   "latest": {
+    "q:20250930": "2026-10-14",
+    "q:20260331": "2026-10-14"
+   }
+  },
+  {
+   "name": "Net NPA",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20250331": 0.99,
+    "20260331": 1.09
+   },
+   "q": {
+    "20250331": 0.99,
+    "20250630": 1.11,
+    "20250930": 1.27,
+    "20251231": 1.25,
+    "20260331": 1.09,
+    "20260630": 1.04,
+    "20260930": 1.09
+   },
+   "src": {
+    "y:20260331": [
+     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
+     110,
+     "Net NPA",
+     "1.09"
+    ],
+    "y:20250331": [
+     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
+     110,
+     "Net NPA",
+     "0.99"
+    ],
+    "q:20260331": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     9,
+     "Net Stage 3 ratio",
+     "1.09"
+    ],
+    "q:20251231": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     9,
+     "Net Stage 3 ratio",
+     "1.25"
+    ],
+    "q:20250331": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     9,
+     "Net Stage 3 ratio",
+     "0.99"
+    ],
+    "q:20250930": [
+     "1c7bc625-5c61-42e2-a9d4-bafa1f5def60.pdf",
+     11,
+     "Net NPA",
+     "1.27"
+    ],
+    "q:20250630": [
+     "e7bbd89a-d648-40d4-852e-dae3251f52fd.pdf",
+     11,
+     "Net NPA",
+     "1.11"
+    ],
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Net Stage 3 ratio",
+     "1.09"
+    ],
+    "q:20260630": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Net Stage 3 ratio",
+     "1.04"
+    ]
+   },
+   "latest": {
+    "q:20250930": "2026-10-14",
+    "q:20260331": "2026-10-14"
+   }
+  },
+  {
+   "name": "Provisioning Coverage Ratio (PCR)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20250331": 55.95,
+    "20260331": 55.53
+   },
+   "q": {
+    "20250331": 55.95,
+    "20250630": 56.7,
+    "20250930": 54.73,
+    "20251231": 55.59,
+    "20260331": 55.53,
+    "20260630": 55.73,
+    "20260930": 55.0
+   },
+   "src": {
+    "y:20260331": [
+     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
+     110,
+     "Provisioning Coverage Ratio (PCR)",
+     "55.53"
+    ],
+    "y:20250331": [
+     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
+     110,
+     "Provisioning Coverage Ratio (PCR)",
+     "55.95"
+    ],
+    "q:20260331": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     9,
+     "Stage 3 provision coverage ratio",
+     "55.53"
+    ],
+    "q:20251231": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     9,
+     "Stage 3 provision coverage ratio",
+     "55.59"
+    ],
+    "q:20250331": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     9,
+     "Stage 3 provision coverage ratio",
+     "55.95"
+    ],
+    "q:20250930": [
+     "1c7bc625-5c61-42e2-a9d4-bafa1f5def60.pdf",
+     13,
+     "Provision Coverage on the Stage 3 book",
+     "54.73"
+    ],
+    "q:20250630": [
+     "e7bbd89a-d648-40d4-852e-dae3251f52fd.pdf",
+     13,
+     "Provisioning coverage on the Stage 3 book",
+     "56.70"
+    ],
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Stage 3 provision coverage ratio",
+     "55.00"
+    ],
+    "q:20260630": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Stage 3 provision coverage ratio",
+     "55.73"
+    ]
+   },
+   "latest": {
+    "q:20250930": "2026-10-14",
+    "q:20260331": "2026-10-14"
+   }
+  },
+  {
+   "name": "Capital to Risk-weighted Assets Ratio (CRAR)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20250331": 19.22,
+    "20260331": 21.4
+   },
+   "q": {
+    "20250630": 20.18,
+    "20250930": 21.82,
+    "20251231": 21.81,
+    "20260630": 21.29,
+    "20260930": 21.37
+   },
+   "src": {
+    "y:20260331": [
+     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
+     110,
+     "Capital to Risk-weighted assets Ratio (CRAR)",
+     "21.40"
+    ],
+    "y:20250331": [
+     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
+     110,
+     "Capital to Risk-weighted assets Ratio (CRAR)",
+     "19.22"
+    ],
+    "q:20251231": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     9,
+     "Capital adequacy ratio",
+     "21.81"
+    ],
+    "q:20250930": [
+     "1c7bc625-5c61-42e2-a9d4-bafa1f5def60.pdf",
+     14,
+     "total CRAR of 21.82% as at September 30, 2025",
+     "21.82"
+    ],
+    "q:20250630": [
+     "e7bbd89a-d648-40d4-852e-dae3251f52fd.pdf",
+     14,
+     "total CRAR of 20.18% as at June 30, 2025",
+     "20.18"
+    ],
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Capital adequacy ratio",
+     "21.37"
+    ],
+    "q:20260630": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Capital adequacy ratio",
+     "21.29"
+    ]
+   },
+   "latest": {
+    "q:20250930": "2026-10-14"
    }
   },
   {
@@ -260,126 +527,6 @@
    }
   },
   {
-   "name": "Net NPA",
-   "unit": "%",
-   "kind": "level",
-   "y": {
-    "20250331": 0.99,
-    "20260331": 1.09
-   },
-   "q": {
-    "20250331": 0.99,
-    "20250630": 1.11,
-    "20250930": 1.27,
-    "20251231": 1.25,
-    "20260331": 1.09
-   },
-   "src": {
-    "y:20260331": [
-     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
-     110,
-     "Net NPA",
-     "1.09"
-    ],
-    "y:20250331": [
-     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
-     110,
-     "Net NPA",
-     "0.99"
-    ],
-    "q:20260331": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     9,
-     "Net Stage 3 ratio",
-     "1.09"
-    ],
-    "q:20251231": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     9,
-     "Net Stage 3 ratio",
-     "1.25"
-    ],
-    "q:20250331": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     9,
-     "Net Stage 3 ratio",
-     "0.99"
-    ],
-    "q:20250930": [
-     "1c7bc625-5c61-42e2-a9d4-bafa1f5def60.pdf",
-     11,
-     "Net NPA",
-     "1.27"
-    ],
-    "q:20250630": [
-     "e7bbd89a-d648-40d4-852e-dae3251f52fd.pdf",
-     11,
-     "Net NPA",
-     "1.11"
-    ]
-   }
-  },
-  {
-   "name": "Provisioning Coverage Ratio (PCR)",
-   "unit": "%",
-   "kind": "level",
-   "y": {
-    "20250331": 55.95,
-    "20260331": 55.53
-   },
-   "q": {
-    "20250331": 55.95,
-    "20250630": 56.7,
-    "20250930": 54.73,
-    "20251231": 55.59,
-    "20260331": 55.53
-   },
-   "src": {
-    "y:20260331": [
-     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
-     110,
-     "Provisioning Coverage Ratio (PCR)",
-     "55.53"
-    ],
-    "y:20250331": [
-     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
-     110,
-     "Provisioning Coverage Ratio (PCR)",
-     "55.95"
-    ],
-    "q:20260331": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     9,
-     "Stage 3 provision coverage ratio",
-     "55.53"
-    ],
-    "q:20251231": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     9,
-     "Stage 3 provision coverage ratio",
-     "55.59"
-    ],
-    "q:20250331": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     9,
-     "Stage 3 provision coverage ratio",
-     "55.95"
-    ],
-    "q:20250930": [
-     "1c7bc625-5c61-42e2-a9d4-bafa1f5def60.pdf",
-     13,
-     "Provision Coverage on the Stage 3 book",
-     "54.73"
-    ],
-    "q:20250630": [
-     "e7bbd89a-d648-40d4-852e-dae3251f52fd.pdf",
-     13,
-     "Provisioning coverage on the Stage 3 book",
-     "56.70"
-    ]
-   }
-  },
-  {
    "name": "Total Customer Franchise",
    "unit": "Mn",
    "kind": "level",
@@ -436,48 +583,40 @@
    }
   },
   {
-   "name": "Capital to Risk-weighted Assets Ratio (CRAR)",
-   "unit": "%",
+   "name": "Debt-equity ratio",
+   "unit": "times",
    "kind": "level",
-   "y": {
-    "20250331": 19.22,
-    "20260331": 21.4
-   },
+   "y": {},
    "q": {
-    "20250630": 20.18,
-    "20250930": 21.82,
-    "20251231": 21.81
+    "20250930": 5.01,
+    "20260331": 5.03,
+    "20260630": 5.02,
+    "20260930": 4.94
    },
    "src": {
-    "y:20260331": [
-     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
-     110,
-     "Capital to Risk-weighted assets Ratio (CRAR)",
-     "21.40"
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Debt-equity ratio (times)1",
+     "4.94"
     ],
-    "y:20250331": [
-     "0d3be637-785d-4a88-b11b-e38bd6dd5705.pdf",
-     110,
-     "Capital to Risk-weighted assets Ratio (CRAR)",
-     "19.22"
-    ],
-    "q:20251231": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     9,
-     "Capital adequacy ratio",
-     "21.81"
+    "q:20260630": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Debt-equity ratio (times)1",
+     "5.02"
     ],
     "q:20250930": [
-     "1c7bc625-5c61-42e2-a9d4-bafa1f5def60.pdf",
-     14,
-     "total CRAR of 21.82% as at September 30, 2025",
-     "21.82"
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Debt-equity ratio (times)1",
+     "5.01"
     ],
-    "q:20250630": [
-     "e7bbd89a-d648-40d4-852e-dae3251f52fd.pdf",
-     14,
-     "total CRAR of 20.18% as at June 30, 2025",
-     "20.18"
+    "q:20260331": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     10,
+     "Debt-equity ratio (times)1",
+     "5.03"
     ]
    }
   },
@@ -556,6 +695,40 @@
    },
    "latest": {
     "q:20260331": "2026-06-01"
+   }
+  },
+  {
+   "name": "Net Loan Book (Standalone)",
+   "unit": "Mn",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250331": 1033430.0,
+    "20260331": 1146895.0,
+    "20260930": 1203786.0
+   },
+   "src": {
+    "q:20260331": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     6,
+     "Loans (Net)",
+     "11,46,895"
+    ],
+    "q:20250331": [
+     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
+     6,
+     "Loans (Net)",
+     "10,33,430"
+    ],
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     7,
+     "Loans (Net)",
+     "12,03,786"
+    ]
+   },
+   "latest": {
+    "q:20260331": "2026-10-14"
    }
   },
   {
@@ -719,30 +892,6 @@
    ]
   },
   {
-   "name": "Net Loan Book (Standalone)",
-   "unit": "Mn",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20250331": 1033430.0,
-    "20260331": 1146895.0
-   },
-   "src": {
-    "q:20260331": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     6,
-     "Loans (Net)",
-     "11,46,895"
-    ],
-    "q:20250331": [
-     "5eb8cc0f-5b50-48be-972c-c76a629546b6.pdf",
-     6,
-     "Loans (Net)",
-     "10,33,430"
-    ]
-   }
-  },
-  {
    "name": "Total Disbursements",
    "unit": "Crore",
    "kind": "flow",
@@ -819,6 +968,91 @@
    }
   },
   {
+   "name": "Co-lending Arrangement - Gross Outstanding",
+   "unit": "million",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 14204.77
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "Amount of Gross Outstanding (Ps. In million)",
+     "14,204.77"
+    ]
+   }
+  },
+  {
+   "name": "Co-lending Arrangement - Gross Stage 3",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 0.8
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "Gross Stage 3",
+     "0.80"
+    ]
+   }
+  },
+  {
+   "name": "Co-lending Arrangement - Net Stage 3",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 0.06
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "Net Stage 3",
+     "0.06"
+    ]
+   }
+  },
+  {
+   "name": "Co-lending Arrangement - Number of Partners",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 1.0
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "Number of CLA parb'iers (No.)",
+     "1"
+    ]
+   }
+  },
+  {
+   "name": "Co-lending Arrangement - Weighted Average Rate of Interest",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 25.99
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "Weighted average rate of interest",
+     "25.99"
+    ]
+   }
+  },
+  {
    "name": "Consumer Finance Loan Book",
    "unit": "Crore",
    "kind": "level",
@@ -853,6 +1087,57 @@
    },
    "latest": {
     "q:20260331": "2026-06-01"
+   }
+  },
+  {
+   "name": "Loan Acquisition - Number of Accounts",
+   "unit": "count",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20260930": 5260.0
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "Number of accounts a uired",
+     "5260"
+    ]
+   }
+  },
+  {
+   "name": "Loan Acquisition - Weighted Average Holding Period",
+   "unit": "months",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 17.38
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "W hted ave ho eriod n months",
+     "17.38"
+    ]
+   }
+  },
+  {
+   "name": "Loan Acquisition - Weighted Average Residual Maturity",
+   "unit": "months",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 29.28
+   },
+   "src": {
+    "q:20260930": [
+     "c9be47ac-267c-489f-8bd3-5a554f2a22fc.pdf",
+     9,
+     "We hted avera residual matu in months",
+     "29.28"
+    ]
    }
   }
  ],
@@ -898,5 +1183,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-18"
 }
