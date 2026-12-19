@@ -225,6 +225,20 @@
    "title": "Q1 FY22 Investor Presentation",
    "read": "2026-10-27",
    "by": "claude-session"
+  },
+  "382808e1-d602-4484-a588-977376b54001.pdf": {
+   "kind": "ip",
+   "date": "2026-10-30",
+   "title": "Investor Presentation Q2FY27 & H1FY27",
+   "read": "2026-12-19",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "9e3295d0-9d1e-40c1-89e6-eb5d1538ec46.pdf": {
+   "kind": "ip",
+   "date": "2026-10-30",
+   "title": "Q2FY27 & H1FY27 Investor Presentation",
+   "read": "2026-12-19",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -616,52 +630,6 @@
    }
   },
   {
-   "name": "Installed Base of AC & Refrigeration Equipment Serviced",
-   "unit": "million tonnes",
-   "kind": "level",
-   "y": {
-    "20260331": 2.0
-   },
-   "q": {
-    "20240630": 2.5,
-    "20250630": 2.0,
-    "20251231": 2.0,
-    "20260630": 2.0
-   },
-   "src": {
-    "q:20260630": [
-     "d673bfe2-3334-41c9-a0d9-26c3c26d55bb.pdf",
-     6,
-     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
-     "2"
-    ],
-    "y:20260331": [
-     "c85f0644-b818-417b-a932-bc838d22ed8d.pdf",
-     6,
-     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
-     "2"
-    ],
-    "q:20251231": [
-     "498973ca-a226-4b40-a114-4f27d5c8771d.pdf",
-     6,
-     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
-     "2"
-    ],
-    "q:20250630": [
-     "4d2c654c-07e9-47ef-b53f-ad87f701bf43.pdf",
-     6,
-     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
-     "2"
-    ],
-    "q:20240630": [
-     "6df8d432-2055-4c9a-aed0-dbd29cdccaa7.pdf",
-     7,
-     "After sales service maintaining contracts for million tonnes (doc period)",
-     "2.5"
-    ]
-   }
-  },
-  {
    "name": "Manufacturing Facility Count",
    "unit": "count",
    "kind": "level",
@@ -672,7 +640,8 @@
    "q": {
     "20240630": 7.0,
     "20240930": 7.0,
-    "20241231": 7.0
+    "20241231": 7.0,
+    "20260930": 7.0
    },
    "src": {
     "q:20241231": [
@@ -703,6 +672,12 @@
      "c609eb4b-77ff-4833-acdf-094ea266f231.pdf",
      3,
      "manufacturing facilities in India (As at March 31, 2024)",
+     "7"
+    ],
+    "q:20260930": [
+     "9e3295d0-9d1e-40c1-89e6-eb5d1538ec46.pdf",
+     6,
+     "manufacturing facilities in India",
      "7"
     ]
    },
@@ -856,6 +831,52 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Installed Base of AC & Refrigeration Equipment Serviced",
+   "unit": "million tonnes",
+   "kind": "level",
+   "y": {
+    "20260331": 2.0
+   },
+   "q": {
+    "20240630": 2.5,
+    "20250630": 2.0,
+    "20251231": 2.0,
+    "20260630": 2.0
+   },
+   "src": {
+    "q:20260630": [
+     "d673bfe2-3334-41c9-a0d9-26c3c26d55bb.pdf",
+     6,
+     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
+     "2"
+    ],
+    "y:20260331": [
+     "c85f0644-b818-417b-a932-bc838d22ed8d.pdf",
+     6,
+     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
+     "2"
+    ],
+    "q:20251231": [
+     "498973ca-a226-4b40-a114-4f27d5c8771d.pdf",
+     6,
+     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
+     "2"
+    ],
+    "q:20250630": [
+     "4d2c654c-07e9-47ef-b53f-ad87f701bf43.pdf",
+     6,
+     "Maintains c. 2 million tonnes of air conditioning and refrigeration equipment (d",
+     "2"
+    ],
+    "q:20240630": [
+     "6df8d432-2055-4c9a-aed0-dbd29cdccaa7.pdf",
+     7,
+     "After sales service maintaining contracts for million tonnes (doc period)",
+     "2.5"
+    ]
+   }
   },
   {
    "name": "GPTW Trust Index",
@@ -1423,6 +1444,23 @@
    }
   },
   {
+   "name": "Order Book",
+   "unit": "INR Cr",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 7229.22
+   },
+   "src": {
+    "q:20260930": [
+     "9e3295d0-9d1e-40c1-89e6-eb5d1538ec46.pdf",
+     10,
+     "Carried-forward order book",
+     "7,229.22"
+    ]
+   }
+  },
+  {
    "name": "Permanent Employees on Rolls (Board's Report)",
    "unit": "count",
    "kind": "level",
@@ -1844,5 +1882,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-19"
 }

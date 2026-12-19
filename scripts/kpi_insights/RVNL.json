@@ -113,6 +113,34 @@
    "title": "Unaudited Financial Results Q3 & 9M FY20 (newspaper publication)",
    "read": "2026-10-04",
    "by": "claude-session"
+  },
+  "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf": {
+   "kind": "res",
+   "date": "2026-11-18",
+   "title": "Presentation On Unaudited Financial Results For Quarter And Half Year Ended 30Th September, 2026",
+   "read": "2026-12-19",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "b5b3d682-9016-40af-be45-f80a0537bc7c.pdf": {
+   "kind": "res",
+   "date": "2024-05-17",
+   "title": "Audited Financial Results For The Quarter And Year Ended 31St March, 2024",
+   "read": "2026-12-19",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "da4a2069-7380-4f9d-ad7a-d194faba3b39.pdf": {
+   "kind": "res",
+   "date": "2024-02-08",
+   "title": "Unaudited Financial Results (Standalone & Consolidated) For The Quarter And Nine -Months Ended 31.12.2023",
+   "read": "2026-12-19",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "edee72ad-6968-44c8-8cd6-f04cf1f5b1fd.pdf": {
+   "kind": "res",
+   "date": "2024-08-08",
+   "title": "Unaudited Financial Results (Standalone & Consolidated) For The Quarter Ended 30Th June, 2024",
+   "read": "2026-12-19",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -121,19 +149,22 @@
    "unit": "INR Crore",
    "kind": "level",
    "y": {
-    "20260331": 99262.0
+    "20250331": 91806.0,
+    "20260331": 87582.0
    },
    "q": {
     "20230331": 60114.0,
     "20240331": 72554.0,
-    "20250331": 92814.0
+    "20250331": 92814.0,
+    "20260630": 93492.0,
+    "20260930": 90099.0
    },
    "src": {
     "y:20260331": [
-     "287d4600-0c3f-451f-b34a-5fb0b32d0e9e.pdf",
-     7,
-     "Total Order Book",
-     "99,262"
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     19,
+     "Opening Order Book",
+     "87,582"
     ],
     "q:20250331": [
      "0f8d2869-2f18-4d96-96a5-489d94fddc4c.pdf",
@@ -152,6 +183,24 @@
      240,
      "Total (transaction price allocated to remaining performance obligations)",
      "60,114"
+    ],
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     19,
+     "Total Order book as on Q2FY27",
+     "90,099"
+    ],
+    "q:20260630": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     7,
+     "Q1FY27 order book",
+     "93,492"
+    ],
+    "y:20250331": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     19,
+     "Opening Order Book",
+     "91,806"
     ]
    },
    "fixed": [
@@ -163,7 +212,95 @@
      "Cited page prints it only qualified: Crore ~₹45,000 Crore L1/LOA Pipeline FY25 FY26 - ~₹9,262 Crore Total Order Book FY25 FY26 ~₹89,000 Crore ₹99,262 Crore 4 AN",
      "2026-10-31"
     ]
+   ],
+   "restated": [
+    [
+     "y:20260331",
+     "287d4600-0c3f-451f-b34a-5fb0b32d0e9e.pdf",
+     99262.0,
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     87582.0
+    ]
    ]
+  },
+  {
+   "name": "New Contracts/Orders Won (value)",
+   "unit": "INR Crore",
+   "kind": "flow",
+   "y": {
+    "20240331": 14880.0,
+    "20250331": 23561.0,
+    "20260331": 5777.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "4b2a7874-861d-4357-a27b-e748e59ce931.pdf",
+     8,
+     "Grand Total (New Horizons: Works through Open Bidding) (doc period)",
+     "14880"
+    ],
+    "y:20260331": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     19,
+     "Total Orders Received",
+     "5,777"
+    ],
+    "y:20250331": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     19,
+     "Total Orders Received",
+     "23,561"
+    ]
+   }
+  },
+  {
+   "name": "Accrued interest in KRCL receivable",
+   "unit": "Rs. crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20231231": 766.85,
+    "20240331": 14.32
+   },
+   "src": {
+    "q:20240331": [
+     "b5b3d682-9016-40af-be45-f80a0537bc7c.pdf",
+     9,
+     "accrued interest",
+     "14.32"
+    ],
+    "q:20231231": [
+     "da4a2069-7380-4f9d-ad7a-d194faba3b39.pdf",
+     3,
+     "includes Rs. 766.85 crore on account of interest",
+     "766.85"
+    ]
+   }
+  },
+  {
+   "name": "Amount receivable from Krishnapatnam Railway Company Limited",
+   "unit": "Rs. crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20231231": 1433.08,
+    "20240331": 1453.39
+   },
+   "src": {
+    "q:20240331": [
+     "b5b3d682-9016-40af-be45-f80a0537bc7c.pdf",
+     9,
+     "total amount receivable from KRCL",
+     "1453.39"
+    ],
+    "q:20231231": [
+     "da4a2069-7380-4f9d-ad7a-d194faba3b39.pdf",
+     3,
+     "The total amount receivable from KRCL as on 31 December 2023",
+     "1433.08"
+    ]
+   }
   },
   {
    "name": "Doubling Completed",
@@ -330,6 +467,30 @@
      24,
      "Total project Length completed during the F.Y. 2023-24",
      "578.73"
+    ]
+   }
+  },
+  {
+   "name": "Projects Completed (cumulative)",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20240331": 152.0,
+    "20260930": 158.0
+   },
+   "src": {
+    "q:20240331": [
+     "ee25e54e-de34-4e9a-827f-ecf0583c8eca.pdf",
+     32,
+     "Projects completed up to March 2024",
+     "152"
+    ],
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     5,
+     "Mega-Projects Handed Over",
+     "158"
     ]
    }
   },
@@ -502,6 +663,23 @@
    }
   },
   {
+   "name": "Active International Presence",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 4.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     5,
+     "Active international presence (doc period)",
+     "4"
+    ]
+   }
+  },
+  {
    "name": "Bridge Works Projects Completed",
    "unit": "count",
    "kind": "flow",
@@ -515,6 +693,23 @@
      69,
      "2 Bridge Works Project have been physically completed",
      "2"
+    ]
+   }
+  },
+  {
+   "name": "Current Ratio",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {
+    "20260331": 1.91
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     27,
+     "Current Ratio",
+     "1.91"
     ]
    }
   },
@@ -587,6 +782,23 @@
    }
   },
   {
+   "name": "Government of India Shareholding",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20240331": 72.84
+   },
+   "src": {
+    "q:20240331": [
+     "b5b3d682-9016-40af-be45-f80a0537bc7c.pdf",
+     5,
+     "total holding of the Government of India",
+     "72.84"
+    ]
+   }
+  },
+  {
    "name": "Indore Metro Viaduct Commissioned",
    "unit": "km",
    "kind": "flow",
@@ -655,23 +867,6 @@
    }
   },
   {
-   "name": "New Contracts/Orders Won (value)",
-   "unit": "INR Crore",
-   "kind": "flow",
-   "y": {
-    "20240331": 14880.0
-   },
-   "q": {},
-   "src": {
-    "y:20240331": [
-     "4b2a7874-861d-4357-a27b-e748e59ce931.pdf",
-     8,
-     "Grand Total (New Horizons: Works through Open Bidding) (doc period)",
-     "14880"
-    ]
-   }
-  },
-  {
    "name": "New Lines Completed (cumulative)",
    "unit": "km",
    "kind": "level",
@@ -716,6 +911,125 @@
    ]
   },
   {
+   "name": "Order Book - Building, port and other",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 6994.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     20,
+     "Building, port and other (doc period)",
+     "6,994"
+    ]
+   }
+  },
+  {
+   "name": "Order Book - Highway",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 3044.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     20,
+     "Highway (doc period)",
+     "3,044"
+    ]
+   }
+  },
+  {
+   "name": "Order Book - Hydro & Irrigation",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 1799.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     20,
+     "Hydro & Irrigation (doc period)",
+     "1,799"
+    ]
+   }
+  },
+  {
+   "name": "Order Book - Metros",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 5346.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     20,
+     "Metros (doc period)",
+     "5,346"
+    ]
+   }
+  },
+  {
+   "name": "Order Book - Power & Transmission",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 3876.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     20,
+     "Power & Transmission (doc period)",
+     "3,876"
+    ]
+   }
+  },
+  {
+   "name": "Order Book - Railways",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 56816.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     20,
+     "Railways (doc period)",
+     "56,816"
+    ]
+   }
+  },
+  {
+   "name": "Order Book - Signaling",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 12224.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     20,
+     "Signaling (doc period)",
+     "12,224"
+    ]
+   }
+  },
+  {
    "name": "Projects Awarded through Open Bidding (cumulative)",
    "unit": "count",
    "kind": "level",
@@ -746,23 +1060,6 @@
      10,
      "Commissioning and handing over N projects (doc period)",
      "158"
-    ]
-   }
-  },
-  {
-   "name": "Projects Completed (cumulative)",
-   "unit": "count",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20240331": 152.0
-   },
-   "src": {
-    "q:20240331": [
-     "ee25e54e-de34-4e9a-827f-ecf0583c8eca.pdf",
-     32,
-     "Projects completed up to March 2024",
-     "152"
     ]
    }
   },
@@ -848,6 +1145,23 @@
      10,
      "8 switching posts",
      "8"
+    ]
+   }
+  },
+  {
+   "name": "Total Bid Pipeline",
+   "unit": "INR Crore",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 37400.0
+   },
+   "src": {
+    "q:20260930": [
+     "95b3774b-c550-401c-ba97-5daa62ef6fec.pdf",
+     19,
+     "Total Bid Pipeline as on Q2FY27",
+     "37,400"
     ]
    }
   },
@@ -1288,5 +1602,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-19"
 }
