@@ -211,6 +211,13 @@
    "title": "Q2 FY23 Investor Presentation",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "83792abb-7923-4631-a89b-bef2d4356c09.pdf": {
+   "kind": "ar",
+   "date": "2021-08-10",
+   "title": "Annual Report 2020-21",
+   "read": "2026-12-22",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -220,7 +227,7 @@
    "kind": "flow",
    "y": {
     "20190331": 289666.0,
-    "20200331": 271274.0,
+    "20200331": 247957.53,
     "20210331": 262969.0,
     "20220331": 278590.0,
     "20230331": 288088.0,
@@ -475,10 +482,10 @@
      "76,913"
     ],
     "y:20200331": [
-     "cf7d10ec-4a0e-4e80-81f4-cf6fffc497ae.pdf",
-     4,
-     "Production (MT)",
-     "271,274"
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Casting Unit (Tonnes)",
+     "2,47,957.53"
     ],
     "q:20180630": [
      "e77ffe29-d350-40f6-8b54-2b659f81ccff.pdf",
@@ -532,13 +539,21 @@
     "q:20190930": "2021-05-25",
     "q:20191231": "2021-05-25",
     "q:20200331": "2021-05-25",
-    "y:20200331": "2021-05-25",
     "q:20180630": "2020-06-22",
     "q:20180930": "2020-06-22",
     "q:20181231": "2020-06-22",
     "q:20190331": "2020-06-22",
     "y:20190331": "2020-06-22"
-   }
+   },
+   "restated": [
+    [
+     "y:20200331",
+     "cf7d10ec-4a0e-4e80-81f4-cf6fffc497ae.pdf",
+     271274.0,
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     247957.53
+    ]
+   ]
   },
   {
    "name": "Sales Volume",
@@ -2344,6 +2359,7 @@
    "unit": "TPA",
    "kind": "level",
    "y": {
+    "20210331": 390000.0,
     "20240331": 440000.0,
     "20250331": 460000.0
    },
@@ -2438,6 +2454,12 @@
      9,
      "The Present Installed Capacity (doc period)",
      "3,90,000"
+    ],
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     105,
+     "current capacity stands at",
+     "3,90,000"
     ]
    },
    "fixed": [
@@ -2485,7 +2507,9 @@
     "20250331": 1320.0,
     "20260331": 1324.0
    },
-   "q": {},
+   "q": {
+    "20210331": 4380.0
+   },
    "src": {
     "y:20260331": [
      "afbe7eeb-5b37-42ba-bcd9-81ff2a827922.pdf",
@@ -2510,6 +2534,12 @@
      47,
      "Employees Total",
      "1361"
+    ],
+    "q:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     65,
+     "Total",
+     "4380"
     ]
    }
   },
@@ -2523,7 +2553,9 @@
     "20250331": 2366.0,
     "20260331": 2572.0
    },
-   "q": {},
+   "q": {
+    "20210331": 137.0
+   },
    "src": {
     "y:20260331": [
      "afbe7eeb-5b37-42ba-bcd9-81ff2a827922.pdf",
@@ -2548,6 +2580,286 @@
      47,
      "Workers Total",
      "2930"
+    ],
+    "q:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     65,
+     "Worker",
+     "137"
+    ]
+   }
+  },
+  {
+   "name": "Electricity Consumption per Ton of Castings",
+   "unit": "Units",
+   "kind": "flow",
+   "y": {
+    "20200331": 1392.5,
+    "20210331": 1342.48
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Electricity per Ton of Castings (Units)",
+     "1,342.48"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Electricity per Ton of Castings (Units)",
+     "1,392.50"
+    ]
+   }
+  },
+  {
+   "name": "Electricity Purchased",
+   "unit": "Units",
+   "kind": "flow",
+   "y": {
+    "20200331": 345088294.26,
+    "20210331": 333359691.72
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Purchased Units",
+     "33,33,59,691.72"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Purchased Units",
+     "34,50,88,294.26"
+    ]
+   }
+  },
+  {
+   "name": "LDO Consumption",
+   "unit": "Ltrs",
+   "kind": "flow",
+   "y": {
+    "20200331": 1195906.4,
+    "20210331": 716877.97
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Light Diesel Oil/c9",
+     "7,16,877.97"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Light Diesel Oil/c9",
+     "11,95,906.40"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Incident Rate (LTIR) - Grinding Media",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20200331": 4.43,
+    "20210331": 1.16
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIR",
+     "1.16"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIR",
+     "4.43"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Incident Rate (LTIR) - VSMS-Liner",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20200331": 1.6,
+    "20210331": 1.71
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIR",
+     "1.71"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIR",
+     "1.60"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR) - Grinding Media",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20200331": 2.26,
+    "20210331": 0.7
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIFR",
+     "0.70"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIFR",
+     "2.26"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR) - VSMS-Liner",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20200331": 0.64,
+    "20210331": 0.69
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIFR",
+     "0.69"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     36,
+     "LTIFR",
+     "0.64"
+    ]
+   }
+  },
+  {
+   "name": "PNG Consumption",
+   "unit": "SCM (In Thousands)",
+   "kind": "flow",
+   "y": {
+    "20200331": 12051.35,
+    "20210331": 11742.52
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Others/Internal Generation PNG",
+     "11,742.52"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     54,
+     "Others/Internal Generation PNG",
+     "12,051.35"
+    ]
+   }
+  },
+  {
+   "name": "Scope 1 GHG Emissions",
+   "unit": "MTCO2e",
+   "kind": "flow",
+   "y": {
+    "20200331": 14075.35,
+    "20210331": 12193.87
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     27,
+     "Scope 1",
+     "12,193.87"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     27,
+     "Scope 1",
+     "14,075.35"
+    ]
+   }
+  },
+  {
+   "name": "Scope 2 GHG Emissions",
+   "unit": "MTCO2e",
+   "kind": "flow",
+   "y": {
+    "20200331": 153605.49,
+    "20210331": 155681.33
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     27,
+     "Scope 2",
+     "1,55,681.33"
+    ],
+    "y:20200331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     27,
+     "Scope 2",
+     "1,53,605.49"
+    ]
+   }
+  },
+  {
+   "name": "CSR Expenditure",
+   "unit": "` Lakhs",
+   "kind": "flow",
+   "y": {
+    "20210331": 1144.19
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     70,
+     "spent towards the same",
+     "1,144.19"
+    ]
+   }
+  },
+  {
+   "name": "Casual / Temporary / Contractual Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20210331": 3102.0
+   },
+   "src": {
+    "q:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     65,
+     "Casual / Temporary / Contractual",
+     "3102"
     ]
    }
   },
@@ -2565,6 +2877,57 @@
      36,
      "Contribution of exports as a percentage of the total turnover",
      "59.19"
+    ]
+   }
+  },
+  {
+   "name": "Furnace Power - Grinding Media",
+   "unit": "kWh",
+   "kind": "flow",
+   "y": {
+    "20210331": 618.82
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     69,
+     "Furnace Power/ Metric Ton of Liquid metal charge",
+     "618.82"
+    ]
+   }
+  },
+  {
+   "name": "Furnace Power - Liners-VSMS",
+   "unit": "kWh",
+   "kind": "flow",
+   "y": {
+    "20210331": 593.1
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     69,
+     "Furnace Power/ Metric Ton of Liquid metal charge",
+     "593.10"
+    ]
+   }
+  },
+  {
+   "name": "Ground Water Consumption",
+   "unit": "KL/Annum",
+   "kind": "flow",
+   "y": {
+    "20210331": 197373.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     69,
+     "consumes ground water",
+     "1,97,373"
     ]
    }
   },
@@ -2599,6 +2962,108 @@
      36,
      "National (No. of states)",
      "28"
+    ]
+   }
+  },
+  {
+   "name": "Renewable Energy Contribution",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20210331": 17.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     28,
+     "total electricity requirement through renewable energy sources",
+     "17"
+    ]
+   }
+  },
+  {
+   "name": "Staff Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20210331": 1141.0
+   },
+   "src": {
+    "q:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     65,
+     "Staff",
+     "1141"
+    ]
+   }
+  },
+  {
+   "name": "Waste Sand - Grinding Media",
+   "unit": "MT/MT of Production",
+   "kind": "flow",
+   "y": {
+    "20210331": 0.073
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     69,
+     "Waste sand (MT) per Metric ton of production",
+     "0.073"
+    ]
+   }
+  },
+  {
+   "name": "Waste Sand - Liners-VSMS",
+   "unit": "MT/MT of Production",
+   "kind": "flow",
+   "y": {
+    "20210331": 0.053
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     69,
+     "Waste sand (MT) per Metric ton of production",
+     "0.053"
+    ]
+   }
+  },
+  {
+   "name": "Water Usage - Grinding Media",
+   "unit": "KL/MT",
+   "kind": "flow",
+   "y": {
+    "20210331": 1.32
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     69,
+     "Usage of Water for Production unit (KL/MT)",
+     "1.32"
+    ]
+   }
+  },
+  {
+   "name": "Water Usage - Liners-VSMS",
+   "unit": "KL/MT",
+   "kind": "flow",
+   "y": {
+    "20210331": 0.8
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "83792abb-7923-4631-a89b-bef2d4356c09.pdf",
+     69,
+     "Usage of Water for Production unit (KL/MT)",
+     "0.80"
     ]
    }
   }
@@ -2942,5 +3407,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-22"
 }
