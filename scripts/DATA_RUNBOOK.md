@@ -31917,3 +31917,51 @@ runs stayed green because of the `|| echo ::warning::`, so the failure went unno
 
 **Lesson.** A step whose failure is only a warning can stay broken for months. When a "failed this run: N" count equals the
 number of days attempted, treat it as a real outage.
+
+## §214c — NSE'S OWN FREE TOOL AS AN OUTSIDE READER OF PRICES AND SPLIT/BONUS FACTORS: check `px_nse_mcp`, nightly, rotating (2026-12-23, user: "Build nightly check")
+
+**Why.** §214a F1 moved the dashboard's Nifty-500 price history onto our own NSE store, which left the price check with nothing
+independent to read for members ("an independent reader of the store … is an open follow-up, not built"). NSE opened a free tool
+for AI assistants in late 2026 (NSE MCP, `https://mcp.nseindia.in/bhavcopy/cm/mcp`, no key): raw daily closes and the exchange's own
+list of corporate actions with an adjustment factor, for a ROLLING 5 years (23-Dec-2021 → 23-Dec-2026 on the day it was read). It
+carries no results, shareholding, deals or filings, so it is a reader for prices and split/bonus factors only.
+
+**What.** `scripts/xcheck/nse_mcp.py` (`PxNseMcp`, id `px_nse_mcp`, registered in `xcheck_run.py`, shown on both Data Checks pages).
+- factor cell: every split/bonus ex-date in `corp_actions(+_hist).json` or in NSE's list → same date, factor within 0.1 %.
+- price cell: every session in about a month around each corporate action (ours: split/bonus, rights, demerger; NSE: split/bonus)
+  plus the latest month → our adjusted close == NSE raw close × the product of OUR factors for later events, within 1 paisa or 0.02 %.
+- Scope: point-in-time Nifty 500 (a date counts only while a member; a past member gets the last month of its membership).
+- **Paced and small (user 2026-12-23: private checking only):** `XCHECK_MCP_N` stocks a night (default 20), one call every
+  `XCHECK_MCP_PACE` s (default 2), least-recently-read first → the 726-stock roster turns over in about 5 weeks. `XCHECK_MCP_ONLY=A,B`
+  reads named stocks; `XCHECK_MCP_CACHE=1` keeps the day's answers on disk for local reruns.
+- **State lives in the report**: `docs/xcheck.json → checks.px_nse_mcp.state` {sym: on, cmp, ok, f}. A finding stays listed until
+  that stock is read again; totals are the sum of every stock's latest reading. If the tool is unreachable the check does NOT
+  raise: it notes it and reports the previous readings.
+- **NSE's price figures are never written to the report** (NSE's terms: no storing or showing its data without permission). A price
+  finding carries OUR close, the date and the ratio.
+- Tests: `python3 scripts/test_xcheck_nse_mcp.py` (29 offline checks: wrong price, bond row, factor cases, one-sided bars, scope,
+  malformed rows, rotation, tool down, broken previous report).
+
+**Traps of the tool, each measured 2026-12-23:**
+1. `get_stock_history` returns ONE row per symbol-date and it may be a bond series (PFC N3/N5/N6/N8, RECLTD NG/NI…) or a block-deal
+   row (KIMS 28-Aug-2024, `BL`) in place of the share. 53 such cells: each day's `sec_bhavdata_full` EQ close × our factor equals
+   ours to the paisa. The check counts such rows in a note and never compares them.
+2. No bar for Saturday sessions 20-Jan-2024, 2-Mar-2024, 18-May-2024, 1-Feb-2025 (the bhavcopy files carry them; ours equals the
+   file on the 5 cells read). Listed in `TOOL_MISSING` → shown under "Tool gap". A weekend session NOT in that list stays OPEN until
+   its bhavcopy file is read — add it there only with the file's DATE1 and a close quoted.
+3. History before a rename needs the OLD ticker (IIFLWAM, MOTHERSUMI, AMIORG, INFIBEAM, HEG, MINDAIND); the action list answers on
+   the new one. The check retries with `_rename_map.json`'s old names.
+4. Demergers and rights carry NSE factor 1.0. Ours are applied, so the price test rebuilds with OUR factors — it proves the store is
+   the raw tape × our ledger, NOT that a demerger/rights factor is right.
+5. NSE serves `sec_bhavdata_full_08082022.csv` as an .xlsx workbook under the .csv name.
+6. A holiday / unknown date is answered with another day's close and no error — compare only rows whose own `date` you asked for.
+
+**First read (2026-12-23, checkout `2b1445f39`, all 133 point-in-time members with a split/bonus since 23-Dec-2021; files in
+`~/stocks-cache/nse-mcp-xcheck/`):** factors 152 of 152 match. Price cells 7,005: 6,730 equal within 1 paisa; 53 = trap 1 (THEIR
+ERROR, each read in its file); 133 = the build day's own bar, not judged; **89 UNKNOWN** — SAREGAMA 49, HEGAM 26, BEML 14, all before
+a demerger, 1–2.4 paise (≤ 0.0096 %): the store's applied demerger factor differs from `demerger_adj.json`'s 4-decimal figure at the
+5th decimal (implied 0.936364 vs 0.9364, 0.796112 vs 0.7961, 0.35698 vs 0.357). Why the store's factor is not the ledger's is NOT
+traced; the 0.02 % tolerance exists for this and must not be widened to hide anything larger. Our errors found: 0.
+
+**A listed finding is a candidate, never a verdict** (§0 first rule): read that day's `sec_bhavdata_full_DDMMYYYY.csv` (check DATE1)
+or the action's notice, then heal through the ledger or record an accept in `scripts/xcheck_accept.json`.

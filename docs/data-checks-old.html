@@ -130,6 +130,19 @@
       ['Where it ends', function (f) { return f.shape === 'session' ? esc((f.examples || []).slice(0, 4).map(function (x) { return x[0]; }).join(', ')) : edge(f.right); }],
       ['Note', function (f) { return esc(f.explained || f.accepted || (f.ledger_match ? 'ratio = our ' + f.ledger_match + ' factor' : '')); }]
     ],
+    px_nse_mcp: [
+      ['Stock', function (f) { return '<a class="text-indigo-600 hover:underline" href="./stock.html?sym=' + encodeURIComponent(f.sym) + '">' + esc(f.sym) + '</a>'; }],
+      ['What differs', function (f) { return esc({ price: 'stored close', factor: 'split / bonus factor', 'bar only in ours': 'session only in ours', 'bar only in NSE': 'session only at NSE' }[f.shape] || f.shape); }],
+      ['From', function (f) { return esc(f.date_from); }],
+      ['To', function (f) { return esc(f.date_to); }],
+      ['Sessions', function (f) { return num(f.n, 0); }, 1],
+      ['Our close', function (f) { return f.a == null ? '—' : num(f.a); }, 1],
+      ['Ours ÷ NSE', function (f) { return f.ratio == null ? '—' : num(f.ratio, 5); }, 1],
+      ['Our factor', function (f) { return f.shape !== 'factor' || f.ours == null ? '—' : num(f.ours, 6); }, 1],
+      ['NSE factor', function (f) { return f.shape !== 'factor' || f.nse == null ? '—' : num(f.nse, 6); }, 1],
+      ['Read on', function (f) { return esc(f.read_on || '—'); }],
+      ['Note', function (f) { return esc(f.explained || f.accepted || f.what || (f.worst ? 'largest gap on ' + f.worst : '')); }]
+    ],
     fund_vision_xbrl: [
       ['Stock', function (f) { return esc(f.sym); }], ['Quarter', function (f) { return esc(f.qe); }],
       ['Basis', function (f) { return esc(f.basis); }], ['Field', function (f) { return esc(f.field); }],
