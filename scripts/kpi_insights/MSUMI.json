@@ -162,6 +162,27 @@
    "title": "Q4 FY22 Earnings Release",
    "read": "2026-10-11",
    "by": "claude-session"
+  },
+  "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf": {
+   "kind": "ar",
+   "date": "2023-07-26",
+   "title": "Annual Report and Notice of AGM for the year 2022-23",
+   "read": "2026-12-23",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "5cf96146-bdad-4518-b816-c31fae879eec.pdf": {
+   "kind": "res",
+   "date": "2022-11-12",
+   "title": "Related Party Transactions For The Half Year Ended September 30, 2022",
+   "read": "2026-12-23",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "dfd283f5-b207-46b3-a5c8-e352defc1791.pdf": {
+   "kind": "ip",
+   "date": "2026-10-30",
+   "title": "Announcement under Regulation 30 (LODR)-Investor Presentation",
+   "read": "2026-12-23",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -178,7 +199,8 @@
     "20250930": 6.7,
     "20251231": 5.8,
     "20260331": 8.6,
-    "20260630": 8.5
+    "20260630": 8.5,
+    "20260930": 10.0
    },
    "src": {
     "y:20260331": [
@@ -222,6 +244,12 @@
      3,
      "EV share of Revenues is 4% for Q4FY25",
      "4"
+    ],
+    "q:20260930": [
+     "dfd283f5-b207-46b3-a5c8-e352defc1791.pdf",
+     4,
+     "EV share of Revenues",
+     "10"
     ]
    }
   },
@@ -231,6 +259,7 @@
    "kind": "level",
    "y": {
     "20220331": 23.0,
+    "20230331": 26.0,
     "20240331": 26.0,
     "20250331": 30.0
    },
@@ -261,6 +290,12 @@
      3,
      "has 23 facilities spread across India (doc period)",
      "23"
+    ],
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     21,
+     "facilities",
+     "26"
     ]
    },
    "fixed": [
@@ -279,6 +314,8 @@
    "unit": "count",
    "kind": "level",
    "y": {
+    "20220331": 2853.0,
+    "20230331": 3066.0,
     "20250331": 4278,
     "20260331": 5042.0
    },
@@ -295,6 +332,18 @@
      34,
      "BRSR 20a Employees - Permanent (D), as at end of FY 2024-25",
      "4278"
+    ],
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     56,
+     "Permanent (D)",
+     "3066"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     71,
+     "Total Permanent Employees",
+     "2,853"
     ]
    },
    "fixed": [
@@ -307,6 +356,294 @@
      "2026-10-11"
     ]
    ]
+  },
+  {
+   "name": "Current Ratio",
+   "unit": "times",
+   "kind": "level",
+   "y": {
+    "20220331": 1.65,
+    "20230331": 1.66
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Current ratio (in times)",
+     "1.66"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Current ratio (in times)",
+     "1.65"
+    ]
+   }
+  },
+  {
+   "name": "Debt Equity Ratio",
+   "unit": "times",
+   "kind": "level",
+   "y": {
+    "20220331": 0.25,
+    "20230331": 0.28
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Debt Equity Ratio (in times)",
+     "0.28"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Debt Equity Ratio (in times)",
+     "0.25"
+    ]
+   }
+  },
+  {
+   "name": "Employee Turnover Rate (Permanent Associates)",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20220331": 10.0,
+    "20230331": 5.4
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     56,
+     "Permanent Associates (Workers)",
+     "5.4"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     56,
+     "Permanent Associates (Workers)",
+     "10.0"
+    ]
+   }
+  },
+  {
+   "name": "Employee Turnover Rate (Permanent Employees)",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20220331": 13.0,
+    "20230331": 11.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     56,
+     "Permanent Employees",
+     "11.0"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     56,
+     "Permanent Employees",
+     "13.0"
+    ]
+   }
+  },
+  {
+   "name": "Interest Coverage Ratio",
+   "unit": "times",
+   "kind": "flow",
+   "y": {
+    "20220331": 26.68,
+    "20230331": 28.71
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Interest Coverage Ratio (in times)",
+     "28.71"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Interest Coverage Ratio (in times)",
+     "26.68"
+    ]
+   }
+  },
+  {
+   "name": "Inventory Turnover",
+   "unit": "days",
+   "kind": "flow",
+   "y": {
+    "20220331": 88.0,
+    "20230331": 84.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Inventory Turnover (days)",
+     "84"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Inventory Turnover (days)",
+     "88"
+    ]
+   }
+  },
+  {
+   "name": "Inventory Turnover (times)",
+   "unit": "times",
+   "kind": "flow",
+   "y": {
+    "20220331": 4.1,
+    "20230331": 4.27
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Inventory turnover (in times)",
+     "4.27"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Inventory turnover (in times)",
+     "4.10"
+    ]
+   }
+  },
+  {
+   "name": "Ratio of CEO Remuneration to Median Employee Remuneration",
+   "unit": "ratio",
+   "kind": "flow",
+   "y": {
+    "20220331": 28.1,
+    "20230331": 32.2
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     109,
+     "Ratio of remuneration to median remuneration of the employees",
+     "32.2"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     109,
+     "Ratio of remuneration to median remuneration of the employees",
+     "28.1"
+    ]
+   }
+  },
+  {
+   "name": "Total Associates (Permanent)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 1285.0,
+    "20230331": 1530.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     56,
+     "Permanent (F)",
+     "1530"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     71,
+     "Total Permanent Workers",
+     "1,285"
+    ]
+   }
+  },
+  {
+   "name": "Total Shareholders",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20220331": 678238.0,
+    "20230331": 685401.0
+   },
+   "src": {
+    "q:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     44,
+     "shareholders",
+     "685,401"
+    ],
+    "q:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     44,
+     "shareholders",
+     "678,238"
+    ]
+   }
+  },
+  {
+   "name": "Trade Receivable Turnover",
+   "unit": "days",
+   "kind": "flow",
+   "y": {
+    "20220331": 43.0,
+    "20230331": 37.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Trade Receivable Turnover (days)",
+     "37"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Trade Receivable Turnover (days)",
+     "43"
+    ]
+   }
+  },
+  {
+   "name": "Trade Receivable Turnover (times)",
+   "unit": "times",
+   "kind": "flow",
+   "y": {
+    "20220331": 8.38,
+    "20230331": 9.62
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Trade Receivable Turnover (in times)",
+     "9.62"
+    ],
+    "y:20220331": [
+     "0e5a5036-b936-4e39-9f19-b4c19539845c.pdf",
+     49,
+     "Trade Receivable Turnover (in times)",
+     "8.38"
+    ]
+   }
   },
   {
    "name": "New Vehicle Model Launches Supplied",
@@ -323,6 +660,9 @@
      "MSWIL is proud to be part of 23 new launches ... during FY23 across PV, CV & 2W",
      "23"
     ]
+   },
+   "latest": {
+    "y:20230331": "2023-07-26"
    }
   },
   {
@@ -340,6 +680,9 @@
      "and 17 facelifts taken place in India during FY23 across PV, CV & 2W",
      "17"
     ]
+   },
+   "latest": {
+    "y:20230331": "2023-07-26"
    }
   }
  ],
@@ -601,5 +944,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-23"
 }
