@@ -1,0 +1,308 @@
+{
+ "date": "2026-12-24",
+ "run_started": "2026-12-24 19:36 IST",
+ "run_finished": "2026-12-24 20:30 IST",
+ "mode": "scheduled cloud routine",
+ "asof": "2026-12-24",
+ "universe": 1204,
+ "candidates_considered": [
+  {
+   "id": "QLL",
+   "scrip": "544091",
+   "name": "Qualitek Labs Ltd",
+   "score": 8,
+   "mcap": 615.7,
+   "why": "two Award-of-Order filings on 24-Dec: a Letter of Award to wholly owned subsidiary Interstellar Testing Centre from the J&K Food & Drugs Administration, and a Letter of Intent from JSW Utkal Steel",
+   "verdict": "RESEARCHED, NOT PUBLISHED"
+  },
+  {
+   "id": "SPICEISLIN",
+   "scrip": "526827",
+   "name": "Spice Islands Industries Ltd",
+   "score": 6,
+   "mcap": 260.4,
+   "why": "amendment agreement on the Peace Rogers commercial collaboration plus a board outcome, on volume 6.7x the 60-day median",
+   "verdict": "NOT RESEARCHED - ranked below the three names taken up; median turnover Rs 31.2 lakh and the trigger is an amendment to an agreement with no stated value"
+  },
+  {
+   "id": "MATANGI",
+   "scrip": "545038",
+   "name": "Matangi Rubber Ltd",
+   "score": 5,
+   "mcap": 419.4,
+   "why": "first results as a listed company, filed 24-Dec-2026 (listed 08-Dec-2026), plus an earnings-call intimation",
+   "verdict": "PUBLISHED"
+  },
+  {
+   "id": "MOMSBELIEF",
+   "scrip": null,
+   "name": "Rays of Belief Ltd",
+   "score": 4,
+   "mcap": 400.0,
+   "why": "exchange clarification sought on price movement; volume 12.1x median",
+   "verdict": "SKIPPED - the playbook skips clarifications on price movement; there is no filing with a number"
+  },
+  {
+   "id": "GALAPREC",
+   "scrip": null,
+   "name": "Gala Precision Engineering Ltd",
+   "score": 4,
+   "mcap": 1804.0,
+   "why": "volume 4.0x median and a window high, no filing",
+   "verdict": "WATCHLIST - pure price/volume, no filing to explain it"
+  },
+  {
+   "id": "MONOMARK",
+   "scrip": null,
+   "name": "Monomark Engineering (India) Ltd",
+   "score": 4,
+   "mcap": 930.0,
+   "why": "volume 3.4x median and a window high, no filing",
+   "verdict": "WATCHLIST - pure price/volume, no filing to explain it"
+  },
+  {
+   "id": "ADMACH",
+   "scrip": "544669",
+   "name": "Admach Systems Ltd",
+   "score": 4,
+   "mcap": 458.0,
+   "why": "two SAST Reg 29 disclosures",
+   "verdict": "ALREADY PUBLISHED 27-Oct-2026 - handled as an update, not a new idea"
+  },
+  {
+   "id": "SUNSHINE",
+   "scrip": null,
+   "name": "Sunshine Pictures Ltd",
+   "score": 4,
+   "mcap": 1038.0,
+   "why": "exchange clarification sought on price movement",
+   "verdict": "SKIPPED - clarification on price movement"
+  },
+  {
+   "id": "DOLATALGO",
+   "scrip": null,
+   "name": "Dolat Algotech Ltd",
+   "score": 4,
+   "mcap": 1084.0,
+   "why": "two generic Reg 30 disclosures classified ORDER",
+   "verdict": "SKIPPED - median turnover Rs 4.3 lakh/day, far below the Rs 25 lakh liquidity floor"
+  },
+  {
+   "id": "SMCGLOBAL",
+   "scrip": null,
+   "name": "SMC Global Securities Ltd",
+   "score": 4,
+   "mcap": 1643.0,
+   "why": "filing titled 'SEBI Adjudication Order', classified ORDER by the scanner",
+   "verdict": "SKIPPED - MISCLASSIFIED: a SEBI adjudication order is a regulatory action, not an order win. Noted in data_problems"
+  }
+ ],
+ "signals_considered": [
+  {
+   "group": "Crude oil / Silver / Benzene / Carbon black / Aniline / Caustic soda / Natural gas and every other WPI-led group",
+   "strength": "10.70 down to 1.60",
+   "verdict": "SET ASIDE AS STALE - these are the strongest rows in signals.json but the WPI panel's latest month is 2026-04 (wpi.json.gz built 2026-10-26, months end 2026-04). eaindustry.nic.in is blocked both from this sandbox AND from the ideas-feeds Action (feeds_status.json steps_failed: ['wpi'] on 23-Dec and again today). A '1m +18.1%' computed to April 2026 is not a price that moved this week and was not treated as one."
+  },
+  {
+   "group": "Tungsten (APT, tungsten carbide)",
+   "strength": "+10.00 up",
+   "verdict": "NO BENEFICIARY TO RESEARCH - the map's benefit list is empty by design and its only names are SUFFERERS: Diffusion Engineers (buyer; the FY2025-26 annual report states a deliberate refusal to hold speculative inventory, so no inventory gain) and Ador Welding. Evidence is trade data to Oct-2026: HS 284180 sodium tungstate export unit price +396.8% smoothed y/y on US$14.0 mn a month. No listed Indian tungsten producer was found in the universe, so nothing was added to the map."
+  },
+  {
+   "group": "Sulphuric acid and sulphur",
+   "strength": "+7.26 up",
+   "verdict": "RESEARCHED VIA DMCC - NOT PUBLISHED (see researched[])"
+  },
+  {
+   "group": "Graphite electrodes and needle coke",
+   "strength": "+6.00 up",
+   "verdict": "NO SMALL CAP - the map lists only HEG and Graphite India, both far above the band. The live leg is HS 2713 'petroleum coke not calcined' export unit price +104.0% 1m on US$31.8 mn a month, which is needle-coke feedstock rather than electrodes; the import leg for the same prefix is -38.0% over 3m, so the two sides disagree."
+  },
+  {
+   "group": "Solar cells, wafers and modules",
+   "strength": "+6.00 up",
+   "verdict": "NOT RESEARCHED - the +157.2% 1m is the IMPORT unit price of HS 381800 undiffused silicon wafers, i.e. a COST rising for Indian cell and module makers, and the same series is -31.1% smoothed y/y. The mapped names (Websol, Premier Energies, Waaree) are cell/module makers and would be sufferers on this leg, not beneficiaries. Solarworld Energy is already published twice."
+  },
+  {
+   "group": "Manganese ore and alloys",
+   "strength": "+5.87 up",
+   "verdict": "NO SMALL CAP IN THE BAND - MOIL, Sandur Manganese and Maithan Alloys are all above it. Evidence: HS 7202 ferro-silico-manganese import unit price +58.7% 1m and +46.8% 3m on US$86.2 mn a month (Oct-2026 trade)."
+  },
+  {
+   "group": "Dye intermediates (H-acid, vinyl sulphone, naphthol acids)",
+   "strength": "+4.75 up",
+   "verdict": "ALREADY WORKED - H-acid export unit price +71.2% over 3m on US$12.5 mn a month, and the basket is already covered by three published cards: Bodal Chemicals (06-Nov), Bhageria Industries (28-Oct) and AksharChem (21-Dec). Shree Pushkar Chemicals (BSE 539334, Rs 1,464 cr) is the one mapped name in the band still unpublished and is the first candidate for the next run."
+  },
+  {
+   "group": "Lithium carbonate and battery materials",
+   "strength": "+5.69 up",
+   "verdict": "NOT RESEARCHED - cobalt hydroxide +56.9% 1m is a live Trading Economics print, but the only mapped beneficiary is Himadri Speciality Chemical, above the band."
+  },
+  {
+   "group": "Copper",
+   "strength": "+3.33 up",
+   "verdict": "NOT RESEARCHED THIS RUN - copper-scrap export unit price +33.3% 1m; Parmeshwar Metal (Rs 246 cr) and Baheti Recycling (Rs 765 cr) are in the band and unpublished, and are candidates for a later run."
+  },
+  {
+   "group": "Iron ore and pellets",
+   "strength": "-4.46 down",
+   "verdict": "WATCH - HS 2601 (55-58% Fe) export unit price -44.6% over 1m on US$60.4 mn a month. A falling iron-ore price is a tailwind for the published steel converters (Vraj, Steel Exchange India, BMW Industries) and a headwind for miners; no short ideas are published and nothing changed on those cards from a trade series alone."
+  }
+ ],
+ "govt_considered": [
+  {
+   "release": "Cabinet approves two new railway lines in Odisha under the Public Private Partnership (Hybrid Annuity Model), adding about 163 km to Indian Railways",
+   "ministry": "Cabinet Committee on Economic Affairs (CCEA)",
+   "outlay_cr": 11220.0,
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2354574",
+   "theme": "railways",
+   "kept": true,
+   "verdict": "KEPT AND RESEARCHED, NOT PUBLISHED - Rs 11,220 cr is real money and railways is the basket that ran 4.4x against the market's 3.0x from 1-Feb-2022, but it lands in nobody's order book yet: the two lines go out under the Hybrid Annuity Model, so concessions have still to be bid, and no company in the mapped basket has filed anything about this project. GPT Infraprojects was taken up as the mapped small cap with documented Odisha railway-line work (see researched[]) and is not published, mainly because its median daily turnover is Rs 7.4 lakh. PIB itself is blocked from this sandbox, so only the title, ministry and the Rs 11,220 crore outlay that the ideas-feeds Action read from the release were available - the body, with the line names and the phasing, was not read in this run."
+  },
+  {
+   "release": "Cabinet approves 6-laning of the Hyderabad-Vijayawada section of NH-65 (226.30 km) in Telangana and Andhra Pradesh on BOT (Toll) mode",
+   "ministry": "unmapped",
+   "outlay_cr": null,
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2354579",
+   "kept": false,
+   "verdict": "UNMAPPED, NOT ACTED ON - this is plainly the 'roads and highways' theme that already exists in theme_map.json (31 names, 4.1x against the market's 3.7x), but the title did not match the theme's keywords so govt.py filed it as unmapped, and the release carries no outlay the gate could read. No company was added: the theme and its basket already exist, and nothing in this run read a company filing tying a named small cap to this particular stretch. The gap is in the title matching, which lives in scripts/ideas (not to be edited by this routine) - logged in data_problems."
+  },
+  {
+   "release": "TDB-DST announces 23 projects under the second cohort of the RDI Scheme, committing Rs 1,214.33 crore",
+   "ministry": "unmapped",
+   "outlay_cr": null,
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2354715",
+   "kept": false,
+   "verdict": "NO BASKET AND NO WAY TO BUILD ONE HERE - Rs 1,214.33 cr spread over 23 R&D projects averages about Rs 53 cr each, and the release (unread from this sandbox) would be needed to name the recipients. Not material to any listed small cap on the evidence available."
+  },
+  {
+   "release": "Amnesty Scheme 2026 for Provident Fund trusts extended by six months",
+   "ministry": "unmapped",
+   "kept": false,
+   "verdict": "NOT A PROCUREMENT DECISION - a compliance window, no outlay, no order book."
+  },
+  {
+   "release": "Establishment of Low Interest Loan Scheme",
+   "ministry": "unmapped",
+   "kept": false,
+   "verdict": "PARLIAMENT ANSWER, no outlay stated in the title; nothing to size."
+  },
+  {
+   "release": "PARLIAMENT QUESTION: Status of Deep Ocean Mission",
+   "ministry": "unmapped",
+   "kept": false,
+   "verdict": "A STATUS ANSWER, not a decision."
+  }
+ ],
+ "researched": [
+  {
+   "name": "Matangi Rubber Ltd",
+   "scrip": "545038",
+   "nse": "MATANGI",
+   "lane": "filing",
+   "mcap": 419.4,
+   "close": 146.55,
+   "verdict": "PUBLISHED",
+   "reason": "First results as a listed company (listed 08-Dec-2026, results filed 24-Dec-2026): consolidated H1 FY27 revenue Rs 100.59 cr (+75.4% YoY) and PAT Rs 14.58 cr (+44.4%), Q2 revenue +88.8% and PAT +86.2%; trailing twelve months Rs 172.99 cr of revenue and Rs 26.81 cr of PAT, a trailing PE of 15.6x at Rs 146.55, market cap in the Rs 300-7,500 cr band where the 5x runs happened, and median turnover of Rs 121.3 lakh a day. Published at LOW confidence and with the caveats on the card: note 6 says the FY26 comparatives were compiled by management and NOT reviewed by the auditors, depreciation changed from WDV to SLM, and the 15.5% trailing net margin is three to ten times what six listed tyre and rubber makers earn, with no segment note, prospectus, presentation or annual report on the exchange to explain it.",
+   "x_checked": "X: 4 posts found and summarised, all about the IPO and the 8-Dec listing, none about the business or today's results; cdn.syndication.twimg.com is BLOCKED from this sandbox so no post could be read by id and only search snippets were available. Four data points verified against the results notes (issue price Rs 172, issue size ~Rs 125 cr, fresh 57,61,831 / OFS 15,15,150 shares, listed 8-Dec-2026); subscription multiples, GMP and the listing-day upper circuit are listed as unverified. ValuePickr: no thread and no substantive mention found; forum.valuepickr.com is BLOCKED from this sandbox so search.json could not be called and the finding rests on a domain-restricted web search."
+  },
+  {
+   "name": "Qualitek Labs Ltd",
+   "scrip": "544091",
+   "nse": "",
+   "lane": "filing",
+   "mcap": 615.7,
+   "close": 528.4,
+   "verdict": "NOT PUBLISHED",
+   "reason": "Both filings were opened. The JSW Utkal Steel letter of INTENT is Rs 8,90,35,000 excluding GST for project-management consultancy at Paradeep over 36 months - Rs 8.90 cr against Rs 142.6 cr of trailing consolidated revenue (H2 FY26 Rs 70.3 cr + H1 FY27 Rs 72.3 cr, from the H1 FY27 deck) is 6.2% of a year's sales spread over three years, about 2% a year, which the 1,245-filing order study puts in its weakest bucket (under 10% of sales: 21.4% reached 2x in two years). The J&K Food & Drugs Administration award is an empanelment at a 16% discount to FSSAI rates with 'no minimum number of samples assured' and the company itself answers the size question 'Not quantifiable'. The underlying business is growing well - consolidated H1 FY27 revenue Rs 72.3 cr (+33% YoY, organic 26%), PAT Rs 6.6 cr (+39%), FY26 Rs 125 cr against FY23's Rs 19 cr - but that came from results filed on 13-Nov, not from today's trigger, and the stock carries a BSE header PE of 60.81 with a preferential issue of shares and warrants in progress (in-principle approval 16-Dec-2026). Also on the record: the Company Secretary resigned 30-Jul-2026 and a director 29-Oct-2026.",
+   "x_checked": "X: 3 posts found via search, including one reporting the same 'Order from JSW Utkal Steel Ltd for INR 9.0 Cr (PMC Services in Odisha)' and one stating FY26 consolidated revenue crossed Rs 125 cr - both matched to primary documents (the 24-Dec order filing states Rs 8,90,35,000 ex-GST; the H1 FY27 deck states FY26 at Rs 125 cr). Posts could not be read by id (cdn.syndication.twimg.com blocked). ValuePickr: a dedicated thread exists, 'Qualitek Lab Limited - Untested - but worth a good look' (t/qualitek-lab-limited/177318), and a forum post's FY26 figure of Rs 124.52 cr (+77% over Rs 70.23 cr) matches the deck's Rs 125 cr and Rs 70 cr; the thread could not be read in full because forum.valuepickr.com is blocked from this sandbox."
+  },
+  {
+   "name": "DMCC Speciality Chemicals Ltd",
+   "scrip": "506405",
+   "nse": "DMCC",
+   "lane": "price",
+   "mcap": 538.8,
+   "close": 216.05,
+   "verdict": "NOT PUBLISHED - EXPOSURE VERIFIED, MECHANISM WRONG",
+   "reason": "Taken up as the one mapped, unpublished, in-band beneficiary of the strongest live commodity signal (sulphuric acid and sulphur, +7.26: HS 2503 sulphur import unit price +217.9% and HS 280700 sulphuric acid +193.3%, both smoothed y/y to Oct-2026). Its own FY2025-26 annual report confirms the exposure and kills the idea in the same paragraph: revenue growth 'reflect[ed] higher realisations in sulphuric acid, which in turn followed a sharp escalation in sulphur prices through the year. We passed the increase in raw material costs through to our customers and protected profitability on an absolute basis', with the EBITDA margin moderating to 11.04% from 13.49% - 'a matter of arithmetic rather than of underlying performance'. That is a documented pass-through with no inventory gain: the rising price inflates revenue and deflates the margin instead of producing an earnings uplift. The quarterly record agrees - Q2 FY27 PAT fell to Rs 3.21 cr on revenue of Rs 272.84 cr, against Rs 20.41 cr on Rs 252.99 cr in Q1 FY27. And it fails the liquidity floor anyway: median turnover Rs 5.8 lakh a day against the Rs 25 lakh minimum.",
+   "x_checked": "X: one relevant post found (@LnprCapital, client list including Alkyl Amines, IPCA, Aurobindo, Dow, Deepak Nitrite, Pidilite, BASF) - not matched to a primary document in this run and therefore not used. ValuePickr: an active dedicated thread exists, 'Dharamsi Morarji Chemicals (DMCC)' (t/dharamsi-morarji-chemicals-dmcc/7796, six pages); a forum summary that margins were 'compressed in Q4 FY25 by a sharp spike in sulfur prices' matches the annual report's own pass-through language, so the substance is verified. The thread could not be read in full - forum.valuepickr.com is blocked from this sandbox."
+  },
+  {
+   "name": "GPT Infraprojects Ltd",
+   "scrip": "533761",
+   "nse": "GPTINFRA",
+   "lane": "govt",
+   "mcap": 1318.6,
+   "close": 104.35,
+   "verdict": "NOT PUBLISHED",
+   "reason": "Taken up for the kept CCEA decision on two Odisha railway lines (Rs 11,220 cr, HAM). Its own documents do show real Odisha railway-line exposure: the Q2 FY27 investor presentation and call transcript state a Rs 484 cr RVNL order for a 544-metre open-web steel girder bridge over the Mahanadi 'in connection with 3rd and 4th railway lines between Nergundi-Barang', an outstanding order book of about Rs 5,373 cr - 'around 4.3 times our FY26 revenues' - and multiple signalling contracts totalling Rs 428 cr at Alcon Builders, the subsidiary acquired in February 2026. But today's approval creates nothing yet: under the Hybrid Annuity Model the concessions have still to be bid, and GPT has filed nothing about these two lines. On top of that the name fails the liquidity floor - median turnover Rs 7.4 lakh a day against Rs 25 lakh - and the stock is down 20.5% over six months, so there is no new operational trigger either.",
+   "x_checked": "X: posts found reporting 'Rs 483.72 crore contract, including GST, from RVNL for ... a major railway bridge over the Mahanadi River' and an order book of Rs 5,395 cr; the Mahanadi award is verified against the company's own deck (Rs 484 cr) and transcript ('INR484 crores'), while the Rs 5,395 cr order book is NOT verified - the company's own stated figure on the Q2 FY27 call is about Rs 5,373 cr. Posts not readable by id (cdn.syndication.twimg.com blocked). ValuePickr: a dedicated thread exists, 'GPT Infra - stand to benefit from MASSIVE Railway Capex plan?' (t/gpt-infra.../12129); not readable in full, forum.valuepickr.com blocked."
+  },
+  {
+   "name": "Bondada Engineering Ltd",
+   "scrip": "543971",
+   "nse": "BONDADA",
+   "lane": "orderbook",
+   "mcap": null,
+   "close": null,
+   "verdict": "NOT A FLAG (step 4a-iii check, no card)",
+   "reason": "The only order-wins row flagged today that was not already verified. Both ends of the screen are wrong and both were read from the documents in this run. The Rs 1,500 cr base is a misread of a customer-concentration answer on the 13-Nov-2026 call - 'Out of the total of approximately INR 10,500 crores, Adani is around INR 1,500 crores' - so the company's own stated total order book is about Rs 10,500 cr. Of the Rs 5,691.49 cr summed as 'wins': the Rs 81.60 cr of 15-Dec is an OUTBOUND purchase order Bondada awarded to Avudari Engineering; the Rs 5,600.99 cr of 24-Dec is an Advance Work Order from Gujarat Fibre Grid Network Limited for Amended BharatNet Phase-III, stated as a total contract value INCLUSIVE of taxes and received 'in consortium with other EPC partner' with no company share disclosed; the Rs 7.69 cr letter of 01-Dec could not be opened (BSE returned an error page); only the Rs 1.21 cr of 09-Dec is a confirmed inbound order, and it was received by BKCS Engineering Technologies, a subsidiary of Bondada Dynamics Private Limited. Confirmed sum Rs 1.21 cr on a confirmed base of Rs 10,500 cr is 0.0001x, against the screen's 3.794x. Recorded in orderwins_verified.json.",
+   "x_checked": "Not swept - this is a screen verification under step 4a-iii, not a researched idea candidate; no card was written and none is proposed."
+  }
+ ],
+ "published": [
+  "2026-12-24-MATANGI"
+ ],
+ "note": "Three lanes worked. GOVERNMENT produced one kept decision - the CCEA's Rs 11,220 cr approval of two Odisha railway lines under the Hybrid Annuity Model - researched through GPT Infraprojects and not published, because a HAM concession that has not been bid is in nobody's order book yet. COMMODITY produced 38 rows at or above the threshold, but the strongest of them are WPI-led and the WPI panel has not moved past April 2026, so they were set aside as stale rather than quoted as moves; of the live, trade-led and Trading-Economics-led rows, the one with an unpublished in-band name was sulphuric acid, and DMCC Speciality Chemicals' own annual report documents pass-through with no inventory gain. FILING produced ten candidates and one card: Matangi Rubber, on its first results as a listed company, published at low confidence with the unreviewed-comparatives caveat on the face of it. The order-book lanes found nothing new to confirm (all 49 rows at yoy >= 50% already in the ledger, none with a newer stated book) and one flagged order-wins row to reject (Bondada, a consortium Advance Work Order counted at 100% on a base that was an analyst's customer-concentration figure). The updates sweep read every substantive new filing it could reach and added 11 updates across 11 cards.",
+ "filings_status": {
+  "announcements_total": 1092,
+  "announcements_reported": 1094,
+  "announcements_capped": true,
+  "announcements_read_at": "2026-12-24 19:48 IST",
+  "announcements_in_universe": 70,
+  "note": "BSE reported 1,094 announcements for 24-Dec-2026 and the read returned 1,092 - the count is a floor, not the day. The read ran at 19:48 IST, so filings made later in the evening are not in it."
+ },
+ "updates_sweep": {
+  "queue_built": "2026-12-24 19:53 IST (ideas-feeds GitHub Action, which reaches NSE; this sandbox cannot)",
+  "ideas_in_queue": 107,
+  "ideas_swept": 108,
+  "new_non_routine_items": 43,
+  "distinct_events": 22,
+  "updates_added": 11,
+  "statuses_not_complete": 2,
+  "second_reader_misses": 2,
+  "second_reader_problems": [
+   "BSE daily list 2026-12-24 incomplete"
+  ],
+  "misses_detail": [
+   "2026-09-28-RATNAVEER - SUSPECT: the whole-market second reader found an NSE filing of 2026-12-22, 'Rumour Verification - Regulation 30(11)', that the per-company read missed. NOT resolved in this run: nsearchives.nseindia.in is blocked from this sandbox, so the document could not be opened. It must be read and logged by the next run that can reach NSE.",
+   "2026-10-11-CEIGALL - SUSPECT: the second reader found an NSE filing of 2026-12-21, 'Action(s) initiated or orders passed', that the per-company read missed. NOT resolved in this run for the same reason. 'Action(s) initiated or orders passed' is a regulatory-action heading and should be treated as a potential red flag until read."
+  ],
+  "guidance_changed": "None. The only document that could have moved a guidance line was Modison's 24-Dec filing of the 17-Dec investor-meeting transcript, and the transcript is published only on modisonltd.com, which is blocked from this sandbox - logged as an update saying so, with the guidance line left unchanged and explicitly unverified against it.",
+  "not_opened": [
+   "2026-09-28-KORE - 'Disclosure of material issue', NSE, 24-Dec-2026",
+   "2026-10-11-SUPREMEPWR - postal ballot notice, NSE, 24-Dec-2026",
+   "2026-11-27-FRESHARA - 'Updates', NSE, 24-Dec-2026 19:14",
+   "2026-12-04-DIAMINESQ - 'Reply to Clarification - Financial results', NSE, 23/24-Dec-2026",
+   "2026-09-22-MODISONLTD - the 17-Dec investor-meeting transcript itself (company website)",
+   "All five are NSE-only or website-only documents and nsearchives.nseindia.in, www.nseindia.in and modisonltd.com are blocked from this sandbox. None was treated as 'nothing filed'."
+  ]
+ },
+ "data_problems": [
+  "PIB (pib.gov.in) is BLOCKED from this sandbox - 403 at the agent proxy from govt.py and 'outside the session's allowed network domains' from the fetch tool. The government lane therefore runs on docs/ideas/govt.json as the ideas-feeds Action built it at 18:57 IST today (the Action does reach PIB: feeds_status.json records 200). Titles, ministries and outlays were available; release BODIES were not read in this run, which is why the Odisha railway decision is quoted by title and outlay only.",
+  "WPI IS EIGHT MONTHS STALE AND THIS IS THE RUN'S BIGGEST DATA PROBLEM. docs/ideas/wpi.json.gz was built 2026-10-26 and its last month is 2026-04. eaindustry.nic.in is blocked from this sandbox and the ideas-feeds Action's own wpi step FAILED today and on 23-Dec (feeds_status.json steps_failed: ['wpi']) even though it records the host as reachable (200). Roughly half of the 38 'strong' rows in signals.json - crude oil +10.70, silver +10.16, benzene +6.03, natural gas +4.93, carbon black +4.43, zinc +4.39, aniline +4.03, caustic soda +3.20, gold +3.20, tea +3.10 and more - are driven by month-on-month and year-on-year changes that END IN APRIL 2026. They are not this week's prices and were not used as such. This needs fixing at the builder or the Action, not in the data.",
+  "SMC Global Securities was classified a candidate on a filing titled 'SEBI Adjudication Order', which scan.py's ORDER category matched on the word 'Order'. A SEBI adjudication order is a regulatory penalty, the opposite of an order win. The same class of error as the TRADE/generic-heading gap fixed in October; it belongs in scan.py, which this routine does not edit.",
+  "The CCEA's 6-laning of NH-65 (Hyderabad-Vijayawada, 226.30 km, BOT Toll) was filed under unmapped_releases although theme_map.json already carries a 'roads and highways' theme with 31 names. The title match in govt.py did not fire on '6-laning ... of NH-65'. No fix applied here (scripts/ideas is the owner's).",
+  "spot.py fetched 0 commodities: westmetall.com and markets.businessinsider.com are both blocked from this sandbox AND recorded blocked from the Action (feeds_status.json hosts_blocked). spot.json and spot_series.json kept their previous rows; signals.json's spot_date is 2026-12-23 19:30 IST, one day old.",
+  "india_spot.py: of twelve sources only the three that read BSE worked - nmdc (2 rows), minsteel (3 rows from the committed file) and moil (1 row). metalbook, ibja, rubber, sugar, fuel, guidechem, cai, spices and tradingeconomics all returned 403 at the agent proxy and kept their previous rows. 0 history rows were appended. india_history.json.gz WAS rebuilt (287 series, 84,213 dated points).",
+  "minsteel.py: steel.gov.in blocked from this sandbox; no new report listed, committed file untouched. The Ministry of Steel series still lags - any Mumbai HRC/CRC/TMT figure quoted from it is a month-end print, not a current one.",
+  "trade.py --latest: tradestat.commerce.gov.in blocked from this sandbox and from the Action. trade_month stays 2026-10, two months old by design for a monthly series.",
+  "updates.py could not run to completion from this sandbox: www.nseindia.in and nsearchives.nseindia.in are blocked, so the per-company NSE windows failed and the per-company statuses it was producing came back SUSPECT. It was stopped before it could overwrite the good queue, docs/ideas/updates_queue.json was left exactly as the Action wrote it at 19:53 IST today, and the sweep ran against that. SELFTEST therefore did NOT run in this session.",
+  "cdn.syndication.twimg.com is blocked from this sandbox, so no X post could be read by id in this run. The X sweeps rest on domain-restricted web-search snippets only; quantities, subscription figures and anything else not matched to a filing are recorded as unverified.",
+  "forum.valuepickr.com is blocked from this sandbox, so search.json and raw/<id> could not be called. The ValuePickr sweeps rest on domain-restricted web searches of the forum; thread post counts and activity could not be read.",
+  "Bondada Engineering's order letter of 01-Dec-2026 (Rs 7.69 cr in the screen) could not be downloaded - BSE returned an HTML error page for the attachment. Its value is excluded from the confirmed sum rather than assumed.",
+  "The dossier peer list for a newly listed scrip is unusable: for Matangi Rubber (Tyres & Rubber Products) the site index returned Shreedhar Spinners, Rays of Belief and Shree Karni Fabcom. The card's peer table was assembled by hand from BSE industry classifications instead. Separately, BSE's company-header API returns a DIFFERENT company for some scrip codes (533260 -> CPCAP, 500089 -> DICIND, 520073 -> RACLGEAR); every peer quoted on the card was checked against the SecurityId the API returned.",
+  "The first BSE request of this run returned 403 from Akamai with no x-deny-reason header. After a 60-second wait the same endpoint returned 200 through scripts/bse_headers.py and BSE was reliable for the rest of the run. Reported as transient BSE rate limiting, not as 'BSE blocked'."
+ ]
+}
