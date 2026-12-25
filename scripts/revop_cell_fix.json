@@ -30742,24 +30742,6 @@
    "found": "StockView cell-by-cell check 2026-10-22 (vision read + own verification)"
   },
   {
-   "sym": "ITI",
-   "qe": "20260331",
-   "basis": "pat_con",
-   "was": 436.1,
-   "fixed": 375.14,
-   "why": "Consolidated results Q4 FY26, own BSE PDF 523610_ccb2374f-43e8-45db-a96c-b4919ec34117.pdf p2 (Rs lakhs): '(no attributable-to split; owners = total)' 375.14; '(none)' 0; '10 Profit / (Loss) for the period (8 - 9)' 375.14. Second check: XBRL ProfitLossForPeriod 375.14 (filed 29-May-2026).",
-   "found": "StockView cell-by-cell check 2026-10-22 (vision read + own verification)"
-  },
-  {
-   "sym": "ITI",
-   "qe": "20260331",
-   "basis": "pat_std",
-   "was": 435.91,
-   "fixed": 375.36,
-   "why": "Standalone audited results Q4 FY26, own BSE PDF 523610_ccb2374f-43e8-45db-a96c-b4919ec34117.pdf p39 (Rs lakh, scanned, read visually): row 9 'Profit/(Loss) for the period (7-8)' quarter 31-03-2026 = 37,536 (PBT 37,536, tax nil); EPS 3.90. Second check: XBRL ProfitLossForPeriod 375.36. Stored 435.91 matches neither.",
-   "found": "StockView cell-by-cell check 2026-10-22 (vision read + own verification)"
-  },
-  {
    "sym": "ABB",
    "qe": "20250331",
    "basis": "con",
@@ -36279,6 +36261,69 @@
    "was": 0.0,
    "fixed": 0.01,
    "why": "OUR ERROR (\u00a70 cell-by-cell, user asked 2026-12-13): Abhishek Corporation / Mahaalaxmi Texpro (BSE 532831), standalone Jun-25. Own filing BSE 2025-08-14 18:39, AttachHis 28db3808-cabe-4c68-8791-9995c8e77690.pdf p3, Rs lakh: '1 Income From Operations: a) Revenue From Operations (Gross) -, b) Other Operating Income 1.11', '2 Other Income -', 'Total Revenue (1+2) 1.11'. Second: Sep-25 filing 8b7d8c00-ed92-4e50-b698-0473d5b33f56.pdf p2 prints the same column. Our revenue rule is the XBRL RevenueFromOperations convention, which INCLUDES other operating income/revenue (runbook HUHTAMAKI 85a: stored revenue = Total Revenue from Operations incl. 'b) Other Operating Revenue'; Mar-18 example 'revenue 347.99 (incl. other operating income 13.24 - the XBRL RevenueFromOperations convention)'). So revenue = 1.11 lakh = 0.0111 -> 0.01 cr, not 0.0; consistent with op -0.08 / EBIT -0.21 corrected earlier (1cfd409e8e). Not a scale issue."
+  },
+  {
+   "sym": "ITI",
+   "qe": "20260331",
+   "basis": "pat_std",
+   "was": 375.36,
+   "fixed": 435.91,
+   "why": "ITI corrigendum, BSE announcement 3-Jun-2026 12:39 (letter K/953/NSE&BSE/2026-27 dated 02.06.2026, AttachHis 608a61d5-0c0d-4832-93da-4d18f7170591.pdf, page images read 2026-12-25): the company states the year's results were right but the fourth-quarter figures filed 29-May-2026 carried clerical errors in deriving the balancing figures, and substitutes them. Annexure II (standalone, Rs lakh): '9) Profit / (Loss) for the period' reported 37,536 -> substituted 43,592; EPS 3.90 -> 4.53. Revised statement p18, column Quarter Ended 31-03-2026: row 11 'Profit / (Loss) for the period (9-10)' 43,591; year 29,279. Second: NSE XBRL INTEGRATED_FILING_INDAS_1679110_02062026112155 ProfitLossForPeriod 4359100000; and year 292.79 minus the three earlier quarters (-63.32, -54.24, -25.58) = 435.93. The 22-Oct-2026 entry read the superseded 29-May PDF.",
+   "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
+  },
+  {
+   "sym": "ITI",
+   "qe": "20260331",
+   "basis": "pat_con",
+   "was": 375.14,
+   "fixed": 436.1,
+   "why": "ITI corrigendum, BSE announcement 3-Jun-2026 12:39 (letter K/953/NSE&BSE/2026-27 dated 02.06.2026, AttachHis 608a61d5-0c0d-4832-93da-4d18f7170591.pdf, page images read 2026-12-25): the company states the year's results were right but the fourth-quarter figures filed 29-May-2026 carried clerical errors in deriving the balancing figures, and substitutes them. Annexure I (consolidated, Rs lakh): '9) Profit / (Loss) for the period' reported 37,514 -> substituted 43,610; share of associate (22) -> 19. Revised statement p12, column Quarter Ended 31-03-2026: profit for the period 43,610 (no owners/NCI split printed); year 29,283. Second: NSE XBRL INTEGRATED_FILING_INDAS_1679107_02062026111506 ProfitLossForPeriod 4361000000. The 22-Oct-2026 entry read the superseded 29-May PDF.",
+   "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
+  },
+  {
+   "sym": "MUTHOOTFIN",
+   "qe": "20260930",
+   "basis": "pat_std",
+   "was": 3186.25,
+   "fixed": 2976.63,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-25): Muthoot Finance, standalone, quarter ended 30-Sep-2026. Primary: BSE results announcement 2-Nov-2026 11:37, AttachLive f7cdbb14-4086-46bc-bc9b-813a6fa3f66d.pdf p6 'Statement of Unaudited Standalone Financial Results', Rs in millions, column Quarter ended September 30, 2026 (page image read): (V) Profit before tax 39,925.22; current tax 10,050.38, deferred tax 108.55; (VII) Profit for the period 29,766.29; EPS 74.14. Second: NSE XBRL re-filed 18-Dec-2026 (INTEGRATED_FILING_NBFC_INDAS_1766464_18122026055030) TaxExpense 10158930000, ProfitLossForPeriod 29766290000; half-year 55,271.05 minus June quarter 25,504.76 = 29,766.29. Stored 3186.25 is the first XBRL of 31-Oct-2026 (1750817), which carried tax 8,062.69 against the PDF's 10,158.93.",
+   "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
+  },
+  {
+   "sym": "MTARTECH",
+   "qe": "20260930",
+   "basis": "pat_std",
+   "was": 110.06,
+   "fixed": 59.83,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-25): MTAR Technologies, quarter ended 30-Sep-2026 (single set of results; subsidiaries merged, note 3). Primary: BSE results announcement 29-Oct-2026 16:25, AttachHis 0f7b0586-d6a4-43a0-970e-a06b49a49377.pdf p2, INR millions, column Quarter ended 30-Sep-26 (page image read): Total Revenue from Operations 4,067.65; other income 85.15; finance costs 162.42; depreciation 111.49; profit before tax 802.79; total tax 204.47; net profit 598.32; EPS 19.45. Half year ended 30-Sep-26: revenue 7,674.86, PBT 1,476.80, net profit 1,100.58. Second: NSE XBRL re-filed 19-Dec-2026 (INTEGRATED_FILING_INDAS_1766648_19122026030928) quarter context 1-Jul..30-Sep: ProfitLossForPeriod 598320000, RevenueFromOperations 4067650000. Stored value is the HALF-YEAR figure: the first XBRL (1749013, 29-Oct-2026) tagged 1-Apr..30-Sep as its only period. Profit: 598.32 mn = 59.83 cr.",
+   "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
+  },
+  {
+   "sym": "MTARTECH",
+   "qe": "20260930",
+   "basis": "std",
+   "was": 767.49,
+   "fixed": 406.76,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-25): MTAR Technologies, quarter ended 30-Sep-2026 (single set of results; subsidiaries merged, note 3). Primary: BSE results announcement 29-Oct-2026 16:25, AttachHis 0f7b0586-d6a4-43a0-970e-a06b49a49377.pdf p2, INR millions, column Quarter ended 30-Sep-26 (page image read): Total Revenue from Operations 4,067.65; other income 85.15; finance costs 162.42; depreciation 111.49; profit before tax 802.79; total tax 204.47; net profit 598.32; EPS 19.45. Half year ended 30-Sep-26: revenue 7,674.86, PBT 1,476.80, net profit 1,100.58. Second: NSE XBRL re-filed 19-Dec-2026 (INTEGRATED_FILING_INDAS_1766648_19122026030928) quarter context 1-Jul..30-Sep: ProfitLossForPeriod 598320000, RevenueFromOperations 4067650000. Stored value is the HALF-YEAR figure: the first XBRL (1749013, 29-Oct-2026) tagged 1-Apr..30-Sep as its only period. Revenue from operations: 4,067.65 mn = 406.76 cr (stored 767.49 = half-year 7,674.86).",
+   "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
+  },
+  {
+   "sym": "MTARTECH",
+   "qe": "20260930",
+   "basis": "op_std",
+   "was": 184.21,
+   "fixed": 99.15,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-25): MTAR Technologies, quarter ended 30-Sep-2026 (single set of results; subsidiaries merged, note 3). Primary: BSE results announcement 29-Oct-2026 16:25, AttachHis 0f7b0586-d6a4-43a0-970e-a06b49a49377.pdf p2, INR millions, column Quarter ended 30-Sep-26 (page image read): Total Revenue from Operations 4,067.65; other income 85.15; finance costs 162.42; depreciation 111.49; profit before tax 802.79; total tax 204.47; net profit 598.32; EPS 19.45. Half year ended 30-Sep-26: revenue 7,674.86, PBT 1,476.80, net profit 1,100.58. Second: NSE XBRL re-filed 19-Dec-2026 (INTEGRATED_FILING_INDAS_1766648_19122026030928) quarter context 1-Jul..30-Sep: ProfitLossForPeriod 598320000, RevenueFromOperations 4067650000. Stored value is the HALF-YEAR figure: the first XBRL (1749013, 29-Oct-2026) tagged 1-Apr..30-Sep as its only period. Operating profit (\u00a7229a) = PBT 802.79 + finance 162.42 + depreciation 111.49 - other income 85.15 = 991.55 mn = 99.15 cr (stored 184.21 = the same sum on the half-year column, 1,842.08).",
+   "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
+  },
+  {
+   "sym": "MTARTECH",
+   "qe": "20260930",
+   "basis": "ebit_std",
+   "was": 163.37,
+   "fixed": 88.01,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-25): MTAR Technologies, quarter ended 30-Sep-2026 (single set of results; subsidiaries merged, note 3). Primary: BSE results announcement 29-Oct-2026 16:25, AttachHis 0f7b0586-d6a4-43a0-970e-a06b49a49377.pdf p2, INR millions, column Quarter ended 30-Sep-26 (page image read): Total Revenue from Operations 4,067.65; other income 85.15; finance costs 162.42; depreciation 111.49; profit before tax 802.79; total tax 204.47; net profit 598.32; EPS 19.45. Half year ended 30-Sep-26: revenue 7,674.86, PBT 1,476.80, net profit 1,100.58. Second: NSE XBRL re-filed 19-Dec-2026 (INTEGRATED_FILING_INDAS_1766648_19122026030928) quarter context 1-Jul..30-Sep: ProfitLossForPeriod 598320000, RevenueFromOperations 4067650000. Stored value is the HALF-YEAR figure: the first XBRL (1749013, 29-Oct-2026) tagged 1-Apr..30-Sep as its only period. EBIT = PBT 802.79 + finance 162.42 - other income 85.15 = 880.06 mn = 88.01 cr (stored 163.37 = half-year 1,633.67).",
+   "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
   }
  ],
  "retracted": [
@@ -36675,6 +36720,26 @@
    "why": "PAT mirror of fund_cell_fix ADANIENSOL 20220630 std: BSE XBRL results filing https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_539254_482022122431.xml (filed 2022-08-04T15:28:54; ScripCode 539254, OneD context 20220630, 91 days, Standalone): ProfitLossForPeriod -0.17 cr (PBT -0.1696, tax 0.0). SECOND: BSE detailed result scrip 539254 qtr 114.00 (period 01-Apr-22 to 30-Jun-22) Net Profit -0.17 cr = same. Stored -16.96 sits on no row of this filing; store = as-filed, PAT after all items.",
    "found": "StockView profit file n500_profit_stnd_2009_2026_2026-10-21 cell-by-cell check 2026-10-21 (user: \"continue with the fix\") - batch 2, 2018+ XBRL",
    "retracted_why": "RETRACTED 2026-11-29 (smeF, \u00a7213e): wrong side of a scale slip. ADANITRANS_03082022190527_ATL.pdf p4 (NSE outcome 3-Aug-2022, signed by Deloitte Haskins & Sells): 'STATEMENT OF STANDALONE UNAUDITED FINANCIAL RESULTS FOR THE QUARTER ENDED 30th JUNE, 2022', Rs in Crores: revenue 83.30, other income 177.00, finance costs 192.67, depreciation 0.03, PBT (16.96), tax nil, profit (16.96), EPS (0.33). The XBRL INDAS_627672_3586 / BSE Main_Ind_As_539254_482022122431 declares Lakhs over crore figures (1/100), which scale_fix.json (k=-2, \u00a7184a) already corrects to -16.96; the 2026-10-21 entry read the unscaled tag as -0.17. op -1.26 / EBIT -1.29 / revenue 83.30 on the page already follow the statement (-16.96 + 192.67 + 0.03 - 177.00 = -1.26)."
+  },
+  {
+   "sym": "ITI",
+   "qe": "20260331",
+   "basis": "pat_con",
+   "was": 436.1,
+   "fixed": 375.14,
+   "why": "Consolidated results Q4 FY26, own BSE PDF 523610_ccb2374f-43e8-45db-a96c-b4919ec34117.pdf p2 (Rs lakhs): '(no attributable-to split; owners = total)' 375.14; '(none)' 0; '10 Profit / (Loss) for the period (8 - 9)' 375.14. Second check: XBRL ProfitLossForPeriod 375.14 (filed 29-May-2026).",
+   "found": "StockView cell-by-cell check 2026-10-22 (vision read + own verification)",
+   "retracted_why": "RETRACTED 2026-12-25: superseded by the company's own corrigendum of 02.06.2026 (BSE 3-Jun-2026, 608a61d5-0c0d-4832-93da-4d18f7170591.pdf), which substitutes the fourth-quarter figures of the 29-May-2026 results this entry was read from."
+  },
+  {
+   "sym": "ITI",
+   "qe": "20260331",
+   "basis": "pat_std",
+   "was": 435.91,
+   "fixed": 375.36,
+   "why": "Standalone audited results Q4 FY26, own BSE PDF 523610_ccb2374f-43e8-45db-a96c-b4919ec34117.pdf p39 (Rs lakh, scanned, read visually): row 9 'Profit/(Loss) for the period (7-8)' quarter 31-03-2026 = 37,536 (PBT 37,536, tax nil); EPS 3.90. Second check: XBRL ProfitLossForPeriod 375.36. Stored 435.91 matches neither.",
+   "found": "StockView cell-by-cell check 2026-10-22 (vision read + own verification)",
+   "retracted_why": "RETRACTED 2026-12-25: superseded by the company's own corrigendum of 02.06.2026 (BSE 3-Jun-2026, 608a61d5-0c0d-4832-93da-4d18f7170591.pdf), which substitutes the fourth-quarter figures of the 29-May-2026 results this entry was read from."
   }
  ]
 }

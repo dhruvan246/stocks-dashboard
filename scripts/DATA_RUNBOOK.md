@@ -31965,3 +31965,25 @@ traced; the 0.02 % tolerance exists for this and must not be widened to hide any
 
 **A listed finding is a candidate, never a verdict** (§0 first rule): read that day's `sec_bhavdata_full_DDMMYYYY.csv` (check DATE1)
 or the action's notice, then heal through the ledger or record an accept in `scripts/xcheck_accept.json`.
+
+## §214d — a flagged cell can be a RE-FILED result: read the latest version and the corrigendum (2026-12-25)
+
+All 2,416 cells that `fund_pbt_tax` / `fund_eps_shares` listed were read against their own filing (XBRL for 2018+, NSE archive
+page before). 1,987 matched the filing's profit row; 425 stay UNKNOWN (PDF not read, or no filing obtained); **4 were OUR ERROR,
+all re-filed results**, each then confirmed on the page image of the company's PDF and healed via `fund_cell_fix.json` +
+`revop_cell_fix.json`:
+
+* **ITI Mar-2026 std/con 375.36 / 375.14 -> 435.91 / 436.10.** The company's corrigendum (BSE 3-Jun-2026, `608a61d5-…pdf`) substitutes
+  the fourth-quarter figures of its 29-May-2026 results. The 22-Oct-2026 entries had moved the cell the other way from the
+  superseded 29-May PDF; they are now under `retracted`.
+* **MUTHOOTFIN Sep-2026 std 3,186.25 -> 2,976.63.** The first XBRL carried tax 806.27; the PDF of the same day prints 1,015.89.
+* **MTARTECH Sep-2026 std 110.06 -> 59.83**, revenue 767.49 -> 406.76, op 184.21 -> 99.15, EBIT 163.37 -> 88.01. The first XBRL
+  tagged the half-year (1-Apr..30-Sep) as its only period.
+
+Rules that came out of it:
+1. Before judging a quarter from a results PDF, list the company's BSE announcements for the following weeks and look for a
+   **corrigendum / revised results**; and list every XBRL version filed for that quarter and basis.
+2. Neither "first filed wins" nor "latest wins" is safe (MMTC Jun-2024 c and SIEMENS Jun-2025: the later file is a different
+   period dated to the quarter). Test each version against its own EPS x shares and year-to-date minus earlier quarters.
+3. A quarter whose only XBRL context spans more than ~100 days is a cumulative figure, not the quarter.
+Working record: `~/stocks-cache/xcheck-fund-1224/` (STATUS.md, verdicts.csv).
