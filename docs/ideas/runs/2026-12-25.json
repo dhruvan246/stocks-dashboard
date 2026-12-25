@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-25",
+ "run_started": "2026-12-25 19:36 IST",
+ "run_finished": "2026-12-25 20:25 IST",
+ "mode": "scheduled cloud routine",
+ "asof_scan": "2026-12-24",
+ "candidates_considered": [
+  {
+   "id": "UDS",
+   "scrip": "543996",
+   "name": "Updater Services Ltd",
+   "score": 2,
+   "mcap": 1451.9,
+   "why": "The ONE in-universe filing that the complete next-day re-read of 24-Dec added (filed 20:41 IST, after yesterday's 19:35 read). BSE sub-category 'Award of Order / Receipt of Order', so the scanner scored it ORDER.",
+   "verdict": "OPENED AND REJECTED - NOT AN ORDER WIN. The letter (24-Dec-2026) is an intimation that the company received an order from the Office of the State Tax Officer, Ghatak 5 (Ahmedabad), Range-2, Division-1, Gujarat for Rs 56,89,860 under Section 73 of the CGST Act, 2017. The company says the order was passed without considering its reply and that it is exploring a writ/appeal, expecting 'no significant financial impact'. A tax demand, not revenue. Also below the bar on its own numbers: score 2 (candidate floor is 4) and median turnover Rs 17.3 lakh/day against the Rs 25 lakh liquidity floor."
+  },
+  {
+   "id": "(the 10 candidates of the 24-Dec scan)",
+   "why": "QLL 8, SPICEISLIN 6, MATANGI 5, MOMSBELIEF 4, GALAPREC 4, MONOMARK 4, ADMACH 4, SUNSHINE 4, DOLATALGO 4, SMCGLOBAL 4 - the same ten names, at the same scores, that the 24-Dec run researched and recorded in runs/2026-12-24.json.",
+   "verdict": "NOT RE-RESEARCHED - routine step 3: the scan's as-of date is 2026-12-24 and docs/ideas/runs/2026-12-24.json already exists. The complete re-read (below) was run precisely to test whether the same-day read had hidden a candidate; it had not."
+  }
+ ],
+ "signals_considered": [
+  {
+   "group": "Crude oil (+10.70), Silver (+10.16), Benzene/PTA/MEG (+6.03), Natural gas (+4.93), Carbon black (+4.43), Aniline (+4.03), Solvents/oxo-alcohols (+3.37), Caustic soda (+3.20), Tea (+3.10), PVC (+1.79), Palm oil (+1.60) - every WPI-led row",
+   "verdict": "SET ASIDE AS STALE, SECOND DAY RUNNING - these are the strongest rows in signals.json and all of them are led by the WPI panel, whose latest month is still 2026-04 (signals.json wpi_month 2026-04). eaindustry.nic.in is blocked from this sandbox AND the ideas-feeds Action's wpi step failed again today (feeds_status.json steps_failed: ['wpi'], the host probing 200). A '1m +18.1%' computed to April 2026 is eight months old; it was not treated as a price that moved."
+  },
+  {
+   "group": "Sulphuric acid and sulphur (+7.26 up)",
+   "verdict": "THE SIGNAL AND THE LIVE PRICE NOW POINT OPPOSITE WAYS - worth recording because this is the row the 24-Dec run researched DMCC Speciality Chemicals against. The strength is built on HS 2503 / 280700 import and export unit prices for 2026-10 and on WPI Sulphuric Acid to 2026-04. Today's daily prints, read in this run from signals.json sources.india and sources.te, say the opposite: Guidechem's domestic sulphuric acid (>=98%) is 988 CNY/t on 24-Dec, -26.8% in a week and -27.8% in a month, AT ITS SERIES LOW over 26 readings since 11-Oct-2026; Shandong industrial sulphur 3,819 CNY/t on 25-Dec is -26.2% on the month; Trading Economics Sulfur is -25.3% on the month (+3.9% on the year). Chinese aggregator quotes are direction only, not an Indian price - but two independent live series falling a quarter in a month is not a rising-input story. No card."
+  },
+  {
+   "group": "Lithium carbonate and battery materials (+5.49 up)",
+   "verdict": "LIVE CONFIRMATION IS NARROW, AND THE ONLY MAPPED NAME IS OUT OF BAND - the group's top evidence is Trading Economics Cobalt Hydroxide +54.9% on the month (and Cobalt +28.7%), the strongest live 1-month move among all 38 strong groups. But the Chinese domestic prints in the same group disagree: East China cobalt (>=99.8%) 318,800 CNY/t is -3.0% on the month and Shanghai battery-grade lithium carbonate 89,000 CNY/t is +1.1%; Cobalt Hydroxide is still -23.5% on the year. commodity_map lists exactly one beneficiary, Himadri Speciality Chemical (anode materials), which is far above the Rs 200-7,500 cr band. Nothing to research without adding a name, and no company document was read today that would justify adding one."
+  },
+  {
+   "group": "Tungsten (+10.00), Graphite electrodes (+6.00), Solar cells/wafers (+6.00), Manganese ore (+5.87), Gallium/germanium (+4.51), Freight (+4.48), Zinc/lead (+4.39)",
+   "verdict": "NO IN-BAND, UNPUBLISHED BENEFICIARY TO TAKE UP TODAY - the mapped names are either sufferers (tungsten), large caps (Premier Energies, Waaree, MOIL, Maithan, SCI, GESHIP) or already published. On a day whose filings as-of is a repeat, none of these justified opening a dossier."
+  },
+  {
+   "group": "Cotton (+2.97 up) and Natural rubber (+2.60 up)",
+   "verdict": "THE TWO GROUPS WITH A GENUINE INDIAN PRINT RISING - CAI spot (17 rows, 24-Dec) median +2.8% on the month and TE cotton +6.5%; rubber india +3.5% and TE +9.7%. Neither is at the 1.5 threshold by much, and the rubber map's own note already records the measured caveat (Harrisons Malayalam's Q1 FY27 rubber revenue rose 7.8% against a 27.7% rise in the RSS4 print). Watch, not a card."
+  },
+  {
+   "group": "Iron ore and pellets (-4.46 down)",
+   "verdict": "NOT ACTED ON - a falling export unit price for 2026-10 (HS 2601, -44.6% on the month). The playbook does not publish short ideas, and no card in the band is a pure iron-ore seller."
+  }
+ ],
+ "govt_considered": [
+  {
+   "release": "(none)",
+   "verdict": "THE GATE KEPT NOTHING AND THAT IS THE CORRECT ANSWER. PIB published 22 English releases on 25-Dec-2026 (Christmas, a government holiday - the lightest day in the 61 days govt_history has read; the weekday average this month is 94-133). govt.py's own tally: 20 dropped for having no decision verb in the title, 1 noise, 1 backgrounder, 0 dropped for a missing theme and 0 for being below the Rs 1,000 cr floor - so nothing even reached the money test. 0 kept, 0 unmapped, 0 releases opened."
+  },
+  {
+   "release": "back-fill of 2026-12-23",
+   "verdict": "READ FOR THE FIRST TIME TODAY (the 23-Dec listing had failed from the Action on the day): 133 releases scanned, 15 opened, 0 kept, 7 unmapped. govt_history now has 61 days read and no unread day outstanding."
+  }
+ ],
+ "researched": [
+  {
+   "name": "Updater Services Ltd (543996)",
+   "verdict": "NOT PUBLISHED - MISCLASSIFIED FILING",
+   "reason": "See candidates_considered. The filing is a Rs 56.90 lakh GST demand under Section 73 of the CGST Act from the Gujarat State Tax Officer, not an order win; the company disputes it and intends to appeal. Second day running that BSE's 'Award of Order / Receipt of Order' sub-category has delivered a regulatory order to the scanner's ORDER bucket (yesterday it was SMC Global's SEBI adjudication order).",
+   "docs": [
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/faf96073-5032-43fc-9821-d967a367d294.pdf"
+   ]
+  },
+  {
+   "name": "NDR Auto Components (543214) and Atlanta Electricals (544527) - order-book ledger re-check test",
+   "verdict": "NO RE-CHECK DUE",
+   "reason": "Both rows' signals entries now carry a filing dated after the ledger's checked_on (12-Nov and 06-Nov against 05-Nov). Read: both of those filings are earnings-call transcripts that restate the SAME order book as on 30-Sep-2026 that the ledger already records from the companies' own decks - NDR Rs 1,150 cr (Q2/H1 FY27 deck, 04-Nov-2026) and Atlanta Rs 3,196.97 cr (Q2 FY27 deck, 31-Oct-2026). No newer order book has been filed, so the rule 'a row is re-checked only when the company files a newer order book' does not trigger."
+  }
+ ],
+ "x_checked": [
+  {
+   "name": "(no name researched today)",
+   "result": "No dossier was opened today, so no per-name X or ValuePickr sweep was due. Both readers were nevertheless probed from this sandbox and BOTH ARE BLOCKED at the proxy: cdn.syndication.twimg.com -> connect_rejected 403 (host not allowed), forum.valuepickr.com -> connect_rejected 403 (host not allowed). WebSearch itself works. One spot check was run through WebSearch with allowed_domains ['x.com','twitter.com'] on Admach Systems' order book: the posts it returned quote an older order book of Rs 77.36 cr, which the filings have since superseded (Rs 83.63 cr on 25-Dec-2026), and nothing on X carried a number that a filing read today confirms. No X or forum claim entered any card."
+  }
+ ],
+ "published": [],
+ "updates_sweep": {
+  "queue_built": "2026-12-25 19:52 IST (ideas-feeds Action run 51792094121; updates.py cannot run from this sandbox because www.nseindia.com answers 403 at NSE's own Akamai edge)",
+  "ideas_in_queue": 108,
+  "status_complete": 106,
+  "status_suspect": 2,
+  "second_reader_misses": 2,
+  "second_reader_problems": [],
+  "new_items": 56,
+  "new_non_routine": 31,
+  "filings_opened": 9,
+  "updates_added": 8,
+  "guidance_changed": 0,
+  "detail": "The two SUSPECT ideas are Ratnaveer Precision (NSE 'Rumour Verification - Reg 30(11)', 22-Dec) and Ceigall India (NSE 'Action(s) initiated or orders passed', 21-Dec). In BOTH cases the per-company BSE read did have the same filing on the same date and BOTH were already written up on the cards by the 24-Dec run - so no content was missed; what the second reader caught is the NSE copy. The other 23 non-routine new items were already logged by the 24-Dec sweep (checked card by card). The 8 added today are the ones nobody had opened."
+ },
+ "orderbook_lane": {
+  "signals_built": "2026-12-25 19:35 IST",
+  "rows": 480,
+  "rows_yoy_ge_50": 49,
+  "rows_pending_check": 0,
+  "jumps_ledger_rows": 63,
+  "orderwins_flagged": 27,
+  "orderwins_pending_check": 0,
+  "orderwins_verified_rows": 49,
+  "rows_checked_this_run": 2,
+  "wrong_quotes_found": 0,
+  "detail": "No new company filed an order book or an order-win letter on a trading holiday, so every row at yoy_pct >= 50 was already in orderbook_jumps.json and every flagged order-wins row was already in orderwins_verified.json. The only work the rules called for was the two rows whose signals entry carries a filing newer than the ledger's check (NDR Auto, Atlanta Electricals); both were read and neither is a newer order book. ob_tracker.py was run by the Action at 19:37 IST; prices are unchanged because there was no trading day."
+ },
+ "note": "A HOLIDAY RUN, AND ZERO IDEAS IS THE CORRECT OUTCOME. 25-Dec-2026 was Christmas: no trading session, no bhavcopy, so the filings lane's as-of is 2026-12-24 and routine step 3 forbids re-researching a day whose run log already exists. All three lanes were still worked. Lane one produced nothing from the thinnest PIB day in two months (22 releases, 20 of them without a decision verb) and also back-filled 23-Dec, which had gone unread. Lane two's panels are genuinely today's - india_spot built 19:28 IST with MetalBook, Rubber Board, PPAC, NMDC, MOIL, Guidechem, CAI, Spices Board and Trading Economics all answering - but the two monthly series the top signals rest on are eight months (WPI, 2026-04) and two months (trade, 2026-10) old, so no commodity idea could be justified on them; the one row where today's live prints matter most, sulphuric acid, now contradicts its own signal. WHAT THIS RUN ADDED, since a quiet day is still worth something: (1) the 24-Dec scan file was replaced with a COMPLETE next-day read - 1,176 announcements against BSE's count of 1,176, versus 1,083 read on the day - and the measured answer is that the same-day read hid NO candidate: the same ten names at the same ten scores. The single in-universe filing it added, Updater Services at 20:41 IST, was opened and is a GST demand, not an order win. (2) Eight updates were appended to published cards from documents read in this run, including two filings made on Christmas Day itself: Admach's Rs 2.15 cr order with the order book now stated at Rs 83.63 cr, and Shining Tools' board approval of a Dubai subsidiary with no name, no capital and no amount yet. (3) The order-book ledger's re-check rule was tested against the two rows that looked due and both were correctly already closed. (4) A real defect was measured rather than guessed: 55 of the 108 cards carry 91 duplicate update entries, the same filing written up twice - see data_problems.",
+ "data_problems": [
+  "DUPLICATE UPDATES ON 55 CARDS, 91 EXTRA ENTRIES (measured this run over all 108 cards: same date, same kind, same tone, two or three write-ups of one event). Examples: Admach 22-Dec has 'Rs 1.00 cr billet-UT order...' and 'Purchase order Rs 1.003 cr (incl GST)...'; Ratnaveer 22-Dec has the ED-rumour denial twice; Ceigall 21-Dec has the DGGI search twice; Veefin 18-Nov has the Singapore FinTech Festival launch three times. The pattern is the BSE copy and the NSE copy of one filing each getting its own update. The PLAYBOOK forbids rewriting or deleting an existing update, so nothing was removed; the fix belongs in the sweep procedure (dedupe a filing across exchanges before writing), which this routine is not permitted to edit. Flagged for the owner.",
+  "SECOND READER MISSES = 2 (Ratnaveer 22-Dec, Ceigall 21-Dec). Both are NSE copies of filings the per-company BSE read did have, and both were already on the cards, so no information was lost - but the per-company NSE read is still missing rows that the whole-market NSE feed carries, which is the feed gap the rule says to close in updates.py. Not fixable from this routine (scripts/ideas/*.py are off limits to it).",
+  "api.bseindia.com answers 403 to the routine's own curl probe but 200 to every Python caller. Measured this run: the prompt's curl line (honest UA, --compressed, Accept, Accept-Language, Referer) returned Akamai 'Access Denied' on three tries a minute apart, with and without 'Connection: keep-alive' and with --http1.1; the same URL through urllib with scripts/bse_headers.py returned 200 and 655 bytes of JSON, and so did the announcements endpoint. BSE IS REACHABLE from this sandbox and every builder that needs it ran. The step-0 probe, not BSE, is what fails.",
+  "nsearchives.nseindia.in (the .in host the NSE feeds write into updates_queue.json) is blocked at the proxy: connect_rejected 403, host not allowed. Substituting nsearchives.nseindia.com for the same path serves the identical PDF - measured on four documents today. Every NSE document read in this run used the .com host and the .com URL is what the cards cite.",
+  "www.nseindia.com answers 403 from NSE's own Akamai edge (AkamaiGHost, server-timing cdn-cache HIT), so updates.py cannot run here; the committed queue built by the Action at 19:52 IST was used, and its stamp is today.",
+  "cdn.syndication.twimg.com and forum.valuepickr.com are both blocked at the sandbox proxy (connect_rejected 403). X post text cannot be read by id from here and ValuePickr cannot be read at all. WebSearch works.",
+  "WPI is eight months stale (wpi.json.gz latest month 2026-04). eaindustry.nic.in is blocked from this sandbox and the Action's wpi step failed again today even though the host probed 200 - steps_failed: ['wpi'] for the third run running. Eleven of the strongest groups in signals.json are WPI-led and all of them had to be set aside.",
+  "india_spot: ibja ('parsed too few rows') and sugar/chinimandi ('parsed too few rows') failed from the Action today and kept their previous rows; westmetall.com, markets.businessinsider.com, tradestat.commerce.gov.in and eaindustry.nic.in were blocked, so spot.py and trade.py changed nothing. metalbook (57 rows), rubber (8), fuel (8), nmdc (2), minsteel (3), guidechem (81), cai (17), spices (10), moil (1) and te (83) all answered. india_history.json.gz was rebuilt: 285 series, 84,394 dated points.",
+  "From this sandbox every commodity host is blocked (westmetall, businessinsider, steel.gov.in, metalbook, ibjarates, rubberboard, chinimandi, ppac, caionline, indianspices, tradingeconomics, eaindustry, tradestat) and so is pib.gov.in. The routine's own builder runs therefore changed nothing and were discarded in favour of the Action's; india_spot's nmdc, minsteel and moil sources still worked here because they read BSE.",
+  "The scanner's ORDER category keeps catching regulatory orders filed under BSE's 'Award of Order / Receipt of Order' sub-category: Updater Services' GST demand today, SMC Global's SEBI adjudication order yesterday. Noted for the owner; scan.py is off limits to this routine."
+ ]
+}
