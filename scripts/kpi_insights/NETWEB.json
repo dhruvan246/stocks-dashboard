@@ -190,6 +190,13 @@
    "title": "Q3 FY25 Investor Presentation",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf": {
+   "kind": "ar",
+   "date": "2024-07-26",
+   "title": "Annual Report for the FY 2023-24",
+   "read": "2026-12-25",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -841,7 +848,48 @@
    },
    "latest": {
     "q:20231231": "2024-02-12",
-    "y:20240331": "2024-06-14"
+    "y:20240331": "2024-07-26"
+   }
+  },
+  {
+   "name": "Permanent Employee Headcount",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 264.0,
+    "20240331": 362.0,
+    "20250331": 441.0,
+    "20260331": 569.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "87148e7d-f96d-40e5-9d8a-06d0ec00daa3.pdf",
+     46,
+     "The number of permanent employees on the rolls of Company are 569 as on March 31",
+     "569"
+    ],
+    "y:20240331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     66,
+     "Total",
+     "362"
+    ],
+    "y:20250331": [
+     "58cacfc5-3941-4514-b407-8ffe6bdc5e45.pdf",
+     42,
+     "number of permanent employees",
+     "441"
+    ],
+    "y:20230331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     66,
+     "Total",
+     "264"
+    ]
+   },
+   "latest": {
+    "y:20240331": "2025-08-05"
    }
   },
   {
@@ -877,33 +925,26 @@
    }
   },
   {
-   "name": "Permanent Employee Headcount",
-   "unit": "count",
-   "kind": "level",
+   "name": "Gross wages paid to females as % of total wages",
+   "unit": "%",
+   "kind": "flow",
    "y": {
-    "20240331": 362.0,
-    "20250331": 441.0,
-    "20260331": 569.0
+    "20230331": 9.93,
+    "20240331": 10.62
    },
    "q": {},
    "src": {
-    "y:20260331": [
-     "87148e7d-f96d-40e5-9d8a-06d0ec00daa3.pdf",
-     46,
-     "The number of permanent employees on the rolls of Company are 569 as on March 31",
-     "569"
+    "y:20230331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     67,
+     "Gross wages paid to females as % of total wages",
+     "9.93"
     ],
     "y:20240331": [
-     "58cacfc5-3941-4514-b407-8ffe6bdc5e45.pdf",
-     42,
-     "number of permanent employees",
-     "362"
-    ],
-    "y:20250331": [
-     "58cacfc5-3941-4514-b407-8ffe6bdc5e45.pdf",
-     42,
-     "number of permanent employees",
-     "441"
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     67,
+     "Gross wages paid to females as % of total wages",
+     "10.62"
     ]
    }
   },
@@ -956,7 +997,31 @@
     ]
    },
    "latest": {
-    "y:20240331": "2024-06-14"
+    "y:20240331": "2024-07-26"
+   }
+  },
+  {
+   "name": "Number of days of accounts payables",
+   "unit": "days",
+   "kind": "level",
+   "y": {
+    "20230331": 111.0,
+    "20240331": 76.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     64,
+     "Number of days of accounts payables",
+     "111"
+    ],
+    "y:20240331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     64,
+     "Number of days of accounts payables",
+     "76"
+    ]
    }
   },
   {
@@ -980,6 +1045,54 @@
      13,
      "Organic Order Book (as on 30.09.25)",
      "4,939"
+    ]
+   }
+  },
+  {
+   "name": "Other than Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 6.0,
+    "20240331": 36.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     67,
+     "Other than Permanent",
+     "6"
+    ],
+    "y:20240331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     67,
+     "Other than Permanent",
+     "36"
+    ]
+   }
+  },
+  {
+   "name": "R&D Professionals",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20240331": 57.0,
+    "20260630": 125.0
+   },
+   "src": {
+    "q:20260630": [
+     "f61d7f70-daf7-4f03-a7e8-28a8eeb8996a.pdf",
+     23,
+     "R&D Professionals* (*As of 30th June 2026)",
+     "125"
+    ],
+    "q:20240331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     34,
+     "the team comprised 57 members",
+     "57"
     ]
    }
   },
@@ -1083,19 +1196,19 @@
    }
   },
   {
-   "name": "R&D Professionals",
+   "name": "Repeat Customers",
    "unit": "count",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20260630": 125.0
+   "kind": "flow",
+   "y": {
+    "20240331": 310.0
    },
+   "q": {},
    "src": {
-    "q:20260630": [
-     "f61d7f70-daf7-4f03-a7e8-28a8eeb8996a.pdf",
-     23,
-     "R&D Professionals* (*As of 30th June 2026)",
-     "125"
+    "y:20240331": [
+     "26d3168c-eeb7-42bd-8b52-4a1c249449a2.pdf",
+     6,
+     "310 Repeat Customers (FY2024)",
+     "310"
     ]
    }
   }
@@ -1367,5 +1480,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-25"
 }
