@@ -301,7 +301,22 @@ def build_peer_stats(data, meta, core, end):
             pt = pat_ttm(sym)
             if pt and pt > 0:
                 pe = mcap / pt
-        stats[sym] = (mcap, pe, r1y)
+        # worst peak-to-trough fall of the adjusted close over the same last year the 1Y return covers
+        mdd = None
+        if yago and len(c) > 1:
+            pk, worst, seen = 0.0, 0.0, 0
+            for k in range(bisect.bisect_right(d, yago), len(c)):
+                v = c[k]
+                if not v or v <= 0:
+                    continue
+                seen += 1
+                if v > pk:
+                    pk = v
+                elif pk > 0 and (pk - v) / pk * 100 > worst:
+                    worst = (pk - v) / pk * 100
+            if seen >= 30:              # same floor as the 52-week pass: under 30 bars a "year" says nothing
+                mdd = worst
+        stats[sym] = (mcap, pe, r1y, mdd)
         fine, wide = group_of(sym)
         if m.get("alive") and mcap:
             if fine:
@@ -327,7 +342,7 @@ def peers_for(sym, m, stats, groups, meta):
             continue
         nm = (meta.get(s, {}).get("name") or s)
         rows.append([s, _trim(nm, 28), (None if st[0] is None else int(round(st[0]))),
-                     rnd(st[1], 1), rnd(st[2], 1)])
+                     rnd(st[1], 1), rnd(st[2], 1), rnd(st[3], 1)])
     return {"g": label, "r": rows} if len(rows) > 1 else None
 
 
@@ -474,7 +489,7 @@ def main():
             payload[k] = v
         pr = peers_for(sym, meta.get(sym, {}), pstats, groups, meta)
         if pr:
-            payload["peers"] = pr      # {g: industry label, r: [[sym,name,mcap,pe,r1y], …] self first}
+            payload["peers"] = pr      # {g: industry label, r: [[sym,name,mcap,pe,r1y,maxfall1y], …] self first}
         blob = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
         with open(os.path.join(outdir, sl + ".json"), "w", encoding="utf-8") as fh:
             fh.write(blob)

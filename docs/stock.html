@@ -283,7 +283,7 @@
       <div class="sec" id="peersCard" data-sec="peers" data-lbl="Peers" style="display:none">
         <div class="sec-h"><b>Peer comparison</b><span id="peersInd"></span></div>
         <div class="sec-b"><div id="peers" class="sw-scrollx overflow-x-auto text-sm"></div></div>
-        <div class="snote">Same-industry companies, this stock first and the rest by market cap — <b>click any column heading to re-rank them</b> (P/E, size or 1-year return); this stock stays bold wherever it lands. P/E uses point-in-time owners-attributable TTM profit (last 4 contiguous quarters); 1Y is the price return. Tap a name to open it. The median above covers <b>only the companies listed here</b> — the industry's biggest — so it can differ from the whole industry's median (measured across the 86 industries with more members than this table shows: higher in 55%, identical in 41%, lower in 5%). The industry-wide figure, over every listed member, is on the <a href="./sectors.html">sector page</a>.</div>
+        <div class="snote">Same-industry companies, this stock first and the rest by market cap — <b>click any column heading to re-rank them</b> (P/E, size, 1-year return or the biggest fall from a peak in the last year); this stock stays bold wherever it lands. P/E uses point-in-time owners-attributable TTM profit (last 4 contiguous quarters); 1Y is the price return. Tap a name to open it. The median above covers <b>only the companies listed here</b> — the industry's biggest — so it can differ from the whole industry's median (measured across the 86 industries with more members than this table shows: higher in 55%, identical in 41%, lower in 5%). The industry-wide figure, over every listed member, is on the <a href="./sectors.html">sector page</a>.</div>
       </div>
 
       <!-- shareholding pattern -->
@@ -799,6 +799,7 @@ function render(){
     tline('SMA 200 distance', tech.dma200==null?'—':`<span class="${tech.dma200>=0?'pos':'neg'}">${pct(tech.dma200)}</span>`),
     tline('RS vs Nifty (6m)', tech.rsNifty==null?'—':`<span class="${tech.rsNifty>=0?'pos':'neg'}">${pct(tech.rsNifty)}</span>`),
     tline('Beta (6m)', num(tech.beta)),
+    tline('Correlation with Nifty (6m)', num(corrNifty(TKR,off))),
     tline('Max drawdown (6m)', tech.mdd6==null?'—':`<span class="neg">-${tech.mdd6.toFixed(2)}%</span>`),
     tline('MACD hist', num(tech.macd)),
     tline('Stochastic %K', num(tech.stoch)),
@@ -1809,7 +1810,21 @@ async function renderClass(){
  * Same rules as the sectors page's table: a fresh column starts descending (A-Z for the name), the
  * same column flips, and unknowns sink on BOTH directions — a company with no TTM profit on file
  * is not the cheapest one in the industry. */
-const PEER_COLS=[{k:'sym',lbl:'Company',left:1},{k:2,lbl:'MCap (₹ cr)'},{k:3,lbl:'P/E (TTM)'},{k:4,lbl:'1Y'}];
+/* Correlation of the stock's daily returns with Nifty 50's over the SAME window and the SAME return pairs as the
+ * engine's Beta (120 calendar days back from the last bar). Beta says how far the stock moves per 1% of Nifty;
+ * this says how tightly it follows it (1 = in step, 0 = unrelated, negative = opposite). Page-only: not an engine field. */
+function corrNifty(tkr, off){
+  const s=(typeof SERIES!=='undefined')&&SERIES[tkr]; if(!s||!s.d||!s.d.length) return null;
+  const lo=off-120; let i=idxLE(s.d,off); const ix=[]; for(let k=i;k>=0&&s.d[k]>=lo;k--) ix.push(k); ix.reverse();
+  const sr=[], nr=[];
+  for(let j=1;j<ix.length;j++){ const p0=s.p[ix[j-1]]/100, p1=s.p[ix[j]]/100, n0=nearestNifty(isoOff(s.d[ix[j-1]])), n1=nearestNifty(isoOff(s.d[ix[j]]));
+    if(p0>0&&n0&&n1){ sr.push(p1/p0-1); nr.push(n1/n0-1); } }
+  if(sr.length<=5) return null;
+  const mn=nr.reduce((a,b)=>a+b,0)/nr.length, ms=sr.reduce((a,b)=>a+b,0)/sr.length;
+  let cov=0, vn=0, vs=0; for(let j=0;j<sr.length;j++){ cov+=(sr[j]-ms)*(nr[j]-mn); vn+=(nr[j]-mn)**2; vs+=(sr[j]-ms)**2; }
+  return (vn>0&&vs>0)? cov/Math.sqrt(vn*vs) : null;
+}
+const PEER_COLS=[{k:'sym',lbl:'Company',left:1},{k:2,lbl:'MCap (₹ cr)'},{k:3,lbl:'P/E (TTM)'},{k:4,lbl:'1Y'},{k:5,lbl:'Max fall 1Y'}];
 function medianOf(a){ if(!a.length)return null; const v=a.slice().sort((x,y)=>x-y), h=v.length>>1;
   return v.length%2?v[h]:(v[h-1]+v[h])/2; }
 let PEER_SORT=null;                       // null = the builder's own order
@@ -1844,7 +1859,8 @@ function renderPeers(){
         `<td class="py-1.5 pr-2 whitespace-nowrap">${me?cell:`<a class="text-indigo-600 hover:underline" href="./stock.html?sym=${encodeURIComponent(r[0])}">${cell}</a>`}</td>`+
         `<td class="text-right px-2">${r[2]==null?'—':(+r[2]).toLocaleString('en-IN')}</td>`+
         `<td class="text-right px-2">${r[3]==null?'—':(+r[3]).toFixed(1)}</td>`+
-        `<td class="text-right px-2 ${r[4]==null?'':(r[4]>=0?'pos':'neg')}">${r[4]==null?'—':pct(+r[4])}</td></tr>`;
+        `<td class="text-right px-2 ${r[4]==null?'':(r[4]>=0?'pos':'neg')}">${r[4]==null?'—':pct(+r[4])}</td>`+
+        `<td class="text-right px-2 ${r[5]>0?'neg':''}">${r[5]==null?'—':(r[5]>0?'-':'')+(+r[5]).toFixed(1)+'%'}</td></tr>`;
     }).join('')+`</tbody></table>`;
   $('peers').querySelectorAll('.pkcol').forEach(th=>th.onclick=()=>{
     const nk=th.dataset.k==='sym'?'sym':+th.dataset.k;

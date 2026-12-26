@@ -32006,3 +32006,16 @@ Traps measured the same day: the MCP tool has **no row for 8-Nov-2026** (Sunday 
 Sunday) for indices or stocks — `ind_close_all_08112026.csv` and `sec_bhavdata_full_01022026/08112026.csv` have them and equal
 ours — so its moving averages start one session early; its 52-week high/low are intraday, ours are closes; 11 of our indices
 (4 Bharat Bond, 7 G-Sec) are not in the tool. Not verified: those 11. Working record: `~/stocks-cache/nse-checks-1226/`.
+
+### 214f. Stock page: Correlation with Nifty (6m) + Peers "Max fall 1Y"  (2026-12-26)
+
+Two of the feature ideas from the NSE free-tool research, both computed from OUR price store (nothing NSE-sourced is shown).
+- **Correlation with Nifty (6m)** under Beta in the Technicals card of `stock.html` / `stock-old.html`: page-only function
+  `corrNifty(tkr, off)` — the same 120-calendar-day window and the same return pairs as the engine's `beta`, so the two always
+  describe the same days. It is NOT an engine field (no ENGINE_VER change, nothing for stock-backtest.html to mirror).
+- **Max fall 1Y** in Peer comparison: `build_stock_slices.py` `build_peer_stats` adds the worst peak-to-trough fall of the
+  adjusted close over the same last year as the 1Y return (None under 30 bars); peer rows are now
+  `[sym, name, mcap, pe, r1y, maxfall1y]`. A slice cut before this change has 5 fields and the page prints "—".
+  The column appears on the live site at the next `refresh-backtest-data.yml` run (that job cuts `stk/`).
+Checked: RELIANCE 27.3% equals an independent recompute from the price store; sort both ways; 5-field slice; phone width
+(table scrolls inside its card, page does not); sw cache v353.
