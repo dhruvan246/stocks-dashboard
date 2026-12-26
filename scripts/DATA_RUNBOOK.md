@@ -32019,3 +32019,17 @@ Two of the feature ideas from the NSE free-tool research, both computed from OUR
   The column appears on the live site at the next `refresh-backtest-data.yml` run (that job cuts `stk/`).
 Checked: RELIANCE 27.3% equals an independent recompute from the price store; sort both ways; 5-field slice; phone width
 (table scrolls inside its card, page does not); sw cache v353.
+
+### 214g. Market Wrap page (market-wrap.html)  (2026-12-26)
+
+The "daily market wrap" idea from the NSE free-tool research, built ONLY from our own data (nothing NSE-MCP-sourced is shown).
+- **Builder:** `scripts/build_market_wrap.py` -> `docs/market_wrap.json`, the last 30 sessions, newest first. Stateless: every
+  run recomputes all 30 days from the price store (`SF_BIN`), `scripts/indices_history.json` (point-in-time Nifty 500),
+  `docs/idx_ohlc/` (index open/high/low/close), `docs/indices.json` (which indices are sectoral) and `docs/fii_dii.json`.
+  Same conventions as `build_market_breadth.py`; its adv / dec / 52w hi / lo / n52 / % above 200-DMA equal
+  `docs/market_breadth.json` on all 30 days (checked 2026-12-26). A second run on the same inputs writes the identical file.
+- **Job:** a non-fatal step in `refresh-market-mood.yml` (21:35 IST, after refresh-indices 21:05); the file rides the
+  ci_land snapshot + `git add` lists. A day with no index bar / no FII row carries nulls and the page prints "—".
+- **Page:** one design only (not in theme.js OLD_PAGES); Markets menu + page tabs; `?d=YYYY-MM-DD` opens a past day,
+  an unknown date opens the latest. sw cache v354.
+- **Known gap:** the 52-week lists are capped at 20 names (the count is always the full number).

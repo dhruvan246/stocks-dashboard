@@ -316,6 +316,7 @@
         ['./nse-bse-dashboard.html',  ic('candle'), 'Stocks'],
         ['./markets.html',            ic('gauge'), 'Markets'],
         ['./daily-moves.html',        ic('caldays'), 'Daily Moves'],
+        ['./market-wrap.html',        ic('file'), 'Market Wrap'],
         ['./chart.html',              ic('trend'), 'Charts'],
         ['./monthly-returns.html',    ic('calendar'), 'Monthly Returns'],
         ['./market-mood.html',        ic('thermo'), 'Market Mood'],
@@ -379,6 +380,7 @@
     { g: 'Market Analytics', tabs: [
       ['./markets.html',          ic('gauge'), 'Markets'],
       ['./daily-moves.html',      ic('caldays'), 'Daily Moves'],
+      ['./market-wrap.html',      ic('file'), 'Market Wrap'],
       ['./monthly-returns.html',  ic('calendar'), 'Monthly Returns'],
       ['./market-mood.html',      ic('thermo'), 'Market Mood']
     ] },
