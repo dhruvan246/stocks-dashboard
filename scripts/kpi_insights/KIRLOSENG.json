@@ -190,6 +190,34 @@
    "title": "Results press release",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "40c6fa0d-6c50-4d8a-83ac-7483ffae5b0e.pdf": {
+   "kind": "ar",
+   "date": "2023-07-19",
+   "title": "Annual Report 2022-23",
+   "read": "2026-12-26",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "73712533293.pdf": {
+   "kind": "ar",
+   "date": "2022-07-14",
+   "title": "Annual Report FY22",
+   "read": "2026-12-26",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "83d94f79-9437-4649-8bec-e725cbf63347.pdf": {
+   "kind": "ip",
+   "date": "2026-11-04",
+   "title": "Q2 FY27 Investor Presentation",
+   "read": "2026-12-26",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "b509f520-941b-464a-a817-a8c97911036c.pdf": {
+   "kind": "ar",
+   "date": "2022-07-14",
+   "title": "Annual Report 2021-22",
+   "read": "2026-12-26",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -209,7 +237,8 @@
     "20250930": 7558.0,
     "20251231": 7679.0,
     "20260331": 7947.0,
-    "20260630": 7651.0
+    "20260630": 7651.0,
+    "20260930": 7781.0
    },
    "src": {
     "q:20250630": [
@@ -277,7 +306,19 @@
      15,
      "AUM Trend",
      "5,210"
+    ],
+    "q:20260930": [
+     "83d94f79-9437-4649-8bec-e725cbf63347.pdf",
+     11,
+     "AUM* Trend",
+     "7,781"
     ]
+   },
+   "latest": {
+    "q:20250930": "2026-11-04",
+    "q:20251231": "2026-11-04",
+    "q:20260331": "2026-11-04",
+    "q:20260630": "2026-11-04"
    }
   },
   {
@@ -296,7 +337,8 @@
     "20250930": 5831.0,
     "20251231": 5643.0,
     "20260331": 5732.0,
-    "20260630": 5519.0
+    "20260630": 5519.0,
+    "20260930": 5754.0
    },
    "src": {
     "q:20250630": [
@@ -364,6 +406,12 @@
      15,
      "Loan Book Trend (corrected pairing - see note)",
      "4,803"
+    ],
+    "q:20260930": [
+     "83d94f79-9437-4649-8bec-e725cbf63347.pdf",
+     11,
+     "Loan Book1 Trend",
+     "5,754"
     ]
    },
    "restated": [
@@ -395,13 +443,21 @@
      "af31e624-3917-42ff-ac21-62fe395bfc18.pdf",
      196.0
     ]
-   ]
+   ],
+   "latest": {
+    "q:20250930": "2026-11-04",
+    "q:20251231": "2026-11-04",
+    "q:20260331": "2026-11-04",
+    "q:20260630": "2026-11-04"
+   }
   },
   {
    "name": "Total Permanent Employees",
    "unit": "count",
    "kind": "level",
    "y": {
+    "20210331": 2211.0,
+    "20220331": 2184.0,
     "20230331": 2197.0,
     "20240331": 2246.0,
     "20250331": 2344.0,
@@ -428,11 +484,27 @@
      "2246"
     ],
     "y:20230331": [
-     "246d6865-123f-4200-97c9-c969e9199b80.pdf",
-     132,
-     "Total Permanent Employees, FY2023 column (BRSR union membership table)",
+     "40c6fa0d-6c50-4d8a-83ac-7483ffae5b0e.pdf",
+     82,
+     "Total Permanent Employees",
      "2,197"
+    ],
+    "y:20220331": [
+     "73712533293.pdf",
+     71,
+     "Permanent Employees - Total employees / workers in respective category (A)",
+     "2,184"
+    ],
+    "y:20210331": [
+     "73712533293.pdf",
+     71,
+     "Permanent Employees - Total employees / workers in respective category (C)",
+     "2,211"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-12",
+    "y:20220331": "2023-07-19"
    }
   },
   {
@@ -440,6 +512,7 @@
    "unit": "count",
    "kind": "level",
    "y": {
+    "20220331": 116.0,
     "20230331": 128.0,
     "20240331": 126.0,
     "20250331": 125.0,
@@ -466,11 +539,20 @@
      "126"
     ],
     "y:20230331": [
-     "246d6865-123f-4200-97c9-c969e9199b80.pdf",
-     132,
-     "Total Permanent Workers, FY2023 column",
+     "40c6fa0d-6c50-4d8a-83ac-7483ffae5b0e.pdf",
+     82,
+     "Total Permanent Workers",
      "128"
+    ],
+    "y:20220331": [
+     "40c6fa0d-6c50-4d8a-83ac-7483ffae5b0e.pdf",
+     82,
+     "Total Permanent Workers",
+     "116"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-12"
    }
   },
   {
@@ -528,6 +610,23 @@
      10,
      "Fluid Dynamics launched 8 new products in Q4 FY26",
      "8"
+    ]
+   }
+  },
+  {
+   "name": "Market Share - Engines",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20220331": 52.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "b509f520-941b-464a-a817-a8c97911036c.pdf",
+     52,
+     "market share in the engines area",
+     "52"
     ]
    }
   }
@@ -907,5 +1006,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-26"
 }

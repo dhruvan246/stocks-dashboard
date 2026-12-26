@@ -309,6 +309,20 @@
    "title": "Investor Presentation Feb 2020",
    "read": "2026-10-31",
    "by": "claude-session"
+  },
+  "49fdb4c3-794a-4915-9e15-7fd0e6f5badc.pdf": {
+   "kind": "res",
+   "date": "2023-08-08",
+   "title": "Revised Limited Review Reports (Standalone & Consolidated) - June 30, 2023",
+   "read": "2026-12-26",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf": {
+   "kind": "ar",
+   "date": "2023-07-07",
+   "title": "75th Annual Report 2022-23",
+   "read": "2026-12-26",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -2866,51 +2880,6 @@
    }
   },
   {
-   "name": "Total Owned Tonnage (Shipping)",
-   "unit": "mm. dwt",
-   "kind": "flow",
-   "y": {},
-   "q": {
-    "20241231": 3.1,
-    "20250331": 3.04,
-    "20250630": 3.04,
-    "20251231": 3.22,
-    "20260630": 3.24
-   },
-   "src": {
-    "q:20250630": [
-     "8243e328-7ff5-459a-8e47-34de534a89ad.pdf",
-     24,
-     "Total Owned Tonnage (mm. dwt)",
-     "3.04"
-    ],
-    "q:20260630": [
-     "8243e328-7ff5-459a-8e47-34de534a89ad.pdf",
-     24,
-     "Total Owned Tonnage (mm. dwt)",
-     "3.24"
-    ],
-    "q:20250331": [
-     "56a661b5-7d2f-45e1-bcda-bbbfd7fb88ab.pdf",
-     26,
-     "Total Owned Tonnage (mm. dwt)",
-     "3.04"
-    ],
-    "q:20241231": [
-     "db0decf4-84f5-4fdc-bf72-d77e28b6bcd6.pdf",
-     26,
-     "Total Owned Tonnage (mm. dwt)",
-     "3.10"
-    ],
-    "q:20251231": [
-     "db0decf4-84f5-4fdc-bf72-d77e28b6bcd6.pdf",
-     26,
-     "Total Owned Tonnage (mm. dwt)",
-     "3.22"
-    ]
-   }
-  },
-  {
    "name": "Crude Carrier Fleet Count",
    "unit": "count",
    "kind": "level",
@@ -2919,6 +2888,7 @@
    },
    "q": {
     "20200331": 11,
+    "20230331": 7.0,
     "20240331": 6,
     "20260331": 5
    },
@@ -2946,6 +2916,12 @@
      123,
      "CRUDE OIL CARRIERS NO. OF SHIPS (Fleet as on March 31, 2020)",
      "11"
+    ],
+    "q:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "crude carriers",
+     "7"
     ]
    },
    "latest": {
@@ -3068,6 +3044,7 @@
    },
    "q": {
     "20200331": 13,
+    "20230331": 14.0,
     "20240331": 14,
     "20260331": 14
    },
@@ -3095,6 +3072,12 @@
      124,
      "DRY BULK CARRIERS NO. OF SHIPS (Fleet as on March 31, 2020)",
      "13"
+    ],
+    "q:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "dry bulk carriers",
+     "14"
     ]
    },
    "latest": {
@@ -3209,6 +3192,51 @@
    ]
   },
   {
+   "name": "Floating Staff Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 1812.0,
+    "20230331": 1897.0,
+    "20240331": 1830.0,
+    "20250331": 1862.0,
+    "20260331": 1872.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
+     75,
+     "Total employees (D + E) - Floating Staff",
+     "1872"
+    ],
+    "y:20250331": [
+     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
+     163,
+     "Total Employees (Floating Staff)",
+     "1862"
+    ],
+    "y:20240331": [
+     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
+     163,
+     "Total Employees (Floating Staff)",
+     "1830"
+    ],
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     105,
+     "TOTAL EMPLOYEES (FLOATING STAFF)",
+     "1897"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     105,
+     "TOTAL EMPLOYEES (FLOATING STAFF)",
+     "1812"
+    ]
+   }
+  },
+  {
    "name": "Gas Carrier Fleet Count",
    "unit": "count",
    "kind": "level",
@@ -3217,6 +3245,7 @@
    },
    "q": {
     "20200331": 5,
+    "20230331": 4.0,
     "20240331": 4,
     "20260331": 4
    },
@@ -3244,6 +3273,12 @@
      124,
      "GAS CARRIERS NO. OF SHIPS (Fleet as on March 31, 2020)",
      "5"
+    ],
+    "q:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "LPG carriers",
+     "4"
     ]
    },
    "latest": {
@@ -3358,84 +3393,6 @@
    ]
   },
   {
-   "name": "Offshore AHTSV Fleet Count",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20200331": 8.0
-   },
-   "q": {
-    "20191231": 8.0,
-    "20200630": 8.0,
-    "20201231": 8.0
-   },
-   "src": {
-    "q:20200630": [
-     "065fc23f-4000-46bb-a3ce-7ec64c460955.pdf",
-     33,
-     "Anchor Handling Tug cum Supply Vessels (AHTSV) Fleet Count (As on 30th June 2020",
-     "8"
-    ],
-    "q:20201231": [
-     "22ef3ebc-c92a-4d93-931e-21bf0939f2c5.pdf",
-     40,
-     "Anchor Handling Tug cum Supply Vessels (AHTSV) Fleet Count (As on 31st December ",
-     "8"
-    ],
-    "y:20200331": [
-     "c39a929c-df9d-44f8-92bb-bdf1f2aa7abf.pdf",
-     49,
-     "Anchor Handling Tug cum Supply Vessels (AHTSV) (As on 31st March 2020)",
-     "8"
-    ],
-    "q:20191231": [
-     "fae3f86f-79f7-49a4-ab76-bee25d283ba4.pdf",
-     36,
-     "Anchor Handling Tug cum Supply Vessels (AHTSV) (As on 31st December2019)",
-     "8"
-    ]
-   }
-  },
-  {
-   "name": "Offshore MPSSV Fleet Count",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20200331": 2.0
-   },
-   "q": {
-    "20191231": 2.0,
-    "20200630": 2.0,
-    "20201231": 2.0
-   },
-   "src": {
-    "q:20200630": [
-     "065fc23f-4000-46bb-a3ce-7ec64c460955.pdf",
-     33,
-     "Multipurpose Platform Supply and Support Vessels (MPSSV) Fleet Count (As on 30th",
-     "2"
-    ],
-    "q:20201231": [
-     "22ef3ebc-c92a-4d93-931e-21bf0939f2c5.pdf",
-     40,
-     "Multipurpose Platform Supply and Support Vessels (MPSSV) Fleet Count (As on 31st",
-     "2"
-    ],
-    "y:20200331": [
-     "c39a929c-df9d-44f8-92bb-bdf1f2aa7abf.pdf",
-     49,
-     "Multipurpose Platform Supply and Support Vessels (MPSSV) (As on 31st March 2020)",
-     "2"
-    ],
-    "q:20191231": [
-     "fae3f86f-79f7-49a4-ab76-bee25d283ba4.pdf",
-     36,
-     "Multipurpose Platform Supply and Support Vessels (MPSSV) (As on 31st December201",
-     "2"
-    ]
-   }
-  },
-  {
    "name": "Product Carrier Fleet Count",
    "unit": "count",
    "kind": "level",
@@ -3444,6 +3401,7 @@
    },
    "q": {
     "20200331": 17,
+    "20230331": 18.0,
     "20240331": 18,
     "20260331": 17
    },
@@ -3471,6 +3429,12 @@
      123,
      "PRODUCT CARRIERS NO. OF SHIPS (Fleet as on March 31, 2020)",
      "17"
+    ],
+    "q:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "product carriers",
+     "18"
     ]
    },
    "latest": {
@@ -3583,6 +3547,459 @@
      "2026-10-27"
     ]
    ]
+  },
+  {
+   "name": "Shore Staff Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 224.0,
+    "20230331": 230.0,
+    "20240331": 242.0,
+    "20250331": 240.0,
+    "20260331": 304.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
+     75,
+     "Total employees (D + E) - Shore Staff",
+     "304"
+    ],
+    "y:20250331": [
+     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
+     163,
+     "Total Permanent Employees (Shore Staff)",
+     "240"
+    ],
+    "y:20240331": [
+     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
+     163,
+     "Total Permanent Employees (Shore Staff)",
+     "242"
+    ],
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     105,
+     "TOTAL PERMANENT EMPLOYEES (SHORE STAFF)",
+     "230"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     105,
+     "TOTAL PERMANENT EMPLOYEES (SHORE STAFF)",
+     "224"
+    ]
+   }
+  },
+  {
+   "name": "Total Fleet Size (Shipping)",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20260331": 40.0
+   },
+   "q": {
+    "20200331": 46,
+    "20230331": 43.0,
+    "20240331": 42,
+    "20260331": 40
+   },
+   "src": {
+    "q:20260331": [
+     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
+     100,
+     "FLEET TOTAL No. of Ships (Fleet as on March 31, 2026)",
+     "40"
+    ],
+    "y:20260331": [
+     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
+     39,
+     "your Company's fleet stood at 40 vessels (as on March 31, 2026)",
+     "40"
+    ],
+    "q:20240331": [
+     "fc0cafe0-c0a9-46a3-8e38-95d32ceaad20.pdf",
+     98,
+     "FLEET TOTAL No. of Ships (Fleet as on March 31, 2024)",
+     "42"
+    ],
+    "q:20200331": [
+     "5006200320.pdf",
+     124,
+     "FLEET TOTAL NO. OF SHIPS (Fleet as on March 31, 2020)",
+     "46"
+    ],
+    "q:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Company’s fleet stood at",
+     "43"
+    ]
+   },
+   "latest": {
+    "q:20200331": "2020-06-08",
+    "q:20191231": "2020-02-17"
+   },
+   "fixed": [
+    [
+     "q:20240331",
+     43.0,
+     42,
+     "set_q",
+     "0b25831c p7 (IP dated 29-May-2024) prints an UNDATED fleet profile; c642a27a p20 prints 'Fleet (10 May'24)' with 44 ships. fc0cafe0 (FY24 Annual Report) p98 'Fl",
+     "2026-10-27"
+    ],
+    [
+     "q:20200930",
+     46.0,
+     null,
+     "drop_q",
+     "1c818813 p13 FLEET PROFILE (Q2FY21 press release dated 29-Oct-2020) is undated; Gas Carriers DWT 224,260 vs 224,113 in a9a8d0e3/065fc23f, and p14 says the VLGC ",
+     "2026-10-27"
+    ],
+    [
+     "q:20250331",
+     38.0,
+     null,
+     "drop_q",
+     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=38.0 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
+     "2026-10-27"
+    ],
+    [
+     "y:20250331",
+     41.0,
+     null,
+     "drop_y",
+     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=38.0 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
+     "2026-10-27"
+    ],
+    [
+     "q:20250630",
+     38.0,
+     null,
+     "drop_q",
+     "701aef93 p20 fleet table is dated 'Fleet (31-Jul-25)', after the 20250630 quarter end; stored q=38.0 from it. No filing read prints this as of the quarter end (",
+     "2026-10-27"
+    ],
+    [
+     "q:20250930",
+     41.0,
+     null,
+     "drop_q",
+     "a0e73b33 p20 fleet table is dated 'Fleet (7-Nov-25)', after the 20250930 quarter end; stored q=41.0 from it. No filing read prints this as of the quarter end (d",
+     "2026-10-27"
+    ],
+    [
+     "q:20251231",
+     40.0,
+     null,
+     "drop_q",
+     "0a80fe67 p6 fleet table is dated 'Fleet (30-Jan-2026)', after the 20251231 quarter end; stored q=40.0 from it. No filing read prints this as of the quarter end ",
+     "2026-10-27"
+    ],
+    [
+     "q:20260630",
+     40.0,
+     null,
+     "drop_q",
+     "8243e328 p22 fleet table is dated 'Fleet (3-Aug-26)', after the 20260630 quarter end; stored q=40.0 from it. No filing read prints this as of the quarter end (d",
+     "2026-10-27"
+    ],
+    [
+     "q:20260331",
+     39.0,
+     40,
+     "set_q",
+     "56a661b5 p24 table dated 'Fleet (14-May-2026)' (after quarter end). 596cc389 (FY26 Annual Report) p100 'FLEET AS ON MARCH 31, 2026' / p102 'SUBSIDIARIES FLEET A",
+     "2026-10-27"
+    ],
+    [
+     "q:20200331",
+     46.0,
+     46,
+     "set_q",
+     "a9a8d0e3 p5 FLEET PROFILE (revised press release 30-May-2020) carries no date (p6 'Sale & Purchase activities subsequent to Q4 FY20 NIL'). 5006200320.pdf (FY20 ",
+     "2026-10-27"
+    ],
+    [
+     "q:20191231",
+     46.0,
+     null,
+     "drop_q",
+     "05f22cd4 p5 shipping FLEET PROFILE carries no date (press release 12-Feb-2020; p6 'Sale & Purchase activities subsequent to Q3 FY20 NIL' - not a dated print). f",
+     "2026-10-27"
+    ],
+    [
+     "q:20200630",
+     46.0,
+     null,
+     "drop_q",
+     "065fc23f p12 shipping FLEET PROFILE carries no date (Q1FY21 deck 31-Jul-2020; only its offshore p33 is dated 'As on 30th June 2020'). FY21 AR is Mar-21; no ship",
+     "2026-10-27"
+    ],
+    [
+     "q:20201231",
+     45.0,
+     null,
+     "drop_q",
+     "22ef3ebc p13 shipping FLEET PROFILE carries no date (Q3FY21 deck 29-Jan-2021; only its offshore p40 is dated 'As on 31st December 2020'; p14 lists sales/purchas",
+     "2026-10-27"
+    ]
+   ]
+  },
+  {
+   "name": "Total Owned Tonnage (Shipping)",
+   "unit": "mm. dwt",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20241231": 3.1,
+    "20250331": 3.04,
+    "20250630": 3.04,
+    "20251231": 3.22,
+    "20260630": 3.24
+   },
+   "src": {
+    "q:20250630": [
+     "8243e328-7ff5-459a-8e47-34de534a89ad.pdf",
+     24,
+     "Total Owned Tonnage (mm. dwt)",
+     "3.04"
+    ],
+    "q:20260630": [
+     "8243e328-7ff5-459a-8e47-34de534a89ad.pdf",
+     24,
+     "Total Owned Tonnage (mm. dwt)",
+     "3.24"
+    ],
+    "q:20250331": [
+     "56a661b5-7d2f-45e1-bcda-bbbfd7fb88ab.pdf",
+     26,
+     "Total Owned Tonnage (mm. dwt)",
+     "3.04"
+    ],
+    "q:20241231": [
+     "db0decf4-84f5-4fdc-bf72-d77e28b6bcd6.pdf",
+     26,
+     "Total Owned Tonnage (mm. dwt)",
+     "3.10"
+    ],
+    "q:20251231": [
+     "db0decf4-84f5-4fdc-bf72-d77e28b6bcd6.pdf",
+     26,
+     "Total Owned Tonnage (mm. dwt)",
+     "3.22"
+    ]
+   }
+  },
+  {
+   "name": "Average Fleet Age (Shipping)",
+   "unit": "Yrs",
+   "kind": "level",
+   "y": {
+    "20260331": 14.59
+   },
+   "q": {
+    "20200331": 12.04,
+    "20230331": 13.34,
+    "20260331": 14.59
+   },
+   "src": {
+    "q:20260331": [
+     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
+     100,
+     "FLEET TOTAL Average Age (years) (Fleet as on March 31, 2026)",
+     "14.59"
+    ],
+    "y:20260331": [
+     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
+     39,
+     "with an average age of 14.59 years (as on March 31, 2026)",
+     "14.59"
+    ],
+    "q:20200331": [
+     "5006200320.pdf",
+     124,
+     "FLEET TOTAL AVERAGE AGE (YRS) (Fleet as on March 31, 2020)",
+     "12.04"
+    ],
+    "q:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "average age of",
+     "13.34"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20250331",
+     14.7,
+     null,
+     "drop_q",
+     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=14.7 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
+     "2026-10-27"
+    ],
+    [
+     "y:20250331",
+     15.19,
+     null,
+     "drop_y",
+     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=14.7 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
+     "2026-10-27"
+    ],
+    [
+     "q:20250630",
+     15.03,
+     null,
+     "drop_q",
+     "701aef93 p20 fleet table is dated 'Fleet (31-Jul-25)', after the 20250630 quarter end; stored q=15.03 from it. No filing read prints this as of the quarter end ",
+     "2026-10-27"
+    ],
+    [
+     "q:20250930",
+     15.19,
+     null,
+     "drop_q",
+     "a0e73b33 p20 fleet table is dated 'Fleet (7-Nov-25)', after the 20250930 quarter end; stored q=15.19 from it. No filing read prints this as of the quarter end (",
+     "2026-10-27"
+    ],
+    [
+     "q:20251231",
+     14.68,
+     null,
+     "drop_q",
+     "0a80fe67 p6 fleet table is dated 'Fleet (30-Jan-2026)', after the 20251231 quarter end; stored q=14.68 from it. No filing read prints this as of the quarter end",
+     "2026-10-27"
+    ],
+    [
+     "q:20260630",
+     14.34,
+     null,
+     "drop_q",
+     "8243e328 p22 fleet table is dated 'Fleet (3-Aug-26)', after the 20260630 quarter end; stored q=14.34 from it. No filing read prints this as of the quarter end (",
+     "2026-10-27"
+    ],
+    [
+     "q:20260331",
+     14.32,
+     14.59,
+     "set_q",
+     "56a661b5 p24 table dated 'Fleet (14-May-2026)' (after quarter end). 596cc389 (FY26 Annual Report) p100 'FLEET AS ON MARCH 31, 2026' / p102 'SUBSIDIARIES FLEET A",
+     "2026-10-27"
+    ],
+    [
+     "q:20200331",
+     12.2,
+     12.04,
+     "set_q",
+     "a9a8d0e3 p5 FLEET PROFILE (revised press release 30-May-2020) carries no date (p6 'Sale & Purchase activities subsequent to Q4 FY20 NIL'). 5006200320.pdf (FY20 ",
+     "2026-10-27"
+    ],
+    [
+     "q:20191231",
+     11.91,
+     null,
+     "drop_q",
+     "05f22cd4 p5 shipping FLEET PROFILE carries no date (press release 12-Feb-2020; p6 'Sale & Purchase activities subsequent to Q3 FY20 NIL' - not a dated print). f",
+     "2026-10-27"
+    ],
+    [
+     "q:20200630",
+     12.37,
+     null,
+     "drop_q",
+     "065fc23f p12 shipping FLEET PROFILE carries no date (Q1FY21 deck 31-Jul-2020; only its offshore p33 is dated 'As on 30th June 2020'). FY21 AR is Mar-21; no ship",
+     "2026-10-27"
+    ],
+    [
+     "q:20201231",
+     12.01,
+     null,
+     "drop_q",
+     "22ef3ebc p13 shipping FLEET PROFILE carries no date (Q3FY21 deck 29-Jan-2021; only its offshore p40 is dated 'As on 31st December 2020'; p14 lists sales/purchas",
+     "2026-10-27"
+    ]
+   ]
+  },
+  {
+   "name": "Offshore AHTSV Fleet Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20200331": 8.0
+   },
+   "q": {
+    "20191231": 8.0,
+    "20200630": 8.0,
+    "20201231": 8.0
+   },
+   "src": {
+    "q:20200630": [
+     "065fc23f-4000-46bb-a3ce-7ec64c460955.pdf",
+     33,
+     "Anchor Handling Tug cum Supply Vessels (AHTSV) Fleet Count (As on 30th June 2020",
+     "8"
+    ],
+    "q:20201231": [
+     "22ef3ebc-c92a-4d93-931e-21bf0939f2c5.pdf",
+     40,
+     "Anchor Handling Tug cum Supply Vessels (AHTSV) Fleet Count (As on 31st December ",
+     "8"
+    ],
+    "y:20200331": [
+     "c39a929c-df9d-44f8-92bb-bdf1f2aa7abf.pdf",
+     49,
+     "Anchor Handling Tug cum Supply Vessels (AHTSV) (As on 31st March 2020)",
+     "8"
+    ],
+    "q:20191231": [
+     "fae3f86f-79f7-49a4-ab76-bee25d283ba4.pdf",
+     36,
+     "Anchor Handling Tug cum Supply Vessels (AHTSV) (As on 31st December2019)",
+     "8"
+    ]
+   }
+  },
+  {
+   "name": "Offshore MPSSV Fleet Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20200331": 2.0
+   },
+   "q": {
+    "20191231": 2.0,
+    "20200630": 2.0,
+    "20201231": 2.0
+   },
+   "src": {
+    "q:20200630": [
+     "065fc23f-4000-46bb-a3ce-7ec64c460955.pdf",
+     33,
+     "Multipurpose Platform Supply and Support Vessels (MPSSV) Fleet Count (As on 30th",
+     "2"
+    ],
+    "q:20201231": [
+     "22ef3ebc-c92a-4d93-931e-21bf0939f2c5.pdf",
+     40,
+     "Multipurpose Platform Supply and Support Vessels (MPSSV) Fleet Count (As on 31st",
+     "2"
+    ],
+    "y:20200331": [
+     "c39a929c-df9d-44f8-92bb-bdf1f2aa7abf.pdf",
+     49,
+     "Multipurpose Platform Supply and Support Vessels (MPSSV) (As on 31st March 2020)",
+     "2"
+    ],
+    "q:20191231": [
+     "fae3f86f-79f7-49a4-ab76-bee25d283ba4.pdf",
+     36,
+     "Multipurpose Platform Supply and Support Vessels (MPSSV) (As on 31st December201",
+     "2"
+    ]
+   }
   },
   {
    "name": "Revenue Days - Inchartered Tonnage (Shipping)",
@@ -3855,335 +4272,33 @@
    }
   },
   {
-   "name": "Total Fleet Size (Shipping)",
-   "unit": "count",
+   "name": "Lost Time Injury Frequency Rate (LTIFR)",
+   "unit": "per million-person hours",
    "kind": "level",
    "y": {
-    "20260331": 40.0
-   },
-   "q": {
-    "20200331": 46,
-    "20240331": 42,
-    "20260331": 40
-   },
-   "src": {
-    "q:20260331": [
-     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
-     100,
-     "FLEET TOTAL No. of Ships (Fleet as on March 31, 2026)",
-     "40"
-    ],
-    "y:20260331": [
-     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
-     39,
-     "your Company's fleet stood at 40 vessels (as on March 31, 2026)",
-     "40"
-    ],
-    "q:20240331": [
-     "fc0cafe0-c0a9-46a3-8e38-95d32ceaad20.pdf",
-     98,
-     "FLEET TOTAL No. of Ships (Fleet as on March 31, 2024)",
-     "42"
-    ],
-    "q:20200331": [
-     "5006200320.pdf",
-     124,
-     "FLEET TOTAL NO. OF SHIPS (Fleet as on March 31, 2020)",
-     "46"
-    ]
-   },
-   "latest": {
-    "q:20200331": "2020-06-08",
-    "q:20191231": "2020-02-17"
-   },
-   "fixed": [
-    [
-     "q:20240331",
-     43.0,
-     42,
-     "set_q",
-     "0b25831c p7 (IP dated 29-May-2024) prints an UNDATED fleet profile; c642a27a p20 prints 'Fleet (10 May'24)' with 44 ships. fc0cafe0 (FY24 Annual Report) p98 'Fl",
-     "2026-10-27"
-    ],
-    [
-     "q:20200930",
-     46.0,
-     null,
-     "drop_q",
-     "1c818813 p13 FLEET PROFILE (Q2FY21 press release dated 29-Oct-2020) is undated; Gas Carriers DWT 224,260 vs 224,113 in a9a8d0e3/065fc23f, and p14 says the VLGC ",
-     "2026-10-27"
-    ],
-    [
-     "q:20250331",
-     38.0,
-     null,
-     "drop_q",
-     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=38.0 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
-     "2026-10-27"
-    ],
-    [
-     "y:20250331",
-     41.0,
-     null,
-     "drop_y",
-     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=38.0 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
-     "2026-10-27"
-    ],
-    [
-     "q:20250630",
-     38.0,
-     null,
-     "drop_q",
-     "701aef93 p20 fleet table is dated 'Fleet (31-Jul-25)', after the 20250630 quarter end; stored q=38.0 from it. No filing read prints this as of the quarter end (",
-     "2026-10-27"
-    ],
-    [
-     "q:20250930",
-     41.0,
-     null,
-     "drop_q",
-     "a0e73b33 p20 fleet table is dated 'Fleet (7-Nov-25)', after the 20250930 quarter end; stored q=41.0 from it. No filing read prints this as of the quarter end (d",
-     "2026-10-27"
-    ],
-    [
-     "q:20251231",
-     40.0,
-     null,
-     "drop_q",
-     "0a80fe67 p6 fleet table is dated 'Fleet (30-Jan-2026)', after the 20251231 quarter end; stored q=40.0 from it. No filing read prints this as of the quarter end ",
-     "2026-10-27"
-    ],
-    [
-     "q:20260630",
-     40.0,
-     null,
-     "drop_q",
-     "8243e328 p22 fleet table is dated 'Fleet (3-Aug-26)', after the 20260630 quarter end; stored q=40.0 from it. No filing read prints this as of the quarter end (d",
-     "2026-10-27"
-    ],
-    [
-     "q:20260331",
-     39.0,
-     40,
-     "set_q",
-     "56a661b5 p24 table dated 'Fleet (14-May-2026)' (after quarter end). 596cc389 (FY26 Annual Report) p100 'FLEET AS ON MARCH 31, 2026' / p102 'SUBSIDIARIES FLEET A",
-     "2026-10-27"
-    ],
-    [
-     "q:20200331",
-     46.0,
-     46,
-     "set_q",
-     "a9a8d0e3 p5 FLEET PROFILE (revised press release 30-May-2020) carries no date (p6 'Sale & Purchase activities subsequent to Q4 FY20 NIL'). 5006200320.pdf (FY20 ",
-     "2026-10-27"
-    ],
-    [
-     "q:20191231",
-     46.0,
-     null,
-     "drop_q",
-     "05f22cd4 p5 shipping FLEET PROFILE carries no date (press release 12-Feb-2020; p6 'Sale & Purchase activities subsequent to Q3 FY20 NIL' - not a dated print). f",
-     "2026-10-27"
-    ],
-    [
-     "q:20200630",
-     46.0,
-     null,
-     "drop_q",
-     "065fc23f p12 shipping FLEET PROFILE carries no date (Q1FY21 deck 31-Jul-2020; only its offshore p33 is dated 'As on 30th June 2020'). FY21 AR is Mar-21; no ship",
-     "2026-10-27"
-    ],
-    [
-     "q:20201231",
-     45.0,
-     null,
-     "drop_q",
-     "22ef3ebc p13 shipping FLEET PROFILE carries no date (Q3FY21 deck 29-Jan-2021; only its offshore p40 is dated 'As on 31st December 2020'; p14 lists sales/purchas",
-     "2026-10-27"
-    ]
-   ]
-  },
-  {
-   "name": "Average Fleet Age (Shipping)",
-   "unit": "Yrs",
-   "kind": "level",
-   "y": {
-    "20260331": 14.59
-   },
-   "q": {
-    "20200331": 12.04,
-    "20260331": 14.59
-   },
-   "src": {
-    "q:20260331": [
-     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
-     100,
-     "FLEET TOTAL Average Age (years) (Fleet as on March 31, 2026)",
-     "14.59"
-    ],
-    "y:20260331": [
-     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
-     39,
-     "with an average age of 14.59 years (as on March 31, 2026)",
-     "14.59"
-    ],
-    "q:20200331": [
-     "5006200320.pdf",
-     124,
-     "FLEET TOTAL AVERAGE AGE (YRS) (Fleet as on March 31, 2020)",
-     "12.04"
-    ]
-   },
-   "fixed": [
-    [
-     "q:20250331",
-     14.7,
-     null,
-     "drop_q",
-     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=14.7 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
-     "2026-10-27"
-    ],
-    [
-     "y:20250331",
-     15.19,
-     null,
-     "drop_y",
-     "8e51c7ec p20 fleet table is dated 'Fleet (9-May-25)', after the 20250331 quarter end; stored q=14.7 from it. FY25 AR a145f970 'Fleet size ... As on March 31, 20",
-     "2026-10-27"
-    ],
-    [
-     "q:20250630",
-     15.03,
-     null,
-     "drop_q",
-     "701aef93 p20 fleet table is dated 'Fleet (31-Jul-25)', after the 20250630 quarter end; stored q=15.03 from it. No filing read prints this as of the quarter end ",
-     "2026-10-27"
-    ],
-    [
-     "q:20250930",
-     15.19,
-     null,
-     "drop_q",
-     "a0e73b33 p20 fleet table is dated 'Fleet (7-Nov-25)', after the 20250930 quarter end; stored q=15.19 from it. No filing read prints this as of the quarter end (",
-     "2026-10-27"
-    ],
-    [
-     "q:20251231",
-     14.68,
-     null,
-     "drop_q",
-     "0a80fe67 p6 fleet table is dated 'Fleet (30-Jan-2026)', after the 20251231 quarter end; stored q=14.68 from it. No filing read prints this as of the quarter end",
-     "2026-10-27"
-    ],
-    [
-     "q:20260630",
-     14.34,
-     null,
-     "drop_q",
-     "8243e328 p22 fleet table is dated 'Fleet (3-Aug-26)', after the 20260630 quarter end; stored q=14.34 from it. No filing read prints this as of the quarter end (",
-     "2026-10-27"
-    ],
-    [
-     "q:20260331",
-     14.32,
-     14.59,
-     "set_q",
-     "56a661b5 p24 table dated 'Fleet (14-May-2026)' (after quarter end). 596cc389 (FY26 Annual Report) p100 'FLEET AS ON MARCH 31, 2026' / p102 'SUBSIDIARIES FLEET A",
-     "2026-10-27"
-    ],
-    [
-     "q:20200331",
-     12.2,
-     12.04,
-     "set_q",
-     "a9a8d0e3 p5 FLEET PROFILE (revised press release 30-May-2020) carries no date (p6 'Sale & Purchase activities subsequent to Q4 FY20 NIL'). 5006200320.pdf (FY20 ",
-     "2026-10-27"
-    ],
-    [
-     "q:20191231",
-     11.91,
-     null,
-     "drop_q",
-     "05f22cd4 p5 shipping FLEET PROFILE carries no date (press release 12-Feb-2020; p6 'Sale & Purchase activities subsequent to Q3 FY20 NIL' - not a dated print). f",
-     "2026-10-27"
-    ],
-    [
-     "q:20200630",
-     12.37,
-     null,
-     "drop_q",
-     "065fc23f p12 shipping FLEET PROFILE carries no date (Q1FY21 deck 31-Jul-2020; only its offshore p33 is dated 'As on 30th June 2020'). FY21 AR is Mar-21; no ship",
-     "2026-10-27"
-    ],
-    [
-     "q:20201231",
-     12.01,
-     null,
-     "drop_q",
-     "22ef3ebc p13 shipping FLEET PROFILE carries no date (Q3FY21 deck 29-Jan-2021; only its offshore p40 is dated 'As on 31st December 2020'; p14 lists sales/purchas",
-     "2026-10-27"
-    ]
-   ]
-  },
-  {
-   "name": "Floating Staff Employees",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20240331": 1830.0,
-    "20250331": 1862.0,
-    "20260331": 1872.0
+    "20220331": 0.66,
+    "20230331": 0.38,
+    "20250331": 0.2
    },
    "q": {},
    "src": {
-    "y:20260331": [
-     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
-     75,
-     "Total employees (D + E) - Floating Staff",
-     "1872"
-    ],
     "y:20250331": [
      "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
-     163,
-     "Total Employees (Floating Staff)",
-     "1862"
+     189,
+     "Lost Time Injury Frequency Rate (LTIFR)",
+     "0.2"
     ],
-    "y:20240331": [
-     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
-     163,
-     "Total Employees (Floating Staff)",
-     "1830"
-    ]
-   }
-  },
-  {
-   "name": "Shore Staff Employees",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20240331": 242.0,
-    "20250331": 240.0,
-    "20260331": 304.0
-   },
-   "q": {},
-   "src": {
-    "y:20260331": [
-     "596cc389-0bd6-4dc7-8f37-a540b06aa948.pdf",
-     75,
-     "Total employees (D + E) - Shore Staff",
-     "304"
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     106,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked)",
+     "0.38"
     ],
-    "y:20250331": [
-     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
-     163,
-     "Total Permanent Employees (Shore Staff)",
-     "240"
-    ],
-    "y:20240331": [
-     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
-     163,
-     "Total Permanent Employees (Shore Staff)",
-     "242"
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     106,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked)",
+     "0.66"
     ]
    }
   },
@@ -4369,6 +4484,246 @@
    }
   },
   {
+   "name": "Avg TCY - Dry Bulk (Capesize)",
+   "unit": "USD/day",
+   "kind": "flow",
+   "y": {
+    "20220331": 32642.0,
+    "20230331": 14760.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Capesize",
+     "14,760"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Capesize",
+     "32,642"
+    ]
+   }
+  },
+  {
+   "name": "Avg TCY - Dry Bulk (Kamsarmax)",
+   "unit": "USD/day",
+   "kind": "flow",
+   "y": {
+    "20220331": 27914.0,
+    "20230331": 17735.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Kamsarmax",
+     "17,735"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Kamsarmax",
+     "27,914"
+    ]
+   }
+  },
+  {
+   "name": "Avg TCY - Dry Bulk (Supramax)",
+   "unit": "USD/day",
+   "kind": "flow",
+   "y": {
+    "20220331": 28730.0,
+    "20230331": 18339.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Supramax",
+     "18,339"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Supramax",
+     "28,730"
+    ]
+   }
+  },
+  {
+   "name": "Avg TCY - LPG Carriers (VLGC)",
+   "unit": "USD/day",
+   "kind": "flow",
+   "y": {
+    "20220331": 32125.0,
+    "20230331": 63072.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     68,
+     "VLGC Earnings",
+     "63,072"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     68,
+     "VLGC Earnings",
+     "32,125"
+    ]
+   }
+  },
+  {
+   "name": "Avg TCY - Product Carriers (LR1)",
+   "unit": "USD/day",
+   "kind": "flow",
+   "y": {
+    "20220331": 7489.0,
+    "20230331": 39092.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     68,
+     "LR1 MEG-Asia Earnings*",
+     "39,092"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     68,
+     "LR1 MEG-Asia Earnings*",
+     "7,489"
+    ]
+   }
+  },
+  {
+   "name": "Avg TCY - Product Carriers (MR)",
+   "unit": "USD/day",
+   "kind": "flow",
+   "y": {
+    "20220331": 7597.0,
+    "20230331": 36418.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     68,
+     "MR - Avg. Earnings",
+     "36,418"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     68,
+     "MR - Avg. Earnings",
+     "7,597"
+    ]
+   }
+  },
+  {
+   "name": "Cash Debt Service Coverage Ratio",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {
+    "20220331": 5.95,
+    "20230331": 12.82
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Cash Debt Service Coverage Ratio",
+     "12.82"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Cash Debt Service Coverage Ratio",
+     "5.95"
+    ]
+   }
+  },
+  {
+   "name": "Gross Debt:equity Ratio",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {
+    "20220331": 0.52,
+    "20230331": 0.3
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Gross Debt:equity Ratio",
+     "0.30"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Gross Debt:equity Ratio",
+     "0.52"
+    ]
+   }
+  },
+  {
+   "name": "Net Debt:PBIDT",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {
+    "20220331": 0.24,
+    "20230331": -0.54
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Net Debt:PBIDT",
+     "-0.54"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Net Debt:PBIDT",
+     "0.24"
+    ]
+   }
+  },
+  {
+   "name": "Net Debt:equity Ratio",
+   "unit": "ratio",
+   "kind": "level",
+   "y": {
+    "20220331": 0.06,
+    "20230331": -0.2
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Net Debt:equity Ratio",
+     "-0.20"
+    ],
+    "y:20220331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     69,
+     "Net Debt:equity Ratio",
+     "0.06"
+    ]
+   }
+  },
+  {
    "name": "Offshore PSV Fleet Count",
    "unit": "count",
    "kind": "level",
@@ -4504,19 +4859,19 @@
    }
   },
   {
-   "name": "Lost Time Injury Frequency Rate (LTIFR)",
-   "unit": "per million-person hours",
+   "name": "Employee Retention",
+   "unit": "%",
    "kind": "level",
    "y": {
-    "20250331": 0.2
+    "20230331": 95.0
    },
    "q": {},
    "src": {
-    "y:20250331": [
-     "a145f970-be38-4f6c-88fc-ac75938e5e34.pdf",
-     189,
-     "Lost Time Injury Frequency Rate (LTIFR)",
-     "0.2"
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     71,
+     "Employee retention stood healthy at (doc period)",
+     "95"
     ]
    }
   },
@@ -4569,6 +4924,23 @@
      39,
      "aggregating 3.20 Mn dwt",
      "3.20"
+    ]
+   }
+  },
+  {
+   "name": "Total recordable work-related injuries",
+   "unit": "ratio",
+   "kind": "flow",
+   "y": {
+    "20230331": 2.21
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "81d9e7ac-4252-4ecf-846f-81724b6bddc0.pdf",
+     106,
+     "Total recordable work-related injuries",
+     "2.21"
     ]
    }
   }
@@ -5228,5 +5600,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-26"
 }
