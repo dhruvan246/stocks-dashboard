@@ -275,7 +275,40 @@ def _member_data():
     return counts, members
 
 
+# Official end-of-day series that outrank the live-watch snapshot in the rolling history. The snapshot is whatever
+# LiveIndicesWatch showed when the job ran; for Nifty SME Emerge it was up to 0.45 points off NSE's own daily file
+# ind_close_all on 31 sessions (11-Sep..19-Nov-2026, read file by file 2026-12-26, runbook 214e).
+OFFICIAL_EOD = {"NIFTY SME EMERGE": os.path.join(ROOT, "docs", "nifty_sme_emerge.json")}
+
+
+def true_up(hist):
+    """Replace a stored daily close with the official end-of-day close wherever the two differ. Only dates the
+    history already holds for that index are touched; a missing or unreadable official file changes nothing.
+    -> [(index, date, was, now)]"""
+    fixed = []
+    for name, path in OFFICIAL_EOD.items():
+        try:
+            px = json.load(open(path, encoding="utf-8")).get("px") or {}
+        except Exception:
+            continue
+        for d, row in hist.get("daily", {}).items():
+            v, o = row.get(name), px.get(d)
+            if v is None or not isinstance(o, (int, float)) or o <= 0:
+                continue
+            if abs(v - o) > 0.005:
+                row[name] = round(o, 2)
+                fixed.append((name, d, v, round(o, 2)))
+    return fixed
+
+
 def main():
+    if "--true-up-only" in sys.argv:          # no fetch: heal the stored history from the official files and stop
+        hist = json.load(open(HIST, encoding="utf-8"))
+        fixed = true_up(hist)
+        if fixed:
+            json.dump(hist, open(HIST, "w", encoding="utf-8"), separators=(",", ":"))
+        print("true-up: %d close(s) replaced by the official end-of-day figure" % len(fixed))
+        return 0
     try:
         rows = _fetch_live()
     except Exception as e:  # fail-soft: keep yesterday's files
@@ -326,6 +359,11 @@ def main():
             for k in ("pe", "pb", "dy"):
                 if v.get(k) is not None and v[k] > 0:
                     hist[k].setdefault(name, {})[asof] = v[k]
+
+    tu = true_up(hist)
+    if tu:
+        print("true-up: %d close(s) replaced by the official end-of-day figure (%s)"
+              % (len(tu), ", ".join(sorted({t[0] for t in tu}))))
 
     # trim rolling windows (oldest first)
     for d in sorted(hist["daily"])[:-DAILY_KEEP]:

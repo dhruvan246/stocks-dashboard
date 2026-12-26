@@ -31987,3 +31987,22 @@ Rules that came out of it:
    period dated to the quarter). Test each version against its own EPS x shares and year-to-date minus earlier quarters.
 3. A quarter whose only XBRL context spans more than ~100 days is a cumulative figure, not the quarter.
 Working record: `~/stocks-cache/xcheck-fund-1224/` (STATUS.md, verdicts.csv).
+
+### 214e. Index closes in `indices_hist.json` are a live-watch SNAPSHOT — trued up from the official file  (2026-12-26)
+
+Found by reading `docs/indices_hist.json` against NSE's free MCP tool (`get_index_history`, private checking only) and then
+against NSE's own daily file for every differing cell. 120 of our 131 indices compared over 110 sessions (20-Jul..24-Dec-2026):
+close 12,983 agree, P/E 6,804, P/B 6,912, dividend yield 6,912 agree. **31 cells were OUR ERROR**: the Nifty SME Emerge close
+on 31 sessions (11-Sep..19-Nov-2026) was up to 0.45 points (0.003%) off `ind_close_all_DDMMYYYY.csv` (11-Sep: file 15,142.75,
+stored 15,142.30). Cause: `fetch_index_table.py` stores whatever LiveIndicesWatch shows when the job runs and never revisits a
+past date. `docs/nifty_sme_emerge.json` (built from the daily file) already held the right figure on all 31.
+
+Fix: `fetch_index_table.py` `true_up(hist)` replaces a stored daily close with the official end-of-day close wherever they
+differ (`OFFICIAL_EOD` = index name -> file with a `px` {date: close} series; today only Nifty SME Emerge). It runs inside every
+refresh, and `--true-up-only` applies it with no fetch. Only dates already held are touched; a missing file changes nothing.
+Checked: exactly 31 cells changed, all 31 now equal the NSE file, a second run changes 0.
+
+Traps measured the same day: the MCP tool has **no row for 8-Nov-2026** (Sunday Muhurat session) or **1-Feb-2026** (Budget
+Sunday) for indices or stocks — `ind_close_all_08112026.csv` and `sec_bhavdata_full_01022026/08112026.csv` have them and equal
+ours — so its moving averages start one session early; its 52-week high/low are intraday, ours are closes; 11 of our indices
+(4 Bharat Bond, 7 G-Sec) are not in the tool. Not verified: those 11. Working record: `~/stocks-cache/nse-checks-1226/`.
