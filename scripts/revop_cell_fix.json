@@ -36324,6 +36324,33 @@
    "fixed": 88.01,
    "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-25): MTAR Technologies, quarter ended 30-Sep-2026 (single set of results; subsidiaries merged, note 3). Primary: BSE results announcement 29-Oct-2026 16:25, AttachHis 0f7b0586-d6a4-43a0-970e-a06b49a49377.pdf p2, INR millions, column Quarter ended 30-Sep-26 (page image read): Total Revenue from Operations 4,067.65; other income 85.15; finance costs 162.42; depreciation 111.49; profit before tax 802.79; total tax 204.47; net profit 598.32; EPS 19.45. Half year ended 30-Sep-26: revenue 7,674.86, PBT 1,476.80, net profit 1,100.58. Second: NSE XBRL re-filed 19-Dec-2026 (INTEGRATED_FILING_INDAS_1766648_19122026030928) quarter context 1-Jul..30-Sep: ProfitLossForPeriod 598320000, RevenueFromOperations 4067650000. Stored value is the HALF-YEAR figure: the first XBRL (1749013, 29-Oct-2026) tagged 1-Apr..30-Sep as its only period. EBIT = PBT 802.79 + finance 162.42 - other income 85.15 = 880.06 mn = 88.01 cr (stored 163.37 = half-year 1,633.67).",
    "found": "Flagged-cell read against each cell's own filing 2026-12-25 (user: \"Fix the four cells\")"
+  },
+  {
+   "sym": "DALBHARAT",
+   "qe": "20210630",
+   "basis": "pat_con",
+   "was": 238.0,
+   "fixed": 227.0,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-27): Dalmia Bharat, consolidated, quarter ended 30-Jun-2021. Stored 238 is row 11 'Profit for the period/ year (9+10)', the TOTAL including non-controlling interest; the consolidated cell holds the owners' share. Primary: BSE results announcement 27-Jul-2021 17:08, AttachHis 9e32c6f7-090c-4ea9-a21e-1bbd1fd0e6d0.pdf p5 'Unaudited Consolidated Financial Results for the quarter ended 30-06-2021', Rs. Crore, column 30-06-21 (400 dpi page image read): row 11 Profit for the period 238; Profit/(loss) attributable to: Non-controlling interest 11; Owners of the Parent 227. Control: 238 - 11 = 227; next column (31-03-21) 640 - 13 = 627. Second: the next quarter's filing, BSE 27-Oct-2021 17:22, 30b40979-6df4-48c7-be54-edc162ee32e5.pdf p6, comparative column 30-06-21 (page image read): row 13 Profit for the period 238; Non-controlling interest 11; Owners of the Parent 227. No corrigendum or revised results among the 41 BSE announcements 1-Jul-2021..30-Nov-2021. The XBRL tags 208 as owners, which is the page's 'Other comprehensive income attributable to Owners of the Parent' row, not profit.",
+   "found": "Page-image read of the 425 unverified flagged cells 2026-12-27 (user: \"Fix the three cells\")"
+  },
+  {
+   "sym": "LTF",
+   "qe": "20220630",
+   "basis": "pat_con",
+   "was": 261.17,
+   "fixed": 262.1,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-27): L&T Finance Holdings, consolidated, quarter ended 30-Jun-2022. Stored 261.17 is row (XV) 'Net profit after tax from total operations for the period/year (XI+XIV)', the TOTAL including non-controlling interest; the consolidated cell holds the owners' share. Primary: BSE board-meeting outcome 19-Jul-2022 18:09, AttachHis 87e384e3-3e9f-4ed6-91ad-dc39cac2b36e.pdf p5 'Statement of Consolidated Financial Results for the quarter ended June 30, 2022', Rs in Crore, column Quarter ended June 30, 2022 (400 dpi page image read): (XV) 261.17; (XVI) Profit attributable to Owners of the company 262.10; Non-controlling interest (0.93). Control: 262.10 - 0.93 = 261.17; next column (March 31, 2022) 342.24 - 0.89 = 341.35. Second: the next quarter's filing, BSE 20-Oct-2022 18:30, bd8549bf-8cfe-4ab8-b715-5f69a50a4dc8.pdf p5, comparative column June 30, 2022 (400 dpi page image read): (XV) 261.17; Owners of the company 262.10; Non-controlling interest (0.93). No corrigendum or revised results among the 32 BSE announcements 1-Jul-2022..15-Nov-2022. Same class as the LTF 20210930 / 20211231 / 20220930 entries above.",
+   "found": "Page-image read of the 425 unverified flagged cells 2026-12-27 (user: \"Fix the three cells\")"
+  },
+  {
+   "sym": "THELEELA",
+   "qe": "20260331",
+   "basis": "pat_con",
+   "was": 171.72,
+   "fixed": 171.77,
+   "why": "OUR ERROR (\u00a70 cell-by-cell, 2026-12-27): Leela Palaces Hotels & Resorts (formerly Schloss Bangalore), consolidated, quarter ended 31-Mar-2026. Stored 171.72 is row 9 'Net profit after tax for the period/year (7-8)' 1,717.24 mn, the TOTAL including non-controlling interest; the consolidated cell holds the owners' share. Primary: BSE results announcement 28-Apr-2026 13:28, AttachHis 68c49dab-4603-4525-9393-44a67e997d51.pdf p15 'Statement of Audited Consolidated Financial Results for the quarter and year ended March 31, 2026', Rupees in millions, column Quarter ended March 31, 2026 (400 dpi page image read): row 12 Profit attributable to Owners of the company 1,717.70; Non-controlling interest (0.46); Total profit for the period 1,717.24. Control: 1,717.70 - 0.46 = 1,717.24; next column (December 31, 2025) 1,478.81 + 0.04 = 1,478.85. Second: the next quarter's filing, BSE 31-Jul-2026 13:46, b0175e45-3488-4d18-ace3-41b197f3450e.pdf p10, comparative column Quarter ended March 31, 2026 (400 dpi page image read): Owners of the company 1,717.70; Non-controlling interest (0.46); Total 1,717.24. No corrigendum or revised results among the 54 BSE announcements 1-Apr-2026..15-Aug-2026. The XBRL's owners tag carries 264.09 mn, which is the page's other-comprehensive-income row, not profit. 1,717.70 mn = 171.77 cr.",
+   "found": "Page-image read of the 425 unverified flagged cells 2026-12-27 (user: \"Fix the three cells\")"
   }
  ],
  "retracted": [

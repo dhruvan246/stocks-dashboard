@@ -32033,3 +32033,22 @@ The "daily market wrap" idea from the NSE free-tool research, built ONLY from ou
 - **Page:** one design only (not in theme.js OLD_PAGES); Markets menu + page tabs; `?d=YYYY-MM-DD` opens a past day,
   an unknown date opens the latest. sw cache v354.
 - **Known gap:** the 52-week lists are capped at 20 names (the count is always the full number).
+
+### 214h. The 425 UNKNOWN cells of §214d read from their results PDFs: three held TOTAL profit, not the owners' share  (2026-12-27)
+
+The 425 cells §214d left UNKNOWN were read from each cell's own results PDF: text layer / OCR first, then page images (400 dpi
+crop of the date-header band + the target rows, with an arithmetic or next-column control) for every cell the text could not settle.
+Result: 324 equal their own filing, 3 equal by arithmetic on the filing's own rows, 4 equal only a later filing's comparative
+column, 1 differs by 0.01 (MTNL Jun-2018 std, cause not established), 22 have a PDF that cannot settle the cell (annual-only
+columns, statement missing), 68 have no PDF on either exchange, and **3 were OUR ERROR** — a consolidated cell holding the TOTAL
+profit row where the page prints a separate owners row. Healed via `fund_cell_fix.json` + `revop_cell_fix.json` (pat_con mirror):
+
+* **DALBHARAT Jun-2021 con 238 -> 227** (NCI 11). **LTF Jun-2022 con 261.17 -> 262.10** (NCI (0.93)). **THELEELA Mar-2026 con
+  171.72 -> 171.77** (NCI (0.46) mn). Each read on its own filing AND on the next quarter's comparative column; no corrigendum.
+
+Rules that came out of it:
+1. The XBRL "owners" tag can carry the OTHER COMPREHENSIVE INCOME owners row (Dalmia 208, Leela 264.09 mn). An XBRL owners figure
+   that equals neither profit nor profit minus NCI is a mis-tag — read the PDF, do not use it.
+2. Old March-quarter filings often print only annual columns; the quarter is then not readable from its own filing (stays UNKNOWN).
+3. Sideways pages: rotate the rendered page first, then crop (crops taken in stored-page coordinates land on the wrong rows).
+Working record: `~/stocks-cache/xcheck-fund-1224/` (STATUS.md, pdf_verdicts_final.csv, img_verdicts.jsonl).
