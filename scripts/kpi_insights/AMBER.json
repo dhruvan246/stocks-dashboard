@@ -239,6 +239,34 @@
    "title": "Q4 FY22 Investor Presentation",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "02813070-ffc8-4106-bc93-9ef909c84ac2.pdf": {
+   "kind": "res",
+   "date": "2022-11-04",
+   "title": "Disclosure of Related Party Transactions for the half year ended 30 September 2022",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "4174328f-e9f7-46ca-965c-b1f26aa18049.pdf": {
+   "kind": "ar",
+   "date": "2023-07-18",
+   "title": "Annual Report FY 2022-23",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "44409ec6-e2d5-43b2-b590-cca84906b9d2.pdf": {
+   "kind": "ar",
+   "date": "2023-07-19",
+   "title": "Corrigendum to the Annual Report for the Financial Year 2022 - 2023",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "a29fefe8-e916-477f-9553-aa083b05585f.pdf": {
+   "kind": "ip",
+   "date": "2026-11-12",
+   "title": "Investor Presentation Q2 & H1 FY27",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -367,7 +395,9 @@
     "20250331": 1709.0,
     "20260331": 1960.0
    },
-   "q": {},
+   "q": {
+    "20230331": 1615.0
+   },
    "src": {
     "y:20260331": [
      "687e644f-ff97-492b-be5a-63050d02fde4.pdf",
@@ -386,7 +416,16 @@
      88,
      "Employees > Permanent > Total",
      "1,990"
+    ],
+    "q:20230331": [
+     "4174328f-e9f7-46ca-965c-b1f26aa18049.pdf",
+     61,
+     "total number of permanent employees on the records of your Company",
+     "1615"
     ]
+   },
+   "latest": {
+    "q:20230331": "2023-07-19"
    }
   },
   {
@@ -531,6 +570,23 @@
    }
   },
   {
+   "name": "Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 1993.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "4174328f-e9f7-46ca-965c-b1f26aa18049.pdf",
+     98,
+     "Permanent (F)",
+     "1993"
+    ]
+   }
+  },
+  {
    "name": "RAC Manufacturing Market Share",
    "unit": "%",
    "kind": "level",
@@ -561,6 +617,40 @@
      9,
      "Railway Subsystem & Mobility: Order book ... stands at (doc period)",
      "1,140"
+    ]
+   }
+  },
+  {
+   "name": "Total Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 1744.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "4174328f-e9f7-46ca-965c-b1f26aa18049.pdf",
+     98,
+     "Total employees (D + E)",
+     "1744"
+    ]
+   }
+  },
+  {
+   "name": "Total Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 12023.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "4174328f-e9f7-46ca-965c-b1f26aa18049.pdf",
+     98,
+     "Total workers (F + G)",
+     "12023"
     ]
    }
   }
@@ -985,5 +1075,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-27"
 }

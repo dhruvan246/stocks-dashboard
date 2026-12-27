@@ -155,6 +155,34 @@
    "title": "Q3 & 9M FY20 Investor Communication",
    "read": "2026-10-11",
    "by": "claude-session"
+  },
+  "3920e4d6-8ef7-4c41-a257-0e8918b30f1e.pdf": {
+   "kind": "res",
+   "date": "2023-05-11",
+   "title": "Audited Financial Results For The Year Ended 31St March, 2023",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "a59f1b7a-6692-4d45-9886-f842d7faf839.pdf": {
+   "kind": "res",
+   "date": "2026-10-29",
+   "title": "Unaudited Financial Result For The Quarter And Half Year Ended 30Th September, 2026",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf": {
+   "kind": "ar",
+   "date": "2023-07-13",
+   "title": "52nd Annual Integrated Report 2022-23",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "e922fe84-872b-4a4a-b337-574c6014e573.pdf": {
+   "kind": "ip",
+   "date": "2026-12-02",
+   "title": "Announcement under Regulation 30 (LODR)-Investor Presentation",
+   "read": "2026-12-27",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -250,18 +278,19 @@
    "unit": "count",
    "kind": "level",
    "y": {
+    "20220331": 1370.0,
     "20230331": 1469.0,
     "20240331": 1503.0,
     "20250331": 1545.0,
-    "20260331": 1288.0
+    "20260331": 2522.0
    },
    "q": {},
    "src": {
     "y:20260331": [
-     "e9576f6d-6ec3-4f36-b0e0-2af594782e65.pdf",
-     252,
-     "Total Permanent Employees",
-     "1288"
+     "e922fe84-872b-4a4a-b337-574c6014e573.pdf",
+     24,
+     "employees on payroll",
+     "2,522"
     ],
     "y:20250331": [
      "b98232b9-c32a-4a66-9523-93930a6c919c.pdf",
@@ -276,10 +305,66 @@
      "1503"
     ],
     "y:20230331": [
-     "c5ece091-ab73-49aa-9632-b0707bb1f68b.pdf",
-     192,
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Permanent Employees (D)",
+     "1,469"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     184,
      "Total Permanent Employees",
-     "1469"
+     "1,370"
+    ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-15"
+   },
+   "restated": [
+    [
+     "y:20260331",
+     "e9576f6d-6ec3-4f36-b0e0-2af594782e65.pdf",
+     1288.0,
+     "e922fe84-872b-4a4a-b337-574c6014e573.pdf",
+     2522.0
+    ]
+   ]
+  },
+  {
+   "name": "Attrition",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20210331": 11.68,
+    "20220331": 13.43,
+    "20230331": 14.37,
+    "20260331": 13.3
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Turnover Rate for permanent employees",
+     "14.37"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Turnover Rate for permanent employees",
+     "13.43"
+    ],
+    "y:20210331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Turnover Rate for permanent employees",
+     "11.68"
+    ],
+    "y:20260331": [
+     "e922fe84-872b-4a4a-b337-574c6014e573.pdf",
+     24,
+     "Attrition",
+     "13.3"
     ]
    }
   },
@@ -312,6 +397,274 @@
      3,
      "IPA plant commissioned in April ramped up to 110% capacity utilization within th",
      "110"
+    ]
+   }
+  },
+  {
+   "name": "R&D Expenditure",
+   "unit": "Rs. Cr",
+   "kind": "flow",
+   "y": {
+    "20170331": 9.0,
+    "20220331": 7.43,
+    "20230331": 4.07
+   },
+   "q": {},
+   "src": {
+    "y:20170331": [
+     "c999f92c-c1c7-42c7-a88e-0436698f6cbf.pdf",
+     4,
+     "R&D exp. (Rs. Cr) FY17",
+     "9"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     277,
+     "Additions during the year 2021-22 (Total R&D Assets)",
+     "7.43"
+    ],
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     277,
+     "Additions during the year 2022-23 (Total R&D Assets)",
+     "4.07"
+    ]
+   },
+   "restated": [
+    [
+     "y:20220331",
+     "c999f92c-c1c7-42c7-a88e-0436698f6cbf.pdf",
+     22.0,
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     7.43
+    ]
+   ]
+  },
+  {
+   "name": "Total Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 231.0,
+    "20230331": 225.0,
+    "20240331": 217.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "c5ece091-ab73-49aa-9632-b0707bb1f68b.pdf",
+     192,
+     "Total Permanent Workers",
+     "217"
+    ],
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Permanent Workers (F)",
+     "225"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     184,
+     "Total Permanent Workers",
+     "231"
+    ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-15"
+   }
+  },
+  {
+   "name": "Turnover Rate (Permanent Workers)",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20210331": 20.99,
+    "20220331": 5.063,
+    "20230331": 2.63
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Turnover Rate for permanent workers",
+     "2.63"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Turnover Rate for permanent workers",
+     "5.063"
+    ],
+    "y:20210331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Turnover Rate for permanent workers",
+     "20.99"
+    ]
+   }
+  },
+  {
+   "name": "Contract Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 91.0,
+    "20260331": 5216.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Other than Permanent Employees (E)",
+     "91"
+    ],
+    "y:20260331": [
+     "e922fe84-872b-4a4a-b337-574c6014e573.pdf",
+     24,
+     "employees on contract",
+     "5,216"
+    ]
+   }
+  },
+  {
+   "name": "Countries Served",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 45.0
+   },
+   "q": {
+    "20240930": 45.0
+   },
+   "src": {
+    "q:20240930": [
+     "9e2efd60-a208-4ea9-9fd5-4f4f4e9088b9.pdf",
+     3,
+     "Countries receive our products (doc period)",
+     "45"
+    ],
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "International (No. of countries)",
+     "45"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20240331",
+     45.0,
+     null,
+     "drop_y",
+     "Qualified print in src label: Products exported to 45+ Countries (doc period)",
+     "2026-10-31"
+    ],
+    [
+     "q:20220630",
+     45.0,
+     null,
+     "drop_q",
+     "Qualified print in src label: Products exported to 45+ Countries across 6 continents (doc period)",
+     "2026-10-31"
+    ],
+    [
+     "y:20200331",
+     30.0,
+     null,
+     "drop_y",
+     "Qualified print in src label: multi-year relationships with leading global customers in over 30 countries (doc",
+     "2026-10-31"
+    ],
+    [
+     "q:20241231",
+     45.0,
+     null,
+     "drop_q",
+     "Cited page prints it only qualified: lities at 5 strategic  locations 32+ Products 56+ Applications ₹6,163 Cr 9M FY25 Revenues 45+ Countries receive  our produc",
+     "2026-10-31"
+    ],
+    [
+     "y:20260331",
+     50.0,
+     null,
+     "drop_y",
+     "Cited page prints it only qualified: TOMERS CREATING VALUE BY ENHANCING EXPERIENCE 1,500+  Customers 36+  High-valued products 50+ Countries served 56+ Product ",
+     "2026-10-31"
+    ]
+   ]
+  },
+  {
+   "name": "Export Share (Asia)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20220331": 36.0,
+    "20230331": 26.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     118,
+     "Asia",
+     "26"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     118,
+     "Asia",
+     "36"
+    ]
+   }
+  },
+  {
+   "name": "Export Share (Europe)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20220331": 44.0,
+    "20230331": 50.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     118,
+     "Europe",
+     "50"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     118,
+     "Europe",
+     "44"
+    ]
+   }
+  },
+  {
+   "name": "Export Share (US)",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20220331": 18.0,
+    "20230331": 20.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     118,
+     "US",
+     "20"
+    ],
+    "y:20220331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     118,
+     "US",
+     "18"
     ]
    }
   },
@@ -383,54 +736,6 @@
    ]
   },
   {
-   "name": "R&D Expenditure",
-   "unit": "Rs. Cr",
-   "kind": "flow",
-   "y": {
-    "20170331": 9.0,
-    "20220331": 22.0
-   },
-   "q": {},
-   "src": {
-    "y:20170331": [
-     "c999f92c-c1c7-42c7-a88e-0436698f6cbf.pdf",
-     4,
-     "R&D exp. (Rs. Cr) FY17",
-     "9"
-    ],
-    "y:20220331": [
-     "c999f92c-c1c7-42c7-a88e-0436698f6cbf.pdf",
-     4,
-     "R&D exp. (Rs. Cr) FY22",
-     "22"
-    ]
-   }
-  },
-  {
-   "name": "Total Permanent Workers",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20230331": 225.0,
-    "20240331": 217.0
-   },
-   "q": {},
-   "src": {
-    "y:20240331": [
-     "c5ece091-ab73-49aa-9632-b0707bb1f68b.pdf",
-     192,
-     "Total Permanent Workers",
-     "217"
-    ],
-    "y:20230331": [
-     "c5ece091-ab73-49aa-9632-b0707bb1f68b.pdf",
-     192,
-     "Total Permanent Workers",
-     "225"
-    ]
-   }
-  },
-  {
    "name": "Captive Power Plant Capacity (Dahej)",
    "unit": "MW",
    "kind": "level",
@@ -448,63 +753,21 @@
    }
   },
   {
-   "name": "Countries Served",
+   "name": "Contract Workers",
    "unit": "count",
    "kind": "level",
-   "y": {},
-   "q": {
-    "20240930": 45.0
+   "y": {
+    "20230331": 2327.0
    },
+   "q": {},
    "src": {
-    "q:20240930": [
-     "9e2efd60-a208-4ea9-9fd5-4f4f4e9088b9.pdf",
-     3,
-     "Countries receive our products (doc period)",
-     "45"
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     172,
+     "Other than Permanent Workers (G)",
+     "2,327"
     ]
-   },
-   "fixed": [
-    [
-     "y:20240331",
-     45.0,
-     null,
-     "drop_y",
-     "Qualified print in src label: Products exported to 45+ Countries (doc period)",
-     "2026-10-31"
-    ],
-    [
-     "q:20220630",
-     45.0,
-     null,
-     "drop_q",
-     "Qualified print in src label: Products exported to 45+ Countries across 6 continents (doc period)",
-     "2026-10-31"
-    ],
-    [
-     "y:20200331",
-     30.0,
-     null,
-     "drop_y",
-     "Qualified print in src label: multi-year relationships with leading global customers in over 30 countries (doc",
-     "2026-10-31"
-    ],
-    [
-     "q:20241231",
-     45.0,
-     null,
-     "drop_q",
-     "Cited page prints it only qualified: lities at 5 strategic  locations 32+ Products 56+ Applications ₹6,163 Cr 9M FY25 Revenues 45+ Countries receive  our produc",
-     "2026-10-31"
-    ],
-    [
-     "y:20260331",
-     50.0,
-     null,
-     "drop_y",
-     "Cited page prints it only qualified: TOMERS CREATING VALUE BY ENHANCING EXPERIENCE 1,500+  Customers 36+  High-valued products 50+ Countries served 56+ Product ",
-     "2026-10-31"
-    ]
-   ]
+   }
   },
   {
    "name": "Cumene Plant Utilisation",
@@ -520,6 +783,23 @@
      20,
      "Cumene plant utilisation level",
      "172"
+    ]
+   }
+  },
+  {
+   "name": "DCTL Employee Strength",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 135.0
+   },
+   "q": {},
+   "src": {
+    "y:20230331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     117,
+     "DCTL existing employee strength (doc period)",
+     "135"
     ]
    }
   },
@@ -695,6 +975,23 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Phenolics Capacity Utilisation",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20200331": 90.0
+   },
+   "q": {},
+   "src": {
+    "y:20200331": [
+     "e14a0e1f-9642-42dc-acde-ef7bbd9b2cf2.pdf",
+     126,
+     "capacity utilisation",
+     "90"
+    ]
+   }
   },
   {
    "name": "Product Applications Count",
@@ -1189,5 +1486,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-27"
 }
