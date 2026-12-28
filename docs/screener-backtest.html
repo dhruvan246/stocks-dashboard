@@ -792,6 +792,15 @@ function renderHeader(){
     return;
   }
 
+  // A backtest replays history.json, which has neither the own-data ratios nor ratio-vs-ratio lines (runbook §214j).
+  // Dropping such a line silently would test a DIFFERENT screen, so refuse instead.
+  const known = new Set((window.METRICS || []).map(m => m.key));
+  const odd = ROWS.filter(r => r.vs || (known.size && !known.has(r.metric)));
+  if (odd.length){
+    document.querySelector(".wrap").innerHTML = `<div class="empty"><h3>This screen cannot be backtested.</h3><p>It uses a ratio computed from this site's own data, or compares two ratios. A backtest has history only for the other ratios compared with a number. <a href="screener-builder.html#${encodeURIComponent(JSON.stringify(ROWS))}">Open it in the builder →</a></p></div>`;
+    return;
+  }
+
   renderHeader();
   populateSortBy();
 

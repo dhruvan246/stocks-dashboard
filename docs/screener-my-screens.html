@@ -6,6 +6,7 @@
 <title>STOCKSWORLD · My Screeners · Stock Screener</title>
 <link rel="stylesheet" href="./theme.css?v=331" />
 <script src="./theme.js?v=331"></script>
+<script src="./screener-extra.js?v=1"></script>
 <style>
   html[data-theme]{--bg:var(--app-bg); --card:var(--surface); --card-2:var(--surface-2); --muted:var(--text-muted); --accent-2:var(--accent); --danger:var(--neg); --row-hover:var(--surface-2); --link:var(--accent-text); --chip-bg:var(--surface-2); --chip-fg:var(--text-muted);}
   *{box-sizing:border-box}
@@ -278,6 +279,7 @@ async function loadMetrics(){
     const r = await fetch("/stock-screener/dataset.json", {cache:"no-store"});
     if (!r.ok) return;
     const ds = await r.json();
+    await SWSCR.merge(ds);
     (ds.metrics || []).forEach(m => { METRIC_LABELS[m.key] = m.label + (m.unit ? " ("+m.unit+")" : ""); });
     // Populate metrics nav
     const host = document.getElementById("metric-list");
@@ -298,7 +300,7 @@ function opSymbol(op){ return op; }
 function makeQueryText(rows, max=120){
   const parts = rows.map((r, i) => {
     const join = i === 0 ? "" : ` ${r.join||"AND"} `;
-    return `${join}${metricLabel(r.metric)} ${r.op} ${r.value}`;
+    return `${join}${metricLabel(r.metric)} ${r.op} ${SWSCR.rhsText(r, metricLabel)}`;
   }).join("");
   return parts.length > max ? parts.slice(0, max).trim() + "…" : parts;
 }
@@ -346,7 +348,7 @@ function renderRows(){
   tbody.innerHTML = filtered.map(name => {
     const p = presets[name];
     const rows = p.rows || [];
-    const used = [...new Set(rows.map(r => r.metric))];
+    const used = SWSCR.usedKeys(rows);
     const chips = used.map(k => `<span class="chip">${metricLabel(k)}</span>`).join("");
     const lastRun = lastRuns[name];
     const stocksCell = lastRun
@@ -375,7 +377,9 @@ function renderRows(){
       <td class="center">
         <div class="actions">
           <a href="screener-builder.html#${encoded}" class="row-link-btn" title="Load in builder">Load</a>
-          <a href="screener-backtest.html#${namedEncoded}" class="row-link-btn primary" title="Backtest this screen">📈</a>
+          ${SWSCR.canBacktest(rows)
+            ? `<a href="screener-backtest.html#${namedEncoded}" class="row-link-btn primary" title="Backtest this screen">📈</a>`
+            : `<span class="row-link-btn" style="opacity:.4;cursor:not-allowed" title="No backtest: this screen uses an own-data ratio or compares two ratios">📈</span>`}
           <button class="icon-btn bell" data-act="alert" title="Set alert (coming soon)">🔔</button>
           <button class="icon-btn danger" data-act="delete" title="Delete screen">🗑</button>
         </div>

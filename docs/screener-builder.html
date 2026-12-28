@@ -6,6 +6,7 @@
 <title>STOCKSWORLD · Stock Screener Builder</title>
 <link rel="stylesheet" href="./theme.css?v=331" />
 <script src="./theme.js?v=331"></script>
+<script src="./screener-extra.js?v=1"></script>
 <style>
   html[data-theme]{--bg:var(--app-bg); --card:var(--surface); --card-2:var(--surface-2); --muted:var(--text-muted); --accent-2:var(--accent); --danger:var(--neg); --row-hover:var(--surface-2); --link:var(--accent-text);}
   *{box-sizing:border-box}
@@ -25,8 +26,32 @@
   .builder-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .builder-head .lbl{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
   .criteria{display:flex;flex-direction:column;gap:8px}
-  .crit-row{display:grid;grid-template-columns:64px 1.8fr 0.8fr 1fr auto;
+  .crit-row{display:grid;grid-template-columns:64px 1.8fr 0.8fr 1.2fr 0.8fr auto;
             gap:8px;align-items:center}
+  .crit-row select,.crit-row input{min-width:0;width:100%}
+  .crit-row input:disabled{opacity:.35}
+  @media (max-width:640px){
+    .crit-row{grid-template-columns:1fr 1fr auto;padding:8px 0;border-bottom:1px solid var(--border)}
+    .crit-row .join{grid-column:1 / -1;text-align:left}
+    .crit-row .join select{width:auto}
+    .crit-row.first .join{display:none}
+    .crit-row [data-f="metric"]{grid-column:1 / 3}
+    .crit-row [data-f="op"]{grid-column:1 / 2}
+    .crit-row [data-f="vs"]{grid-column:2 / 4}
+    .crit-row [data-f="value"]{grid-column:1 / 4}
+    .crit-row [data-f="del"]{grid-column:3;grid-row:2}
+    .crit-row.first [data-f="del"]{grid-row:1}
+  }
+  /* ready-made screens */
+  .ready{margin:0 0 14px;border:1px solid var(--border);border-radius:8px;background:var(--card-2)}
+  .ready summary{cursor:pointer;padding:10px 12px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .ready .rg{padding:0 12px 10px}
+  .ready .rg h4{margin:8px 0 6px;font-size:12px;color:var(--muted);font-weight:600}
+  .ready .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .ready .chips button{font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer;text-align:left}
+  .ready .chips button:hover{border-color:var(--link)}
+  .ready .rnote{padding:0 12px 12px;font-size:12px;color:var(--muted)}
+  .src-note{font-size:12px;color:var(--muted);margin:8px 0 0}
   .crit-row .join{font-size:12px;font-weight:600;color:var(--muted);text-align:center}
   .crit-row .join select{width:100%}
   .crit-row.first .join{visibility:hidden}
@@ -110,7 +135,7 @@
   <div class="pg-head">
     <div>
       <h1>Stock Screener Builder</h1>
-      <p class="sub">Nifty 500 · ~30 metrics · Data: Yahoo Finance</p>
+      <p class="sub" id="pg-sub">Nifty 500</p>
     </div>
     <div class="sub">
       <a href="screener-10-from-top.html">← snapshot view</a> ·
@@ -138,7 +163,14 @@
       <button class="btn primary" id="preset-save" title="Save current criteria">＋ Save current</button>
     </div>
 
+    <details class="ready" id="ready" open>
+      <summary>Ready-made screens</summary>
+      <div id="ready-body"></div>
+      <div class="rnote">The same conditions NSE's Market Lens uses for its preset screens, run on the Nifty 500. Click one to load and run it; you can then change any line.</div>
+    </details>
+
     <div class="criteria" id="criteria"></div>
+    <p class="src-note" id="src-note"></p>
 
     <div class="actions">
       <div class="left">
@@ -163,8 +195,8 @@
   </div>
 
   <p class="footer">
-    Free Yahoo data; some values may be null where Yahoo doesn't report them.
-    Re-run <code>build_dataset.py</code> to refresh.
+    A stock with no value for a ratio never matches a line that uses it.
+    A backtest covers only the ratios without "own data" in their group, and only lines that compare with a number.
     Saved screens live in this browser's localStorage.
   </p>
 
@@ -205,9 +237,16 @@ async function load(){
     const r = await fetch("/stock-screener/dataset.json", {cache:"no-store"});
     if (!r.ok) throw new Error("HTTP "+r.status);
     DATA = await r.json();
+    const nBase = (DATA.metrics || []).length;
+    const xi = await SWSCR.merge(DATA);
     METRICS = DATA.metrics || [];
     document.getElementById("dataset-info").innerHTML =
       `${DATA.count} stocks · generated ${new Date(DATA.generated_at).toLocaleDateString()}`;
+    document.getElementById("pg-sub").textContent = `Nifty 500 · ${METRICS.length} ratios`;
+    document.getElementById("src-note").textContent = xi.added
+      ? `Ratios in the "own data" groups are computed from this site's own price, results and shareholding data, as of ${xi.asof}. The other ${nBase - xi.hidden.length} come from Screener.in.`
+      : `This site's own ratios could not be loaded; only the Screener.in ratios are available right now.`;
+    renderReady();
     refreshPresetDropdown();
     seedFromHash() || addRow();
   } catch(e){
@@ -227,6 +266,33 @@ function metricOptions(){
     `</optgroup>`
   ).join("");
 }
+function vsOptions(){
+  return `<option value="">a number</option>` + metricOptions();
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function metricLabel(k){ const m = METRICS.find(m => m.key === k); return m ? m.label : k; }
+// --- Ready-made screens (SWSCR.PRESETS) ---
+function renderReady(){
+  const have = new Set(METRICS.map(m => m.key));
+  const ok = SWSCR.PRESETS.filter(p => SWSCR.usedKeys(p.rows).every(k => have.has(k)));
+  const host = document.getElementById("ready-body");
+  if (!ok.length){ document.getElementById("ready").style.display = "none"; return; }
+  const groups = {};
+  ok.forEach(p => (groups[p.g] = groups[p.g] || []).push(p));
+  host.innerHTML = Object.entries(groups).map(([g, list]) =>
+    `<div class="rg"><h4>${esc(g)}</h4><div class="chips">` +
+    list.map(p => `<button type="button" data-n="${esc(p.n)}" title="${esc(p.d)}">${esc(p.n)}</button>`).join("") +
+    `</div></div>`).join("");
+  host.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const p = SWSCR.PRESETS.find(p => p.n === b.dataset.n);
+    if (!p) return;
+    rows = JSON.parse(JSON.stringify(p.rows));
+    renderRows();
+    markDirty();
+    applyFilter();
+    toast(p.d, 4200);
+  }));
+}
 function opOptions(){
   return OPS.map(o => `<option value="${o.op}">${o.op} (${o.label})</option>`).join("");
 }
@@ -242,7 +308,8 @@ function renderRows(){
       </div>
       <select data-f="metric">${metricOptions()}</select>
       <select data-f="op">${opOptions()}</select>
-      <input data-f="value" type="number" step="any" placeholder="value" value="${r.value ?? ""}">
+      <select data-f="vs" title="Compare with a number or with another ratio">${vsOptions()}</select>
+      <input data-f="value" type="number" step="any" placeholder="${r.vs ? "—" : "value"}" value="${r.vs ? "" : (r.value ?? "")}" ${r.vs ? "disabled" : ""}>
       <button class="btn icon" data-f="del" title="Remove">✕</button>
     </div>
   `).join("");
@@ -250,14 +317,21 @@ function renderRows(){
     const i = +div.dataset.i;
     div.querySelector('[data-f="metric"]').value = rows[i].metric || METRICS[0]?.key;
     div.querySelector('[data-f="op"]').value     = rows[i].op || ">";
+    div.querySelector('[data-f="vs"]').value     = (rows[i].vs && METRICS.some(m => m.key === rows[i].vs)) ? rows[i].vs : "";
+    div.querySelector('[data-f="vs"]').addEventListener("change", ev => {
+      if (ev.target.value) rows[i].vs = ev.target.value; else delete rows[i].vs;
+      renderRows();
+    });
     div.querySelectorAll("select,input").forEach(el=>{
       el.addEventListener("change", ev => {
         const f = ev.target.dataset.f;
+        if (f === "vs") return;            // handled above: it re-renders the row
         rows[i][f] = ev.target.value;
         markDirty();
       });
       el.addEventListener("input", ev => {
         const f = ev.target.dataset.f;
+        if (f === "vs") return;
         rows[i][f] = ev.target.value;
         markDirty();
       });
@@ -278,41 +352,15 @@ function addRow(){
 // --- Apply filter ---
 function applyFilter(){
   const t0 = performance.now();
-  const valid = rows.filter(r => r.value !== "" && r.value !== null && !isNaN(parseFloat(r.value)));
+  const valid = rows.filter(SWSCR.valid);
   if (valid.length === 0){
     document.getElementById("results").innerHTML =
-      `<div class="empty">Enter a number in at least one criterion, then click Run screen.</div>`;
+      `<div class="empty">Enter a number in at least one criterion, or compare it with another ratio, then click Run screen.</div>`;
     document.getElementById("count").textContent = "0 results";
     return;
   }
 
-  const match = (s) => {
-    let result = true;
-    for (let i = 0; i < valid.length; i++){
-      const r = valid[i];
-      const v = s[r.metric];
-      let pass;
-      if (v == null) { pass = false; }
-      else {
-        const x = parseFloat(r.value);
-        switch(r.op){
-          case ">":  pass = v >  x; break;
-          case ">=": pass = v >= x; break;
-          case "<":  pass = v <  x; break;
-          case "<=": pass = v <= x; break;
-          case "=":  pass = Math.abs(v - x) < 1e-9; break;
-          case "!=": pass = Math.abs(v - x) >= 1e-9; break;
-          default:   pass = false;
-        }
-      }
-      if (i === 0) result = pass;
-      else if (r.join === "OR") result = result || pass;
-      else                       result = result && pass;
-    }
-    return result;
-  };
-
-  const hits = DATA.stocks.filter(match);
+  const hits = DATA.stocks.filter(s => SWSCR.matchAll(s, valid));
   renderResults(hits);
   const dt = (performance.now() - t0).toFixed(0);
   document.getElementById("count").textContent = `${hits.length} of ${DATA.count}`;
@@ -329,7 +377,7 @@ function renderResults(hits){
       `<div class="empty">No stocks match all criteria.</div>`;
     return;
   }
-  const usedKeys = [...new Set(rows.map(r => r.metric))];
+  const usedKeys = SWSCR.usedKeys(rows.filter(SWSCR.valid));
   const baseKeys = ["symbol","name","sector","ltp","market_cap_cr"];
   const cols = [...new Set([...baseKeys, ...usedKeys])];
   const labelFor = (k) => {
@@ -495,8 +543,12 @@ document.getElementById("preset-select").addEventListener("dblclick", loadPreset
 
 // ===== Backtest =====
 function openBacktest(rowsToBacktest, presetName){
-  const clean = rowsToBacktest.filter(r => r.value !== "" && r.value !== null && !isNaN(parseFloat(r.value)));
+  const clean = rowsToBacktest.filter(SWSCR.valid);
   if (clean.length === 0){ toast("Add a numeric criterion before backtesting."); return; }
+  if (!SWSCR.canBacktest(clean)){
+    toast("This screen uses an own-data ratio or compares two ratios. A backtest has history only for the other ratios compared with a number.", 5200);
+    return;
+  }
   let hash = encodeURIComponent(JSON.stringify(clean));
   if (presetName) hash += "&name=" + encodeURIComponent(presetName);
   window.open("screener-backtest.html#" + hash, "_blank");

@@ -6,6 +6,7 @@
 <title>STOCKSWORLD · Screener · Stock Screener</title>
 <link rel="stylesheet" href="./theme.css?v=331" />
 <script src="./theme.js?v=331"></script>
+<script src="./screener-extra.js?v=1"></script>
 <style>
   html[data-theme]{--bg:var(--app-bg); --card:var(--surface); --card-2:var(--surface-2); --muted:var(--text-muted); --accent-2:var(--accent); --danger:var(--neg); --row-hover:var(--surface-2); --link:var(--accent-text); --chip-bg:var(--surface-2); --chip-fg:var(--text-muted); --query-bg:var(--accent-soft);}
   *{box-sizing:border-box}
@@ -323,6 +324,7 @@ async function loadData(){
   const r = await fetch("/stock-screener/dataset.json", {cache:"no-store"});
   if (!r.ok) throw new Error("dataset.json HTTP "+r.status);
   DATA = await r.json();
+  await SWSCR.merge(DATA);
   METRICS = DATA.metrics || [];
   METRICS.forEach(m => {
     METRIC_LABELS[m.key] = m.label;
@@ -341,36 +343,9 @@ function metricLabel(key){
   return m ? m.label : key;
 }
 
-function matchRow(s, rows){
-  if (!rows.length) return false;
-  let result = true;
-  for (let i = 0; i < rows.length; i++){
-    const r = rows[i];
-    const v = s[r.metric];
-    let pass;
-    if (v == null) pass = false;
-    else {
-      const x = parseFloat(r.value);
-      switch (r.op){
-        case ">":  pass = v >  x; break;
-        case ">=": pass = v >= x; break;
-        case "<":  pass = v <  x; break;
-        case "<=": pass = v <= x; break;
-        case "=":  pass = Math.abs(v - x) < 1e-9; break;
-        case "!=": pass = Math.abs(v - x) >= 1e-9; break;
-        default:   pass = false;
-      }
-    }
-    if (i === 0) result = pass;
-    else if (r.join === "OR") result = result || pass;
-    else                       result = result && pass;
-  }
-  return result;
-}
-
 function applyFilter(){
-  const valid = ROWS.filter(r => r.value !== "" && r.value !== null && !isNaN(parseFloat(r.value)));
-  HITS = DATA.stocks.filter(s => matchRow(s, valid));
+  const valid = ROWS.filter(SWSCR.valid);
+  HITS = DATA.stocks.filter(s => SWSCR.matchAll(s, valid));
   // Default sort: by first criterion's metric descending; then default to market cap
   if (!sortKey){
     sortKey = valid[0]?.metric || "market_cap_cr";
@@ -411,7 +386,7 @@ function fmtNum(k, v){
 
 function pickColumns(){
   // Base columns + criterion-driven + the user-selected "extra" group
-  const usedKeys = ROWS.map(r => r.metric);
+  const usedKeys = SWSCR.usedKeys(ROWS);
   const base = ["symbol", "name", ...usedKeys, "market_cap_cr", "ltp"];
   const extra = document.getElementById("extra-cols").value;
   const extras = {
@@ -457,7 +432,7 @@ function renderTable(){
   } else {
     tbody.innerHTML = slice.map((s, i) => {
       const rank = start + i + 1;
-      const usedKeys = new Set(ROWS.map(r => r.metric));
+      const usedKeys = new Set(SWSCR.usedKeys(ROWS));
       const cells = cols.map(k => {
         if (k === "symbol"){
           return `<td class="left"><div class="stock-cell">
@@ -526,7 +501,7 @@ function renderHeader(){
 
   const qstr = ROWS.map((r, i) => {
     const j = i === 0 ? "" : ` ${r.join||"AND"} `;
-    return `${j}${metricLabel(r.metric)} ${r.op} ${r.value}`;
+    return `${j}${metricLabel(r.metric)} ${r.op} ${SWSCR.rhsText(r, metricLabel)}`;
   }).join("");
   document.getElementById("query").textContent = qstr;
 }
@@ -538,6 +513,10 @@ function wireActions(){
 
   document.getElementById("btn-alert").addEventListener("click", () => toast("Alerts coming soon"));
   document.getElementById("btn-backtest").addEventListener("click", () => {
+    if (!SWSCR.canBacktest(ROWS.filter(SWSCR.valid))){
+      toast("This screen uses an own-data ratio or compares two ratios. A backtest has history only for the other ratios compared with a number.");
+      return;
+    }
     window.open("screener-backtest.html#" + namedHash, "_blank");
   });
   document.getElementById("btn-edit").addEventListener("click", () => {

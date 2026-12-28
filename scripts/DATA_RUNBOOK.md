@@ -32092,3 +32092,48 @@ VOLTAS Jun-2025), 225 with no filing in the master (not yet listed / not yet fil
 **Known limits (stated on the page):** the same holder under two spellings is two rows (join key = upper-case, punctuation
 stripped, LIMITED→LTD, PRIVATE→PVT, AND→&); "pledge alone" exists only in the 2025+ format; a quarter appears on a rewound
 page only from its filing day. Working record: `~/stocks-cache/named-holders/` (STATUS.md, verify.log, tools/).
+
+### 214j. Stock Screener: ratios from our own data, ratio-against-ratio lines, ready-made screens  (2026-12-28)
+
+**Why.** NSE's Market Lens (marketlens.nseindia.in, read 2026-12-28) ships 37 preset screens; our Stock Screener could run 3,
+because its base file (`/stock-screener/dataset.json`, built in the separate `stock-screener` repo from Screener.in) has 17
+ratios and three of them (Price / Book, PEG, Dividend Payout) hold no value for any stock. Checklist:
+`reports/NSE Market Lens checklist 2026-12-28.md` (local, not committed).
+
+**What it is.**
+- `scripts/build_screener_extra.py` -> `docs/screener_extra.json`: 21 ratios for the point-in-time Nifty 500 (two newest
+  snapshots), from OUR stores only. Nothing in it comes from NSE's tool or from Market Lens (user, 2026-12-23: private checking only).
+  Price ratios from the fresh `sf_stock_data.bin` (split/bonus-adjusted, not dividend-adjusted): close, return 1M / YTD / 1Y /
+  3Y / 5Y (base = last bar on or before the same calendar date earlier; empty when that bar is more than 10 days before it),
+  latest-day volume (lakh shares) and VWAP, 20 / 50 / 200-day averages, daily and annualised volatility (last 250 sessions,
+  at least 60), 52-week and all-time high / low (intraday). Promoter % and non-promoter % (= 100 - promoter) from
+  `shp_history.json`. Trailing profit = the stock page's `pat_ttm` rule (last 4 contiguous quarters, consolidated else
+  standalone). EPS = trailing profit / shares now.
+- `docs/screener-extra.js` (one global, `SWSCR`): merges that file into the base file by symbol, drops any listed ratio with
+  no value in any stock, evaluates a line against a number OR another ratio (`row.vs`), holds the 28 ready-made screens.
+  Loaded by `screener-builder.html`, `screener.html`, `screener-my-screens.html`.
+- Rebuilt nightly by `refresh-market-mood.yml` (21:35 IST) after the bin download; guard `scripts/test_screener_extra.py`
+  (23 offline checks). Never fatal: on failure the old file stays.
+
+**Traps found while building.**
+1. **Shares now, not the quarter-end count.** `shares_outstanding.json` holds the count at the last filed quarter-end; after a
+   bonus or split it is stale and EPS comes out 2x-20x too high (BOSCHLTD, TECHM, CHOICEIN, CONCORDBIO, Dec-2026: 17 stocks
+   disagreed with the stock page's P/E). Fix: shares now = `stock_data.bin` meta `mcap` x 1e7 / `latest` (the same market cap
+   the stock page's P/E uses). After the fix close / eps_ttm equals live `pe_ttm.json` on 471 of 471 comparable stocks. The
+   quarter-end count is the fallback only (9 new listings without a market cap) and the builder prints which.
+2. **The in-git `docs/sf_stock_data.bin` is a frozen June-2026 snapshot.** Build from the release asset
+   (`fetch_release_bin.py`, or `SF_BIN=`), never from the in-git copy.
+3. **A backtest cannot replay these.** `history.json` (the other repo) has neither the own-data ratios nor ratio-against-ratio
+   lines. The builder, the results page and My Screens refuse to open a backtest for such a screen, and
+   `screener-backtest.html` refuses one that arrives by link — dropping the line silently would test a different screen.
+4. **Local testing.** The pages fetch the absolute path `/stock-screener/dataset.json`; a local preview needs a temporary
+   copy at `docs/stock-screener/` — delete it before committing.
+
+**Checked (2026-12-28, bin end 2026-12-24).** close vs Screener.in's price: 497 agree, 0 differ. Second independent code path:
+375 cells on 25 stocks, 0 differ. close / EPS vs live `pe_ttm.json`: 471 agree, 0 differ.
+**Not verified:** 52-week high differs from Screener.in's on 76 stocks and 52-week low on 44 — cause not established, no
+cell read against an exchange file (UNKNOWN; ours are intraday extremes of NSE bars on adjusted prices).
+
+**Not built** (no own data for it): Price / Book (owners' equity for FY25/26 on only 28 of 500), dividend payout and cover
+(no dividend history store), profit before tax, NSE price bands. So 9 of Market Lens's 37 screens are absent.
+"Public holding" in two screens is our non-promoter %, which includes FII / DII — the page says so.

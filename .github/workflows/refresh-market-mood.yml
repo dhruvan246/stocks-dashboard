@@ -25,6 +25,7 @@ on:
       - "scripts/build_index_survivorship.py"
       - "scripts/build_daily_moves.py"
       - "scripts/build_market_wrap.py"
+      - "scripts/build_screener_extra.py"
       - "scripts/build_daily_moves_hist.py"
       - "scripts/fetch_release_bin.py"
       - ".github/workflows/refresh-market-mood.yml"
@@ -100,6 +101,14 @@ jobs:
       - name: Rebuild Market Wrap
         run: python3 -X utf8 scripts/build_market_wrap.py || echo "::warning::Market Wrap build failed - the previous file is kept"
 
+      # The Stock Screener's own-data ratios (returns, volume, VWAP, averages, volatility, 52-week / all-time high and
+      # low, promoter holding, trailing profit and EPS) for the point-in-time Nifty 500 -> docs/screener_extra.json
+      # (runbook §214j). Same fresh bin. Never fatal: the old file stays and the pages keep working on it.
+      - name: Rebuild Stock Screener own-data ratios
+        run: |
+          python3 scripts/test_screener_extra.py || { echo "::warning::screener-extra guard failed - the previous file is kept"; exit 0; }
+          python3 -X utf8 scripts/build_screener_extra.py || echo "::warning::Screener extra build failed - the previous file is kept"
+
       # Commit BOTH built feeds (the freshly downloaded bin is discarded by the
       # reset). ⚠️ reset-and-replay gotcha (runbook §18): every file the build
       # steps write MUST ride the cp-to-/tmp + cp-back + git-add lists below,
@@ -116,13 +125,13 @@ jobs:
           # holds the copy the run started from. The old `cp docs/survivorship/*.json` also put back tables this job
           # never builds (bsesmeipo.json is refresh-bse-sme-ipo's) and reverted roster heals landed mid-run (§212).
           BASE=$(git rev-parse HEAD)   # nothing has committed yet: the tree the builders above read
-          python3 -X utf8 scripts/ci_land.py snapshot "$BASE" /tmp/land docs/nifty500_turnover.json docs/market_breadth.json docs/market_breadth_pit.json docs/market_wrap.json docs/daily_moves.bin docs/daily_moves_x.bin docs/dm_hist/ docs/survivorship/
+          python3 -X utf8 scripts/ci_land.py snapshot "$BASE" /tmp/land docs/nifty500_turnover.json docs/market_breadth.json docs/market_breadth_pit.json docs/market_wrap.json docs/screener_extra.json docs/daily_moves.bin docs/daily_moves_x.bin docs/dm_hist/ docs/survivorship/
           cp scripts/ci_land.py /tmp/ci_land.py   # the reset below must not swap it mid-loop
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
             python3 -X utf8 /tmp/ci_land.py apply "$BASE" /tmp/land --each
-            git add docs/nifty500_turnover.json docs/market_breadth.json docs/market_breadth_pit.json docs/market_wrap.json docs/daily_moves.bin docs/daily_moves_x.bin docs/dm_hist/ docs/survivorship/*.json
+            git add docs/nifty500_turnover.json docs/market_breadth.json docs/market_breadth_pit.json docs/market_wrap.json docs/screener_extra.json docs/daily_moves.bin docs/daily_moves_x.bin docs/dm_hist/ docs/survivorship/*.json
             if git diff --cached --quiet; then
               echo "Turnover + breadth series unchanged — nothing to commit"
               echo "changed=false" >> "$GITHUB_OUTPUT"
