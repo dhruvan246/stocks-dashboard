@@ -15,12 +15,16 @@
   /* Insights and shareholding open on their NEWEST column; pin the row names so they never scroll away */
   @media (min-width:641px){
     html[data-theme] #shp table thead th:first-child, html[data-theme] #shp table tbody td:first-child,
+    html[data-theme] #nh table thead th:first-child, html[data-theme] #nh table tbody td:first-child,
     html[data-theme] #kpiBody table thead th:first-child, html[data-theme] #kpiBody table tbody td:first-child{
       position:sticky; left:0; z-index:2; box-shadow:1px 0 0 var(--border);
     }
-    html[data-theme] #shp table thead th:first-child, html[data-theme] #kpiBody table thead th:first-child{ background:var(--sw-pin-head,var(--surface)); }
-    html[data-theme] #shp table tbody td:first-child, html[data-theme] #kpiBody table tbody td:first-child{ background:var(--sw-pin-body,var(--surface)); }
+    html[data-theme] #shp table thead th:first-child, html[data-theme] #nh table thead th:first-child, html[data-theme] #kpiBody table thead th:first-child{ background:var(--sw-pin-head,var(--surface)); }
+    html[data-theme] #shp table tbody td:first-child, html[data-theme] #nh table tbody td:first-child, html[data-theme] #kpiBody table tbody td:first-child{ background:var(--sw-pin-body,var(--surface)); }
   }
+  /* named holders: the pinned name column is capped so the quarter columns stay in view (narrower on phones) */
+  #nh td.nh-n{max-width:230px} #nh td.nh-n > div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (max-width:640px){ #nh td.nh-n{max-width:142px} }
   .pos{color:var(--pos);font-weight:600}.neg{color:var(--neg);font-weight:600}
   #ov{position:fixed;inset:0;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
   .clschip{display:inline-flex;align-items:baseline;gap:.3rem;padding:0 .4rem;border-radius:4px;border:1px solid var(--border);color:var(--text-muted);font-size:11.5px;font-weight:500;line-height:1.6;white-space:nowrap;text-decoration:none}
@@ -294,6 +298,12 @@
         <div class="sec-b">
           <div id="shpChart" style="display:none"></div>
           <div id="shp" class="sw-scrollx overflow-x-auto text-sm"><span class="text-slate-400">Loading shareholding pattern…</span></div>
+          <!-- named holders: public holders at 1%+ and promoters, from docs/holders/<SLUG>.json (§214i). Inside the
+               section's one scrolling body, so it scrolls with the table above instead of splitting the pane. -->
+          <div id="nhWrap" style="display:none;border-top:1px solid var(--border);margin-top:12px;padding-top:10px">
+            <div style="font-size:13px;font-weight:600;margin-bottom:2px">Named holders <span class="text-slate-400" style="font-weight:400">— who holds it, quarter by quarter</span></div>
+            <div id="nh" class="text-sm"></div>
+          </div>
         </div>
         <div id="shpNote" class="snote"></div>
       </div>
@@ -1677,6 +1687,80 @@ async function loadSHP(){
   }catch(e){ $('shp').innerHTML='<span class="text-slate-400">Shareholding data unavailable right now.</span>'; $('shpNote').innerHTML=''; }
 }
 
+/* ---------- named holders (docs/holders/<SLUG>.json — runbook §214i) ---------------------------
+   The same quarterly filing that gives the category totals above also NAMES every public holder at
+   1% or more and every promoter. One small file per stock: {q:[quarter-ends, oldest first],
+   src:{qe:[filing day, file]}, pub:[{n,c,p[],sh[]}], prom:[{n,c,p[],sh[],en[],pl[]}], promN[], promP[],
+   ent[], plt[]}. Rewind shows only the quarters whose filing was public by the as-of date. ------- */
+let NH=null, NH_P=null, NH_OPEN=false;
+function loadHolders(){
+  if(!SYM) return Promise.resolve(null);
+  return NH_P||(NH_P=fetch('./holders/'+slugSym(SYM)+'.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+    NH=(j&&Array.isArray(j.q))?j:null; try{ renderHolders(); }catch(e){ console.error(e); } return NH; }));
+}
+function renderHolders(){
+  const wrap=$('nhWrap'); if(!wrap) return;
+  const d=NH, hide=()=>{ wrap.style.display='none'; };
+  if(!d||!d.q||!d.q.length) return hide();
+  const lim=(typeof asofYmd==='function')?asofYmd():99999999;
+  const ok=d.q.map(q=>{ const s=(d.src||{})[q]; return !!(s&&s[0]&&+String(s[0]).replace(/-/g,'')<=lim); });
+  const idx=d.q.map((q,i)=>i).filter(i=>ok[i]);
+  if(!idx.length) return hide();
+  const L=idx[idx.length-1], P=idx.length>1?idx[idx.length-2]:null;
+  const has=r=>idx.some(i=>r.p[i]!=null);
+  const pub=(d.pub||[]).filter(has), prom=(d.prom||[]).filter(has);
+  if(!pub.length&&!prom.length) return hide();
+  const dash='<span class="text-slate-300">—</span>';
+  const pc=x=>x==null?dash:(+x).toFixed(2)+'%';
+  const chg=r=>{ const a=r.p[L], b=(P==null)?null:r.p[P];
+    if(a==null) return '<span class="text-slate-400">not named</span>';
+    if(P==null) return dash;
+    if(b==null) return '<span class="pos">new</span>';
+    const x=+(a-b).toFixed(2); return x===0?'<span class="text-slate-400">0.00</span>':'<span class="'+(x>0?'pos':'neg')+'">'+(x>0?'+':'−')+Math.abs(x).toFixed(2)+'</span>'; };
+  const th='<thead class="text-[11px] uppercase text-slate-500 border-b border-slate-200"><tr><th class="text-left py-1 pr-2">';
+  const qh=idx.map(i=>'<th class="text-right px-2 py-1 whitespace-nowrap">'+shpQ(d.q[i])+'</th>').join('');
+  const nm=r=>'<td class="nh-n py-1.5 pr-2"><div class="font-medium" title="'+esc(r.n)+'">'+esc(r.n)+
+    '</div><div class="text-[11px] text-slate-400">'+esc(r.c)+'</div></td>';
+  const cells=r=>idx.map(i=>'<td class="text-right px-2 py-1.5 whitespace-nowrap">'+pc(r.p[i])+'</td>').join('');
+  let h='';
+  if(pub.length){
+    // on screen: holders named in the newest quarter, and those that dropped out in it; older exits sit behind the button
+    const cur=pub.filter(r=>r.p[L]!=null||(P!=null&&r.p[P]!=null)), old=pub.filter(r=>cur.indexOf(r)<0);
+    const row=(r,cls)=>'<tr class="border-b border-slate-50 '+(cls||'')+'">'+nm(r)+cells(r)+'<td class="text-right px-2 py-1.5 whitespace-nowrap">'+chg(r)+'</td></tr>';
+    h+='<div class="text-[11px] uppercase text-slate-500 font-semibold mt-1 mb-1">Public holders named at 1% or more</div>'+
+      '<div id="nhPub" class="sw-scrollx overflow-x-auto text-sm"><table class="w-full text-sm">'+th+'Holder</th>'+qh+
+      '<th class="text-right px-2 py-1 whitespace-nowrap">Change</th></tr></thead><tbody>'+
+      (cur.length?cur.map(r=>row(r)).join(''):'<tr><td class="py-2 text-slate-400" colspan="'+(idx.length+2)+'">No public holder is named at 1% or more in the newest filing.</td></tr>')+
+      old.map(r=>row(r,'nh-old'+(NH_OPEN?'':' hidden'))).join('')+'</tbody></table></div>'+
+      (old.length?'<button id="nhMore" type="button" class="text-xs font-semibold mt-1" style="color:var(--accent-text,#4f46e5);background:none;border:0;padding:4px 0;cursor:pointer">'+
+        (NH_OPEN?'Hide':'Show')+' '+old.length+' earlier holder'+(old.length>1?'s':'')+'</button>':'');
+  }
+  if(prom.length){
+    const encOf=r=>{ const e=r.en?r.en[L]:null, s=r.sh?r.sh[L]:null; return (e&&s)?Math.min(100,e/s*100):null; };
+    const anyEnc=prom.some(r=>encOf(r)!=null);
+    const n=d.promN?d.promN[L]:null, tot=d.promP?d.promP[L]:null, ent=d.ent?d.ent[L]:null, plt=d.plt?d.plt[L]:null;
+    let sum='';
+    if(n!=null&&tot!=null) sum=n+' promoter '+(n===1?'entity holds ':'entities hold ')+(+tot).toFixed(2)+'% in total ('+shpQ(d.q[L])+'). ';
+    if(ent!=null) sum+=ent>0?('<span class="neg">'+(+ent).toFixed(2)+'% of the company</span> is pledged or otherwise encumbered by promoters'+(plt!=null?' (pledge alone: '+(+plt).toFixed(2)+'%)':'')+'.')
+                           :'No promoter shares are pledged or encumbered.';
+    h+='<div class="text-[11px] uppercase text-slate-500 font-semibold mt-4 mb-1">Promoters at 1% or more, or with encumbered shares</div>'+
+      (sum?'<div class="text-xs text-slate-500 mb-1">'+sum+'</div>':'')+
+      '<div id="nhProm" class="sw-scrollx overflow-x-auto text-sm"><table class="w-full text-sm">'+th+'Promoter</th>'+qh+
+      (anyEnc?'<th class="text-right px-2 py-1 whitespace-nowrap" title="Pledged or otherwise encumbered shares as a share of this promoter\'s own holding, newest quarter">Encumbered</th>':'')+'</tr></thead><tbody>'+
+      prom.map(r=>{ const e=encOf(r); return '<tr class="border-b border-slate-50">'+nm(r)+cells(r)+
+        (anyEnc?'<td class="text-right px-2 py-1.5 whitespace-nowrap">'+(e==null?dash:'<span class="neg">'+e.toFixed(1)+'%</span>')+'</td>':'')+'</tr>'; }).join('')+'</tbody></table></div>';
+  }
+  const s=(d.src||{})[d.q[L]];
+  h+='<div class="text-[11px] text-slate-400 mt-2">'+(s&&s[0]?'Newest filing submitted '+esc(s[0])+' · ':'')+
+    'Source: the named rows of NSE quarterly shareholding-pattern (SHP) XBRL, % of total shares as filed. A dash means the filing did not name that holder that quarter '+
+    '(a public holder is named only at 1% or more, so it fell below 1% or sold). Names are matched across quarters by spelling, so a holder that changes its name shows as two rows. '+
+    'Encumbered = pledge + non-disposal undertaking + other encumbrances.</div>';
+  $('nh').innerHTML=h; wrap.style.display='';
+  ['nhPub','nhProm'].forEach(id=>{ const el=$(id); if(el&&typeof openOnNewest==='function') openOnNewest(el); });
+  const mb=$('nhMore'); if(mb) mb.onclick=()=>{ NH_OPEN=!NH_OPEN; renderHolders(); };
+}
+if(SYM) loadHolders();
+
 /* ---------- deep shareholding history (fin slice shpH — back to 2019) -------------------------
    Rows [qeISO, prom, fii, dii, mf, ins, subDate, nsh] oldest first. The table reuses renderSHP
    by reshaping to its (quarters newest-first, cells) contract; the trend chart and the
@@ -2080,6 +2164,7 @@ function rerenderAll(){
   try{ render(); }catch(e){ console.error(e); }
   try{ renderFunds(); }catch(e){ console.error(e); }
   try{ renderPreIPO(); }catch(e){ console.error(e); }
+  try{ renderHolders(); }catch(e){ console.error(e); }
   if(SHP_HIST){ try{ shpTrendChart(shpHistView()); renderSHPdeep(); wireShpToggle(); }catch(e){ console.error(e); } }
 }
 function applyRewind(iso){

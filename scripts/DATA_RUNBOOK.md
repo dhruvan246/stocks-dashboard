@@ -32052,3 +32052,43 @@ Rules that came out of it:
 2. Old March-quarter filings often print only annual columns; the quarter is then not readable from its own filing (stays UNKNOWN).
 3. Sideways pages: rotate the rendered page first, then crop (crops taken in stored-page coordinates land on the wrong rows).
 Working record: `~/stocks-cache/xcheck-fund-1224/` (STATUS.md, pdf_verdicts_final.csv, img_verdicts.jsonl).
+
+### 214i. Named holders on the stock page: public holders at 1%+ and promoters with encumbered shares  (2026-12-28)
+
+**What it is.** `docs/holders/<SLUG>.json` — for each point-in-time Nifty 500 stock, the NAMED rows of its last 8 quarterly
+shareholding filings (NSE SHP XBRL, the same files `fetch_shareholding.py` reads for the category totals): public holders the
+filing lists at 1% or more, and promoters (kept when >= 1% or when any share is encumbered) with shares encumbered / pledged.
+Shown under "Shareholding pattern" on both stock-page designs (`#nhWrap` / `#nh`, `loadHolders()` / `renderHolders()`).
+Builder `scripts/fetch_named_holders.py`; guard `scripts/test_named_holders.py` (23 offline checks on three fixture filings);
+job `.github/workflows/refresh-named-holders.yml` (23:10 IST daily, last 3 quarter-ends, skips a filing already stored).
+
+**Rules the parser follows (each one was a measured failure first):**
+1. **Never read a PAN.** The 2025+ taxonomy carries PAN tags on every named row; the parser has an ALLOW-LIST of tags and
+   never touches them. A filer can also TYPE a PAN into the name field (ADANIPOWER Jun-2025: the whole name was the dummy
+   `ZZZZZ9999Z`) — `clean_name` strips anything PAN-shaped; a name left empty shows as "Name not given in the filing".
+   The test and the fill both scan the output for PAN-shaped text (0 found).
+2. **A row's own promoter mark outranks its table.** Table (axis) names alone put a promoter bank among the public rows —
+   SBI in SBICARD/SBILIFE, LIC in LICHSGFIN/IDBI, ICICI Bank in ICICIGI/ICICIPRULI (101 stock-quarters wrong). Promoter tables
+   carry `TypeOfPromoterShareholding` (2025+) or `PledgedOrEncumberedNumberOfShares` (older); public tables carry neither.
+3. **Percentages are fractions in the 2025+ taxonomy** (0.3835 = 38.35%): detected per filing (largest filed % <= 1.0001).
+4. **The base of the percentages is not always the filing's whole-company share count** (DR shares; BSE Ltd states 9.3M of
+   ~135M). The base is derived from the rows (each row bounds it: shares / (pct ± 0.005)); the stated total is used only when
+   it fits. `promP` = summed named promoter shares / that base.
+5. **Sub-total rows are not holders** (`WhetherACategoryOrMoreThan1Percentage… = Category`) — dropped.
+6. **An unknown table is reported, never dropped silently** (`::warning::` with the axis name and row count). The first fill
+   surfaced `DetailsOfSharesHeldByForeignInstitutionsAxis` (a foreign promoter: Hitachi Energy, Prudential) this way.
+7. **A master row whose XBRL is "-" has no file** — counted and printed as "listed without an XBRL file", not an error.
+
+**Verified on the first fill (4,598 stock-quarters, 597 stocks, 8,982 public + 2,614 promoter rows):**
+- named promoter total vs the SAME filing's own promoter-and-promoter-group total: 4,438 agree, 0 differ (160 filings state
+  no promoter total — companies without promoters);
+- vs `shp_history.json` promoter %: 4,580 agree, 9 differ, 9 have no stored cell. In 8 of the 9 the tracker read a LATER
+  re-filing than the one the category store holds (BBTC, BEML, BHARTIARTL, JINDALSAW, JSWHL, KPRMILL, LEMONTREE, VIJAYA); BBOX
+  Mar-2026 (69.99 vs stored 70.49, same filing day) is not explained;
+- an independent reader (plain text search, no XML parser) on 50 sampled rows incl. 15 with encumbered shares: 50 agree.
+Not covered: 12 stock-quarters NSE lists without an XBRL, 5 whose file returns 404 (CARBORUNIV, GRANULES, SHYAMMETL, VMM,
+VOLTAS Jun-2025), 225 with no filing in the master (not yet listed / not yet filed).
+
+**Known limits (stated on the page):** the same holder under two spellings is two rows (join key = upper-case, punctuation
+stripped, LIMITED→LTD, PRIVATE→PVT, AND→&); "pledge alone" exists only in the 2025+ format; a quarter appears on a rewound
+page only from its filing day. Working record: `~/stocks-cache/named-holders/` (STATUS.md, verify.log, tools/).

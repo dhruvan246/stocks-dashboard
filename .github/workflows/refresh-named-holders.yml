@@ -1,0 +1,78 @@
+name: Named holders (public holders above 1%, promoters, pledges)
+
+# Reads the NAMED rows of the NSE quarterly shareholding-pattern XBRL - every public holder at 1% or more and
+# every promoter with its pledged / encumbered shares - for the point-in-time Nifty 500 and writes one small
+# file per stock, docs/holders/<SLUG>.json, which the stock page shows under "Shareholding pattern"
+# (runbook §214i). The category totals stay with refresh-shareholding.yml; this job never touches its files.
+# A quiet day reads nothing: a quarter whose stored filing name equals NSE's is not downloaded again.
+on:
+  # SCHEDULE — started by scripts/cron_dispatch.py (cron-job.org tick every 5 min), NOT GitHub cron,
+  # which runs 4-7 h late in this repo (runbook §217). The dispatcher reads the "dispatch-cron" line below
+  # (UTC, standard cron syntax); edit it to change the time.
+  # dispatch-cron: "40 17 * * *"   # 23:10 IST daily incl. weekends, after the evening shareholding sweep (21:40 IST)
+  repository_dispatch:
+    types: [tick-refresh-named-holders]   # sent by scripts/cron_dispatch.py
+  workflow_dispatch:
+    inputs:
+      quarters:
+        description: "Quarter-ends to look at, newest first (3 = the daily run; 8 = a full refill)"
+        default: "3"
+
+permissions:
+  contents: write
+  actions: write   # dispatch pages.yml after a change so the site publishes it
+
+concurrency:
+  group: refresh-named-holders
+  cancel-in-progress: false
+
+jobs:
+  named-holders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      # The parser must never read a PAN and must keep reading the three real layouts it was built on
+      # (older two-context rows, the 2025+ single-context rows with fractions, a promoter with encumbered shares).
+      - name: Guard — parser reads the test filings as recorded, and no PAN
+        run: python3 -X utf8 scripts/test_named_holders.py
+
+      # Never fatal: NSE unreachable or a master call failing leaves yesterday's files in place.
+      - name: Read new filings
+        run: |
+          python3 -X utf8 scripts/fetch_named_holders.py --quarters "${{ github.event.inputs.quarters || '3' }}" \
+            || echo "::warning::named-holder pass failed — the stock pages keep the files they have"
+
+      - name: Commit changed holder files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Only the files this run changed, each on its own, and only where origin still holds the copy the run
+          # started from (runbook §212): a file a session re-read during the run stays the session's.
+          BASE=$(git rev-parse HEAD)
+          python3 -X utf8 scripts/ci_land.py snapshot "$BASE" /tmp/land docs/holders/
+          cp scripts/ci_land.py /tmp/ci_land.py   # the reset below must not swap it mid-loop
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main
+            python3 -X utf8 /tmp/ci_land.py apply "$BASE" /tmp/land --each
+            git add -- docs/holders
+            if git diff --cached --quiet; then echo "no named-holder changes"; exit 0; fi
+            git commit -q -m "Named holders refresh $(TZ=Asia/Kolkata date +'%Y-%m-%d %H:%M IST')" -m "$(cat /tmp/land/landing.txt)"
+            if git push origin HEAD:main; then
+              echo "pushed (attempt #$attempt)"
+              # a GITHUB_TOKEN push does not trigger pages.yml — dispatch it so the site actually updates
+              gh workflow run pages.yml || echo "(pages dispatch failed — will deploy on the next push)"
+              exit 0
+            fi
+            sleep $(( attempt * 5 ))
+          done
+          echo "named-holder push failed after 5 attempts"; exit 1
