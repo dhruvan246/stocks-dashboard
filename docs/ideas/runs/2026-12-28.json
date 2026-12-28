@@ -1,0 +1,223 @@
+{
+ "date": "2026-12-28",
+ "run_started": "2026-12-28 19:37 IST",
+ "run_finished": "2026-12-28 21:30 IST",
+ "mode": "scheduled cloud routine",
+ "asof_scan": "2026-12-28",
+ "candidates_considered": [
+  {
+   "name": "Gala Precision Engineering Ltd (544244)",
+   "score": 4.0,
+   "signals": "VOL 12.0x 60-day median, BREAKOUT at the 65-day window high, +7.6% on the day, median turnover Rs 40.7 lakh, mcap Rs 1,940 cr",
+   "verdict": "RESEARCHED AND PUBLISHED",
+   "reason": "The scan saw only volume and a breakout with no filing of the day, which on its own is a watch-list row, not research. A direct read of BSE's announcement list for the scrip (1-28 Dec) found the filing the day's list did not carry: Crisil upgraded the long-term rating to A-/Stable from BBB+/Positive on 15-Dec (filed 16-Dec) and enhanced the rated facilities from Rs 62 cr to Rs 118 cr on 18-Dec. With Q2 FY27 revenue +31.3% YoY and PAT +41.8% at the EBITDA line, that is a hard trigger."
+  },
+  {
+   "name": "Oriental Rail Infrastructure Ltd (531859)",
+   "score": 4.5,
+   "signals": "ORDER x2 + DISCLOSE; the highest-scoring row of the day",
+   "verdict": "ALREADY PUBLISHED - UPDATED, NOT RE-RESEARCHED",
+   "reason": "Card dated 21-Oct-2026. Both filings were opened: a Letter of Acceptance from RDSO for Smart Wagon bearing and wheel health monitoring modules on 225 freight wagons, Rs 4,78,28,272.50 incl GST, won by wholly-owned subsidiary Oriental Foundry; and the matching press release. Rs 4.78 cr is 0.83% of FY26 consolidated revenue of Rs 573.35 cr, and this card already logs seven order filings since 21-Oct, so on the order study it is both the weakest size bucket and a serial filer. Logged as a neutral update."
+  },
+  {
+   "name": "M. K. Sons Fine Jewels Ltd (545017)",
+   "score": 4.0,
+   "signals": "VOL 4.9x, BREAKOUT at the window high, +9.4% on the day, +20.9% in 5 days, turnover Rs 137.6 lakh, mcap Rs 1,108 cr",
+   "verdict": "NOT RESEARCHED - WATCH",
+   "reason": "A direct read of its BSE announcements for 1-28 Dec returned ZERO filings. A price and volume move with no filing at all is watch-listed by the playbook, not researched. Only 36 sessions of price history (recent listing), which also makes the breakout statistic weak."
+  },
+  {
+   "name": "Elitecon International Ltd (539533)",
+   "score": 4.0,
+   "signals": "RESULT + VOL 4.7x, +4.8% on the day, +23.2% in 5 days, but -50.3% over the 65-day window",
+   "verdict": "NOT RESEARCHED - THE 'RESULT' IS A BOARD-MEETING NOTICE, AND IT IS LATE",
+   "reason": "The filing is an intimation that the board will meet on 31-Dec-2026 to approve the unaudited results for the quarter AND HALF YEAR ended 30 September 2026. The playbook's DOC_SKIP rule is explicit that a board-meeting intimation is not a result. Worth stating plainly: a half-year to 30-Sep being approved on 31-Dec is about three weeks past the LODR deadline of 14-Nov, on a stock already down 50% in the window - that is a red flag, not a trigger."
+  },
+  {
+   "name": "Admach Systems Ltd (544669)",
+   "score": 4.0,
+   "signals": "VOL 4.2x, BREAKOUT at the window high, +8.5% on the day, +67.5% over the window, mcap Rs 497 cr (SME)",
+   "verdict": "ALREADY PUBLISHED - NO NEW FILING",
+   "reason": "Card dated 27-Oct-2026, last updated 25-Dec with the Rs 2.15 cr order and the Rs 83.63 cr order book. No filing on 26, 27 or 28 December in BSE's whole-market day lists. Price-only move; nothing to add to the card."
+  },
+  {
+   "name": "Bajaj Healthcare Ltd (539872)",
+   "score": 4.0,
+   "signals": "VOL 4.0x, BREAKOUT at the window high, +38.6% in 20 days, +44.4% over the window, mcap Rs 1,635 cr",
+   "verdict": "NOT RESEARCHED - THE COMPANY ITSELF SAYS THERE IS NOTHING",
+   "reason": "Its only December filings are a trading-window closure (21-Dec) and a CLARIFICATION ON PRICE MOVEMENT (18-Dec). The playbook skips clarifications on price movement outright: the company has told the exchange it has no undisclosed information to explain the move."
+  },
+  {
+   "name": "Silver Touch Technologies Ltd (543525)",
+   "score": 4.0,
+   "signals": "DEAL x2 (two Reg 29(2) SAST disclosures for Himanshu Jain), -1.0% on the day, volume 0.5x",
+   "verdict": "NOT RESEARCHED - SKIPPED BY RULE",
+   "reason": "Both filings are SAST Reg 29(2) disclosures. scan.py's own rule never opens insider-trading or takeover filings, and the playbook skips promoter/shareholder changes as a trigger. No price or volume signal either."
+  },
+  {
+   "name": "APPL Containers Ltd (545080)",
+   "score": 4.0,
+   "signals": "DEAL x2 (Reg 29(2) for Rajasthan Global Securities Pvt Ltd & PACs), no price features at all (new listing)",
+   "verdict": "NOT RESEARCHED - SKIPPED BY RULE",
+   "reason": "Same rule as Silver Touch. The row carries no price history, so even the volume and breakout features are null."
+  }
+ ],
+ "signals_considered": [
+  {
+   "group": "Sulphuric acid and sulphur",
+   "strength": 7.26,
+   "direction": "up",
+   "verdict": "WATCH, AND THE SIGNAL NOW CONTRADICTS ITSELF - NO IDEA. The strength comes from an import unit price for HS 2503 sulphur smoothed over a year (+217.9%) and from WPI Sulphuric Acid, whose latest month is APRIL 2026. Today's live prints say the opposite: Guidechem's domestic Chinese sulphuric acid is 988 CNY/t on 24-Dec, -27.8% in a month and AT ITS SERIES LOW over 26 readings since 11-Oct; Shandong sulphur 3,819 CNY/t on 25-Dec, -26.2% in a month; Trading Economics sulfur -25.3% in a month. Carried as a red flag on the two published cards in this group (Amal 12-Oct, OCCL 18-Dec), whose theses rest in part on firm acid realisations. Per the playbook's price-lane rule 4 this is a watch line, not a short idea. The same contradiction was first recorded on 25-Dec; it has widened, not closed."
+  },
+  {
+   "group": "Lithium carbonate and battery materials",
+   "strength": 5.49,
+   "direction": "up",
+   "verdict": "THE ONLY BIG MOVE ON TRULY LIVE DATA, AND THERE IS NO SMALL-CAP TO PLAY IT. Cobalt hydroxide USD 43,783.75/MT on 24-Dec, +54.9% in a month; cobalt USD 49,585/t, +28.7%. Both are still NEGATIVE over a year (-23.5% and -6.1%), so this is a spike off a low base, not a cycle. commodity_map lists exactly one beneficiary, Himadri Speciality Chemical, far above the band. A WebSearch for a BSE/NSE-listed Indian cobalt-salt or cobalt-oxide maker in the Rs 200-7,500 cr band found none: the one real Indian producer named in the Indian Bureau of Mines yearbook, Nicomet Industries (1,000 tpy of cobalt metal and salts), is unlisted. NOT added to the map - the rule is to add only a name whose exposure is read in a document."
+  },
+  {
+   "group": "Dye intermediates (H-acid, vinyl sulphone, naphthol acids)",
+   "strength": 4.75,
+   "direction": "up",
+   "verdict": "ALREADY WORKED, AND THE LIVE PRINT STILL AGREES. H-acid's export unit price is +71.2% over three months and +81.7% smoothed year on year on HS 29222160, and Guidechem's locally-made beta naphthol 99% is +11.2% in a month (25-Dec) - the one group where a live print and the trade panel point the same way. Both small caps whose exposure is documented are already published: AksharChem 21-Dec (H-acid 1,200 t capacity, FY26 output 785 t) and Bodal Chemicals 6-Nov (H-acid 15.63% of FY26 turnover). Bhageria Industries is mapped and unpublished but its card would be the third on one theme in eight weeks; deferred, not rejected."
+  },
+  {
+   "group": "Crude oil / Silver / Benzene / Natural gas / Carbon black / Zinc / Gold and 10 more",
+   "strength": 10.7,
+   "direction": "up",
+   "verdict": "STRENGTH NOT USABLE TODAY: 17 OF THE 38 GROUPS ABOVE THRESHOLD ARE RANKED BY A FROZEN PANEL. Their headline evidence is a WPI change, and docs/ideas/wpi.json.gz was last rebuilt on 2026-10-26 and still ends at 2026-04. A 'WPI Crude Petroleum 1m +17.0%' line is therefore an April-against-March move read in late December. See data_problems for the cause, which is now measured rather than guessed."
+  },
+  {
+   "group": "Tungsten (APT, tungsten carbide)",
+   "strength": 10.0,
+   "direction": "up",
+   "verdict": "NO MAPPED NAME. The group's benefit list is EMPTY, so there is nothing to research; the evidence is also mixed, with sodium tungstate's export unit price +396.8% smoothed year on year but -12.4% in the latest month. Left for a day with time to search the universe properly."
+  },
+  {
+   "group": "Manganese ore and alloys",
+   "strength": 5.87,
+   "direction": "up",
+   "verdict": "NO SMALL CAP IN THE UNIVERSE. Ferro-silico-manganese import unit price +58.7% in a month and +46.8% in three on US$86.2 mn/month of trade, which is real and current (trade month 2026-10). But the three mapped names - MOIL, Sandur, Maithan - are all above the band, and a regex search of universe.json for 'mangan', 'ferro', 'alloy' and 'silico' returns only Alicon Castalloy (aluminium castings) and Uni Abex (steel castings), neither a ferroalloy producer. Nothing to add to the map from a document today."
+  },
+  {
+   "group": "Iron ore and pellets",
+   "strength": -4.46,
+   "direction": "down",
+   "verdict": "WATCH ONLY. Export unit price for HS 2601 (55-58% Fe) -44.6% in a month and -27.2% in three, against WPI Iron Ore +5.7% - the two sources disagree, and the WPI side is eight months stale. NMDC's own administered price, the one Indian series with a dated history, added no revision in this run's read. Relevant to the published Vraj Iron and Steel card (13-Oct), which is a captive-ore pellet and sponge-iron maker, so a falling ore export price cuts both ways. No action."
+  },
+  {
+   "group": "Graphite electrodes and needle coke / Solar cells, wafers and modules",
+   "strength": 6.0,
+   "direction": "up",
+   "verdict": "MAPPED NAMES ALL OUT OF BAND. Graphite: HEG and Graphite India only. Solar cells: Websol, Premier Energies, Waaree. Both groups' headlines are one-month unit-price jumps on single HS codes (HS 2713 +104.0%, HS 381800 +157.2%) with the opposite sign on the other side of the trade, which the playbook treats as noise until the three-month move agrees. No research."
+  }
+ ],
+ "govt_considered": [
+  {
+   "release": "(28-Dec-2026: 62 PIB releases scanned, 9 opened in full, 0 kept)",
+   "verdict": "THE GATE KEPT NOTHING TODAY AND THAT IS THE CORRECT ANSWER - BUT READ HOW THIS WAS MEASURED. pib.gov.in is BLOCKED from this sandbox (connect_rejected, HTTP 403 at the agent proxy; WebFetch cannot even resolve the host), so govt.py left docs/ideas/govt.json exactly as the 25-Dec build wrote it and the lane did not run here. The figures above were recovered from the ideas-feeds Action's own log for run 52304490814, where step 7 ran govt.py successfully at 13:28 UTC before the job was cancelled - 51 of the 62 releases had no decision verb in the title, 8 were below the outlay floor, 1 had no mapped theme, 1 noise, 1 backgrounder. Because that run never reached its commit step, today's govt.json was never written: the file in this commit is still the 25-Dec one."
+  },
+  {
+   "release": "[UNMAPPED Rs 1,891 cr] NATIONAL APPRENTICESHIP PROMOTION SCHEME-2 (28-Dec-2026)",
+   "verdict": "NOT MAPPED, AND IT SHOULD NOT BE. This is a stipend and training-cost subsidy paid to apprentices and establishments, not procurement. The measured lesson of the government lane is exactly this distinction: money that becomes somebody's order book paid (defence 17.4x, shipbuilding 16.2x, smart meters 12.0x against a market median of 3-4x), while PM Surya Ghar, a household subsidy, returned 1.8x against the market's 2.0x. No theme added, no name researched."
+  },
+  {
+   "release": "[KEPT Rs 11,220 cr] Cabinet approves two new railway lines in the state of Odisha under the Public Private Partnership mode (24-Dec-2026, theme: railways)",
+   "verdict": "A REAL DECISION IN A MAPPED THEME, AND IT IS STILL UNRESEARCHED - SAID PLAINLY RATHER THAN GLOSSED. It was published on 24-Dec and fell in the gap between runs: the 25-Dec run read only 25-Dec, and today's back-fill of 24, 26 and 27 December happened inside the Action that was then cancelled, so it is in no committed file. The railways basket is the repo's own measured history - 68 companies, median 4.4x base-to-peak against 3.0x for the market, 44% made 5x - and theme_map lists 69 railway names, of which BCPL Railway Infrastructure (10 order filings), Vishnu Prakash R Punglia (9), GPT Infraprojects (6) and Niraj Cement Structurals (5) are the in-band track and bridge builders. It is NOT researched because the PIB release itself cannot be opened from this sandbox, and the playbook forbids publishing a government idea on a headline without reading the programme document and the company filing that proves materiality. Carried to the next run, which should pick it up as soon as govt.json lands."
+  },
+  {
+   "release": "[UNMAPPED Rs 10,287 cr] Cabinet approves 6-laning of Hyderabad-Vijayawada Section of NH-65 (24-Dec-2026)",
+   "verdict": "A GATE DEFECT WORTH REPORTING, NOT A MISSING THEME. 'roads' is already one of the 16 themes in theme_map.json, but its keyword regex is matched against the TITLE, and this title contains neither 'road' nor 'highway' as a word the regex catches - it says '6-laning' and 'NH-65'. So a Rs 10,287 cr Cabinet approval for a national highway was filed as 'no theme'. Recorded here for the owner because the fix belongs in the keyword list, which this routine is not permitted to rewrite blind; four other 24-Dec releases went the same way (Deep Ocean Mission Rs 4,077 cr, an EPFO amnesty scheme Rs 6,470 cr, a low-interest loan scheme whose amount parsed as Rs 42.89 lakh cr, and TDB-DST's RDI cohort Rs 1,214 cr), of which only the roads one is a procurement decision."
+  }
+ ],
+ "researched": [
+  {
+   "name": "Gala Precision Engineering Ltd (544244)",
+   "verdict": "PUBLISHED - lane filing, confidence low-medium",
+   "reason": "Crisil upgraded the long-term rating to A-/Stable from BBB+/Positive and the short-term to A2+ from A2 (letter 15-Dec-2026, filed 16-Dec) and then raised the rated bank facilities from Rs 62 cr to Rs 118 cr (filed 18-Dec); Q2 FY27 revenue Rs 93.74 cr is +31.3% YoY with PAT Rs 10.56 cr and EBITDA +43%. Capacity, utilisation and the product mix are read from the November 2026 deck; the 20-25% growth and 17-19% EBITDA guidance from both the Q1 and Q2 FY27 transcripts, with FY26 actual growth of 32.2% against it. Published with the valuation as the stated risk, not an afterthought: 49.3x trailing after a 93.7% year, against same-size industry neighbours at 23-36x, and two years of the guided 25% growth at the trailing 11.3% margin still leaves ~35x. Two red flags are on the card from the filings themselves - an Income Tax search at the office and the promoter's residence on 18-Aug-2026, reported concluded on 24-Aug, and an insider-trading code-of-conduct violation by a connected person reported on 5-Nov-2026. The Crisil rationale pages attached to both BSE filings are image-only scans with no text layer, so the agency's own reasoning is recorded as unknown rather than paraphrased.",
+   "docs": [
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c014441f-df01-4116-a03c-88281221b5e7.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b8ac8928-dd41-4235-81c2-078788e21970.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d92c080c-4baf-42e8-945f-0dce97e868f9.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f2fa71fb-ac3b-4545-9aeb-e53625672171.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/419705ee-1131-45b9-9ac6-3f6b06e0d687.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/5f3052d6-4e86-4dd3-9805-a6db8ba90bfd.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/122ea401-390b-4835-b081-3b3c42368b8b.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/af0af9ae-e111-486b-bf90-65cd24f72292.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ec88e8b0-0be1-44d6-b6cb-21397043f665.pdf"
+   ]
+  },
+  {
+   "name": "Oriental Rail Infrastructure Ltd (531859)",
+   "verdict": "NOT RE-PUBLISHED - UPDATE APPENDED TO THE 21-OCT CARD",
+   "reason": "See candidates_considered. Rs 4.78 cr incl GST is 0.83% of FY26 consolidated revenue; both filings read in full, including the press release's own estimate of a 'Rs 10,000+ Cr' addressable smart-wagon market built on ~4.27 lakh existing wagons and ~30,000 annual additions, which is recorded on the card as the company's claim with no source and not as a number.",
+   "docs": [
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/86e09ec2-c412-4f55-9e24-83536924b070.pdf",
+    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a2dbc548-5a6d-45d4-89d5-99d5df4dd6f4.pdf"
+   ]
+  }
+ ],
+ "x_checked": [
+  {
+   "name": "Gala Precision Engineering Ltd (544244)",
+   "result": "X: searched x.com and twitter.com for the company name, GALAPREC, the rating upgrade and the Q2 result. Posts found: 2 worth logging, both only as search snippets - a September 2026 Bharat Connect thread by @SmartSyncServ whose snippet shows a 20-25% revenue CAGR and a 17-19% figure, and the BSE listing-bell post of 9-Sep-2024. Everything else was 2024 IPO grey-market-premium noise. NOTHING on the 15-Dec Crisil upgrade or today's 12x volume day surfaced; indexing lags a day or two, so this is 'not indexed yet', not 'nobody posted'. NEW VERIFIED POINTS FROM X: none that needed X - the one claim worth testing, the 20-25% / 17-19% guidance, is confirmed independently in the company's own Q1 and Q2 FY27 transcripts. POST BODIES COULD NOT BE READ AT ALL: cdn.syndication.twimg.com is blocked from this sandbox (connect_rejected, HTTP 403 at the agent proxy), which is the only no-login route to a post by id. ValuePickr: forum.valuepickr.com is blocked the same way, so neither search.json nor raw/<id> could be called; a WebSearch restricted to forum.valuepickr.com found NO dedicated thread for the company, only a January 2025 'IPO Market Update' PDF uploaded to the forum that lists the Sep-2024 IPO in a table. Recorded on the card as 'no thread found by search while the forum itself was unreachable'."
+  },
+  {
+   "name": "Oriental Rail Infrastructure Ltd (531859)",
+   "result": "X: searched for the company and the RDSO smart-wagon LoA. The award itself has NOT surfaced on X - the hits are older company primers (@LnprCapital Dec-2023 at a Rs 1,331 cr market cap, @Rahul_Invest Jun-2024, @equity2comodity Jul-2024 quoting an order book of 'approx Rs 1,500 cr') and an Ekansh Mittal weekly wrap naming the company as a wagon maker running at 50% capacity. Those posts carry conflicting figures - wagon capacity 1,000 vs 2,400 a year, order book Rs 1,500 cr to Rs 1,740 cr - and none could be opened, so none entered the card. The card's own order-book figure stays the Rs 1,571.22 cr the company stated in its 21-Oct-2026 board-outcome letter. Same two blocks as above: post bodies unreadable (cdn.syndication.twimg.com 403) and forum.valuepickr.com 403, so no ValuePickr read was possible."
+  }
+ ],
+ "published": [
+  {
+   "id": "2026-12-28-GALAPREC",
+   "name": "Gala Precision Engineering Ltd",
+   "lane": "filing",
+   "trigger": "filing: RATING - Crisil A-/Stable from BBB+/Positive and A2+ from A2 (15-Dec-2026), rated facilities Rs 62 cr -> Rs 118 cr (18-Dec-2026)",
+   "call_close": 1513.85,
+   "mcap": 1940.2
+  }
+ ],
+ "updates_sweep": {
+  "queue_built": "2026-12-25 19:52 IST - NOT TODAY. SAY THIS LOUDLY: THE STANDARD SWEEP INPUT IS STALE. updates.py cannot run from this sandbox (www.nseindia.in answers connect_rejected 403 at the agent proxy, measured 20+ times in one run), and the ideas-feeds Action that normally writes the queue ~40 minutes earlier was CANCELLED today at its 90-minute job timeout while running that very step, so docs/ideas/updates_queue.json still holds the 25-Dec build.",
+  "fallback_used": "BSE's own whole-market announcement day lists for 26, 27 and 28 December, read directly from api.bseindia.com page by page and matched to all 108 published cards by scrip code. That covers every BSE filing in the gap since the last sweep; it does NOT cover the NSE-only feeds updates.py reads per company (board meetings, SAST Reg 29, PIT, shareholding, integrated results, annual reports, credit ratings), so an NSE-only intimation in these three days would have been missed. There is no second reader this run.",
+  "ideas_in_queue": 108,
+  "ideas_swept": 109,
+  "bse_rows_matched": 41,
+  "new_non_routine": 14,
+  "filings_opened": 14,
+  "updates_added": 9,
+  "guidance_changed": 0,
+  "second_reader_misses": "not run (see fallback_used)",
+  "detail": "41 BSE filings across 26-28 December belong to published cards; 27 of them are trading-window closures, newspaper publications or Reg 74(5) certificates and were skipped as routine. All 14 non-routine filings were opened and 9 updates written: Matangi Rubber x3 (first results since the 8-Dec listing - H1 FY27 total income +74.0%, Q2 +88.5% YoY, verdict GOOD; the Q2 deck showing the new tyre and tube lines at 40.43% and 31.38% utilisation and a JK Tyre letter of intent for 2 lakh tyres a month; and the CIN change to a listed-company number), Oriental Rail x1 (the Rs 4.78 cr RDSO smart-wagon LoA), Highway Infrastructure x1 (toll-collection contract signed with AUDA, Rs 108.08 cr for 12 months from 1-Jan-2027 = 11.8% of a trailing year of sales), Ceigall India x1 (shareholders approve a Rs 1,000 cr enabling fund-raise, 15.4% of market cap, plus the sale of two road SPVs under a capital-recycling strategy), Advait Energy x1 (Whole-time Director Rejal Sheth resigns the executive role from 24-Dec, stays as non-executive; tone bad), Om Power x1 (board approves buying the balance 44% of OPTL Green Energy, a company with Rs 1 lakh of paid-up capital) and Modison x1 (new Company Secretary from 28-Dec). The three CEIGALL filings were one event and are written up once. No guidance line changed: no new call, presentation or guidance statement was filed by any card in these three days."
+ },
+ "orderbook_lane": {
+  "signals_built": "2026-12-28 20:41 IST - rebuilt in this run by scripts/ideas/orderbook.py --refresh, because the Action's own refresh never landed",
+  "rows": 480,
+  "rows_yoy_ge_50": 49,
+  "rows_pending_check": 0,
+  "jumps_ledger_rows": 63,
+  "rows_checked_this_run": 0,
+  "wrong_quotes_found": 0,
+  "orderwins_signals_built": "2026-12-28 20:48 IST - also rebuilt in this run by scripts/ideas/order_wins.py",
+  "orderwins_flagged": 28,
+  "orderwins_pending_check": 0,
+  "orderwins_verified_rows": 51,
+  "detail": "BOTH LEDGERS WERE REBUILT HERE RATHER THAN READ, because the ideas-feeds Action that normally refreshes them was cancelled before it could commit. orderbook.py --refresh read 480 rows; 49 are at yoy_pct >= 50 and EVERY ONE is already in orderbook_jumps.json, so the confirmed-jumps table needed no new check and no row has filed a newer order book. order_wins.py read 19 order letters over 5 days (its NSE day lists for 24 and 25 December failed with connect_rejected 403 at the proxy, so only the BSE side of those two days is covered) and flagged 28 companies, of which TWO were new and BOTH WERE WRONG - the first two wrong quotes this lane has produced since the ledger started. (1) OLECTRA: the Rs 800 cr win is real and confirmed from the letter - Evey Trans got a BMTC Letter of Award for 700 electric buses and the letter states 'approximately Rs. 800 Crores for Olectra' - but the BASE of 'Rs 75 cr order book as on 30-Sep-2026' is a misread: the BSE copy of that same Q2 FY27 deck was read in full in this run and its only order-book statement is 'Order Book 9,000+ Buses', a unit count, with no rupee figure anywhere. Verdict NOT A FLAG. (2) PIGL: of the flagged Rs 228.64 cr, Rs 3.53 cr is an ARBITRATION AWARD against the Airports Authority of India over Imphal airport, not an order at all, and the remaining Rs 225.11 cr solar work order from Mahasamruddhi Renewable Energy is a JOINT BID with Teras New and Renewable Energies LLP in which PIGL's share is not disclosed. Verdict CORRECTED, true ratio at most 0.703x and the Rs 320 cr base unverifiable because it lives only on nsearchives.nseindia.com, which is blocked here. Neither name is published; PIGL is also below the lane's Rs 200 cr floor at Rs 193.1 cr.",
+  "orderwins_checked_this_run": 2,
+  "orderwins_wrong_quotes_found": 2,
+  "tracker_built": "2026-12-28 by scripts/ideas/ob_tracker.py - 43 order-book jumps tracked, 27 order-win flags tracked, 0 carried forward stale"
+ },
+ "note": "THE DAY'S BIGGEST FACT IS NOT AN IDEA, IT IS A BROKEN PIPELINE: the ideas-feeds GitHub Action for 28-Dec (run 52304490814) was CANCELLED at its 90-minute job timeout at 14:56 UTC while running the updates step, so it never reached 'Commit the feeds' and NOTHING it built landed. docs/ideas/govt.json, updates_queue.json, breakout_watch.json and feeds_status.json in this commit are still the 25-Dec build. Step durations measured from the two runs' own logs name the cause precisely: the 'Commodity - Indian prints' step took 31.0 minutes today against under a minute on 25-Dec, and with 23.9 min for the X-accounts step and 10 min for the filings queue that alone turned a 57-minute job into one that hit the cap. This is the SECOND time this has happened: the workflow comment records that timeout-minutes was raised from 45 to 90 on 2026-10-26 for exactly this failure, when every run was killed before the commit step and govt.json froze. The routine is not permitted to edit the workflow, so it is reported here and in data_problems. WHAT THIS RUN DID ANYWAY, working around it: (1) One idea published. Gala Precision Engineering, the only candidate of eight with a hard filing behind the price move - and the scan did not see it, because the Crisil upgrade was filed on 16 and 18 December, not today; it took a direct read of the scrip's own December announcement list to find it. Published with the valuation stated as the risk rather than buried: 49.3x trailing after a 93.7% year. (2) The government lane's result for today was RECOVERED FROM THE CANCELLED RUN'S LOG rather than guessed - 62 releases, 9 opened, 0 kept - and the log also surfaced a real decision this routine has not yet worked: Cabinet approval on 24-Dec of two new railway lines in Odisha under PPP, Rs 11,220 cr, in the mapped railways theme whose basket ran a median 4.4x against the market's 3.0x. It is NOT researched, because PIB is blocked from this sandbox and the playbook forbids a government idea built on a headline. (3) A gate defect found: a Rs 10,287 cr Cabinet approval for 6-laning NH-65 was filed as 'no theme' although 'roads' is a mapped theme, because the title says '6-laning' and 'NH-65' and the keyword regex matches neither. (4) The updates sweep was rebuilt from BSE's own whole-market day lists for 26, 27 and 28 December when the queue turned out to be stale: 41 filings matched to published cards, 14 non-routine, all 14 opened, 9 updates written - including Matangi Rubber's first results since listing (H1 total income +74.0%, GOOD) and Highway Infrastructure's Rs 108.08 cr AUDA toll contract at 11.8% of a trailing year of sales. (5) Both order ledgers were rebuilt here and the two new order-win flags BOTH turned out to be wrong quotes, recorded with the correct figures. (6) The commodity lane produced no idea and the honest reason is that 17 of its 38 groups above threshold are ranked by a WPI panel last rebuilt on 26-Oct-2026 that still ends at April 2026.",
+ "data_problems": [
+  "THE IDEAS-FEEDS ACTION WAS CANCELLED AT ITS 90-MINUTE TIMEOUT AND COMMITTED NOTHING (run 52304490814, cancelled 2026-12-28 14:56 UTC during step 23, 'Filings queue for every idea'; steps 24-26, including 'Commit the feeds', were skipped). Consequence: docs/ideas/govt.json, docs/ideas/updates_queue.json, docs/ideas/breakout_watch.json and docs/ideas/feeds_status.json are all still the 2026-12-25 build in this commit, and today's PIB read, today's queue and today's breakout scan exist only inside that cancelled run's log. CAUSE, measured from both runs' step timings: 'Commodity - Indian prints' took 31.0 min today against <1 min on 25-Dec, on top of 23.9 min for 'Government lane - X accounts' and 10.0 min for the filings queue. The workflow's own comment says timeout-minutes was raised 45 -> 90 on 2026-10-26 after precisely this failure mode froze govt.json; 90 is now not enough either. Needs a human: split the job, or raise the cap, or find why the Indian-prints step took half an hour.",
+  "WPI IS FROZEN AND HAS BEEN FOR TWO MONTHS, AND THE CAUSE IS NOW MEASURED, NOT GUESSED. docs/ideas/wpi.json.gz was last rebuilt 2026-10-26 from monthly_index_202606.xls and still ends at 2026-04. The 25-Dec Action log gives the reason: 'wpi: eaindustry.nic.in unreachable ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate)'. So the host answers (it is in feeds_status hosts_ok with a 200 probe) but the TLS chain it serves is incomplete, and wpi.py has verified it ever since. india_spot.py already handles exactly this for ibjarates.com and rubberboard.gov.in. The effect on the page is not cosmetic: 17 of the 38 commodity groups above threshold are ranked on a WPI headline, so a line reading 'WPI Crude Petroleum 1m +17.0%' is an April-against-March move presented in late December. Fixing it means editing scripts/ideas/wpi.py, which this routine is not permitted to do.",
+  "PIB IS BLOCKED FROM THIS SANDBOX: www.pib.gov.in -> connect_rejected, HTTP 403 at the agent proxy on all 12 attempts, and WebFetch cannot even resolve the host. govt.py therefore left govt.json untouched and the government lane did not run here. It runs fine from GitHub Actions (hosts_ok, HTTP 200), so this is a sandbox allowlist gap, not a PIB outage.",
+  "THE ROADS THEME'S KEYWORD REGEX MISSES NATIONAL-HIGHWAY DECISIONS THAT DO NOT SAY 'ROAD' OR 'HIGHWAY'. 'Cabinet approves 6-laning of Hyderabad-Vijayawada Section of NH-65', Rs 10,287 cr, 24-Dec-2026, was dropped as 'no theme' even though 'roads' is one of the 16 themes in theme_map.json, because the gate matches keywords against the title and this one says only '6-laning' and 'NH-65'. Candidate additions to that theme's keyword list: 'laning', 'NH-\\\\d', 'national highway', 'expressway', 'bypass'. Left for the owner rather than edited blind, since theme_map's keywords drive which releases are kept at all.",
+  "A GOVERNMENT AMOUNT PARSED AS Rs 42.89 LAKH CRORE. The 24-Dec release 'ESTABLISHMENT OF LOW INTEREST LOAN SCHEME' came through the gate as 'Rs 4,289,000 cr'. That is three orders of magnitude above any plausible scheme outlay and is almost certainly a lakh/crore unit slip of the kind runbook 144c warns about ('Rs 1.39 lakh cr must match lakh cr BEFORE plain cr'). It landed in unmapped_releases so it changed nothing, but the amount regex should be re-tested against this title.",
+  "BSE's ANNOUNCEMENT READS WERE CAPPED TWICE TODAY, AND BOTH ARE SNAPSHOTS NOT TOTALS. scan.py read 1,550 rows against BSE's own reported count of 1,553 for 2026-12-28, and order_wins.py read 1,600 against a reported 1,601 in a later pass. Both correctly declined to cache the read. announcements_capped is true in docs/ideas/scan/2026-12-28.json and announcements_read_at is 19:46 IST, so the day's filing count there is a floor, read before the evening's filings landed.",
+  "THE UPDATES SWEEP HAD NO NSE SIDE AND NO SECOND READER THIS RUN. www.nseindia.in answers connect_rejected 403 at the agent proxy (measured 20+ times), so updates.py cannot run here; the Action's queue never landed; and the local updates.py run was stopped at this session's 30-minute background limit before printing anything. The gap was covered by reading BSE's whole-market day lists for 26-28 December directly, which catches every BSE filing but none of the NSE-only feeds (board meetings, SAST Reg 29, PIT, shareholding, integrated results, annual reports, credit ratings) and runs no whole-market cross-check. An NSE-only intimation in those three days would have been missed.",
+  "CREDIT-RATING RATIONALES KEEP ARRIVING AS IMAGE-ONLY SCANS. Both Gala Precision filings (16-Dec and 18-Dec) attach the Crisil rationale as pages with a zero-length text layer: page 1 of each is the company's covering letter and pages 2-4 carry no extractable text. The rating action is readable from the letter, but Crisil's reasoning and any revenue expectation it states are not, and the agency's own rationale page could not be found on crisil.com by search. Three SAST Reg 29(2) disclosures for the same company (19-Jun, 24-Jun, 2-Jul 2026) are likewise scans with 3 characters of text, so whether the promoter was buying or selling is unknown.",
+  "THE DUPLICATE-UPDATE DEFECT FIRST MEASURED ON 25-DEC IS STILL THERE. The 25-Dec run log records 55 of 108 cards carrying 91 duplicate update entries - the same filing written up twice - and nothing in this run fixed it. The Oriental Rail card still shows the 26-Oct RCF Kapurthala order twice. Today's 9 updates were each checked against the card's existing URLs before appending, so none was added twice, but the historical duplicates remain.",
+  "EVERY NON-BSE COMMODITY HOST IS STILL BLOCKED FROM THIS SANDBOX, so eight of the twelve india_spot sources and both global-spot sources kept their previous rows: metalbook.com, ibjarates.com, rubberboard.gov.in, chinimandi.com, ppac.gov.in, guidechem.com, caionline.in, indianspices.com, tradingeconomics.com, westmetall.com, markets.businessinsider.com, steel.gov.in, eaindustry.nic.in and tradestat.commerce.gov.in all returned connect_rejected 403 at the proxy. The four that DID work are the ones that go through BSE - NMDC's price letters (2 rows), MOIL's (1 row) - plus the Ministry of Steel series read from the committed file (3 rows). india_history.json.gz WAS rebuilt: 285 series, 84,526 dated points, 0 new rows appended."
+ ]
+}
