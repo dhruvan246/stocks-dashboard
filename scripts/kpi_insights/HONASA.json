@@ -106,6 +106,20 @@
    "title": "Q2 & H1 FY25 Investor Presentation",
    "read": "2026-10-10",
    "by": "claude-session"
+  },
+  "dec5ef82-91a6-436e-9568-9071207db3aa.pdf": {
+   "kind": "ar",
+   "date": "2024-08-05",
+   "title": "Annual Report for the financial year 2023-24",
+   "read": "2026-12-29",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "f86007ef-f5a4-496b-8283-a1a7abcab777.pdf": {
+   "kind": "ip",
+   "date": "2026-11-06",
+   "title": "Q2 & H1 FY27 Investor Presentation",
+   "read": "2026-12-29",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -184,7 +198,10 @@
      "Cited page prints it only qualified: epening Outlet Reach 1,13,000+ Number of outlets billed directly through  distributors3 2 2,70,000+ reach in FMCG retail Ou",
      "2026-10-31"
     ]
-   ]
+   ],
+   "latest": {
+    "q:20240331": "2024-08-05"
+   }
   },
   {
    "name": "Super-Stockist Contribution",
@@ -298,6 +315,7 @@
    "kind": "level",
    "y": {
     "20170331": 10.0,
+    "20230331": 750.0,
     "20240331": 842.0,
     "20250331": 923.0
    },
@@ -316,10 +334,16 @@
      "923"
     ],
     "y:20240331": [
-     "f7192a9f-5721-412b-b388-9c6e93caa50e.pdf",
-     92,
-     "Total Permanent employees",
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     69,
+     "Total (A) - Permanent employees",
      "842"
+    ],
+    "y:20230331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     70,
+     "Total (C.) - Total Permanent employees",
+     "750"
     ]
    },
    "fixed": [
@@ -331,7 +355,72 @@
      "Qualified print in src label: ~1,000 EMPLOYEES (Today: FY26)",
      "2026-10-31"
     ]
-   ]
+   ],
+   "latest": {
+    "y:20240331": "2025-09-01"
+   }
+  },
+  {
+   "name": "Face Cleanser Value Market Share",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 5.7,
+    "20260630": 6.9,
+    "20260930": 7.1
+   },
+   "src": {
+    "q:20260630": [
+     "f5a7e3bf-e14d-4ff0-a630-2766925b8da3.pdf",
+     14,
+     "Value Market Share as of Jun'26 – Face Cleanser",
+     "6.9"
+    ],
+    "q:20251231": [
+     "18436761-f82a-46c2-b1f5-44d44defc5ed.pdf",
+     15,
+     "Value Market Share as of Dec'25 (Face Cleanser)",
+     "5.7"
+    ],
+    "q:20260930": [
+     "f86007ef-f5a4-496b-8283-a1a7abcab777.pdf",
+     12,
+     "Face Cleanser",
+     "7.1"
+    ]
+   }
+  },
+  {
+   "name": "Shampoo Value Market Share",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20251231": 2.7,
+    "20260630": 2.5,
+    "20260930": 2.7
+   },
+   "src": {
+    "q:20260630": [
+     "f5a7e3bf-e14d-4ff0-a630-2766925b8da3.pdf",
+     14,
+     "Value Market Share as of Jun'26 – Shampoo",
+     "2.5"
+    ],
+    "q:20251231": [
+     "18436761-f82a-46c2-b1f5-44d44defc5ed.pdf",
+     15,
+     "Highest Ever Value Market Share as of Dec'25 (Shampoo)",
+     "2.7"
+    ],
+    "q:20260930": [
+     "f86007ef-f5a4-496b-8283-a1a7abcab777.pdf",
+     12,
+     "Shampoo",
+     "2.7"
+    ]
+   }
   },
   {
    "name": "Brand Count",
@@ -354,6 +443,54 @@
      9,
      "7 BRANDS (Today: FY26)",
      "7"
+    ]
+   }
+  },
+  {
+   "name": "Dealer/Distributor Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 363.0,
+    "20240331": 403.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     69,
+     "Number of dealers/distributors to whom sales are made",
+     "403"
+    ],
+    "y:20230331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     69,
+     "Number of dealers/distributors to whom sales are made",
+     "363"
+    ]
+   }
+  },
+  {
+   "name": "Dealer/Distributor Sales Contribution",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20230331": 30.0,
+    "20240331": 26.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     69,
+     "Sales to dealers/distributors as % of total sales",
+     "26"
+    ],
+    "y:20230331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     69,
+     "Sales to dealers/distributors as % of total sales",
+     "30"
     ]
    }
   },
@@ -392,6 +529,40 @@
    ]
   },
   {
+   "name": "Exclusive Brand Outlets (EBOs) Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20230930": 97.0,
+    "20240331": 111.0
+   },
+   "src": {
+    "q:20230930": [
+     "1721387a-356e-41d8-9de2-054552beebda.pdf",
+     22,
+     "through 97 Exclusive Brand Outlets (doc period)",
+     "97"
+    ],
+    "q:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     35,
+     "Exclusive Brand Outlets (EBOs)",
+     "111"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20250331",
+     140.0,
+     null,
+     "drop_y",
+     "Cited page prints it only qualified: Reached across India for Mamaearth2   26% YoY Growth 97.6% Pincode Coverage   in FY 24-25 140+ Exclusive Brand Outlets   (E",
+     "2026-10-31"
+    ]
+   ]
+  },
+  {
    "name": "Face Cleanser Share Amongst Handlers",
    "unit": "%",
    "kind": "level",
@@ -416,30 +587,6 @@
    }
   },
   {
-   "name": "Face Cleanser Value Market Share",
-   "unit": "%",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20251231": 5.7,
-    "20260630": 6.9
-   },
-   "src": {
-    "q:20260630": [
-     "f5a7e3bf-e14d-4ff0-a630-2766925b8da3.pdf",
-     14,
-     "Value Market Share as of Jun'26 – Face Cleanser",
-     "6.9"
-    ],
-    "q:20251231": [
-     "18436761-f82a-46c2-b1f5-44d44defc5ed.pdf",
-     15,
-     "Value Market Share as of Dec'25 (Face Cleanser)",
-     "5.7"
-    ]
-   }
-  },
-  {
    "name": "Focus Category Count",
    "unit": "count",
    "kind": "level",
@@ -460,6 +607,30 @@
      9,
      "7 FOCUS CATEGORIES (Today: FY26)",
      "7"
+    ]
+   }
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR)",
+   "unit": "per one million-person h",
+   "kind": "flow",
+   "y": {
+    "20230331": 0.0,
+    "20240331": 3.49
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     71,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) - ",
+     "3.49"
+    ],
+    "y:20230331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     71,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) - ",
+     "0"
     ]
    }
   },
@@ -536,6 +707,56 @@
    }
   },
   {
+   "name": "Modern Trade Chain Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20231231": 31.0,
+    "20240331": 31.0
+   },
+   "src": {
+    "q:20231231": [
+     "cf6fb06d-ee0d-4555-9120-1102568ad107.pdf",
+     19,
+     "31 Modern Trade Chains (doc period)",
+     "31"
+    ],
+    "q:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     35,
+     "Modern Trade Chains",
+     "31"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20260331",
+     30.0,
+     null,
+     "drop_y",
+     "Qualified print in src label: and 30+ chains (doc period)",
+     "2026-10-31"
+    ],
+    [
+     "y:20250331",
+     30.0,
+     null,
+     "drop_y",
+     "Qualified print in src label: Stores across 30+ Modern Trade Chains",
+     "2026-10-31"
+    ],
+    [
+     "q:20230930",
+     30.0,
+     null,
+     "drop_q",
+     "Qualified print in src label: presence in 30+ MT accounts (doc period)",
+     "2026-10-31"
+    ]
+   ]
+  },
+  {
    "name": "Shampoo Share Amongst Handlers",
    "unit": "%",
    "kind": "level",
@@ -560,30 +781,6 @@
    }
   },
   {
-   "name": "Shampoo Value Market Share",
-   "unit": "%",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20251231": 2.7,
-    "20260630": 2.5
-   },
-   "src": {
-    "q:20260630": [
-     "f5a7e3bf-e14d-4ff0-a630-2766925b8da3.pdf",
-     14,
-     "Value Market Share as of Jun'26 – Shampoo",
-     "2.5"
-    ],
-    "q:20251231": [
-     "18436761-f82a-46c2-b1f5-44d44defc5ed.pdf",
-     15,
-     "Highest Ever Value Market Share as of Dec'25 (Shampoo)",
-     "2.7"
-    ]
-   }
-  },
-  {
    "name": "The Derma Co Brand Search Index",
    "unit": "Index (Q1FY26=100)",
    "kind": "level",
@@ -604,6 +801,78 @@
      16,
      "Indexed Searches for the brand",
      "134"
+    ]
+   }
+  },
+  {
+   "name": "The Derma Co Brand Search Index",
+   "unit": "Index (Q2FY26=100)",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20250930": 100.0,
+    "20260930": 136.0
+   },
+   "src": {
+    "q:20250930": [
+     "f86007ef-f5a4-496b-8283-a1a7abcab777.pdf",
+     14,
+     "Q2FY26",
+     "100"
+    ],
+    "q:20260930": [
+     "f86007ef-f5a4-496b-8283-a1a7abcab777.pdf",
+     14,
+     "Q2FY27",
+     "136"
+    ]
+   }
+  },
+  {
+   "name": "Top 10 Dealer/Distributor Sales Concentration",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20230331": 42.0,
+    "20240331": 56.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     69,
+     "Sales to top 10 dealers/distributors as % of total sales to dealers/distributors",
+     "56"
+    ],
+    "y:20230331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     69,
+     "Sales to top 10 dealers/distributors as % of total sales to dealers/distributors",
+     "42"
+    ]
+   }
+  },
+  {
+   "name": "Total Recordable Work-Related Injuries",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20230331": 0.0,
+    "20240331": 7.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     71,
+     "Total recordable work-related injuries - Employees",
+     "7"
+    ],
+    "y:20230331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     71,
+     "Total recordable work-related injuries - Employees",
+     "0"
     ]
    }
   },
@@ -652,33 +921,6 @@
    }
   },
   {
-   "name": "Exclusive Brand Outlets (EBOs) Count",
-   "unit": "count",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20230930": 97.0
-   },
-   "src": {
-    "q:20230930": [
-     "1721387a-356e-41d8-9de2-054552beebda.pdf",
-     22,
-     "through 97 Exclusive Brand Outlets (doc period)",
-     "97"
-    ]
-   },
-   "fixed": [
-    [
-     "y:20250331",
-     140.0,
-     null,
-     "drop_y",
-     "Cited page prints it only qualified: Reached across India for Mamaearth2   26% YoY Growth 97.6% Pincode Coverage   in FY 24-25 140+ Exclusive Brand Outlets   (E",
-     "2026-10-31"
-    ]
-   ]
-  },
-  {
    "name": "FMCG Retail Outlet Reach (India)",
    "unit": "Lacs",
    "kind": "level",
@@ -706,49 +948,6 @@
    ]
   },
   {
-   "name": "Modern Trade Chain Count",
-   "unit": "count",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20231231": 31.0
-   },
-   "src": {
-    "q:20231231": [
-     "cf6fb06d-ee0d-4555-9120-1102568ad107.pdf",
-     19,
-     "31 Modern Trade Chains (doc period)",
-     "31"
-    ]
-   },
-   "fixed": [
-    [
-     "y:20260331",
-     30.0,
-     null,
-     "drop_y",
-     "Qualified print in src label: and 30+ chains (doc period)",
-     "2026-10-31"
-    ],
-    [
-     "y:20250331",
-     30.0,
-     null,
-     "drop_y",
-     "Qualified print in src label: Stores across 30+ Modern Trade Chains",
-     "2026-10-31"
-    ],
-    [
-     "q:20230930",
-     30.0,
-     null,
-     "drop_q",
-     "Qualified print in src label: presence in 30+ MT accounts (doc period)",
-     "2026-10-31"
-    ]
-   ]
-  },
-  {
    "name": "Pincode Coverage",
    "unit": "%",
    "kind": "level",
@@ -762,6 +961,40 @@
      31,
      "Pincode Coverage in FY 24-25",
      "97.6"
+    ]
+   }
+  },
+  {
+   "name": "The Derma Co Face Cleanser Value Market Share (Offline)",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 1.2
+   },
+   "src": {
+    "q:20260930": [
+     "f86007ef-f5a4-496b-8283-a1a7abcab777.pdf",
+     14,
+     "Face cleansers",
+     "1.2"
+    ]
+   }
+  },
+  {
+   "name": "Wholly Owned Subsidiary Count",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20240331": 6.0
+   },
+   "src": {
+    "q:20240331": [
+     "dec5ef82-91a6-436e-9568-9071207db3aa.pdf",
+     43,
+     "Wholly Owned Subsidiaries",
+     "6"
     ]
    }
   }
@@ -916,5 +1149,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-29"
 }

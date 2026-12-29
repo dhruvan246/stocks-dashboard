@@ -92,6 +92,27 @@
    "title": "VM7 Expressway Financial Closure Press Release",
    "read": "2026-10-04",
    "by": "claude-session"
+  },
+  "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf": {
+   "kind": "res",
+   "date": "2025-01-31",
+   "title": "Results - Financials Results For Quarter And Nine Months Ended December 31, 2024",
+   "read": "2026-12-29",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "df08f719-316d-4723-8dab-3d011ce7cf55.pdf": {
+   "kind": "res",
+   "date": "2026-11-05",
+   "title": "Q2 FY27 Financial Results Press Release",
+   "read": "2026-12-29",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf": {
+   "kind": "ar",
+   "date": "2024-08-29",
+   "title": "IRB Infrastructure Developers Limited Annual Report 2023-24",
+   "read": "2026-12-29",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -105,6 +126,7 @@
    },
    "q": {
     "20240930": 18.0,
+    "20241231": 18.0,
     "20250331": 18.0,
     "20250630": 18.0
    },
@@ -138,6 +160,12 @@
      27,
      "26 road projects that include 18 BOT, 4 TOT, and 4 HAM projects",
      "18"
+    ],
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     18,
+     "BOT",
+     "18"
     ]
    },
    "fixed": [
@@ -169,6 +197,7 @@
    },
    "q": {
     "20240930": 4.0,
+    "20241231": 4.0,
     "20250331": 4.0,
     "20250630": 4.0
    },
@@ -202,6 +231,12 @@
      27,
      "26 road projects that include 18 BOT, 4 TOT, and 4 HAM projects",
      "4"
+    ],
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     18,
+     "HAM projects",
+     "4"
     ]
    },
    "fixed": [
@@ -233,6 +268,7 @@
    },
    "q": {
     "20240930": 4.0,
+    "20241231": 4.0,
     "20250331": 4.0,
     "20250630": 4.0
    },
@@ -266,6 +302,12 @@
      27,
      "26 road projects that include 18 BOT, 4 TOT, and 4 HAM projects",
      "4"
+    ],
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     18,
+     "TOT",
+     "4"
     ]
    },
    "fixed": [
@@ -294,6 +336,7 @@
    "y": {},
    "q": {
     "20240930": 12.0,
+    "20241231": 12.0,
     "20250331": 12.0,
     "20250630": 12.0,
     "20260630": 13.0
@@ -321,6 +364,12 @@
      "f925de4e-cec2-4901-9682-59f4eb10e31c.pdf",
      26,
      "asset base of approx. Rs.80,000 Crs. in 12 States",
+     "12"
+    ],
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     17,
+     "States across the parent company and two InvITs",
      "12"
     ]
    },
@@ -350,6 +399,44 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Average Daily Toll Collection (Private InvIT)",
+   "unit": "Million",
+   "kind": "flow",
+   "y": {
+    "20210331": 26.0,
+    "20220331": 34.0,
+    "20230331": 58.0,
+    "20240331": 85.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     24,
+     "Average daily toll collection (J Mn)",
+     "85"
+    ],
+    "y:20230331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     24,
+     "Average daily toll collection (J Mn)",
+     "58"
+    ],
+    "y:20220331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     24,
+     "Average daily toll collection (J Mn)",
+     "34"
+    ],
+    "y:20210331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     24,
+     "Average daily toll collection (J Mn)",
+     "26"
+    ]
+   }
   },
   {
    "name": "Average Daily Toll Collection (Private InvIT)",
@@ -433,6 +520,203 @@
    ]
   },
   {
+   "name": "Aggregate Toll Collection (Company and Private InvIT Associate)",
+   "unit": "Rs. Crs",
+   "kind": "flow",
+   "y": {},
+   "q": {
+    "20231231": 1373.0,
+    "20241231": 1655.0
+   },
+   "src": {
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     16,
+     "Aggregate toll collection of the Company and its Private InvIT Associate",
+     "1,655"
+    ],
+    "q:20231231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     16,
+     "Aggregate toll collection of the Company and its Private InvIT Associate",
+     "1,373"
+    ]
+   }
+  },
+  {
+   "name": "Completed Concessions Handed Over",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20250331": 13.0
+   },
+   "q": {
+    "20241231": 13.0
+   },
+   "src": {
+    "y:20250331": [
+     "34b4c727-e862-4466-89ee-b1b1a7618214.pdf",
+     51,
+     "13 successfully completed concessions ... handed over to the authority (doc peri",
+     "13"
+    ],
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     18,
+     "successfully completing 13 Concessions and handing over them to the nodal agenci",
+     "13"
+    ]
+   },
+   "fixed": [
+    [
+     "q:20240930",
+     13.0,
+     null,
+     "drop_q",
+     "Undated on its own page (OTHER): of around 38% in the TOT  space. It also comprises 12% share in India’s North South highway connectivity.     ",
+     "2026-10-31"
+    ],
+    [
+     "q:20250630",
+     13.0,
+     null,
+     "drop_q",
+     "Undated on its own page (OTHER): Press Release  3    After successfully completing 13 Concessions and handing over them to the nodal agencies, ",
+     "2026-10-31"
+    ],
+    [
+     "q:20250331",
+     13.0,
+     null,
+     "drop_q",
+     "Undated on its own page (OTHER): stigious Golden Quadrilateral Highway  Project and 12% share in India’s North South highway connectivity.     ",
+     "2026-10-31"
+    ]
+   ]
+  },
+  {
+   "name": "Lost Time Injury Frequency Rate (LTIFR) - Workers",
+   "unit": "per one million-person h",
+   "kind": "flow",
+   "y": {
+    "20230331": 0.41,
+    "20240331": 0.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     65,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) | ",
+     "0"
+    ],
+    "y:20230331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     65,
+     "Lost Time Injury Frequency Rate (LTIFR) (per one million-person hours worked) | ",
+     "0.41"
+    ]
+   }
+  },
+  {
+   "name": "North-South Highway Connectivity Share",
+   "unit": "%",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20241231": 12.0,
+    "20250630": 12.0
+   },
+   "src": {
+    "q:20250630": [
+     "863664da-c147-469c-ab77-f41a9e9a795e.pdf",
+     17,
+     "12% share in India's North South highway connectivity (doc period)",
+     "12"
+    ],
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     18,
+     "share in India’s North South highway connectivity",
+     "12"
+    ]
+   },
+   "fixed": [
+    [
+     "y:20250331",
+     12.0,
+     null,
+     "drop_y",
+     "Qualified print in src label: ~12% share in India's North South Highway connectivity (doc period)",
+     "2026-10-31"
+    ],
+    [
+     "y:20260331",
+     12.0,
+     null,
+     "drop_y",
+     "Undated on its own page (OTHER): uity Highway Assets. The Group’s assets portfolio  comprises approx. 16% share in India’s prestigious Golden Q",
+     "2026-10-31"
+    ],
+    [
+     "q:20250930",
+     12.0,
+     null,
+     "drop_q",
+     "Undated on its own page (NODATE):      As the largest integrated private toll roads and highways infrastructure developer in India, IRB has an  ",
+     "2026-10-31"
+    ],
+    [
+     "q:20251231",
+     12.0,
+     null,
+     "drop_q",
+     "Undated on its own page (NODATE): uity Highway Assets. The Group’s assets portfolio  comprises approx. 16% share in India’s prestigious Golden Q",
+     "2026-10-31"
+    ],
+    [
+     "q:20240930",
+     12.0,
+     null,
+     "drop_q",
+     "Undated on its own page (OTHER): e largest integrated private toll roads and highways infrastructure developer in India, IRB has an  asset base",
+     "2026-10-31"
+    ],
+    [
+     "q:20250331",
+     12.0,
+     null,
+     "drop_q",
+     "Undated on its own page (OTHER): rket share of around 33% in the  TOT space. It also comprises around 14% share in the prestigious Golden Quadr",
+     "2026-10-31"
+    ]
+   ]
+  },
+  {
+   "name": "Number of days of accounts payables",
+   "unit": "days",
+   "kind": "level",
+   "y": {
+    "20230331": 57.78,
+    "20240331": 60.49
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     62,
+     "Number of days of accounts payables",
+     "60.49"
+    ],
+    "y:20230331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     62,
+     "Number of days of accounts payables",
+     "57.78"
+    ]
+   }
+  },
+  {
    "name": "Operational Lane Km",
    "unit": "km",
    "kind": "level",
@@ -489,6 +773,102 @@
      "2026-10-31"
     ]
    ]
+  },
+  {
+   "name": "Recycled M-sand substitute of natural sand",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20230331": 59.63,
+    "20240331": 71.29
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     63,
+     "M-sand substitute of natural sand | Value",
+     "71.29"
+    ],
+    "y:20230331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     63,
+     "M-sand substitute of natural sand | Value",
+     "59.63"
+    ]
+   }
+  },
+  {
+   "name": "Recycled Pond-ash substitute of soil",
+   "unit": "%",
+   "kind": "level",
+   "y": {
+    "20230331": 91.01,
+    "20240331": 69.36
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     63,
+     "Pond-ash substitute of soil | Value",
+     "69.36"
+    ],
+    "y:20230331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     63,
+     "Pond-ash substitute of soil | Value",
+     "91.01"
+    ]
+   }
+  },
+  {
+   "name": "Total Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 1386.0,
+    "20240331": 1385.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     64,
+     "Total Permanent Employees",
+     "1385"
+    ],
+    "y:20230331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     64,
+     "Total Permanent Employees",
+     "1386"
+    ]
+   }
+  },
+  {
+   "name": "Total Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20230331": 1756.0,
+    "20240331": 1795.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     64,
+     "Total Permanent Workers",
+     "1795"
+    ],
+    "y:20230331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     64,
+     "Total Permanent Workers",
+     "1756"
+    ]
+   }
   },
   {
    "name": "Asset Base",
@@ -550,6 +930,23 @@
    ]
   },
   {
+   "name": "Asset Base (Private InvIT Portfolio)",
+   "unit": "Bn",
+   "kind": "level",
+   "y": {
+    "20240331": 505.0
+   },
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     24,
+     "Asset base of the portfolio (doc period)",
+     "505"
+    ]
+   }
+  },
+  {
    "name": "Asset Portfolio Value",
    "unit": "billion",
    "kind": "level",
@@ -584,47 +981,38 @@
    }
   },
   {
-   "name": "Completed Concessions Handed Over",
-   "unit": "count",
-   "kind": "level",
+   "name": "Crumb Rubber Modified Bitumen (CRMB) used",
+   "unit": "MT",
+   "kind": "flow",
    "y": {
-    "20250331": 13.0
+    "20240331": 3329.0
    },
    "q": {},
    "src": {
-    "y:20250331": [
-     "34b4c727-e862-4466-89ee-b1b1a7618214.pdf",
-     51,
-     "13 successfully completed concessions ... handed over to the authority (doc peri",
-     "13"
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     63,
+     "Crumb Rubber Modified Bitumen (CRMB) (doc period)",
+     "3329"
     ]
+   }
+  },
+  {
+   "name": "Curing compound used",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {
+    "20240331": 53600.0
    },
-   "fixed": [
-    [
-     "q:20240930",
-     13.0,
-     null,
-     "drop_q",
-     "Undated on its own page (OTHER): of around 38% in the TOT  space. It also comprises 12% share in India’s North South highway connectivity.     ",
-     "2026-10-31"
-    ],
-    [
-     "q:20250630",
-     13.0,
-     null,
-     "drop_q",
-     "Undated on its own page (OTHER): Press Release  3    After successfully completing 13 Concessions and handing over them to the nodal agencies, ",
-     "2026-10-31"
-    ],
-    [
-     "q:20250331",
-     13.0,
-     null,
-     "drop_q",
-     "Undated on its own page (OTHER): stigious Golden Quadrilateral Highway  Project and 12% share in India’s North South highway connectivity.     ",
-     "2026-10-31"
+   "q": {},
+   "src": {
+    "y:20240331": [
+     "f4c8b6ee-cd3d-4cc7-8eda-eb8ae62827d9.pdf",
+     63,
+     "curing compound under sustainable sourcing (doc period)",
+     "53,600"
     ]
-   ]
+   }
   },
   {
    "name": "Market Share in Awarded TOT Space",
@@ -694,71 +1082,38 @@
    ]
   },
   {
-   "name": "North-South Highway Connectivity Share",
-   "unit": "%",
+   "name": "Operational Lane Km",
+   "unit": "Lane Kms",
    "kind": "level",
    "y": {},
    "q": {
-    "20250630": 12.0
+    "20241231": 15500.0
    },
    "src": {
-    "q:20250630": [
-     "863664da-c147-469c-ab77-f41a9e9a795e.pdf",
-     17,
-     "12% share in India's North South highway connectivity (doc period)",
-     "12"
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     18,
+     "Lane Kms are under operations at present",
+     "15,500"
     ]
+   }
+  },
+  {
+   "name": "Road Projects Portfolio",
+   "unit": "road projects",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20241231": 26.0
    },
-   "fixed": [
-    [
-     "y:20250331",
-     12.0,
-     null,
-     "drop_y",
-     "Qualified print in src label: ~12% share in India's North South Highway connectivity (doc period)",
-     "2026-10-31"
-    ],
-    [
-     "y:20260331",
-     12.0,
-     null,
-     "drop_y",
-     "Undated on its own page (OTHER): uity Highway Assets. The Group’s assets portfolio  comprises approx. 16% share in India’s prestigious Golden Q",
-     "2026-10-31"
-    ],
-    [
-     "q:20250930",
-     12.0,
-     null,
-     "drop_q",
-     "Undated on its own page (NODATE):      As the largest integrated private toll roads and highways infrastructure developer in India, IRB has an  ",
-     "2026-10-31"
-    ],
-    [
-     "q:20251231",
-     12.0,
-     null,
-     "drop_q",
-     "Undated on its own page (NODATE): uity Highway Assets. The Group’s assets portfolio  comprises approx. 16% share in India’s prestigious Golden Q",
-     "2026-10-31"
-    ],
-    [
-     "q:20240930",
-     12.0,
-     null,
-     "drop_q",
-     "Undated on its own page (OTHER): e largest integrated private toll roads and highways infrastructure developer in India, IRB has an  asset base",
-     "2026-10-31"
-    ],
-    [
-     "q:20250331",
-     12.0,
-     null,
-     "drop_q",
-     "Undated on its own page (OTHER): rket share of around 33% in the  TOT space. It also comprises around 14% share in the prestigious Golden Quadr",
-     "2026-10-31"
+   "src": {
+    "q:20241231": [
+     "cf7425a6-07dd-439e-9a6c-c2cc8b655711.pdf",
+     18,
+     "IRB Group’s project portfolio (including Private and Public InvIT) has now 26 ro",
+     "26"
     ]
-   ]
+   }
   },
   {
    "name": "Standalone Asset Base",
@@ -1240,5 +1595,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-29"
 }
