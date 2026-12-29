@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-29",
+ "run_started": "2026-12-29 19:36 IST",
+ "run_finished": "2026-12-29 21:05 IST",
+ "mode": "scheduled cloud routine",
+ "candidates_considered": 11,
+ "signals_considered": 35,
+ "govt_considered": [
+  {
+   "release": "(none read)",
+   "verdict": "The government lane did NOT run today. govt.py could not reach www.pib.gov.in from this sandbox: every request was refused at the agent proxy with connect_rejected / HTTP 403 (host not in this session's network allowlist), 18 connections in all. 2026-12-24 to 2026-12-29 are all recorded UNREAD and will be retried next run; docs/ideas/govt.json was left exactly as it was (last successful read: the ideas-feeds Action of 2026-12-25, which reaches PIB at 200). govt_history now holds 60 days read, 97 releases kept. Neither 'kept' nor 'unmapped' releases exist for today because no release was read - this is a blocked lane, not a quiet one."
+  }
+ ],
+ "researched": [
+  {
+   "name": "Permanent Magnets Ltd",
+   "scrip": "504132",
+   "nse": "PERMAGN",
+   "mcap": 911.9,
+   "lane": "filing",
+   "verdict": "PUBLISHED",
+   "reason": "Acuite's rationale of 28-Dec-2026 (filed 29-Dec) reaffirms BBB/Stable and assigns the same on Rs 21.60 cr of new limits, and states the numbers: H1 FY27 group revenue Rs 135.69 cr vs Rs 102.68 cr (+32%), FY26 Rs 226.24 cr. Read against the 24-Oct call, Q2 EBITDA margin 25% vs 14%, automotive sales Rs 24 cr in Q2 vs Rs 10.5 cr a year earlier. Published with the two guidance cuts on the same call (alloys 3-4x FY26 -> Rs 40-50 cr; Quantum Magnetics Rs 5-10 cr -> nil) and the twice-deferred NdFeB inauguration as the front-page red flags."
+  },
+  {
+   "name": "SPML Infra Ltd",
+   "scrip": "500402",
+   "nse": "SPMLINFRA",
+   "mcap": 1174.2,
+   "lane": "filing",
+   "verdict": "NOT A NEW IDEA - UPDATE ADDED to the card of 2026-11-13",
+   "reason": "Rs 532 cr GIS substation order from POWERGRID, 51.2% of the Rs 1,038.90 cr trailing year of sales and 4.9x-covered by the Rs 5,056 cr order book stated as on 30-Sep-2026. Already a published card, so it is logged as an update, not republished. Rarity check from BSE's own 24-month announcement list: seven prior order filings (Rs 385 cr, Rs 1,073 cr, Rs 1,438 cr, Rs 207.38 cr, Rs 344.64 cr, Rs 165.41 cr, Rs 186.41 cr) - a serial bidder, not a first-in-two-years filer."
+  },
+  {
+   "name": "JD Cables Ltd",
+   "scrip": "544524",
+   "mcap": 288.5,
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Order opened and read: Rs 20.14 cr including GST, cables and conductors, from an unnamed 'Private Entity'. Against FY26 revenue of Rs 364.59 cr that is 5.5% of a year's sales - the under-10% bucket, where the study's two-year 2x rate was 21.4%. And it is the eighth order filing since 23-Nov-2026 alone (23-Nov, 26-Nov, 07-Dec, 09-Dec, 11-Dec, 17-Dec, 19-Dec, 29-Dec): a serial filer, the bucket in which no stock reached 5x in three years. Stock is down 45.6% in six months. Watch-listed."
+  },
+  {
+   "name": "Kross Ltd",
+   "scrip": "544253",
+   "nse": "KROSS",
+   "mcap": 1682.6,
+   "lane": "filing",
+   "verdict": "NOT PUBLISHED",
+   "reason": "Press release read in full: a strategic business association with an unnamed 'leading truck OEM' for trailer axles and suspension systems, with an opening order for 250 vehicles worth approximately Rs 10 crore placed through the OEM's designated fabricator. Rs 10 cr is far below the study's size-against-sales threshold for this company, the OEM is not named, and the release carries no contracted volume beyond the 250 vehicles. The new axle-beam extrusion and tipping-jack facilities it describes are real but unquantified. Not enough for a card."
+  }
+ ],
+ "published": 1,
+ "note": "One idea published, from the filings lane. The government lane did not run (PIB unreachable from this sandbox). The commodity lane produced no publishable name: its strongest signals are driven by a WPI panel whose latest month is 2026-04, eight months stale, and the groups with current (Oct-2026) trade evidence and small-cap names in the band - dye intermediates, sulphuric acid, copper - have already been worked in the last eleven weeks (AksharChem 21-Dec, OCCL 18-Dec, Tieramet 11-Dec, Bodal 06-Nov, Bhageria 28-Oct, Amal 12-Oct). The order-book lane had nothing new: all 49 rows of orderbook_signals.json with yoy_pct >= 50 are already in orderbook_jumps.json, and all 28 flagged rows of orderwins_signals.json are already in orderwins_verified.json, so steps 4a, 4a-ii and 4a-iii had zero rows to check this run.",
+ "filings_status": "scan.py read BSE's whole day list for 2026-12-29: 1,220 announcements against BSE's own reported count of 1,220 (announcements_capped false), read at 19:47 IST on the day itself - an evening read, so filings made after 19:47 are not in it. 61 of those rows fall in the 1,220-name universe; 126 rows carry a signal; 11 are candidates at score >= 4. scan SELFTEST PASS. The separate whole-market sweep done for the updates lane read 1,646 of 1,646 rows for 28-Dec (complete) and 1,240 of 1,242 for 29-Dec (CAPPED by two rows - those two are unread).",
+ "data_problems": [
+  "ROOT CAUSE, and the most important finding of this run: the ideas-feeds Action is being KILLED BY ITS OWN 90-MINUTE TIMEOUT and is therefore committing NOTHING. Run 52530331561 (today, 13:26-14:56 UTC) and run 52304490814 (2026-12-28, 13:25-14:56 UTC) both ended 'cancelled' at exactly 90 minutes. Steps 1-22 all SUCCEEDED - PIB, the commodity hosts, universe, scan, signals, scorecard, the order-book ledger, breakout, order wins and the jumps tracker. Step 23, 'Filings queue for every idea' (updates.py --selftest --xcheck-days 7), was cancelled mid-run, and because step 24 'Record status and guard every output' is the step that commits, it was SKIPPED - so every output of steps 1-22 was thrown away. That is why docs/ideas/feeds_status.json, govt.json and updates_queue.json are all still stamped 2026-12-25 while the Action has 'run' twice since. .github/workflows/ideas-feeds.yml line 40 carries timeout-minutes: 90 with a comment recording this exact failure once before at 45 minutes ('every run was killed before Commit the feeds, so govt.json and the other feeds froze'). It has recurred: updates.py now takes longer than the budget left after the earlier steps, and it will keep recurring daily, because the sweep grows with every card published. This routine CANNOT fix it - the workflow file is outside docs/ideas/ and this run is forbidden to touch it. It needs the owner: raise timeout-minutes, or move the queue step into its own job, or commit before step 23 instead of after it.",
+  "PIB (www.pib.gov.in) is NOT reachable from this sandbox: 18 connections refused at the agent proxy with connect_rejected / HTTP 403, 'this session's network settings don't allow this host'. The government lane did not run for 2026-12-29, and 2026-12-24 to 2026-12-29 are recorded unread. docs/ideas/govt.json was left unchanged. The ideas-feeds Action reaches PIB (200 on 2026-12-25), so this is a sandbox block, not a PIB outage.",
+  "Every commodity host except BSE is blocked from this sandbox. spot.py: westmetall.com and markets.businessinsider.com refused -> 0 commodities fetched, spot.json and spot_series.json LEFT UNCHANGED. minsteel.py: steel.gov.in refused -> no report listed, committed file left as it was. wpi.py: eaindustry.nic.in refused -> wpi.json.gz LEFT UNCHANGED. trade.py: tradestat.commerce.gov.in refused -> docs/ideas/trade/** LEFT UNCHANGED. india_spot.py: metalbook, ibjarates, rubberboard, chinimandi, ppac, guidechem, caionline, indianspices and tradingeconomics ALL refused ('previous rows kept'); only the three BSE-sourced readers worked - nmdc (2 rows), minsteel from the committed file (3 rows), moil (1 row). 0 history rows appended. india_history.json.gz WAS rebuilt: 285 series, 84,526 dated points.",
+  "Staleness of the commodity panels, measured from signals.json: spot_date 2026-12-25 19:27 IST (two trading days old - the 2026-12-28 ideas-feeds run was cancelled and today's has not landed); wpi_month 2026-04 (EIGHT months old); trade_month 2026-10 (two months). Most of the top-ranked groups - crude +10.70, silver +10.16, sulphuric acid +7.26, benzene/PTA +6.03, carbon black +4.43, caustic soda +3.20 - are ranked on WPI readings from April 2026. A '1-month' WPI move in those rows means March-to-April 2026, not anything that happened this month. No commodity idea was published on a WPI-only signal for that reason.",
+  "NSE is not reachable from this sandbox (www.nseindia.in refused at the agent proxy, connect_rejected / HTTP 403). updates.py therefore could not read any of the per-company NSE feeds: it was producing 'SUSPECT - NSE <window> failed' for every idea and had covered 11 of 109 cards in 35 minutes, so it was stopped and docs/ideas/updates_queue.json was left exactly as committed. See the updates note below for what was done instead.",
+  "docs/ideas/updates_queue.json on origin/main is stamped 2026-12-25 19:52 IST, NOT today. The 2026-12-28 ideas-feeds run was CANCELLED (run 52304490814) and today's run 52530331561 was still in_progress when this routine finished, so no fresh queue has landed in four days. THE UPDATES SWEEP IS THEREFORE INCOMPLETE ON THE NSE SIDE: NSE-only filings, board-meeting intimations, SAST Reg 29, PIT, shareholding, integrated results, annual reports and credit ratings filed on NSE between 28-Dec and 29-Dec have NOT been read by anything this run. The second reader did not run either, so second_reader_misses and second_reader_problems for today are UNKNOWN; the committed queue's figures (2 misses, no problems) are from 25-Dec and are not today's.",
+  "cdn.syndication.twimg.com is blocked from this sandbox (connect_rejected / HTTP 403), so no X post could be opened and read by id this run. Posts were located through WebSearch restricted to x.com and twitter.com and are recorded with what the search surfaced, explicitly not as verbatim quotes.",
+  "forum.valuepickr.com is blocked from this sandbox: the documented search.json / raw/<id> reads were refused at the agent proxy and a page fetch failed to resolve. No ValuePickr thread could be read in full this run. For Permanent Magnets the dedicated thread was confirmed to exist via a domain-restricted WebSearch (topic 94896, ~82 replies, last activity ~27-Aug-2026) but its contents are NOT on the card.",
+  "Shalimar Paints' Reg 31(1)/31(2) encumbrance disclosure for promoter Hella Infra Market Ltd (filed 29-Dec 17:13) is an image-only PDF - 6 characters of text layer, no readable content. Whether it discloses a new pledge, a release, or an unchanged position is UNKNOWN. Not invented.",
+  "Megamont Ltd's two 29-Dec filings disagree with each other: the press release headline says 'contracts to supply 4000 MT Coal worth Approx Rs.80.42 crores' while the Reg-30 announcement says 'Contracts for sale of 40000 MT of Mid Vol PCI Coal'. Rs 80.42 cr over 40,000 MT is about Rs 20,100/MT; over 4,000 MT it would be about Rs 2,01,000/MT. The arithmetic points to 40,000 MT and a typo in the press-release headline, but the company has not corrected either filing, so the tonnage is recorded as contradictory rather than resolved. Megamont was not researched further: median daily turnover is Rs 1.7 lakh.",
+  "BSE's api answered 403 to the routine's opening curl check and 200 to the identical header set through urllib about a minute later (ComHeadernew, scrip 500002, 655 bytes). Read as BSE rate limiting the first hit, not a block: every subsequent BSE read this run - the bhavcopies, 1,220 + 1,646 + 1,240 announcement rows, four dossiers, about thirty PDFs - was served normally at roughly one request a second."
+ ],
+ "x_checked": [
+  "Permanent Magnets (PERMAGN): WebSearch on x.com/twitter.com found 4 relevant posts (@TTRDresearch on the Vasai NdFeB inauguration filing, @ramesh_vd on the import-substitution framing, @Aditya_joshi12 and @LnprCapital from 2023). Posts could NOT be opened by id - cdn.syndication.twimg.com blocked. New verified points: 2 (the Vasai NdFeB plant and its announced 8-Dec date, matched to the 21-Nov Reg-30 filing; QMPL as a wholly owned neodymium-magnet subsidiary, matched to the FY26 annual report and the Acuite rationale). Contradictions logged: a circulating 'Q1 FY27 consolidated profit down 38.4%' does not match the filed results (Rs 6.25 cr vs Rs 7.28 cr, -14%); a 5,000-tonne FY31 capacity claim appears in no document we read. Nothing on X about today's Acuite rating - search indexing lags a day or two.",
+  "Permanent Magnets (PERMAGN) ValuePickr: host blocked. Dedicated thread confirmed to exist by domain-restricted WebSearch - 'Permanent Magnets - Business under transformation?', topic 94896, Stock Opportunities / 'Untested - but worth a good look', ~82 replies, ~44.7k views, last activity ~27-Aug-2026, plus mentions in 'Bull therapy 101' and 'SmallCap Hunter'. Thread NOT read; no forum number entered the card.",
+  "SPML Infra (SPMLINFRA): WebSearch on x.com/twitter.com found the company's own handle and third-party posts on the Feb-2026 Rs 344.64 cr AMRUT order, the BESS division and a Vijay Kedia investment claim. NOTHING on today's Rs 532 cr PGCIL order or on the Rs 5,056 cr order book - both were verified from the filing and the 16-Nov transcript instead. The Kedia claim and a Rs 15,218 cr order-book figure in the results are unverified and were not used. New verified points from X: 0. cdn.syndication.twimg.com blocked, so no post was opened. ValuePickr: host blocked, not read.",
+  "JD Cables (544524) and Kross (KROSS): neither was published, and neither sweep was run beyond the filings themselves - the X post reader and the ValuePickr host are both blocked from this sandbox, so a sweep on an unpublished name would have produced search snippets only. Recorded as not swept rather than 'nothing found'."
+ ],
+ "updates_sweep": {
+  "method": "updates.py could not be used (NSE blocked - see data_problems), so the sweep was done directly against BSE's whole-market announcement lists for 28-Dec-2026 and 29-Dec-2026, read through scripts/ideas/bse.py and matched by BSE scrip code to the 95 published cards that carry one. 28-Dec: 1,646 of 1,646 rows, complete. 29-Dec: 1,240 of 1,242 rows, CAPPED - two rows unread. 57 rows matched published cards; the large majority were trading-window closures and other housekeeping.",
+  "ideas_checked": 110,
+  "updates_added": 13,
+  "filings_opened": 14,
+  "per_idea": [
+   "2026-09-27-ZELIO - 1 filing opened, 1 update added (bad): customs show-cause notice, Rs 15.53 cr differential duty on Jun-2022 to Aug-2025 imports. Guidance unchanged.",
+   "2026-11-13-SPMLINFRA - 2 filings opened (Reg-30 + press release, same order), 1 update added (good): Rs 532 cr POWERGRID GIS substation, 51.2% of trailing sales. Guidance unchanged (management reaffirmed the Rs 5,000 cr FY27 inflow target on 16-Nov; today's filing does not restate it).",
+   "2026-11-05-HILINFRA - 1 filing opened, 1 update added (good): AUDA toll contract executed, Rs 108.08 cr, 3 plazas, collection from 1-Jan-2027. Guidance unchanged.",
+   "2026-10-21-ORIRAIL - 1 filing opened, 1 update added (good): RDSO LoA of Rs 4.78 cr for a Smart Wagon bearing and wheel health-monitoring module, to the wholly owned subsidiary Oriental Foundry. Guidance unchanged.",
+   "2026-10-11-ADVAIT - 1 filing opened, 1 update added (neutral): Whole-time Director resigned effective 24-Dec (continues as Non-Executive Director); holding in subsidiary AURA raised to 93.5%. Guidance unchanged.",
+   "2026-10-07-SHTL - 1 filing opened, 1 update added (bad): BSE fine of Rs 1.48 lakh for delayed consolidated H1 FY27 results; board comments recorded. Guidance unchanged.",
+   "2026-12-11-TIERAMET - 1 filing opened, 1 update added (good): promoter Devendra Surana bought 30,000 shares on 28-Dec (price and resulting stake not stated in the filing). Guidance unchanged.",
+   "2026-10-12-BIRLACABLE - 1 filing opened, 1 update added (bad): CARE keeps the rating on Watch with Developing Implications and the rated limits are cut from Rs 120 cr to Rs 100 cr (long term) and Rs 176 cr to Rs 126 cr (short term). Guidance unchanged.",
+   "2026-12-24-MATANGI - 2 filings opened, 2 updates added: first investor presentation, Q2 and H1 FY27 verdict GOOD (Q2 total income +88.5%, EBITDA +108.2%, PAT +86.4%); and the first earnings call, held 29-Dec, recording link filed. Guidance NOT changed - no transcript has been filed yet, so there is nothing new of management's own to put in the guidance line; it must be revisited when the transcript arrives.",
+   "2026-10-11-CEIGALL - 1 filing opened, 1 update added (neutral): Chief Operating Officer superannuates 31-Dec-2026, no successor named. (The 28-Dec postal-ballot scrutinizer report and outcome were read as housekeeping and not logged.) Guidance unchanged.",
+   "2026-09-28-RECODE - 1 filing opened, 1 update added (neutral): express delivery launched in Mumbai, Delhi and Kolkata on own website only, no numbers given. Guidance unchanged.",
+   "2026-10-11-DEEDEV - 1 filing opened, 1 update added (neutral): analyst and institutional investor meet at Mumbai on 5-6 January 2027. Guidance unchanged.",
+   "All other published cards - no non-housekeeping BSE filing on 28-Dec or 29-Dec. updates_checked set to 2026-12-29 on all 110 cards, with the NSE-side caveat above standing for every one of them."
+  ],
+  "second_reader": "NOT RUN this run (updates.py stopped; NSE blocked). second_reader_misses and second_reader_problems for 2026-12-29 are UNKNOWN. The committed queue's values - 2 misses, 0 problems - belong to the 2026-12-25 build and must not be read as today's."
+ }
+}
