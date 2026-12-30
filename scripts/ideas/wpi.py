@@ -14,8 +14,12 @@ SITE = 'https://eaindustry.nic.in/'
 
 
 def get(url):
+    # eaindustry.nic.in serves a broken certificate chain to the Actions runner ("unable to get local issuer
+    # certificate", every run from 2026-10-27; the file sat at its 2026-10-26 build while the job stayed green).
+    # Same defect and same remedy as steel.gov.in / IBJA / Rubber Board (runbook 144e): india_spot's LAX context.
+    import india_spot as I
     req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=120) as f:
+    with urllib.request.urlopen(req, timeout=120, context=I.LAX) as f:
         return f.read()
 
 

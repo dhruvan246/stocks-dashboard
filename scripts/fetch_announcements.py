@@ -44,6 +44,13 @@ def parse_dt(rec):
     if not mo: return None
     return "%s-%02d-%s %s" % (m.group(3), mo, m.group(1), ((m.group(4) or "00:00") + ":00")[:8])
 
+# NSE's feed began giving attachment URLs on nsearchives.nseindia.in (every row of the 2026-11-30..12-30 file;
+# the same path answers 200 on .com and .in, measured 2026-12-30). The old exact-.com strip then left the FULL
+# URL in the row, and every reader that prepends the prefix to a bare name built a dead link: order-value
+# extraction fetched 0 of 110 PDFs (all 404), the stock page's PDF links, the Ideas scan. Strip either host.
+PDF_PREFIX_RE = re.compile(r"^https?://nsearchives\.nseindia\.(?:com|in)/corporate/", re.I)
+def bare_file(f): return PDF_PREFIX_RE.sub("", str(f or "").strip())
+
 def key_of(r): return "|".join((r[0], r[2], r[3], r[5]))
 
 def main():
@@ -91,7 +98,7 @@ def main():
                 cap = re.sub(r"\s+", " ", str(rec.get("attchmntText") or "")).strip()
                 if len(cap) > CAPTION_MAX: cap = cap[:CAPTION_MAX - 1].rstrip() + "…"
                 f = str(rec.get("attchmntFile") or "").strip()
-                if f.startswith(PDF_PREFIX): f = f[len(PDF_PREFIX):]
+                f = bare_file(f)
                 co = re.sub(r"\s+", " ", str(rec.get("sm_name") or "")).strip()
                 r = [sym, co, dt, cat, cap, f]
                 rows[key_of(r)] = r; n += 1
@@ -104,7 +111,9 @@ def main():
     if os.path.exists(OUT):
         try:
             for r in json.load(open(OUT, encoding="utf-8")).get("rows", []):
-                if isinstance(r, list) and len(r) == 6: rows.setdefault(key_of(r), r)
+                if isinstance(r, list) and len(r) == 6:
+                    r[5] = bare_file(r[5])              # rows stored with the full .in URL (see PDF_PREFIX_RE)
+                    rows.setdefault(key_of(r), r)
         except Exception as ex:
             print("WARN old file unreadable:", ex)
 
@@ -226,6 +235,8 @@ def write_results_feed(allrows):
     except Exception:
         prev = []
     kept_prev = [r for r in prev if isinstance(r, list) and len(r) >= 6]
+    for r in kept_prev:
+        r[5] = bare_file(r[5])                          # NSE rows only; a BSE URL does not match and stays whole
     n_bse = sum(1 for r in kept_prev if "bseindia.com" in str(r[5]))
     # Quarter corrections: NSE sometimes captions a late Q4/annual filing as the current quarter. The
     # daily vision-prep reads the filing PDF's real period and records "SYM|YYYY-MM-DD" -> real qe here.

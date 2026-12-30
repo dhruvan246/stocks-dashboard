@@ -32137,3 +32137,31 @@ cell read against an exchange file (UNKNOWN; ours are intraday extremes of NSE b
 **Not built** (no own data for it): Price / Book (owners' equity for FY25/26 on only 28 of 500), dividend payout and cover
 (no dividend history store), profit before tax, NSE price bands. So 9 of Market Lens's 37 screens are absent.
 "Public holding" in two screens is our non-promoter %, which includes FII / DII — the page says so.
+
+## §255 — A source that locks us out while the job stays green: three found by reading every job's log (2026-12-30, user: "find more such issues across our entire website and solve it")
+
+The feed monitor measures a file's AGE (last commit). A builder that rewrites its file with a fresh `updated` stamp but no
+new data therefore looks healthy. Found by reading the latest log of every scheduled job (all "success") for refused fetches:
+
+1. **`fii_dii_monthly.json` stopped at a half-finished 2026-09.** NiftyTrader's monthly endpoint answers HTTP 200 +
+   `{"result":0,"resultMessage":"Unauthorized…","resultData":null}` (measured 2026-12-30; the daily endpoint the same since
+   2026-09-28). `fetch_monthly_year` read that as an EMPTY year, so the file was re-stamped nightly with no new month, and
+   2026-09 kept its mid-month figure (FII -18,530.97 / DII +52,616.83; the 21 daily rows sum to -44,012.82 / +76,030.29).
+   Fix: that reply is a failed fetch; any month the endpoint did not deliver this run and the daily file fully covers is
+   summed from `fii_dii.json` (NSE provisional) with the month's first/last session close from `nifty.json`
+   (`monthly_from_daily`, rows carry `"src":"daily"`; `update_nifty` now runs before `update_monthly`). An endpoint row
+   that already equals the daily sums is left as it is (2026-05..08 agree to the paisa). `xcheck` `flows_month` skips
+   `src=daily` months — a month summed from the daily file is not a second reading.
+2. **Announcement PDF links: NSE's feed moved to `nsearchives.nseindia.in`.** `fetch_announcements.py` stripped only the
+   exact `.com` prefix, so every row of the 31-day file (13,178) carried the full `.in` URL. Readers that prepend the prefix
+   to a bare name then built dead URLs: `enrich_order_values.py` fetched 0 of 110 order PDFs (all 404; `order_values.json`
+   172 files, 0 with a value), `ideas/scan.py`, the stock page's PDF links (`NSE_PDF+f`). The same path answers 200 on both
+   hosts (one file fetched from each, 295,737 bytes). Fix: strip either host (`bare_file`), also on rows merged from the
+   previous file and the previous results feed; the two Python readers also accept a full URL.
+3. **`ideas/wpi.json.gz` sat at its 2026-10-26 build**: eaindustry.nic.in fails certificate verification on the runner
+   (`unable to get local issuer certificate`). Same defect and remedy as steel.gov.in (§144e): `india_spot.LAX`.
+
+**Seen, NOT fixed (no working source measured this session):** 12 world indices last read by hand from TradingView on
+2026-11-25 (MERVAL 2026-10-16; Yahoo gives 0-1 bars or 404); `macro.json` `india10y` ends 2026-05-01 (FRED monthly; the
+2026-12-30 run timed out — whether FRED itself has later months is UNKNOWN); Trendlyne reconcile gets HTTP 405 on every
+request (report writes `tl_dashboard: null`, by design §26); `govt_x` (fxtwitter 404/500) and DGFT (403) record `ok:false`.

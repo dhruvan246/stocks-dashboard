@@ -434,7 +434,13 @@ def fetch_monthly_year(year):
         raw = _get("https://webapi.niftytrader.in/webapi/Resource/fii-dii-monthly-aggregate?year=%d" % year,
                    headers={"User-Agent": UA, "Referer": "https://www.niftytrader.in/",
                             "Accept": "application/json"})
-        ma = (json.loads(raw).get("resultData") or {}).get("monthly_aggregates") or []
+        j = json.loads(raw)
+        if not j.get("result") or j.get("resultData") is None:
+            # NiftyTrader answers HTTP 200 + {"result":0,"resultMessage":"Unauthorized…","resultData":null}
+            # when it locks the endpoint (measured 2026-12-30). That is a failed fetch, NOT an empty year —
+            # read as empty it froze the monthly table at a half-finished 2026-09 for three months.
+            raise ValueError("refused: %s" % str(j.get("resultMessage"))[:80])
+        ma = (j.get("resultData") or {}).get("monthly_aggregates") or []
         out = {}
         for r in ma:
             yr, mo = r.get("yr"), r.get("mo")
@@ -449,34 +455,77 @@ def fetch_monthly_year(year):
         return None   # None = fetch error (keep old); {} = a genuinely empty year
 
 
+def monthly_from_daily(skip=()):
+    """Monthly cash aggregates summed from our own daily file (docs/fii_dii.json, NSE provisional)
+    with the month's first/last session Nifty close from docs/nifty.json. Covers every month AFTER
+    the daily file's first month (that one may start mid-month). Rows carry "src":"daily" so readers
+    and the cross-check can tell them from NiftyTrader's. `skip` = months the monthly endpoint
+    delivered this run (those keep its figure)."""
+    days = _load_rows(OUT)
+    try:
+        px = json.load(open(OUT_NIFTY, encoding="utf-8")).get("px", {})
+    except Exception:
+        px = {}
+    by = {}
+    for d in sorted(days):
+        by.setdefault(d[:7], []).append(days[d])
+    out = {}
+    for ym in sorted(by)[1:]:
+        if ym in skip:
+            continue
+        rs = by[ym]
+        if any(r.get("fiiNet") is None or r.get("diiNet") is None for r in rs):
+            print("  ! monthly %s: a daily row lacks fiiNet/diiNet — month not derived" % ym)
+            continue
+        out[ym] = {"ym": ym,
+                   "fiiNet": round(sum(r["fiiNet"] for r in rs), 2),
+                   "diiNet": round(sum(r["diiNet"] for r in rs), 2),
+                   "close": px.get(rs[-1]["date"]), "open": px.get(rs[0]["date"]),
+                   "src": "daily"}
+    return out
+
+
 def update_monthly():
-    """Rebuild docs/fii_dii_monthly.json — precise monthly FII/DII net + Nifty
-    start/end close per month, 2014-07 -> current. Re-fetches every year each run
-    so the running (partial) current month and any late restatements stay fresh.
-    On a total fetch failure the existing file is left untouched (feed only grows)."""
+    """Rebuild docs/fii_dii_monthly.json — monthly FII/DII net + Nifty start/end close per month,
+    2014-07 -> current. NiftyTrader's monthly endpoint is re-read every run; any month it did not
+    deliver this run and our daily file covers is summed from the daily file instead
+    (monthly_from_daily), so the table keeps moving when that endpoint is locked or down."""
     try:
         old = {r["ym"]: r for r in json.load(open(OUT_MON, encoding="utf-8")).get("rows", [])}
     except Exception:
         old = {}
     merged = dict(old)
     this_year = datetime.date.today().year
-    got_any = False
+    fresh = set()
     for year in range(2014, this_year + 1):
         ym = fetch_monthly_year(year)
         if ym is None:               # fetch error for this year — keep whatever we had
+            if year < this_year:     # a locked endpoint refuses every year alike: stop asking
+                print("  ! monthly: endpoint refused — skipping the remaining years")
+                break
             continue
-        got_any = True
         for k, v in ym.items():
             merged[k] = {"ym": k, **v}
+            fresh.add(k)
         time.sleep(0.25)
-    if not got_any:
-        print("  ! monthly: all fetches failed — keeping existing untouched")
+    derived = monthly_from_daily(skip=fresh)
+    for k in list(derived):          # an endpoint row that already equals the daily sums stays as it is
+        o = old.get(k)
+        if o and "src" not in o and all(o.get(f) is not None and abs(o[f] - derived[k][f]) <= 0.01
+                                        for f in ("fiiNet", "diiNet")):
+            del derived[k]
+    merged.update(derived)
+    if not fresh and not derived:
+        print("  ! monthly: endpoint failed and nothing to derive — keeping existing untouched")
         return
     rows = [merged[k] for k in sorted(merged)]
+    if rows == [old[k] for k in sorted(old)]:
+        print("  fii_dii_monthly.json: unchanged")
+        return
     json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows},
               open(OUT_MON, "w", encoding="utf-8"), separators=(",", ":"))
-    print("  fii_dii_monthly.json: %d months, %s -> %s" %
-          (len(rows), rows[0]["ym"] if rows else "-", rows[-1]["ym"] if rows else "-"))
+    print("  fii_dii_monthly.json: %d months, %s -> %s (%d from NiftyTrader this run, %d from the daily file: %s)" %
+          (len(rows), rows[0]["ym"], rows[-1]["ym"], len(fresh), len(derived), ", ".join(sorted(derived)) or "-"))
 
 
 def _load_rows(path):
@@ -693,9 +742,9 @@ def update_yahoo_index(out_path, yahoo_symbol, label):
 
 def main():
     dates = update_cash()
+    update_nifty()      # before update_monthly: a month summed from the daily file reads its closes here
     update_monthly()
     update_fo(dates)
-    update_nifty()
     update_yahoo_index(OUT_NIFTY500, "%5ECRSLDX", "nifty500.json")   # ^CRSLDX  — Nifty 500
     update_yahoo_index(OUT_BANK, "%5ENSEBANK", "nifty_bank.json")    # ^NSEBANK — Nifty Bank
     update_yahoo_index(OUT_VIX, "%5EINDIAVIX", "india_vix.json")     # ^INDIAVIX — India VIX

@@ -64,7 +64,7 @@ class FlowsMonth(C.Check):
     title = "FII/DII cash flows: daily rows summed per month vs the monthly series"
     domain = "Flows"
     reader_a = "fii_dii.json daily net (NiftyTrader; NSE for the latest day)"
-    reader_b = "fii_dii_monthly.json (NiftyTrader monthly endpoint)"
+    reader_b = "fii_dii_monthly.json (NiftyTrader monthly endpoint; months marked src=daily are skipped)"
     scope = "complete months covered by the daily file"
     tolerance = "within 1 % or Rs 50 cr"
 
@@ -76,7 +76,7 @@ class FlowsMonth(C.Check):
         months = sorted(by)
         for ym in months[1:-1]:                                    # first and current month may be partial
             m = ml.get(ym)
-            if not m: continue
+            if not m or m.get("src") == "daily": continue          # a month summed FROM the daily file is not a second reading
             for fld in ("fiiNet", "diiNet"):
                 a = round(sum((r.get(fld) or 0) for r in by[ym]), 2); b = m.get(fld)
                 if b is None: continue

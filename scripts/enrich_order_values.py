@@ -153,7 +153,7 @@ def main():
     for i, f in enumerate(todo, 1):
         if jar is None: jar = B.nse_jar()
         try:
-            raw = B._get(PREF + f, headers=HDR, jar=jar, timeout=60, binary=True)
+            raw = B._get(f if f.lower().startswith("http") else PREF + f, headers=HDR, jar=jar, timeout=60, binary=True)
             txt = "".join(p.get_text() for p in fitz.open(stream=raw, filetype="pdf"))
             val = extract(txt)
             if val:

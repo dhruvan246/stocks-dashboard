@@ -55,7 +55,7 @@ def nse_announcements(asof, by_scrip):
         if not s:
             continue
         rows.append(dict(SCRIP_CD=s, NEWSSUB=desc or '', HEADLINE=desc or '', NEWS_DT=dt, CATEGORYNAME=cat or '',
-                         SUBCATNAME='', ATTACHMENTNAME='', _pdf=(NSE_PDF + pdf) if pdf else ''))
+                         SUBCATNAME='', ATTACHMENTNAME='', _pdf=(pdf if str(pdf).lower().startswith('http') else NSE_PDF + pdf) if pdf else ''))
     return rows, total, f"nse (docs/announcements.json, updated {d.get('updated', '?')})"
 
 CATS = [
