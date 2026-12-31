@@ -2893,6 +2893,13 @@ function autoSetArmed(on, why, k){ const tg = k ? { k: k } : autoTarget(), a = a
   autoSave(a, true); renderAuto(); }
 /* the ⭐ strategies that hold a book — exactly the ones the rebalance trades */
 function autoList(){ const favs = loadFavs(); return uniqStrategies().filter(it => isFavCfg(favs, it.cfg) && heldFor(it.cfg)); }
+/* zba94 (user 31 Dec 2026, after the first real sell leg: all five passes stopped at "NOT ready — open: picks", nothing sent):
+   the cash plan is set to a saved mix (Plan for → 🍀 The Four), so "Load picks" screens only the listed (mix) strategies
+   (zba63) — but the robot waited for fresh picks on EVERY ⭐ strategy with a book (8), which could never turn green. Same
+   mismatch zba80 fixed for the cash plan. A strategy OUTSIDE the chosen mix sells every held row and buys nothing, so its
+   picks are never read: the robot no longer waits for them, and its buy loop skips it. Its sells (if its book still holds
+   shares) go out as before. No mix chosen → nothing is excluded and every ⭐ strategy is waited for, as before. */
+function autoExcl(){ try { return new Set(cpExclIds(autoList(), cpOpts())); } catch(e){ return new Set(); } }
 async function autoJobs(){ const r = await zFetch('/jobs'); const all = (r && r.st === 200 && r.j && r.j.jobs) || [], day = istNow().toISOString().slice(0, 10);
   return all.filter(j => new Date((+j.created || 0) + 330 * 60000).toISOString().slice(0, 10) === day); }
 const autoJobFor = (jobs, id, side, running) => jobs.find(j => String(j.id).split('~')[0] === jobSlug(id) && j.side === side &&
@@ -2913,10 +2920,13 @@ async function autoPrepare(leg, maxMs, opts){
   while (Date.now() < until){
     if (!autoList().length){ await autoSleep(3000); continue; }                  // the ⭐ list + books are still arriving
     if (PICKMODE !== want) await pickModeSet(want);
-    const T = rebalWindow().tIso;
-    const stale = autoList().filter(it => { const p = PICKS[it.id]; if (!p || !p.rows.length) return true;
+    const T = rebalWindow().tIso, X = autoExcl();   // zba94: a strategy outside the plan's mix needs no picks
+    const stale = autoList().filter(it => { if (X.has(it.id)) return false; const p = PICKS[it.id]; if (!p || !p.rows.length) return true;
       return want === 'live' ? !livePicksOk(p) : (p.live || p.asOf !== T); });
-    if (stale.length) await loadAllPicks();
+    if (stale.length){ await loadAllPicks();
+      /* zba94: Load picks covers the LISTED (chip) strategies only — screen any strategy the leg needs that it left out */
+      for (const it of autoList()){ if (X.has(it.id) || (PICKS[it.id] && PICKS[it.id].rows)) continue;
+        if (!await ensureEngine()) break; await screenPick(it); } }
     if (leg === 'sell' && !opts.dry && Z.connected && !cpSellsStarted() && !CPL.busy && Date.now() - CPL.at > 120000) await cashPlanRun(true);
     const need = autoNeed(leg, opts.dry);
     if (!need.length && (leg !== 'sell' || cpDoc() || opts.dry)) return Object.assign(autoStatus(), { ready: true, need: [] });
@@ -2929,8 +2939,8 @@ async function autoPrepare(leg, maxMs, opts){
    live and fresh (< 3 min), buy = the official close screen dated T. A dry rehearsal accepts loaded picks in the right
    mode at any freshness / date (the market may be shut, T may be weeks away). */
 function autoNeed(leg, dry){
-  const L = autoList(), T = rebalWindow().tIso;
-  const picksOk = L.length > 0 && L.every(it => { const p = PICKS[it.id]; if (!p || !p.rows.length) return false;
+  const L = autoList(), T = rebalWindow().tIso, X = autoExcl();   // zba94: outside the plan's mix → picks not needed
+  const picksOk = L.length > 0 && L.every(it => { if (X.has(it.id)) return true; const p = PICKS[it.id]; if (!p || !p.rows.length) return false;
     if (leg === 'sell') return p.live && (dry || livePicksOk(p));
     return !p.live && (dry || p.asOf === T); });
   return [!Z.connected && 'zerodha', !cloudOn() && 'cloud', !L.length && 'books', !picksOk && 'picks'].filter(Boolean);
@@ -2946,14 +2956,14 @@ function autoBuyOrders(it){
 }
 const autoClose = () => { const w = $('zbWrap'); if (w) w.classList.remove('open'); };
 async function autoPreview(leg){
-  const RW = rebalWindow(), out = { leg: leg, tIso: RW.tIso, t1Iso: RW.t1Iso, sellIn: RW.sellIn, buyIn: RW.buyIn, rows: [] };
+  const RW = rebalWindow(), out = { leg: leg, tIso: RW.tIso, t1Iso: RW.t1Iso, sellIn: RW.sellIn, buyIn: RW.buyIn, rows: [] }, X = autoExcl();   // zba94
   for (const it of autoList()){
     const row = { id: it.id, num: favNumOf(it.cfg) || 0, name: it.name || '', sells: [], buys: [], note: '' };
     const T = autoTodo(it);
     row.sells = T.todo.map(r => ({ sym: r.h.sym, qty: r.remain != null ? r.remain : r.h.qty - (r.mv || 0) }));
     row.moves = T.X.exits.filter(r => r.mv > 0).map(r => ({ sym: r.h.sym, qty: r.mv, to: r.mvTo.map(m => xfNum(m.to)).join('+') }));   // zba47 netting
     if (!T.X.legOk) row.note = T.X.legMsg || '';
-    if (leg === 'buy'){ const b = autoBuyOrders(it); autoClose();
+    if (leg === 'buy' && !X.has(it.id)){ const b = autoBuyOrders(it); autoClose();
       if (b.err) row.note = (row.note ? row.note + ' · ' : '') + b.err; else { row.buys = b.orders; if (!b.planned) row.note = (row.note ? row.note + ' · ' : '') + 'no cash plan — dialog sizing'; } }
     out.rows.push(row);
   }
@@ -3015,7 +3025,9 @@ async function autoRun(leg, opts){
   }
   // 2. buys (T+1 to T+3): each strategy's ⚡ basket, sized by the frozen cash plan
   if (leg === 'buy'){
+    const X = autoExcl();   // zba94: a strategy outside the plan's mix buys nothing
     for (const it of list){
+      if (X.has(it.id)) continue;
       if (zbBoughtSet().has(it.id) || autoJobFor(jobs, it.id, 'BUY')){ out.skipped.push(num(it) + ' buy: already sent'); continue; }
       const b = autoBuyOrders(it);
       if (b.err){ autoClose(); out.errors.push(num(it) + ' buy: ' + b.err); continue; }
@@ -3038,7 +3050,7 @@ async function autoRun(leg, opts){
       (out.done.length ? ' (' + out.done.map(d => d.num + ' ' + d.side.toLowerCase()).join(', ') + ')' : '') +
       (out.errors.length ? ' · ' + out.errors.length + ' problem' + (out.errors.length === 1 ? '' : 's') + ': ' + out.errors.join('; ') : ''), out.errors.length ? 'warn' : 'ok');
     if (leg === 'buy'){   // every strategy that has something to buy is marked bought → the month is done: disarm
-      const left = list.filter(it => !zbBoughtSet().has(it.id) && (() => { const b = autoBuyOrders(it); autoClose(); return !b.err && b.orders.length; })());
+      const XL = autoExcl(), left = list.filter(it => !XL.has(it.id) && !zbBoughtSet().has(it.id) && (() => { const b = autoBuyOrders(it); autoClose(); return !b.err && b.orders.length; })());
       if (!left.length) autoSetArmed(false, 'All buys sent — the auto-pilot disarmed itself until you arm the next rebalance', zbRebKey());
     }
   }

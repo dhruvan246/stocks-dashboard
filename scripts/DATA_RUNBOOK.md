@@ -23563,6 +23563,19 @@ whose share buys less than one share (stays as it is, that money stays cash), ne
 Checks: `node ~/stocks-portfolio/tests/test_topup_zba93.js docs/strategies-panel.js` (31 checks: maths, real basket loop, real plan
 table, a plan saved before zba93) and `test_eng_zba83.js` on the real 27-Nov plan.
 
+**zba94 (2026-12-31, first real sell leg — nothing was sent; user: "check why auto pilot failed selling today", then "yes" to the fix).**
+Measured: runs #274–#278 of `rebalance-autopilot.yml` (09:15–10:21 UTC) each logged `armed sell day, Kite connected`, `strategies 8`,
+`plan for 🍀 The Four · cash 10%`, then `prepare: NOT ready — open: picks` after the 6-minute wait; a dry sell rehearsal on the same
+code at 16:22 UTC (market closed, any freshness accepted) ended the same way, so it was not freshness or timing. Cause (read in
+`docs/strategies-panel.js`): `autoNeed` wanted picks for every ⭐ strategy with a book (`autoList`, 8) while `loadAllPicks` screens only
+the listed strategies, and since zba63 the list defaults to the plan's mix (4). The same mismatch zba80 fixed for `cashPlanRun`.
+Fix: `autoExcl()` = `cpExclIds(autoList(), cpOpts())` — a strategy outside the chosen mix sells all and buys nothing, so its picks are
+never read: `autoNeed` and `autoPrepare` no longer wait for them; `autoPrepare` also screens (`screenPick`) any needed strategy that
+Load picks left out; the buy loop of `autoRun`, the buy rows of `autoPreview` and the disarm check skip an excluded strategy. The sell
+loop is unchanged (an outsider whose book still holds shares sells them through `planSellsAll`). No mix chosen → nothing excluded.
+Test: `node scripts/tests/test_autopilot_plan_mix.js docs/strategies-panel.js` (22 checks; the 31-Dec scenario fails on the pre-fix
+file). `test_autopilot_bigmove.js` (11) and `test_autopilot_sell_schedule.js` (34) still pass. NOT exercised: a live (armed) leg.
+
 **Regression check (§39).** `node scripts/tests/test_live_ca.js docs` — 21 checks on the real TECHM numbers (factor picked, history
 and prevClose scaled, exact restore, unadjusted quote left alone, already-baked bar left alone). On any ex-date morning, All Picks'
 status line must read "split/bonus today, history adjusted: <SYM>" and that stock's day move must be an ordinary number.
