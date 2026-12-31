@@ -1,9 +1,89 @@
 {
- "built": "2026-12-31 19:41 IST",
+ "built": "2026-12-31 20:33 IST",
  "rule": "Order-win letters added up since the last stated order book, each letter checked; flagged on the filing that took the confirmed total to 0.5x that book. Entry = close on that filing day (next trading day if a holiday). Returns use bonus/split-adjusted closes.",
- "n": 27,
+ "n": 28,
  "stale": [],
  "rows": [
+  {
+   "key": "NSE:ANLON",
+   "isin": "INE0LR101013",
+   "name": "Anlon Technology Solutions Ltd",
+   "nse": "ANLON",
+   "bse": "",
+   "base_cr": 72.67,
+   "base_as_on": "2026-09-30",
+   "base_filed": "2026-11-17",
+   "base_doc": "https://nsearchives.nseindia.com/corporate/ANLON_17112026174918_Business_update_signed.pdf",
+   "confirmed_sum_cr": 46.44,
+   "confirmed_ratio": 0.639,
+   "largest_ratio": 0.53,
+   "all_single_below_half": false,
+   "cross_date": "2026-12-31",
+   "n_wins": 6,
+   "verdict": "CONFIRMED",
+   "checked_on": "2026-12-31",
+   "note": "CONFIRMED. Base read from the company's own H1 FY27 press release (filed NSE 17-Nov-2026): 'The Company's outstanding order book stood at Rs 72.67 crore as of September 30, 2026'. All six order letters opened and every value confirmed from the letter's own sentence; all are inclusive of GST, all are distinct orders and all fall inside 183 days of 30-Sep-2026. Running total crosses 0.5x (Rs 36.34 cr) on the sixth letter, 31-Dec-2026, so cross_date 2026-12-31 is right. The customer is withheld on every letter 'to safeguard the Company's legitimate business interests'. CAVEAT on definition: the base is an order book that the company says spans Make-in-India assembly, AMCs, spare parts, commission and trading, so the sum and the base are comparable. Researched as an order-book-lane candidate but NOT published - see the run log: the company is NSE Emerge only, and its annual report, balance sheet and shareholding pattern are behind www.nseindia.com, which this session's network refuses, so the research standard could not be met from one press release.",
+   "wins": [
+    {
+     "filed": "2026-11-21",
+     "value_cr": 0.61,
+     "doc": "https://nsearchives.nseindia.com/corporate/ANLON_21112026123749_Regulation_30_signed.pdf",
+     "verdict": "COUNTED",
+     "note": "'Oppression and AMC Contract for Runway Rubber Removal Machine (Track-jet) worth Rs. 61.38 Lakhs (including GST)'."
+    },
+    {
+     "filed": "2026-11-23",
+     "value_cr": 0.82,
+     "doc": "https://nsearchives.nseindia.com/corporate/ANLON_23112026114958_nagpur_regulation_30_signed.pdf",
+     "verdict": "COUNTED",
+     "note": "'Supply of Critical & Consumables Spares for CFT vehicles worth Rs. 81.66 Lakhs (including GST & Freight Charges)'."
+    },
+    {
+     "filed": "2026-11-25",
+     "value_cr": 0.62,
+     "doc": "https://nsearchives.nseindia.com/corporate/ANLON_25112026143633_Regulation_30_Mumbai_signed.pdf",
+     "verdict": "COUNTED",
+     "note": "'Supply of Tyres for CFT worth Rs. 62.17 Lakhs (including GST)'."
+    },
+    {
+     "filed": "2026-11-26",
+     "value_cr": 2.09,
+     "doc": "https://nsearchives.nseindia.com/corporate/ANLON_26112026173429_regulation_30_yamuna_noida_signed.pdf",
+     "verdict": "COUNTED",
+     "note": "'General Vehicle Equipment Operation and Management Services worth Rs. 2.09 Crore (including GST)'."
+    },
+    {
+     "filed": "2026-12-16",
+     "value_cr": 3.79,
+     "doc": "https://nsearchives.nseindia.com/corporate/ANLON_16122026125421_Regulation_30_reliance_signed.pdf",
+     "verdict": "COUNTED",
+     "note": "'Supply of Fire Fighting clothing and High-Performance Fan worth Rs. 3.79 Crore (including GST)'. A post on X put this order at Rs 3.21 cr, which is the same number net of 18% GST."
+    },
+    {
+     "filed": "2026-12-31",
+     "value_cr": 38.51,
+     "doc": "https://nsearchives.nseindia.com/corporate/ANLON_31122026174028_Regulation_30_Reliance_DSC.pdf",
+     "verdict": "COUNTED",
+     "note": "'Supply and Comprehensive Annual Maintenance Contract (CAMC) of Two (2) numbers of Crash Fire Tender (CFT) worth Rs. 38.51 Crore (including GST)'. A different order from the 16-Dec one, not a re-announcement: different scope, different value."
+    }
+   ],
+   "entry_date": "2026-12-31",
+   "entry_close": 484.9,
+   "last_date": "2026-12-31",
+   "last_close": 484.9,
+   "ret_pct": 0.0,
+   "peak_pct": 0.0,
+   "peak_date": "2026-12-31",
+   "low_pct": 0.0,
+   "prev_close": 472.0,
+   "days": 0,
+   "adj_events": 0,
+   "price_source": "NSE bhavcopy (bonus/split caught by the one-day-gap rule only)",
+   "stale": false,
+   "mcap_cr": 354,
+   "nse_series": "SM",
+   "bse_sym": null
+  },
   {
    "key": "NSE:PIGL",
    "isin": "INE557Z01018",
