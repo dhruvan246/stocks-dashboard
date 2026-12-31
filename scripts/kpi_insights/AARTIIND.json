@@ -260,6 +260,20 @@
    "title": "Q3 & 9M FY20 Results Presentation",
    "read": "2026-10-27",
    "by": "claude-session"
+  },
+  "779fec81-cb4f-47e5-bc21-3f9683367f92.pdf": {
+   "kind": "ip",
+   "date": "2026-11-01",
+   "title": "Q2 FY27 Results Presentation",
+   "read": "2026-12-31",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "a1c9ce4a-cb5f-46a1-9817-1f8a5435997a.pdf": {
+   "kind": "ip",
+   "date": "2026-11-25",
+   "title": "Investor Presentation - November 2026",
+   "read": "2026-12-31",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -2752,6 +2766,23 @@
    }
   },
   {
+   "name": "DCB Capacity [KTPA]",
+   "unit": "KTPA",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 120.0
+   },
+   "src": {
+    "q:20260930": [
+     "779fec81-cb4f-47e5-bc21-3f9683367f92.pdf",
+     12,
+     "DCB (doc period)",
+     "120"
+    ]
+   }
+  },
+  {
    "name": "DCB Utilization",
    "unit": "%",
    "kind": "flow",
@@ -2820,6 +2851,23 @@
    }
   },
   {
+   "name": "Fuel Additives Capacity",
+   "unit": "KTPA",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 360.0
+   },
+   "src": {
+    "q:20260930": [
+     "779fec81-cb4f-47e5-bc21-3f9683367f92.pdf",
+     12,
+     "Methylation (Fuel additives) (doc period)",
+     "360"
+    ]
+   }
+  },
+  {
    "name": "Hydrogenation Capacity Utilisation",
    "unit": "%",
    "kind": "level",
@@ -2833,6 +2881,23 @@
      11,
      "Hydrogenation Q3 FY26 Utilization%",
      "80"
+    ]
+   }
+  },
+  {
+   "name": "Hydrogenation Capacity [KTPA]",
+   "unit": "KTPA",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 60.0
+   },
+   "src": {
+    "q:20260930": [
+     "779fec81-cb4f-47e5-bc21-3f9683367f92.pdf",
+     12,
+     "Hydrogenation (doc period)",
+     "60"
     ]
    }
   },
@@ -2905,6 +2970,23 @@
    }
   },
   {
+   "name": "Molecules Scaled Up for Commercialisation",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20260331": 25.0
+   },
+   "q": {},
+   "src": {
+    "y:20260331": [
+     "a1c9ce4a-cb5f-46a1-9817-1f8a5435997a.pdf",
+     15,
+     "molecules scaled up for commercialisation in FY26",
+     "25"
+    ]
+   }
+  },
+  {
    "name": "NCB Capacity Utilisation",
    "unit": "%",
    "kind": "level",
@@ -2918,6 +3000,23 @@
      11,
      "NCB Q3 FY26 Utilization%",
      "91"
+    ]
+   }
+  },
+  {
+   "name": "NCB Capacity [KTPA]",
+   "unit": "KTPA",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 108.0
+   },
+   "src": {
+    "q:20260930": [
+     "779fec81-cb4f-47e5-bc21-3f9683367f92.pdf",
+     12,
+     "NCB (doc period)",
+     "108"
     ]
    }
   },
@@ -2969,6 +3068,23 @@
      11,
      "NT Q3 FY26 Utilization%",
      "79"
+    ]
+   }
+  },
+  {
+   "name": "NT Capacity [KTPA]",
+   "unit": "KTPA",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 45.0
+   },
+   "src": {
+    "q:20260930": [
+     "779fec81-cb4f-47e5-bc21-3f9683367f92.pdf",
+     12,
+     "NT (doc period)",
+     "45"
     ]
    }
   },
@@ -3037,6 +3153,23 @@
      11,
      "PDA Q3 FY26 Utilization%",
      "43"
+    ]
+   }
+  },
+  {
+   "name": "PDA Capacity [KTPA]",
+   "unit": "KTPA",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20260930": 12.0
+   },
+   "src": {
+    "q:20260930": [
+     "779fec81-cb4f-47e5-bc21-3f9683367f92.pdf",
+     12,
+     "PDA (doc period)",
+     "12"
     ]
    }
   },
@@ -3610,5 +3743,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-31"
 }

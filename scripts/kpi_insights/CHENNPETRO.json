@@ -141,6 +141,34 @@
    "title": "CPCL Financial Performance for the quarter ended 30.09.2026",
    "read": "2026-10-29",
    "by": "gemini:gemini-3.8-flash"
+  },
+  "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf": {
+   "kind": "res",
+   "date": "2022-04-27",
+   "title": "Audited Financial Results for the Quarter and Year ended 31st March, 2022",
+   "read": "2026-12-31",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "73998500110_10_08_22.pdf": {
+   "kind": "ar",
+   "date": "2022-07-31",
+   "title": "Annual Report FY22",
+   "read": "2026-12-31",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "87b18ce3-d367-465f-8309-b039aceef604.pdf": {
+   "kind": "res",
+   "date": "2022-07-25",
+   "title": "Unaudited Standalone and Consolidated Financial Results for the Quarter Ended June 30, 2022",
+   "read": "2026-12-31",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "d8a063ce-9be4-4d25-80d0-a9bb5ed90934.pdf": {
+   "kind": "res",
+   "date": "2022-01-24",
+   "title": "CPCL Un-Audited Financial Results Q3 & 9M FY22",
+   "read": "2026-12-31",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -156,8 +184,11 @@
     "20260331": 11.71
    },
    "q": {
+    "20201231": 5.604,
+    "20210331": 2.639,
+    "20210630": 2.035,
     "20210930": 3.979,
-    "20211231": 2.156,
+    "20211231": 6.135,
     "20220331": 2.906,
     "20220630": 2.882,
     "20220930": 5.759,
@@ -287,9 +318,9 @@
      "2.952"
     ],
     "q:20220630": [
-     "9b70bad5-d8bd-4097-bb02-791c27375913.pdf",
+     "87b18ce3-d367-465f-8309-b039aceef604.pdf",
      4,
-     "- Crude Throughput { in MMT)",
+     "- Crude Throughput ( in MMT)",
      "2.882"
     ],
     "q:20221231": [
@@ -299,7 +330,7 @@
      "2.605"
     ],
     "q:20220331": [
-     "d89216d0-496e-45c6-b9d2-cdf7c1d5be8a.pdf",
+     "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf",
      7,
      "Crude Throughput",
      "2.906"
@@ -311,10 +342,10 @@
      "9.040"
     ],
     "q:20211231": [
-     "79900432-9e23-4939-8c24-a916ca739021.pdf",
-     4,
-     "- Crude Throughput (in MMT)",
-     "2.156"
+     "d8a063ce-9be4-4d25-80d0-a9bb5ed90934.pdf",
+     2,
+     "Crude Throughput (in MMT)",
+     "6.135"
     ],
     "q:20210930": [
      "9b70bad5-d8bd-4097-bb02-791c27375913.pdf",
@@ -327,13 +358,93 @@
      2,
      "crude throughput",
      "2.590"
+    ],
+    "q:20210331": [
+     "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf",
+     7,
+     "Crude Throughput",
+     "2.639"
+    ],
+    "q:20210630": [
+     "87b18ce3-d367-465f-8309-b039aceef604.pdf",
+     4,
+     "- Crude Throughput ( in MMT)",
+     "2.035"
+    ],
+    "q:20201231": [
+     "d8a063ce-9be4-4d25-80d0-a9bb5ed90934.pdf",
+     2,
+     "Crude Throughput (in MMT)",
+     "5.604"
     ]
    },
    "latest": {
     "q:20221231": "2023-04-27",
     "q:20220930": "2023-10-25",
     "y:20220331": "2023-01-25",
-    "q:20220630": "2023-07-24"
+    "q:20220630": "2023-07-24",
+    "q:20220331": "2023-04-27",
+    "q:20211231": "2023-01-25"
+   }
+  },
+  {
+   "name": "Average Gross Refining Margin",
+   "unit": "US$ per bbl",
+   "kind": "flow",
+   "y": {
+    "20220331": 8.85
+   },
+   "q": {
+    "20201231": 7.5,
+    "20210331": 6.4,
+    "20210630": 5.68,
+    "20211231": 6.28,
+    "20220331": 14.18,
+    "20220630": 25.04
+   },
+   "src": {
+    "q:20220331": [
+     "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf",
+     10,
+     "Average Gross Refining Margin",
+     "14.18"
+    ],
+    "y:20220331": [
+     "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf",
+     10,
+     "Average Gross Refining Margin",
+     "8.85"
+    ],
+    "q:20210331": [
+     "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf",
+     10,
+     "Average Gross Refining Margin",
+     "6.40"
+    ],
+    "q:20220630": [
+     "87b18ce3-d367-465f-8309-b039aceef604.pdf",
+     5,
+     "Average Gross Refining Margin",
+     "25.04"
+    ],
+    "q:20210630": [
+     "87b18ce3-d367-465f-8309-b039aceef604.pdf",
+     5,
+     "Average Gross Refining Margin",
+     "5.68"
+    ],
+    "q:20211231": [
+     "d8a063ce-9be4-4d25-80d0-a9bb5ed90934.pdf",
+     4,
+     "Average Gross Refining Margin",
+     "6.28"
+    ],
+    "q:20201231": [
+     "d8a063ce-9be4-4d25-80d0-a9bb5ed90934.pdf",
+     4,
+     "Average Gross Refining Margin",
+     "7.50"
+    ]
    }
   },
   {
@@ -438,13 +549,13 @@
      "76.0"
     ],
     "y:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "The distillates yield achieved",
      "74.9"
     ],
     "y:20210331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "The distillates yield achieved",
      "76.4"
@@ -763,13 +874,13 @@
      "28909"
     ],
     "y:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Paraffin Wax",
      "23494"
     ],
     "y:20210331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Paraffin Wax",
      "19420"
@@ -811,13 +922,13 @@
      "562308"
     ],
     "y:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Petcoke",
      "349349"
     ],
     "y:20210331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Petcoke",
      "303084"
@@ -1104,7 +1215,7 @@
      "1466"
     ],
     "q:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      99,
      "Total number of employees",
      "1486"
@@ -1174,6 +1285,54 @@
    }
   },
   {
+   "name": "Butene + Methyl Ethyl Ketone Feed Stock (MEKFS) Sale Quantity",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {
+    "20210331": 20391.0,
+    "20220331": 19802.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Butene +Methyl Ethyl Ketone Feed Stock (MEKFS)",
+     "19802"
+    ],
+    "y:20210331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Butene +Methyl Ethyl Ketone Feed Stock (MEKFS)",
+     "20391"
+    ]
+   }
+  },
+  {
+   "name": "Furnace Oil Sale Quantity",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {
+    "20210331": 3570.0,
+    "20220331": 4030.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Furnace Oil",
+     "4030"
+    ],
+    "y:20210331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Furnace Oil",
+     "3570"
+    ]
+   }
+  },
+  {
    "name": "Hexane Sale Quantity",
    "unit": "MT",
    "kind": "flow",
@@ -1184,13 +1343,13 @@
    "q": {},
    "src": {
     "y:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Hexane",
      "21876"
     ],
     "y:20210331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Hexane",
      "23304"
@@ -1208,16 +1367,64 @@
    "q": {},
    "src": {
     "y:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Linear Alkyl Benzene Feed Stock (LABFS)",
      "77141"
     ],
     "y:20210331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Linear Alkyl Benzene Feed Stock (LABFS)",
      "77965"
+    ]
+   }
+  },
+  {
+   "name": "Mineral Turpentine Oil (MTO) Sale Quantity",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {
+    "20210331": 0.0,
+    "20220331": 8159.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Mineral Turpentine Oil (MTO)",
+     "8159"
+    ],
+    "y:20210331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Mineral Turpentine Oil (MTO)",
+     "0"
+    ]
+   }
+  },
+  {
+   "name": "Poly Butene Feed Stock (PBFS) + Lean PBFS Sale Quantity",
+   "unit": "MT",
+   "kind": "flow",
+   "y": {
+    "20210331": 12385.0,
+    "20220331": 11695.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Poly Butene Feed Stock (PBFS) +Lean PBFS",
+     "11695"
+    ],
+    "y:20210331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "Poly Butene Feed Stock (PBFS) +Lean PBFS",
+     "12385"
     ]
    }
   },
@@ -1232,16 +1439,40 @@
    "q": {},
    "src": {
     "y:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Propylene",
      "34068"
     ],
     "y:20210331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Propylene",
      "32404"
+    ]
+   }
+  },
+  {
+   "name": "RLNG Consumption",
+   "unit": "TMT",
+   "kind": "flow",
+   "y": {
+    "20210331": 260.4,
+    "20220331": 283.2
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "RLNG consumption",
+     "283.2"
+    ],
+    "y:20210331": [
+     "73998500110_10_08_22.pdf",
+     59,
+     "RLNG consumption",
+     "260.4"
     ]
    }
   },
@@ -1256,13 +1487,13 @@
    "q": {},
    "src": {
     "y:20220331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Sulphur",
      "81125"
     ],
     "y:20210331": [
-     "741e4f89-f88f-4fb9-8795-961ad5a25c3e.pdf",
+     "73998500110_10_08_22.pdf",
      59,
      "Sulphur",
      "77091"
@@ -1283,6 +1514,23 @@
      32,
      "Number of patents: 9 Indian Patents granted (till FY26)",
      "9"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Women Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20220331": 79.0
+   },
+   "src": {
+    "q:20220331": [
+     "73998500110_10_08_22.pdf",
+     99,
+     "Total number of permanent women employees",
+     "79"
     ]
    }
   },
@@ -1315,6 +1563,61 @@
    "page": 4,
    "label": "- Crude Throughput { in MMT)",
    "why": "period_type FY but the label reads as a quarter: '31.03.2022'"
+  },
+  {
+   "doc": "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf",
+   "metric": "Total Throughput",
+   "unit": "MMT",
+   "period": "31.03.2022",
+   "value": 9.04,
+   "as_printed": "9.040",
+   "page": 7,
+   "label": "Crude Throughput",
+   "why": "period_type FY but the label reads as a quarter: '31.03.2022'"
+  },
+  {
+   "doc": "136b4698-6fd8-4f5b-8eb1-046377dbeeeb.pdf",
+   "metric": "Total Throughput",
+   "unit": "MMT",
+   "period": "31.03.2021",
+   "value": 8.243,
+   "as_printed": "8,243",
+   "page": 7,
+   "label": "Crude Throughput",
+   "why": "period_type FY but the label reads as a quarter: '31.03.2021'"
+  },
+  {
+   "doc": "87b18ce3-d367-465f-8309-b039aceef604.pdf",
+   "metric": "Total Throughput",
+   "unit": "MMT",
+   "period": "31.03.2022",
+   "value": 9.04,
+   "as_printed": "9.040",
+   "page": 4,
+   "label": "- Crude Throughput ( in MMT)",
+   "why": "period_type FY but the label reads as a quarter: '31.03.2022'"
+  },
+  {
+   "doc": "d8a063ce-9be4-4d25-80d0-a9bb5ed90934.pdf",
+   "metric": "Total Throughput",
+   "unit": "MMT",
+   "period": "30.09.2024",
+   "value": 1.944,
+   "as_printed": "1.944",
+   "page": 2,
+   "label": "Crude Throughput (in MMT)",
+   "why": "period ends 20240930, after the document date 2022-01-24"
+  },
+  {
+   "doc": "d8a063ce-9be4-4d25-80d0-a9bb5ed90934.pdf",
+   "metric": "Total Throughput",
+   "unit": "MMT",
+   "period": "31.03.2021",
+   "value": 8.243,
+   "as_printed": "8.243",
+   "page": 2,
+   "label": "Crude Throughput (in MMT)",
+   "why": "period_type FY but the label reads as a quarter: '31.03.2021'"
   }
  ],
  "catalog": [
@@ -1646,5 +1949,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2026-12-31"
 }
