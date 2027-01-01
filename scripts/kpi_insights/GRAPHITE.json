@@ -162,6 +162,34 @@
    "title": "Q2 FY25 Earnings Presentation",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "40c887bd-617b-4fed-bcc9-bd051d4e7709.pdf": {
+   "kind": "ip",
+   "date": "2026-11-03",
+   "title": "Earnings Presentation Q2 FY2027",
+   "read": "2027-01-01",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "73680509488.pdf": {
+   "kind": "ar",
+   "date": "2022-07-13",
+   "title": "Annual Report FY22",
+   "read": "2027-01-01",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf": {
+   "kind": "ar",
+   "date": "2023-07-06",
+   "title": "Annual Report 2022-23",
+   "read": "2027-01-01",
+   "by": "gemini:gemini-3.8-flash"
+  },
+  "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf": {
+   "kind": "ar",
+   "date": "2022-07-13",
+   "title": "Annual Report 2021-22",
+   "read": "2027-01-01",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -188,7 +216,8 @@
     "20250930": 99.0,
     "20251231": 87.0,
     "20260331": 104.0,
-    "20260630": 97.0
+    "20260630": 104.0,
+    "20260930": 96.0
    },
    "src": {
     "q:20250630": [
@@ -204,10 +233,10 @@
      "104"
     ],
     "q:20260630": [
-     "1f01b616-4c65-4cfe-aa9f-35b224cba470.pdf",
+     "40c887bd-617b-4fed-bcc9-bd051d4e7709.pdf",
      12,
      "Capacity Utilization (Standalone)",
-     "97"
+     "104"
     ],
     "q:20250331": [
      "422ee299-51a2-4f6b-877c-5672402f4987.pdf",
@@ -298,6 +327,12 @@
      12,
      "Capacity Utilization (Standalone) Q2FY24",
      "87"
+    ],
+    "q:20260930": [
+     "40c887bd-617b-4fed-bcc9-bd051d4e7709.pdf",
+     12,
+     "Capacity Utilization (Standalone)",
+     "96"
     ]
    },
    "latest": {
@@ -309,8 +344,18 @@
     "q:20230331": "2024-05-07",
     "q:20240331": "2025-05-14",
     "q:20240630": "2025-08-01",
-    "q:20240930": "2025-02-12"
-   }
+    "q:20240930": "2025-02-12",
+    "q:20250930": "2026-11-03"
+   },
+   "restated": [
+    [
+     "q:20260630",
+     "1f01b616-4c65-4cfe-aa9f-35b224cba470.pdf",
+     97.0,
+     "40c887bd-617b-4fed-bcc9-bd051d4e7709.pdf",
+     104.0
+    ]
+   ]
   },
   {
    "name": "Capacity Utilization (Consolidated)",
@@ -373,6 +418,8 @@
    "unit": "million units",
    "kind": "flow",
    "y": {
+    "20210331": 54.28,
+    "20220331": 63.16,
     "20230331": 56.59,
     "20240331": 25.84,
     "20250331": 59.7,
@@ -399,11 +446,27 @@
      "25.84"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     25,
-     "as against 56.59 million units in the previous year",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "Power generated from Hydel Power Plant",
      "56.59"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Power generated from Hydel Power Plant",
+     "63.16"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Power generated from Hydel Power Plant",
+     "54.28"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -411,6 +474,8 @@
    "unit": "million units",
    "kind": "flow",
    "y": {
+    "20210331": 39.97,
+    "20220331": 65.54,
     "20230331": 105.68,
     "20240331": 14.63,
     "20250331": 38.39,
@@ -437,11 +502,27 @@
      "14.63"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     25,
-     "as against 105.68 million units in 2022-23",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "sold during the year",
      "105.68"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Power sold from Hydel Power Plant",
+     "65.54"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Power sold from Hydel Power Plant",
+     "39.97"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -449,6 +530,8 @@
    "unit": "MT",
    "kind": "flow",
    "y": {
+    "20210331": 32679.0,
+    "20220331": 32184.0,
     "20230331": 46870.0,
     "20240331": 45098.0,
     "20250331": 50788.0,
@@ -475,11 +558,27 @@
      "45,098"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     24,
-     "as against 46,870 MT in the previous year",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "Production of Calcined Petroleum Coke",
      "46,870"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Calcined Petroleum Coke",
+     "32,184"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Calcined Petroleum Coke",
+     "32,679"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -487,6 +586,8 @@
    "unit": "MT",
    "kind": "flow",
    "y": {
+    "20210331": 3210.0,
+    "20220331": 4358.0,
     "20230331": 3571.0,
     "20240331": 3033.0,
     "20250331": 1755.0,
@@ -513,11 +614,27 @@
      "3,033"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     24,
-     "against 3,571 MT in the previous year",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "Production of Carbon Paste",
      "3,571"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Carbon Paste",
+     "4,358"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Carbon Paste",
+     "3,210"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -525,6 +642,8 @@
    "unit": "MT",
    "kind": "flow",
    "y": {
+    "20210331": 1623.0,
+    "20220331": 649.0,
     "20230331": 626.0,
     "20240331": 867.0,
     "20250331": 978.0,
@@ -551,11 +670,27 @@
      "867"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     24,
-     "as against 626 MT in the previous year",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "GRP division produced",
      "626"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "GRP division produced pipes",
+     "649"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "GRP division produced pipes",
+     "1,623"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -563,6 +698,8 @@
    "unit": "MT",
    "kind": "flow",
    "y": {
+    "20210331": 66871.0,
+    "20220331": 91214.0,
     "20230331": 63709.0,
     "20240331": 80627.0,
     "20250331": 85225.0,
@@ -589,11 +726,27 @@
      "80,627"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     24,
-     "as against 63,709 MT in the previous year",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "Production of Graphite Electrodes and Other Miscellaneous Carbon and Graphite Pr",
      "63,709"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Graphite Electrodes and Other Miscellaneous Carbon and Graphite Pr",
+     "91,214"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Graphite Electrodes and Other Miscellaneous Carbon and Graphite Pr",
+     "66,871"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -601,6 +754,8 @@
    "unit": "MT",
    "kind": "flow",
    "y": {
+    "20210331": 1829.0,
+    "20220331": 2712.0,
     "20230331": 2701.0,
     "20240331": 2865.0,
     "20250331": 3004.0,
@@ -627,11 +782,27 @@
      "2,865"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     24,
-     "as against 2,701 MT in the previous year",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "Production of HSS and Alloy Steels",
      "2,701"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of HSS and Alloy Steels",
+     "2,712"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of HSS and Alloy Steels",
+     "1,829"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -639,6 +810,8 @@
    "unit": "MT",
    "kind": "flow",
    "y": {
+    "20210331": 1776.0,
+    "20220331": 1802.0,
     "20230331": 2100.0,
     "20240331": 2010.0,
     "20250331": 1495.0,
@@ -665,11 +838,27 @@
      "2,010"
     ],
     "y:20230331": [
-     "45bbc145-8a54-4963-a859-7fe7eb121cef.pdf",
-     24,
-     "as against 2,100 MT in the previous year",
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     20,
+     "Production of Impervious Graphite Equipment (IGE) and spares",
      "2,100"
+    ],
+    "y:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Impervious Graphite Equipment (IGE) and spares",
+     "1,802"
+    ],
+    "y:20210331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     19,
+     "Production of Impervious Graphite Equipment (IGE) and spares",
+     "1,776"
     ]
+   },
+   "latest": {
+    "y:20230331": "2024-07-04",
+    "y:20220331": "2023-07-06"
    }
   },
   {
@@ -681,7 +870,10 @@
     "20250331": 1666.0,
     "20260331": 1672.0
    },
-   "q": {},
+   "q": {
+    "20220331": 1719.0,
+    "20230331": 1695.0
+   },
    "src": {
     "y:20260331": [
      "05906612-3e23-4372-a823-6772a01ba067.pdf",
@@ -700,6 +892,18 @@
      41,
      "1,694 permanent employees on the rolls of Company as on March 31, 2024",
      "1,694"
+    ],
+    "q:20220331": [
+     "f403da33-828d-49b6-a318-d4192ebf2e6d.pdf",
+     34,
+     "permanent employees on the rolls of Company as on March 31, 2022",
+     "1,719"
+    ],
+    "q:20230331": [
+     "a42e7933-9fc0-46cd-8f90-85300cd20478.pdf",
+     35,
+     "permanent employees on the rolls of Company",
+     "1,695"
     ]
    }
   },
@@ -1486,5 +1690,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2027-01-01"
 }

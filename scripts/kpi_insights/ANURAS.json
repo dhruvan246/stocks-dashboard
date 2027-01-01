@@ -197,6 +197,20 @@
    "title": "Q3 FY24 Investor Presentation",
    "read": "2026-10-15",
    "by": "claude-session"
+  },
+  "21dffcb7-0ed7-4de8-91e6-4a33a5167c29.pdf": {
+   "kind": "res",
+   "date": "2024-05-11",
+   "title": "Board Meeting Intimation for FY24 Results",
+   "read": "2027-01-01",
+   "by": "gemini:gemini-3-flash-preview"
+  },
+  "f510e2a4-025d-45f9-b70b-528088130485.pdf": {
+   "kind": "ar",
+   "date": "2022-08-16",
+   "title": "Integrated Annual Report 2021-22",
+   "read": "2027-01-01",
+   "by": "gemini:gemini-3-flash-preview"
   }
  },
  "metrics": [
@@ -680,6 +694,7 @@
    "unit": "count",
    "kind": "flow",
    "y": {
+    "20220331": 4.0,
     "20230331": 5.0,
     "20240331": 17.0,
     "20250331": 9.0,
@@ -795,6 +810,12 @@
      4,
      "Added 6 new products in Q3FY24",
      "6"
+    ],
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     10,
+     "commercialised 4 products in FY22",
+     "4"
     ]
    }
   },
@@ -924,7 +945,7 @@
    "unit": "%",
    "kind": "flow",
    "y": {
-    "20190331": 74.0,
+    "20190331": 81.0,
     "20200331": 87.0,
     "20210331": 81.0,
     "20220331": 80.0,
@@ -941,10 +962,10 @@
    },
    "src": {
     "y:20190331": [
-     "4dad8851-321f-494b-8cdb-8a20ff15a90c.pdf",
-     8,
-     "REVENUE FROM TOP 10 CUSTOMER (In %)",
-     "74"
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     15,
+     "Revenue from our Top 10 Clients",
+     "81"
     ],
     "y:20200331": [
      "4dad8851-321f-494b-8cdb-8a20ff15a90c.pdf",
@@ -1014,7 +1035,6 @@
     ]
    },
    "latest": {
-    "y:20190331": "2022-02-11",
     "y:20200331": "2022-10-28",
     "y:20210331": "2023-05-03",
     "q:20210630": "2022-02-11",
@@ -1023,7 +1043,16 @@
     "q:20220630": "2023-01-27",
     "q:20220930": "2023-01-27",
     "y:20230331": "2023-08-01"
-   }
+   },
+   "restated": [
+    [
+     "y:20190331",
+     "4dad8851-321f-494b-8cdb-8a20ff15a90c.pdf",
+     74.0,
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     81.0
+    ]
+   ]
   },
   {
    "name": "Manufacturing Plants (Consolidated Group)",
@@ -1355,6 +1384,44 @@
    ]
   },
   {
+   "name": "Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 1491.0,
+    "20240331": 1896.0,
+    "20250331": 2349.0,
+    "20260331": 2501.0
+   },
+   "q": {},
+   "src": {
+    "y:20250331": [
+     "473fc2dc-ed09-4582-bcb4-16c7737fb492.pdf",
+     93,
+     "There were 2349 permanent employees on the payroll of the Company as on March 31",
+     "2349"
+    ],
+    "y:20260331": [
+     "953bb71a-da57-4a38-be1f-76156b6bbeaa.pdf",
+     30,
+     "Total Permanent employees (doc period)",
+     "2,501"
+    ],
+    "y:20240331": [
+     "bf02f9fa-0f09-4337-af96-aeea9fb7ada3.pdf",
+     31,
+     "Permanent Staff and Workers - Total Number, as on 31-March-2024",
+     "1896"
+    ],
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     25,
+     "permanent employees",
+     "1491"
+    ]
+   }
+  },
+  {
    "name": "Capacity Utilisation (Total)",
    "unit": "%",
    "kind": "level",
@@ -1414,37 +1481,6 @@
      141,
      "Number of dealers/distributors to whom sales are made",
      "37"
-    ]
-   }
-  },
-  {
-   "name": "Permanent Employees",
-   "unit": "count",
-   "kind": "level",
-   "y": {
-    "20240331": 1896.0,
-    "20250331": 2349.0,
-    "20260331": 2501.0
-   },
-   "q": {},
-   "src": {
-    "y:20250331": [
-     "473fc2dc-ed09-4582-bcb4-16c7737fb492.pdf",
-     93,
-     "There were 2349 permanent employees on the payroll of the Company as on March 31",
-     "2349"
-    ],
-    "y:20260331": [
-     "953bb71a-da57-4a38-be1f-76156b6bbeaa.pdf",
-     30,
-     "Total Permanent employees (doc period)",
-     "2,501"
-    ],
-    "y:20240331": [
-     "bf02f9fa-0f09-4337-af96-aeea9fb7ada3.pdf",
-     31,
-     "Permanent Staff and Workers - Total Number, as on 31-March-2024",
-     "1896"
     ]
    }
   },
@@ -1647,6 +1683,102 @@
    ]
   },
   {
+   "name": "Debtor Turnover Ratio",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20210331": 4.84,
+    "20220331": 4.39
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     25,
+     "Debtor Turnover Ratio",
+     "4.84"
+    ],
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     25,
+     "Debtor Turnover Ratio",
+     "4.39"
+    ]
+   }
+  },
+  {
+   "name": "Inventory Turnover Ratio",
+   "unit": "count",
+   "kind": "flow",
+   "y": {
+    "20210331": 2.05,
+    "20220331": 1.57
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     25,
+     "Inventory Turnover Ratio",
+     "2.05"
+    ],
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     25,
+     "Inventory Turnover Ratio",
+     "1.57"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Staff",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20210331": 584.0,
+    "20220331": 672.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     116,
+     "Employees (Total C)",
+     "584"
+    ],
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     116,
+     "Employees (Total A)",
+     "672"
+    ]
+   }
+  },
+  {
+   "name": "Permanent Workers",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20210331": 702.0,
+    "20220331": 819.0
+   },
+   "q": {},
+   "src": {
+    "y:20210331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     116,
+     "Worker (Total C)",
+     "702"
+    ],
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     116,
+     "Worker (Total A)",
+     "819"
+    ]
+   }
+  },
+  {
    "name": "Anupam Rasayan Standalone Manufacturing Capacity",
    "unit": "MT",
    "kind": "level",
@@ -1660,6 +1792,23 @@
      11,
      "ANUPAM RASAYAN INDIA Standalone - CAPACITY (doc period)",
      "29,852"
+    ]
+   }
+  },
+  {
+   "name": "Attrition Rate",
+   "unit": "%",
+   "kind": "flow",
+   "y": {
+    "20220331": 7.5
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     25,
+     "attrition rate",
+     "7.5"
     ]
    }
   },
@@ -1919,6 +2068,40 @@
      37,
      "including 31 multinational corporations (doc period)",
      "31"
+    ]
+   }
+  },
+  {
+   "name": "Other Than Permanent Employees",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 453.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     115,
+     "Other Than Permanent Employees (Total)",
+     "453"
+    ]
+   }
+  },
+  {
+   "name": "Products with Top 10 Clients",
+   "unit": "count",
+   "kind": "level",
+   "y": {
+    "20220331": 24.0
+   },
+   "q": {},
+   "src": {
+    "y:20220331": [
+     "f510e2a4-025d-45f9-b70b-528088130485.pdf",
+     19,
+     "There are 24 products with these top 10 clients (doc period)",
+     "24"
     ]
    }
   },
@@ -2260,5 +2443,5 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31"
+ "updated": "2027-01-01"
 }
