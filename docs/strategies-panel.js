@@ -2955,6 +2955,17 @@ function autoBuyOrders(it){
   return { orders: orders, planned: !!planFor(it), moved: (ZB.rows || []).filter(r => r.mvIn > 0).length };
 }
 const autoClose = () => { const w = $('zbWrap'); if (w) w.classList.remove('open'); };
+/* zba95 (1 Jan 2027, buy morning: "#8 buy: no cash plan for these picks" with nothing to say WHY): the alert line now shows
+   what the robot screened against what the plan was worked out on, and each screened pick's MTF leverage answer ("?" =
+   Zerodha gave none), so a list that moved and an MTF swap that could not be applied can be told apart. Message text only. */
+function autoWhy(it){
+  try { const P = cpDoc(), p = PICKS[it.id] || {}, n = it.cfg.topN || 3;
+    const now = (p.rows || []).slice(0, n).map(r => r.sym), plan = (P && P.picks && P.picks[it.id]) || [];
+    const lv = s => s + ' ' + (levKnown(s) ? (+MTFL.lev[s]).toFixed(2) + 'x' : '?');
+    const scr = (p.base || []).slice(0, n).map(r => lv(r.sym)), alt = (p.alts || []).slice(0, 3).map(r => lv(r.sym));
+    return ' (now ' + now.join(', ') + ' · plan ' + plan.join(', ') + ' · screen ' + scr.join(', ') + ' · next ' + alt.join(', ') + ')';
+  } catch(e){ return ''; }
+}
 async function autoPreview(leg){
   const RW = rebalWindow(), out = { leg: leg, tIso: RW.tIso, t1Iso: RW.t1Iso, sellIn: RW.sellIn, buyIn: RW.buyIn, rows: [] }, X = autoExcl();   // zba94
   for (const it of autoList()){
@@ -3036,7 +3047,7 @@ async function autoRun(leg, opts){
            that moment's price and chase small top-ups for three days */
         if (!dry && b.moved && b.planned){ zbSetBought(it.id, true, {}); out.skipped.push(num(it) + ' buy: nothing to buy — it all moves in from another strategy (marked done)'); }
         continue; }
-      if (!b.planned){ autoClose(); out.errors.push(num(it) + ' buy: no cash plan for these picks — not sized, left for you'); continue; }
+      if (!b.planned){ autoClose(); out.errors.push(num(it) + ' buy: no cash plan for these picks — not sized, left for you' + autoWhy(it)); continue; }
       if (dry){ autoClose(); out.done.push({ id: it.id, num: num(it), side: 'BUY', stocks: b.orders.length, orders: b.orders }); continue; }
       await pace();
       zBasketOpen(it.id);                                                          // fresh live prices at send time
