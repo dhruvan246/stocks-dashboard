@@ -491,6 +491,13 @@
    "title": "Investor Presentation Q2 CY2024",
    "read": "2026-10-20",
    "by": "claude-session"
+  },
+  "5327561219.pdf": {
+   "kind": "ar",
+   "date": "2020-06-02",
+   "title": "Annual Report FY19",
+   "read": "2027-01-02",
+   "by": "gemini:gemini-3.8-flash"
   }
  },
  "metrics": [
@@ -550,9 +557,9 @@
    },
    "src": {
     "q:20191231": [
-     "ed9601cc-70e6-4f74-8a96-c3a99a2804a7.pdf",
+     "5327561219.pdf",
      66,
-     "MC: employees on the rolls of the company",
+     "MC: As on 31st December 2019, there were 284 employees on the rolls of the compa",
      "284"
     ],
     "q:20211231": [
@@ -676,7 +683,7 @@
    },
    "src": {
     "q:20191231": [
-     "ed9601cc-70e6-4f74-8a96-c3a99a2804a7.pdf",
+     "5327561219.pdf",
      66,
      "employees on the rolls of MCIE in India, including Bill Forge and AEL",
      "8,772"
@@ -852,6 +859,33 @@
    }
   },
   {
+   "name": "Europe (CIE Galfor Group) Employees on Rolls",
+   "unit": "count",
+   "kind": "level",
+   "y": {},
+   "q": {
+    "20191231": 841.0,
+    "20201231": 1778.0
+   },
+   "src": {
+    "q:20201231": [
+     "68392532756.pdf",
+     53,
+     "employees on the rolls of CIE Galfor S.A. and the Step down subsidiaries in Euro",
+     "1,778"
+    ],
+    "q:20191231": [
+     "5327561219.pdf",
+     66,
+     "CIEF: As on 31st December 2019, there were 841 employees on the rolls of CIE Gal",
+     "841"
+    ]
+   },
+   "latest": {
+    "q:20201231": "2021-04-05"
+   }
+  },
+  {
    "name": "Graduate Trainee Engineers Inducted",
    "unit": "count",
    "kind": "flow",
@@ -889,9 +923,9 @@
    },
    "src": {
     "q:20191231": [
-     "ed9601cc-70e6-4f74-8a96-c3a99a2804a7.pdf",
+     "5327561219.pdf",
      66,
-     "MFE: employees on the rolls of the company",
+     "MFE: As on 31st December 2019, there were 849 employees on the rolls of the comp",
      "849"
     ],
     "q:20211231": [
@@ -903,26 +937,6 @@
    },
    "latest": {
     "q:20211231": "2022-03-29"
-   }
-  },
-  {
-   "name": "Europe (CIE Galfor Group) Employees on Rolls",
-   "unit": "count",
-   "kind": "level",
-   "y": {},
-   "q": {
-    "20201231": 1778.0
-   },
-   "src": {
-    "q:20201231": [
-     "68392532756.pdf",
-     53,
-     "employees on the rolls of CIE Galfor S.A. and the Step down subsidiaries in Euro",
-     "1,778"
-    ]
-   },
-   "latest": {
-    "q:20201231": "2021-04-05"
    }
   },
   {
@@ -1447,6 +1461,6 @@
  "catalog_since": "2020-01-01",
  "catalog_until": "2026-09-07",
  "catalog_ver": 5,
- "updated": "2026-10-31",
+ "updated": "2027-01-02",
  "note_fy": "2026-10-20: rebuilt; year-end from own XBRL DateOfStartOfFinancialYear; backup ~/stocks-cache/kpi-dc/cy/backup + git 24dac6f41"
 }
